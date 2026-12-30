@@ -254,7 +254,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000021
-    m_Localized: Closed last year, 0 staff / Patient care, bath therapy
+    m_Localized: Closed in 2000, 0 staff / Patient care, bath therapy
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000022
@@ -270,7 +270,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000025
-    m_Localized: Closed last year, 0 staff / Bone surgery, inpatient care
+    m_Localized: Closed in 2000, 0 staff / Bone surgery, inpatient care
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000026
@@ -589,7 +589,7 @@ MonoBehaviour:
   - m_Id: 613100000000158
     m_Localized: 'We arrested {0}.
 
-      The alibi for that night checks out.
+      The alibi for that day checks out.
 
       We
       took the wrong person. One more mistake and you''re off the case.'

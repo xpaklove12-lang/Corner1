@@ -77,20 +77,20 @@ MonoBehaviour:
   - m_Id: 4090855486
     m_Localized: 'From   Operations
 
-      Subject   Assignment / [date]
+      Subject   Reopened Case / [date]
 
 
-      A
-      case has been assigned to you.
+      You
+      are now in charge of the reopened Crow case.
 
-      Reply to Kang Yeonsu in Messenger.
+      Reply to Kang Yeonsu in
+      Messenger.
 
-      All
-      materials must stay at HQ.'
+      All materials must stay at HQ.'
     m_Metadata:
       m_Items: []
   - m_Id: 4090855500
-    m_Localized: Sending the parcel report.
+    m_Localized: Sending last year's parcel report.
     m_Metadata:
       m_Items: []
   - m_Id: 4090855501
@@ -101,7 +101,7 @@ MonoBehaviour:
     m_Localized: '[Major Crimes 2] Parcel report
 
 
-      Received   [date] [time]
+      Received   January 11, 2001
 
       Sender  
       Not listed
@@ -113,51 +113,71 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049758
-    m_Localized: "Kang Yeonsu, Special Investigations.\nAre you the new investigator?"
+    m_Localized: 'Kang Yeonsu, Special Investigations.
+
+      Are you the new investigator?'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049759
-    m_Localized: "Yes. Today is my first day."
+    m_Localized: Yes. Today is my first day.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049760
-    m_Localized: "Do you know last year's Crow case?\nSomeone sent human eyes to public offices."
+    m_Localized: 'Do you know last year''s Crow case?
+
+      Someone sent human eyes
+      to public offices.'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049761
-    m_Localized: "Didn't the killer take his own life?"
+    m_Localized: Didn't the killer take his own life?
     m_Metadata:
       m_Items: []
   - m_Id: 4095049762
-    m_Localized: "That's how it was closed. It was my case.\nWe never found a single body."
+    m_Localized: 'That''s how it was closed. It was my case.
+
+      We never found
+      a single body.'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049763
-    m_Localized: "Then why reopen it?"
+    m_Localized: Then why reopen it?
     m_Metadata:
       m_Items: []
   - m_Id: 4095049764
-    m_Localized: "A few days ago, an eye arrived at HQ.\nIt came in the same kind of box as last year."
+    m_Localized: 'A few days ago, an eye arrived at HQ.
+
+      It came in the same
+      kind of box as last year.'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049765
-    m_Localized: "You're saying the Crow is alive?"
+    m_Localized: You're saying the Crow is alive?
     m_Metadata:
       m_Items: []
   - m_Id: 4095049766
-    m_Localized: "We don't know yet.\nThe Reading Room has built a device that can read last year's eyes.\nUse what they saw to find the bodies first."
+    m_Localized: 'We don''t know yet.
+
+      The Reading Room has built a device
+      that can read last year''s eyes.
+
+      Use what they saw to find the bodies
+      first.'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049767
-    m_Localized: "Where do I get the data?"
+    m_Localized: Where do I get the data?
     m_Metadata:
       m_Items: []
   - m_Id: 4095049768
-    m_Localized: "The Reading Room will send it.\nOnly the assigned investigator can see it."
+    m_Localized: 'The Reading Room will send it.
+
+      Only the assigned investigator
+      can see it.'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049769
-    m_Localized: "Retina 0111.opt"
+    m_Localized: Retina 0111.opt
     m_Metadata:
       m_Items: []
   - m_Id: 4095049770
@@ -173,7 +193,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049774
-    m_Localized: "Enter Scan retina"
+    m_Localized: Enter Scan retina
     m_Metadata:
       m_Items: []
   - m_Id: 4095049778
@@ -188,8 +208,8 @@ MonoBehaviour:
     m_Localized: 'The Crow / Special Unit   02-0111
 
 
-      Received   Parcel at
-      HQ, [date] [time]
+      Received   Hwabong District
+      Office, January 11, 2001
 
       Contents   Human eye
 
@@ -408,7 +428,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619546
-    m_Localized: Closed last year, 0 staff / Ship lifts, gas cutting
+    m_Localized: Closed in 2000, 0 staff / Ship lifts, gas cutting
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619545
@@ -637,39 +657,49 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 389062776971293
-    m_Localized: "UNDER REPAIR"
+    m_Localized: UNDER REPAIR
     m_Metadata:
       m_Items: []
   - m_Id: 613000000000100
-    m_Localized: "Oh Serim"
+    m_Localized: Oh Serim
     m_Metadata:
       m_Items: []
   - m_Id: 613000000000101
-    m_Localized: "Reading Room / Retinal data"
+    m_Localized: Reading Room / Retinal data
     m_Metadata:
       m_Items: []
   - m_Id: 613000000000102
-    m_Localized: "The Reading Room is contacting you."
+    m_Localized: The Reading Room is contacting you.
     m_Metadata:
       m_Items: []
   - m_Id: 613000000000103
-    m_Localized: "Oh Serim is typing..."
+    m_Localized: Oh Serim is typing...
     m_Metadata:
       m_Items: []
   - m_Id: 613000000000104
-    m_Localized: "This is Oh Serim, Reading Room.\nLast year's eyes are ready."
+    m_Localized: 'This is Oh Serim, Reading Room.
+
+      Last year''s eyes are ready.'
     m_Metadata:
       m_Items: []
   - m_Id: 613000000000105
-    m_Localized: "What about the new eye?"
+    m_Localized: What about the new eye?
     m_Metadata:
       m_Items: []
   - m_Id: 613000000000106
-    m_Localized: "It will take a few days to process.\nI'll send last year's eyes first.\nOpen the file to start scanning."
+    m_Localized: 'It will take a few days to process.
+
+      I''ll send last year''s
+      eyes first.
+
+      Open the file to start scanning.'
     m_Metadata:
       m_Items: []
   - m_Id: 613000000000107
-    m_Localized: "Your first day, I see.\nDoes the light in that room still flicker?"
+    m_Localized: 'Your first day, I see.
+
+      Does the light in that room still
+      flicker?'
     m_Metadata:
       m_Items: []
   references:

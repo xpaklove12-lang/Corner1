@@ -19,11 +19,11 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 4095049847
-    m_Localized: "Body found at {0}."
+    m_Localized: Body found at {0}.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049860
-    m_Localized: "Compared all {1} photos. Requesting a search at {0}."
+    m_Localized: Compared all {1} photos. Requesting a search at {0}.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049863
@@ -33,7 +33,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049864
-    m_Localized: "Send the search team to {0}."
+    m_Localized: Send the search team to {0}.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049874
@@ -49,15 +49,28 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049889
-    m_Localized: "Body found at {0}.\nIt was wrapped in plastic and hidden in an unused corner.\nBoth eyes are missing from the body.\nForensics just finished the examination. The findings will follow shortly."
+    m_Localized: 'Body found at {0}.
+
+      It was wrapped in plastic inside a drain
+      sealed off long ago.
+
+      Both eyes are missing from the body.
+
+      Forensics
+      just finished the examination. The findings will follow shortly.'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049890
-    m_Localized: "I'll wait for the findings."
+    m_Localized: I'll wait for the findings.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049891
-    m_Localized: "We searched {0}.\nWe checked every corner. No body.\nPlease review the photos."
+    m_Localized: 'We searched {0}.
+
+      We checked every corner. No body.
+
+      Please
+      review the photos.'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049892

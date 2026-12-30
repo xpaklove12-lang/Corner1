@@ -83,11 +83,11 @@ MonoBehaviour:
   - m_Id: 197007433904136
     m_Localized: 'From   Operations
 
-      Subject   Assignment / [date]
+      Subject   Additional Case / [date]
 
 
-      Another
-      case has been assigned to you.
+      Please
+      find one more victim of the Crow case.
 
       Reply to Kang Yeonsu in Messenger.
 
@@ -337,7 +337,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573340
-    m_Localized: Went for a walk on Friday evening and never came back.
+    m_Localized: Went for a walk on Thursday evening and never came back.
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573341
@@ -417,35 +417,47 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 197007391961088
-    m_Localized: "I contacted Yun Taeho's family yesterday.\nAfter a year, they can finally hold a funeral."
+    m_Localized: 'I contacted Yun Taeho''s family yesterday.
+
+      After a year,
+      they can finally hold a funeral.'
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904128
-    m_Localized: "So the device was right."
+    m_Localized: So the device was right.
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904129
-    m_Localized: "Yes. I was surprised too.\nLast year we found nothing at all."
+    m_Localized: 'Yes. I was surprised too.
+
+      Last year we found nothing at
+      all.'
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904130
-    m_Localized: "Is the next eye from last year too?"
+    m_Localized: Is the next eye from last year too?
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904131
-    m_Localized: "It was sent to City Hall last year.\nWe don't know whose it is."
+    m_Localized: 'It was sent to City Hall last year.
+
+      We don''t know whose
+      it is.'
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904132
-    m_Localized: "I'll need last year's missing persons list."
+    m_Localized: I'll need last year's missing persons list.
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904133
-    m_Localized: "I've put together the reports from across the country.\nThe Reading Room will contact you soon."
+    m_Localized: 'I''ve put together the reports from across the country.
+
+      The
+      Reading Room will contact you soon.'
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904137
-    m_Localized: "Retina 0112.opt"
+    m_Localized: Retina 0112.opt
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904139
@@ -500,110 +512,118 @@ MonoBehaviour:
   - m_Id: 197007433904147
     m_Localized: 'Body found at {0}.
 
-      It was hidden in the cargo box of an
-      abandoned truck, wrapped in plastic.
+      It was hidden in the cargo box of a truck
+      at the bottom of the pile, wrapped in plastic.
 
-      Both eyes are missing from the
-      body.
+      Both eyes are missing
+      from the body.
 
-      Forensics just finished the examination. The findings will follow
-      shortly.'
+      Forensics just finished the examination. The findings
+      will follow shortly.'
     m_Metadata:
       m_Items: []
   - m_Id: 197007433908243
-    m_Localized: "02-0112"
+    m_Localized: 02-0112
     m_Metadata:
       m_Items: []
   - m_Id: 197007433908244
-    m_Localized: "Coat lining"
+    m_Localized: Coat lining
     m_Metadata:
       m_Items: []
   - m_Id: 197007433908245
-    m_Localized: "Timetable x1"
+    m_Localized: Timetable x1
     m_Metadata:
       m_Items: []
   - m_Id: 197007433908246
-    m_Localized: "Scissors x1"
+    m_Localized: Scissors x1
     m_Metadata:
       m_Items: []
   - m_Id: 197007433908247
-    m_Localized: "Meal ticket x1"
+    m_Localized: Meal ticket x1
     m_Metadata:
       m_Items: []
   - m_Id: 197007433908248
-    m_Localized: "Cake order note x1"
+    m_Localized: Cake order note x1
     m_Metadata:
       m_Items: []
   - m_Id: 197007433908251
-    m_Localized: "MEAL TICKET"
+    m_Localized: MEAL TICKET
     m_Metadata:
       m_Items: []
   - m_Id: 197007433908252
-    m_Localized: "x1"
+    m_Localized: x1
     m_Metadata:
       m_Items: []
   - m_Id: 197007433908253
-    m_Localized: "Dong"
+    m_Localized: Dong
     m_Metadata:
       m_Items: []
   - m_Id: 197007433908254
-    m_Localized: "<size=60%>Bus"
+    m_Localized: <size=60%>Bus
     m_Metadata:
       m_Items: []
   - m_Id: 197007433908255
-    m_Localized: "Cake Order"
+    m_Localized: Cake Order
     m_Metadata:
       m_Items: []
   - m_Id: 197007433908256
-    m_Localized: "1 birthday cake"
+    m_Localized: 1 birthday cake
     m_Metadata:
       m_Items: []
   - m_Id: 197007433908257
-    m_Localized: "9 candles"
+    m_Localized: 9 candles
     m_Metadata:
       m_Items: []
   - m_Id: 197007433908258
-    m_Localized: "January 13"
+    m_Localized: January 13
     m_Metadata:
       m_Items: []
   - m_Id: 197007433908259
-    m_Localized: "by 6 o'clock"
+    m_Localized: by 6 o'clock
     m_Metadata:
       m_Items: []
   - m_Id: 197007433908260
-    m_Localized: "Lots of strawberries"
+    m_Localized: Lots of strawberries
     m_Metadata:
       m_Items: []
   - m_Id: 197007433912356
-    m_Localized: "ST"
+    m_Localized: ST
     m_Metadata:
       m_Items: []
   - m_Id: 197007433912357
-    m_Localized: "OP"
+    m_Localized: OP
     m_Metadata:
       m_Items: []
   - m_Id: 613000000000200
-    m_Localized: "This is the second eye.\nIt's in better shape than yesterday's."
+    m_Localized: 'This is the second eye.
+
+      It''s in better shape than yesterday''s.'
     m_Metadata:
       m_Items: []
   - m_Id: 613000000000201
-    m_Localized: "I saw red writing inside the eye yesterday."
+    m_Localized: I saw red writing inside the eye yesterday.
     m_Metadata:
       m_Items: []
   - m_Id: 613000000000202
-    m_Localized: "There's no such writing in the data."
+    m_Localized: There's no such writing in the data.
     m_Metadata:
       m_Items: []
   - m_Id: 613000000000203
-    m_Localized: "How is the new eye coming along?"
+    m_Localized: How is the new eye coming along?
     m_Metadata:
       m_Items: []
   - m_Id: 613000000000204
-    m_Localized: "I can only make out light and dark so far.\nSending the retina file."
+    m_Localized: 'I can only make out light and dark so far.
+
+      Sending the retina
+      file.'
     m_Metadata:
       m_Items: []
   - m_Id: 613000000000205
-    m_Localized: "You put a name up on your board yesterday.\nGo ahead and tell HQ. I'll be listening too."
+    m_Localized: 'You put a name up on your board yesterday.
+
+      Go ahead and
+      tell HQ. I''ll be listening too.'
     m_Metadata:
       m_Items: []
   references:

@@ -47,7 +47,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900125
-    m_Localized: "\u884C\u65B9\u4E0D\u660E\u5C4A"
+    m_Localized: "2001\u5E741\u6708 \u884C\u65B9\u4E0D\u660E\u5C4A"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900126
@@ -486,11 +486,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 72306833911809
-    m_Localized: "\u65B0\u898F\u62C5\u5F53\u901A\u77E5"
+    m_Localized: "\u518D\u635C\u67FB\u62C5\u5F53\u306E\u3054\u6848\u5185"
     m_Metadata:
       m_Items: []
   - m_Id: 72306833911810
-    m_Localized: "\u8FFD\u52A0\u62C5\u5F53\u901A\u77E5"
+    m_Localized: "\u8FFD\u52A0\u4E8B\u4EF6\u306E\u3054\u6848\u5185"
     m_Metadata:
       m_Items: []
   - m_Id: 72306833911811

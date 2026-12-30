@@ -132,7 +132,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010955
-    m_Localized: Never came to the party after the show two days ago.
+    m_Localized: Never came to the party after the show on January 11.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010956
@@ -140,7 +140,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010957
-    m_Localized: Left yesterday looking excited, saying she was meeting someone.
+    m_Localized: Left on January 12 looking excited, saying she was meeting someone.
       Never came back.
     m_Metadata:
       m_Items: []
@@ -149,7 +149,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010959
-    m_Localized: Said she would come and stay the night yesterday but never did.
+    m_Localized: Said she would come and stay the night on January 12 but never did.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010960
@@ -165,7 +165,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010963
-    m_Localized: We parted on the way home from work yesterday. She has not answered
+    m_Localized: We parted on the way home from work on January 12. She has not answered
       since.
     m_Metadata:
       m_Items: []
@@ -182,7 +182,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010967
-    m_Localized: Stepped out of the shop on Friday afternoon and never came back.
+    m_Localized: Stepped out of the shop on the afternoon of January 11 and never
+      came back.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010968
@@ -198,7 +199,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010971
-    m_Localized: Went out for cigarettes yesterday evening and never came back.
+    m_Localized: Went out for cigarettes on the evening of January 12 and never came
+      back.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010972
@@ -206,8 +208,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010973
-    m_Localized: Took his coat and went out yesterday evening, saying he had plans.
-      Never came back.
+    m_Localized: Took his coat and went out on the evening of January 12, saying
+      he had plans. Never came back.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010974
@@ -255,7 +257,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010985
-    m_Localized: Closed last year, 0 staff / Sheet glass, glass-roofed store
+    m_Localized: Closed in 2000, 0 staff / Sheet glass, glass-roofed store
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010986
@@ -311,39 +313,53 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893184
-    m_Localized: "I called Yang Gihun's wife yesterday.\nShe says he went out after a call offering to return his lost wallet."
+    m_Localized: 'I called Yang Gihun''s wife yesterday.
+
+      She says he went
+      out after a call offering to return his lost wallet.'
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893185
-    m_Localized: "Did she say that last year too?"
+    m_Localized: Did she say that last year too?
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893186
-    m_Localized: "It isn't in last year's records.\nThis time there are two eyes."
+    m_Localized: 'It isn''t in last year''s records.
+
+      This time there are two
+      eyes.'
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893187
-    m_Localized: "From one person?"
+    m_Localized: From one person?
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893188
-    m_Localized: "The blood types don't match. Two people.\nThey were sent to a TV station in one box."
+    m_Localized: 'The blood types don''t match. Two people.
+
+      They were sent
+      to a TV station in one box.'
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893189
-    m_Localized: "Then they must be in the same place."
+    m_Localized: Then they must be in the same place.
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893190
-    m_Localized: "We think so.\nEach eye holds only two photos.\nOverlay all four on one map."
+    m_Localized: 'We think so.
+
+      Each eye holds only two photos.
+
+      Overlay
+      all four on one map.'
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893193
-    m_Localized: "Retina 0113-A.opt"
+    m_Localized: Retina 0113-A.opt
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893194
-    m_Localized: "Retina 0113-B.opt"
+    m_Localized: Retina 0113-B.opt
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893195
@@ -353,24 +369,24 @@ MonoBehaviour:
   - m_Id: 341576028893196
     m_Localized: 'Bodies found at {0}.
 
-      Two of them, buried side by side in
-      one pit.
+      Two of them, wrapped in plastic and
+      buried side by side in one pit.
 
-      Forensics just finished examining both bodies. The findings
-      will follow shortly.'
+      Forensics just finished examining both
+      bodies. The findings will follow shortly.'
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893197
     m_Localized: 'From   Operations
 
-      Subject   Assignment / [date]
+      Subject   Additional Case / [date]
 
 
-      A
-      new case has been assigned to you: 02-0113-A, 02-0113-B.
+      Please
+      find two more victims of the Crow case: 02-0113-A, 02-0113-B.
 
-      Reply to Kang
-      Yeonsu in Messenger.
+      Reply
+      to Kang Yeonsu in Messenger.
 
       All materials must stay at HQ.'
     m_Metadata:
@@ -384,10 +400,10 @@ MonoBehaviour:
 
 
       Received  
-      One parcel at HQ, [date] [time]
+      TV station, January 13, 2001. One parcel
 
-      Contents   Two human eyes, from different
-      people
+      Contents   Two human eyes,
+      from different people
 
       Identity   Both unknown
 
@@ -395,14 +411,14 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893200
-    m_Localized: Sending the third parcel report.
+    m_Localized: Sending last year's third parcel report.
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893201
     m_Localized: '[Major Crimes 2] Parcel report
 
 
-      Received   [date] [time]
+      Received   January 13, 2001
 
       Sender  
       Not listed
@@ -443,7 +459,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893211
-    m_Localized: 'Content<pos=5.6em>Serial number sticker, made 2001. 09
+    m_Localized: 'Content<pos=5.6em>Serial number sticker, made 2000. 09
 
       State<pos=5.6em>Sticker
       scratched, number illegible
@@ -611,7 +627,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 367256699514896
-    m_Localized: Closed last year, 0 staff / Portraits, glass ceiling
+    m_Localized: Closed in 2000, 0 staff / Portraits, glass ceiling
     m_Metadata:
       m_Items: []
   - m_Id: 367256699514897
@@ -627,7 +643,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 367256699514900
-    m_Localized: Closed last year, 0 staff / Fish exhibits, glass ceiling
+    m_Localized: Closed in 2000, 0 staff / Fish exhibits, glass ceiling
     m_Metadata:
       m_Items: []
   - m_Id: 367256699514901
@@ -647,39 +663,53 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 367256699519000
-    m_Localized: "02-0113"
+    m_Localized: 02-0113
     m_Metadata:
       m_Items: []
   - m_Id: 367256699519001
-    m_Localized: "Mobile phone x1"
+    m_Localized: Mobile phone x1
     m_Metadata:
       m_Items: []
   - m_Id: 367256699519002
-    m_Localized: "Bottom of pit"
+    m_Localized: Bottom of pit
     m_Metadata:
       m_Items: []
   - m_Id: 613000000000300
-    m_Localized: "The same dirt was on both eyes."
+    m_Localized: The same dirt was on both eyes.
     m_Metadata:
       m_Items: []
   - m_Id: 613000000000301
-    m_Localized: "Anything from the new eye?"
+    m_Localized: Anything from the new eye?
     m_Metadata:
       m_Items: []
   - m_Id: 613000000000302
-    m_Localized: "Red. No shapes yet.\nSending two retina files.\nOpen either one first."
+    m_Localized: 'Red. No shapes yet.
+
+      Sending two retina files.
+
+      Open
+      either one first.'
     m_Metadata:
       m_Items: []
   - m_Id: 613000000000303
-    m_Localized: "You can see Namsan from your window.\nI was there behind those two as well."
+    m_Localized: 'You can see Namsan from your window.
+
+      I was there behind
+      those two as well.'
     m_Metadata:
       m_Items: []
   - m_Id: 613000000000304
-    m_Localized: "Yesterday you found it on the first try.\nI was watching it all from the bridge."
+    m_Localized: 'Yesterday you found it on the first try.
+
+      I was watching
+      it all from the bridge.'
     m_Metadata:
       m_Items: []
   - m_Id: 613000000000305
-    m_Localized: "Your wasted trips yesterday: {0}.\nI was watching it all from the bridge."
+    m_Localized: 'Your wasted trips yesterday: {0}.
+
+      I was watching it all
+      from the bridge.'
     m_Metadata:
       m_Items: []
   references:

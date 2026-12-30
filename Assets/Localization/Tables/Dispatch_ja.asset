@@ -19,19 +19,19 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 4095049847
-    m_Localized: "{0}で遺体を発見。"
+    m_Localized: "{0}\u3067\u907A\u4F53\u3092\u767A\u898B\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049860
-    m_Localized: "写真{1}枚を照合しました。捜索をお願いしたい場所は{0}です。"
+    m_Localized: "\u5199\u771F{1}\u679A\u3092\u7167\u5408\u3057\u307E\u3057\u305F\u3002\u635C\u7D22\u3092\u304A\u9858\u3044\u3057\u305F\u3044\u5834\u6240\u306F{0}\u3067\u3059\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049863
-    m_Localized: "現場班が待機中です。\n{0}へ向かわせますか？"
+    m_Localized: "\u73FE\u5834\u73ED\u304C\u5F85\u6A5F\u4E2D\u3067\u3059\u3002\n{0}\u3078\u5411\u304B\u308F\u305B\u307E\u3059\u304B\uFF1F"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049864
-    m_Localized: "{0}に捜査班を送ってください。"
+    m_Localized: "{0}\u306B\u635C\u67FB\u73ED\u3092\u9001\u3063\u3066\u304F\u3060\u3055\u3044\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049874
@@ -47,7 +47,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049889
-    m_Localized: "{0}\u3067\u907A\u4F53\u767A\u898B\u3002\n\u30D3\u30CB\u30FC\u30EB\u306B\u5305\u307E\u308C\u3001\u4F7F\u308F\u308C\u3066\u3044\u306A\u3044\u9685\u306B\u96A0\u3055\u308C\u3066\u3044\u307E\u3057\u305F\u3002\n\u907A\u4F53\u306B\u306F\u4E21\u76EE\u304C\u3042\u308A\u307E\u305B\u3093\u3002\n\u9451\u8B58\u73ED\u304C\u691C\u6848\u3092\u7D42\u3048\u307E\u3057\u305F\u3002\u307E\u3082\u306A\u304F\u60C5\u5831\u3092\u9001\u308A\u307E\u3059\u3002"
+    m_Localized: "{0}\u3067\u907A\u4F53\u767A\u898B\u3002\n\u305A\u3063\u3068\u524D\u306B\u585E\u304C\u308C\u305F\u6392\u6C34\u8DEF\u306E\u4E2D\u306B\u3001\u30D3\u30CB\u30FC\u30EB\u306B\u5305\u307E\u308C\u3066\u3044\u307E\u3057\u305F\u3002\n\u907A\u4F53\u306B\u306F\u4E21\u76EE\u304C\u3042\u308A\u307E\u305B\u3093\u3002\n\u9451\u8B58\u73ED\u304C\u691C\u6848\u3092\u7D42\u3048\u307E\u3057\u305F\u3002\u307E\u3082\u306A\u304F\u60C5\u5831\u3092\u9001\u308A\u307E\u3059\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049890
@@ -55,7 +55,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049891
-    m_Localized: "{0}の捜索が終わりました。\n隅々まで確認しましたが、遺体はありませんでした。\n写真を見直してください。"
+    m_Localized: "{0}\u306E\u635C\u7D22\u304C\u7D42\u308F\u308A\u307E\u3057\u305F\u3002\n\u9685\u3005\u307E\u3067\u78BA\u8A8D\u3057\u307E\u3057\u305F\u304C\u3001\u907A\u4F53\u306F\u3042\u308A\u307E\u305B\u3093\u3067\u3057\u305F\u3002\n\u5199\u771F\u3092\u898B\u76F4\u3057\u3066\u304F\u3060\u3055\u3044\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049892
