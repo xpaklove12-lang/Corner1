@@ -933,14 +933,6 @@ MonoBehaviour:
     m_Localized: "\u76F8\u9055"
     m_Metadata:
       m_Items: []
-  - m_Id: 613200000000023
-    m_Localized: "\u5168\u4F53\u5730\u56F3"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613200000000024
-    m_Localized: "\u5019\u88DC\u4E2D\u5FC3"
-    m_Metadata:
-      m_Items: []
   references:
     version: 2
     RefIds: []

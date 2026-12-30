@@ -81,7 +81,9 @@ namespace EyeMaze
         // 내용 묶음의 처음 크기. 창을 바꾸면 묶음의 크기도 바뀌므로 처음 쓸 때 기억한다.
         private Vector2 FullSize => _contentSize == Vector2.zero ? _contentSize = _content.rect.size : _contentSize;
         // 처음 크기가 최소 크기보다 작은 창은 잡자마자 커지지 않게 처음 크기를 최소로 삼는다.
-        private Vector2 Smallest => _content == null ? _minimumSize : ContentSize(Mathf.Min(1f, _minimumSize.x / FullSize.x));
+        private Vector2 Smallest => _content == null
+            ? new Vector2(_minimumSize.x, _responsive?.MinimumHeight ?? _minimumSize.y)
+            : ContentSize(Mathf.Min(1f, _minimumSize.x / FullSize.x));
 
         /// <summary>창의 처음 자리와 크기를 기억하고, 앞서 사용자가 바꿔 저장한 영역이 있으면 불러온다. 입력값은 없으며 복원용 값과 기억한 영역을 바꾼다.</summary>
         internal void LoadFrame()

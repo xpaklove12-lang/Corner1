@@ -139,7 +139,6 @@ namespace EyeMaze
         [SerializeField] private ScrollRect _scroll;
         [Tooltip("다른 눈의 사진까지 대조하기 전에 목록 대신 보이는 안내")]
         [SerializeField] private GameObject _crowded;
-        [SerializeField] private RectTransform _district;
         [SerializeField] private RectTransform _legend;
         [SerializeField] private RectTransform _nameplate;
         [SerializeField] private TMP_Text _facilityName;
@@ -484,36 +483,18 @@ namespace EyeMaze
             pin.Show(state, placed && Narrowed && !Dropped(candidate) ? NumberOf(candidate).ToString("00") : "", usable);
         }
 
-        /// <summary>뷰포트 width, height와 후보 중심 최소 열 수 focusColumns에 맞춰 지도와 핀을 같은 좌표로 배치한다.</summary>
-        internal void FitMap(float width, float height, int focusColumns)
+        /// <summary>뷰포트의 width와 height에 맞춰 전체 지도와 수색 범위, 핀을 같은 좌표로 배치한다.</summary>
+        internal void FitMap(float width, float height)
         {
-            float left = 0f;
-            float columns = _blocks.x;
-            if (focusColumns > 0 && Now.Remaining.Length > 0)
-            {
-                int first = _blocks.x, last = 0;
-                foreach (int candidate in Now.Remaining)
-                {
-                    int column = Case.BlockOf(candidate)[0] - 'A';
-                    first = Mathf.Min(first, column);
-                    last = Mathf.Max(last, column);
-                }
-                columns = Mathf.Min(columns, Mathf.Max(focusColumns, last - first + 3));
-                left = Mathf.Clamp((first + last + 1f - columns) * .5f, 0f, _blocks.x - columns);
-            }
-
-            // 관할도 이름과 확대 단추 아래에서 지도, 범위, 핀을 같은 비율로 그린다.
-            const float HEADER = 40f;
-            height = Mathf.Max(1f, height - HEADER);
-            float step = width / columns;
-            float mapWidth = step * _blocks.x;
-            float origin = left * step;
-            _visibleMap = new Rect(origin, -height, width, height);
-            ResponsiveWindowLayout.SetRect((RectTransform)transform, -origin, HEADER, mapWidth, height);
-            ResponsiveWindowLayout.SetRect(_overlay.rectTransform, 0f, 0f, mapWidth, height);
-            ResponsiveWindowLayout.SetRect((RectTransform)_nameplate.parent, 0f, 0f, mapWidth, height);
-            ResponsiveWindowLayout.SetRect(_district, origin + 6f, 5f - HEADER, 174f, 30f);
-            ResponsiveWindowLayout.SetRect(_legend, origin + width - 196f, 5f - HEADER, 192f, 30f);
+            // 시신을 발견한 뒤에만 범례 자리를 남긴다.
+            float top = _legend.gameObject.activeSelf ? 40f : 0f;
+            height = Mathf.Max(1f, height - top);
+            float step = width / _blocks.x;
+            _visibleMap = new Rect(0f, -height, width, height);
+            ResponsiveWindowLayout.SetRect((RectTransform)transform, 0f, top, width, height);
+            ResponsiveWindowLayout.SetRect(_overlay.rectTransform, 0f, 0f, width, height);
+            ResponsiveWindowLayout.SetRect((RectTransform)_nameplate.parent, 0f, 0f, width, height);
+            if (top > 0f) ResponsiveWindowLayout.SetRect(_legend, width - 196f, 5f - top, 192f, 30f);
             foreach (Pin pin in _pins)
             {
                 float x = (pin.Block[0] - 'A' + .5f) * step;

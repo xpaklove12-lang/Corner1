@@ -979,14 +979,6 @@ MonoBehaviour:
     m_Localized: "\uB2E4\uB984"
     m_Metadata:
       m_Items: []
-  - m_Id: 613200000000023
-    m_Localized: "\uC804\uCCB4 \uC9C0\uB3C4"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613200000000024
-    m_Localized: "\uD6C4\uBCF4 \uC911\uC2EC"
-    m_Metadata:
-      m_Items: []
   references:
     version: 2
     RefIds: []

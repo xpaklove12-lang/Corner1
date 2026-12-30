@@ -5932,10 +5932,10 @@ MonoBehaviour:
   _smallMap: {fileID: 4422237871060225446}
   _map: {fileID: 5962930009895012665}
   _candidates: {fileID: 0}
-  _mapHeight: 329
-  _visibleRows: 4
+  _mapHeight: 226
+  _candidateHeightRatio: 2
+  _compactMapHeight: 144
   _openSeconds: 0.26
-  _focusColumns: 5
 --- !u!1001 &3680136848153841760
 PrefabInstance:
   m_ObjectHideFlags: 0

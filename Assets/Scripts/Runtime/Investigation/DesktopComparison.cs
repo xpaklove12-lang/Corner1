@@ -84,7 +84,12 @@ namespace EyeMaze
                 resizer.LoadFrame();
                 _windows.Add((window, resizer));
                 if (window == photo) _evidence.photo = resizer;
-                else if (window == map) _evidence.map = resizer;
+                else if (window == map)
+                {
+                    // 저장된 높이에는 후보 목록도 포함될 수 있어 지도는 폭과 위치만 복원한다.
+                    _evidence.map = resizer;
+                    resizer.FollowContentHeight();
+                }
             }
         }
 

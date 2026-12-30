@@ -134,11 +134,11 @@ flowchart TD
 
 ### 후보 고르기 (CASE-21)
 
-검색을 마치면 지도 창이 아래로 펼쳐진다. 지도에 남은 곳의 번호와 아래 목록의 시설 기록을 대조해 파견할 곳을 고른다.
+처음에는 지도만 보인다. 검색을 마치면 지도 아래로 지도 높이의 두 배만큼 후보 선택 영역이 펼쳐진다. 지도에 남은 곳의 번호와 아래 목록의 시설 기록을 대조해 파견할 곳을 고른다.
 
 - 사진 수신 시 범위가 원이나 부채꼴 여러 개로 나뉘어 하나씩 나타난다. 강가는 지도의 강을 따라 상류부터 띠로 칠해진다. 후보 검색을 누르면 진행 단추에 진행률이 보이고, 재생 중인 연출이 끝나면 결과가 나온다.
 - 두 번째 사진부터는 다 칠한 뒤 앞 사진과 겹치지 않는 조각이 하나씩 회색으로 바뀌었다가 사라진다. 겹친 곳은 진하게, 한쪽에만 든 곳은 연하게 보인다.
-- 1일차에는 사진 세 장으로 여섯 곳까지 좁힌다. 전체 지도와 후보 중심 보기를 오갈 수 있다. 목록에는 번호, 시설명, 작업 내용, 근무와 인원이 나온다. 시설명은 굵게, 마우스를 올린 줄은 연한 파란색, 선택한 줄은 남색으로 표시한다.
+- 1일차에는 사진 세 장으로 여섯 곳까지 좁힌다. 창 제목 바로 아래에 전체 지도가 보인다. 시신을 발견하면 발견 구역을 알리는 범례가 나온다. 목록에는 번호, 시설명, 작업 내용, 근무와 인원이 나온다. 시설명은 굵게, 마우스를 올린 줄은 연한 파란색, 선택한 줄은 남색으로 표시한다.
 - 다른 창을 보거나 지도를 닫아도 검색은 이어진다. 수사 사진 창에서 지도를 다시 열면 결과도 함께 보인다. 헛걸음하거나 다시 하기를 눌러도 범위와 핀은 남고 다시 검색하지 않는다.
 - 지도에서 격자 번호를 숨기고 시설 핀으로 위치를 표시한다. 내부 좌표는 수색 판정과 현장 장면 선택에 사용한다. 시설 기록이나 대조 지도의 핀을 누르면 고르고, 다시 누르면 해제된다. 핀과 같은 번호의 행이 함께 강조되고 가려진 행은 보이는 곳까지 스크롤된다. 고른 핀은 파랗게 커지고 그 옆에 시설명이 표시된다. 선택을 풀면 이름표가 사라지고 시신 발견 후에는 발견 시설명을 표시한다.
 - 틀린 후보는 사진 한 장과 꼭 어긋난다. 무엇이 어긋나는지는 알려 주지 않고, 맞는지는 수사팀을 보내야 안다.
@@ -255,7 +255,7 @@ flowchart TD
 - 새 창을 열면 먼저 연 창이 뒤에 남는다. 창을 누르면 앞으로 온다. 제목 표시줄 왼쪽에는 프로그램 아이콘과 제목, 오른쪽에는 최소화, 최대화·복원, 닫기 단추가 놓인다. 맨 앞 창만 제목 줄이 파랗고 나머지는 회색이다. 단추 위에서 끌어도 창은 움직이지 않는다.
 - 작업 표시줄에는 연 순서대로 단추가 있다. 단추에는 파일이나 프로그램 이름을 줄이지 않고 적고, 너비는 그 이름에 맞춘다. 시작 단추, 열린 창 단추와 시계는 아래쪽 유리 가장자리와 작업 표시줄 위쪽 선 사이에 정렬한다. 누르면 그 창이 앞으로 오고, 이미 맨 앞이면 최소화된다. 닫기를 누르면 그 창만 닫힌다.
 - 시작 옆의 겹친 창과 아래 화살표를 누르면 보이던 창만 한꺼번에 최소화한다. 화살표가 위를 향할 때 다시 누르면 그 창들이 원래 순서로 돌아온다. 미리 최소화했거나 그사이 닫힌 창은 돌아오지 않는다. 복원 전에 창을 따로 열면 화살표가 다시 아래를 향한다.
-- 마우스를 올리면 아래 화살표에는 “모든 창 최소화”, 위 화살표에는 “이전 화면으로”가 나온다. 나란한 창 두 개 그림에는 “비교  F3”이나 “복원  F3”이 나온다. 복원할 수 있을 때는 단추가 눌려 보인다.
+- 마우스를 올리면 밝은 배경에 굵은 검은 글씨로 안내가 뜬다. 아래 화살표에는 “모든 창 최소화”, 위 화살표에는 “이전 화면으로”가 나온다. 나란한 창 두 개 그림에는 “비교  F3”이나 “복원  F3”이 나온다. 복원할 수 있을 때는 단추가 눌려 보인다.
 - 창을 열거나 닫고 최소화하거나 복원해도 다른 창은 움직이지 않는다. 두 창 이상 보일 때 작업 표시줄의 비교 단추나 F3을 누르면 그때 보이는 창을 나란히 놓는다. 사진 창이 없을 때는 두 개를 좌우에, 세 개를 왼쪽에 둘과 오른쪽에 하나로, 네 개를 두 줄에 둘씩 놓는다. 수사 사진 창이 보이면 사진 창의 자리와 크기를 유지하고 양옆에서 공간이 더 넓은 쪽에 다른 창을 놓는다. 지도와 그 아래 후보 목록은 한 창으로 배치한다. 아이콘과 작업 표시줄은 그대로 두고 창만 남은 공간에 맞춘다.
 - 비교를 시작할 때는 보이는 창의 최대화를 먼저 해제한다. 비교 중에 창을 최대화했다가 제목 줄에서 복원하면 같은 비교 칸으로 돌아간다. 작업 표시줄의 복원 단추나 F3을 다시 누르면 비교할 때 배치했던 창만 원래 위치와 크기로 돌아간다. 비교 중 새로 연 창과 수사 사진 창은 직접 조절한 위치와 크기를 유지한다.
 - 검안 정보는 사람마다 독립된 메모장으로 열린다. 두 사람을 맡은 날에는 첨부와 목록, 창 제목에 “02-0113-A.txt”처럼 사건 번호만 적고, 작업 표시줄에도 같은 번호를 적는다. 대화 상대를 바꾸거나 메신저를 닫아도 남는다. 같은 파일을 누르면 읽던 위치 그대로 앞으로 온다. 제목줄의 닫기 단추나 Esc로 해당 메모장만 닫는다.
@@ -275,12 +275,12 @@ flowchart TD
 - 메신저, 수사 사진, 수사 지도와 실종자 조회는 글자 크기를 유지한 채 현재 창 너비에 맞춰 내용을 배치한다. 필요한 만큼 창 높이를 맞추고 작업 표시줄과 화면 위쪽 경계에 닿으면 본문을 스크롤한다. 사용자가 직접 높이를 정했거나 비교 배치 중이면 정해진 높이를 우선한다. 창 너비만 조절하면 자동 높이를 유지한다.
 - 메신저는 폭 740 미만이거나 높이 340 미만일 때 연락처를 위쪽 탭으로 바꾼다. 출동 보고 중에는 좁은 창의 연락처 탭을 접고 아래쪽에 회신과 파견 단추를 둔다.
 - 수사 사진은 폭 740 이상에서 사진과 조사 글을 좌우에 놓고, 더 좁으면 위아래로 놓는다. 사진의 비율을 지키고 사진 이동과 진행 단추는 스크롤 영역 밖에 둔다.
-- 검색이 끝나면 수사 지도의 윗선과 지도 크기를 유지하며 창의 아랫변만 내린다. 작업 표시줄에 닿으면 필요한 만큼 창을 위로 옮긴다. 비교 배치 등으로 높이가 부족하면 지도와 목록을 주어진 공간에 맞추고 파견 영역을 남긴다.
-- 너비와 관계없이 지도 아래에 후보 목록을 둔다. 기본 크기에서는 네 행이 보이고 나머지는 세로 스크롤바로 확인한다. 좁으면 시설별로 정보를 여러 줄에 나눠 표시하고 파견 단추를 안내 아래에 둔다.
+- 수사 지도는 처음에 화면 절반보다 작게 열린다. 검색이 끝나면 지도의 윗선과 크기를 유지하며 창의 아랫변만 내린다. 작업 표시줄에 닿으면 필요한 만큼 창을 위로 옮긴다.
+- 제목 줄과 여백을 뺀 높이의 위쪽 3분의 1은 지도, 아래쪽 3분의 2는 후보 목록과 파견 영역이다. 목록만 세로로 스크롤한다. 폭이 좁으면 파견 단추를 안내 아래에 둔다. 비교 칸처럼 높이가 부족한 곳에서는 핀 번호와 목록, 파견 단추를 함께 볼 수 있도록 비율을 조정한다.
 - 실종자 조회는 성별과 주 사용 손을 한 줄에 놓는다. 폭 606 미만이면 두 조건을 별도 줄로 나누고 각 조건의 선택지를 두 열로 배치한다. 이때 명단 한 행을 여러 줄로 나누고 신고 기록의 각 항목에 제목을 붙인다. 선택한 사람의 기록은 화면 아래에 가려지지 않게 스크롤한다.
 - 소지품 창에서는 그림의 비율을 유지하고 설명과 뒤집기 단추를 남긴다. 작은 창은 축소 그림 아래의 이름을 접고, 물건이 하나면 선택 목록 전체를 접는다.
 - 글을 읽을 수 있는 최소 크기보다 작아지지 않고, 화면과 작업 표시줄을 넘어 커지지 않는다.
-- 바꾼 크기는 최소화하거나 닫았다 열어도 유지한다. 이어 할 때 창의 위치와 크기, 자동 높이 여부를 복원한다.
+- 바꾼 크기는 최소화하거나 닫았다 열어도 유지한다. 이어 할 때 창의 위치와 크기, 자동 높이 여부를 복원한다. 수사 지도는 위치와 너비를 복원하고 검색 결과 유무에 맞춰 높이를 다시 정한다.
 
 ### 작업 표시줄의 스피커 (CASE-40)
 
@@ -460,7 +460,7 @@ flowchart TD
 - `OptographerStation`의 조리개 구동 설정에서 회전 시작 시점, 작동 시간, 회전 각도와 날이 열리는 시점을 조절한다. 광학부의 회전축은 렌즈 캔버스의 중심이다. 조리개가 판독 화면을 가릴 수 있도록 두 오브젝트를 같은 카메라 레이어에 두고 조리개를 캔버스보다 뒤에 그린다.
 - 착석 카메라는 책상과 장비를 보여 준다. 전용 카메라가 그린 단말 화면을 모니터 모델의 유리 면에 입힌다. 바탕 화면과 작업 표시줄의 곡률은 모델에서만 가져오고 `CrtSurface`는 가장자리 밝기만 조절한다. 클릭, 드래그와 사진의 도착점은 같은 유리 삼각형과 UV를 기준으로 변환한다. 모니터의 두 번째 서브메시는 화면 전체를 쓰는 UV를 가진 유리다. CRT Camera와 유리 재질은 씬에서 같은 CrtDesktop 렌더 텍스처를 사용한다. 이전 씬에 유리 표시부가 없으면 클릭과 사진 도착점은 기존 월드 캔버스를 기준으로 계산한다.
 - 수사실 UI는 `Assets/Prefabs/UI/Investigation/`에서 창별로 연다. `수사관 컴퓨터`에서 판독과 바탕 화면, 출동 장면과 게임오버 창을 묶고, `바탕 화면`에서 내부망, 기록 열람, 사진 뷰어, 수사 지도, 신원 확인과 시작 메뉴를 배치한다. 씬에는 시스템과의 연결을 둔다. 창마다 있는 `DesktopWindow`가 제목 줄과 작업 단추를 맡는다.
-- 사진과 조사 글은 `수사 사진 뷰어`, 지도 미리보기와 대조 지도는 `수사 지도 창`, 시설 기록과 파견 단추는 `바탕 화면`에서 지도 창 아래에 연결한 `수색 후보 창` 프리팹에서 편집한다. 지도 높이와 표시할 행 수, 펼치는 시간은 `수사 지도 창`에서 조절한다. 대조 지도 안의 핀은 `수사 지도`에서 편집한다. 광경과 조사 글이 나오는 "떠오르는 기억"은 `수사관 컴퓨터`에 있다. `메신저창` 안의 `출동 보고`도 따로 연다.
+- 사진과 조사 글은 `수사 사진 뷰어`, 지도 미리보기와 대조 지도는 `수사 지도 창`, 시설 기록과 파견 단추는 `바탕 화면`에서 지도 창 아래에 연결한 `수색 후보 창` 프리팹에서 편집한다. 지도 높이와 후보 영역의 높이 배수, 펼치는 시간은 `수사 지도 창`에서 조절한다. 대조 지도 안의 핀은 `수사 지도`에서 편집한다. 광경과 조사 글이 나오는 "떠오르는 기억"은 `수사관 컴퓨터`에 있다. `메신저창` 안의 `출동 보고`도 따로 연다.
 - 단말 창의 배색과 글자, 조작 상태는 [UI 창 디자인 가이드](../art/ui-windows.md)를 따른다. 메신저(CASE-02), 수색 후보(CASE-21), 실종자 명단(CASE-11), 문서(CASE-14)는 `Assets/Prefabs/UI/Scrollbar.prefab`을 공유한다. 밝은 회색 트랙과 은회색 입체 손잡이, 마우스를 올리거나 눌렀을 때의 색은 공용 프리팹에서 조절한다. 창마다 배치와 스크롤 연결은 따로 둔다.
 - `시신 발견 장면`과 `헛걸음 장면`은 장소마다 동영상 하나를 튼다. 영상은 재생할 때만 불러오므로 프리팹을 단독으로 열면 검은 화면만 보인다. `수사관 컴퓨터` 안에서는 두 장면의 CanvasGroup 알파를 0으로 두고 자식 RawImage를 끈다. 장소 번호마다 쓸 영상과 소리, 앞쪽 검은 화면의 길이, 어두워지고 밝아지는 시간은 두 프리팹의 `FoundCutscene`에서 정한다. 영상에는 소리가 없고 소리는 따로 낸다. 번호에 맞는 영상이 없으면 장면을 재생하지 않는다. 후보를 더하거나 번호를 바꾸면 이 표도 맞춘다. 대사 뒤에 머무는 시간은 `출동 보고`의 `DispatchReport`에서 정한다.
 - `Assets/Scenes/CoreLoop/Investigation.unity`는 독립 실행 씬이다. Unity에서 이 씬을 열고 재생하면 수사실에서 시작한다. 기본 빌드 시작 씬은 본편의 Title이다. `Assets/Arts/Investigation/`의 `Apartment`에 책상과 소품, `Opto`에 장비 메시와 재질, `Seoul`에 창밖 야경이 있다. 여러 곳이 함께 쓰는 파일은 종류별로 `Shaders`, `Materials`, `Textures`, `RenderTextures`, `UI`(창 아이콘과 `Cutscenes`), `Photos`, `Audio`, `Models`에 둔다. 조명과 창문, 안개는 씬에 두며 환경과 장비 초점은 `Assets/Settings/`의 볼륨 프로파일에서 조절한다.
@@ -529,10 +529,10 @@ flowchart TD
 | CASE-14 | `CaseNotepad.Read`, `CrtDocumentField.ShowText`, `CrtDocumentField.CopySelection`, `Scrollbar.prefab` |
 | CASE-18 | `DispatchReport.Reconsider`, `EvidenceReader.Resume` |
 | CASE-19 | `MemoryGlimpse.Play`, `MemoryGlimpse.Land`, `EvidencePuzzle.Glimpse`, `EvidencePuzzle.PassToComputer` |
-| CASE-21 | `MapCandidates.RevealSelection`, `CandidateWindowLayout.Place`, `Scrollbar.prefab` |
-| CASE-22 | `CaseDesktop.ToggleDesktop`, `DesktopTaskbar.RefreshLabels`, `TaskbarHint.SetAction`, `CaseDesktop.OpenSearchWindows`, `DesktopComparison.Arrange`, `DesktopWindow.Bind`, `DesktopWindow.SetFront`, `DesktopTitleBar.Bind` |
+| CASE-21 | `MapWindowLayout.ShowCandidates`, `MapCandidates.FitMap`, `MapCandidates.RevealSelection`, `CandidateWindowLayout.Place`, `Scrollbar.prefab` |
+| CASE-22 | `CaseDesktop.ToggleDesktop`, `DesktopTaskbar.RefreshLabels`, `TaskbarHint.SetAction`, `작업 표시줄.prefab`, `CaseDesktop.OpenSearchWindows`, `DesktopComparison.Arrange`, `DesktopWindow.Bind`, `DesktopWindow.SetFront`, `DesktopTitleBar.Bind` |
 | CASE-23 | `DesktopIcon.OnEndDrag`, `DesktopIcon.BringInside` |
-| CASE-39 | `DesktopTitleBar.ToggleMaximize`, `DesktopResizer.SetMaximized`, `MapWindowLayout.Arrange`, `DesktopResizer.FitContentHeight`, `DesktopFrames.Store`, `DesktopComparison.Allocate`, `PhotoWindowLayout.Arrange`, `DesktopResizer.OnDrag`, `DesktopResizer.CursorAt`, `CaseChatLog.Refit`, `CompactWindowLayout.SetCompact`, `BelongingsWindow.Show`, `DesktopResizer.FitCell`, `DesktopTitleBar.KeepVisible` |
+| CASE-39 | `DesktopTitleBar.ToggleMaximize`, `DesktopResizer.SetMaximized`, `MapWindowLayout.Arrange`, `DesktopComparison.Bind`, `DesktopResizer.FitContentHeight`, `DesktopFrames.Store`, `DesktopComparison.Allocate`, `PhotoWindowLayout.Arrange`, `DesktopResizer.OnDrag`, `DesktopResizer.CursorAt`, `CaseChatLog.Refit`, `CompactWindowLayout.SetCompact`, `BelongingsWindow.Show`, `DesktopResizer.FitCell`, `DesktopTitleBar.KeepVisible` |
 | CASE-40 | `DesktopVolume.Toggle`, `CrtSlider.OnDrag`, `SoundVolume.ToggleMute` |
 | CASE-41 | `MailWindow.Receive`, `CaseCalendar.DaysSoFar`, `MailWindow.FitList` |
 | CASE-43 | `IrisLens`, `IrisBeamStage.Dye`, `IrisPainter.Marble` |
