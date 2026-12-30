@@ -159,6 +159,66 @@ MonoBehaviour:
     m_Key: scene.titlescreen.continue.0
     m_Metadata:
       m_Items: []
+  - m_Id: 2188454773239808
+    m_Key: intro.paper1.date
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2188454819377152
+    m_Key: intro.paper1.headline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2188454819377153
+    m_Key: intro.paper1.lead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2188454819377154
+    m_Key: intro.paper2.date
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2188454819377155
+    m_Key: intro.paper2.headline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2188454819377156
+    m_Key: intro.paper2.lead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2188454819377157
+    m_Key: intro.paper3.date
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2188454819377158
+    m_Key: intro.paper3.headline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2188454819377159
+    m_Key: intro.paper3.lead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2188454819377160
+    m_Key: intro.paper4.date
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2188454819377161
+    m_Key: intro.paper4.headline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2188454819377162
+    m_Key: intro.paper4.lead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2188454819377163
+    m_Key: intro.note.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2188454819377164
+    m_Key: intro.note.line
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2188454819377165
+    m_Key: intro.year
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

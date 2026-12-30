@@ -103,7 +103,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 369289742151681
-    m_Localized: "Inside the Eyes was made with Unity\u00AE. Unity is a trademark or registered trademark of Unity Technologies.\nCopyright \u00A9 2005-2027 Unity Technologies. All rights reserved."
+    m_Localized: "Inside the Eyes was made with Unity\xAE. Unity is a trademark or
+      registered trademark of Unity Technologies.\nCopyright \xA9 2005-2027 Unity
+      Technologies. All rights reserved."
     m_Metadata:
       m_Items: []
   - m_Id: 387168801812480
@@ -152,6 +154,66 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 420778514739200
     m_Localized: "\u7D9A\u304D\u304B\u3089"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2188454773239808
+    m_Localized: "2001\u5E741\u670812\u65E5   \u91D1\u66DC\u65E5"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2188454819377152
+    m_Localized: "\u30D5\u30A1\u30DC\u30F3\u533A\u5F79\u6240\u306B\u4EBA\u306E\u76EE\u304C\u5165\u3063\u305F\u5C0F\u5305"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2188454819377153
+    m_Localized: "\u5DEE\u51FA\u4EBA\u306E\u8A18\u8F09\u306A\u3057\u2026\u8B66\u5BDF\u3001\u6301\u3061\u4E3B\u3092\u635C\u3059"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2188454819377154
+    m_Localized: "2001\u5E741\u670813\u65E5   \u571F\u66DC\u65E5"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2188454819377155
+    m_Localized: "\u5E02\u5E81\u306B\u3082\u540C\u3058\u7BB1"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2188454819377156
+    m_Localized: "\u308F\u305A\u304B\u4E00\u65E5\u3067\u4E8C\u3064\u76EE\u2026\u7BB1\u3082\u3072\u3082\u3082\u540C\u3058"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2188454819377157
+    m_Localized: "2001\u5E741\u670815\u65E5   \u6708\u66DC\u65E5"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2188454819377158
+    m_Localized: "\u653E\u9001\u5C40\u3001\u6D88\u9632\u7F72\u307E\u3067\u2026\u76EE\u306F\u4E94\u3064"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2188454819377159
+    m_Localized: "\u5E02\u6C11\u3089\u3001\u72AF\u4EBA\u3092\u300C\u30AB\u30E9\u30B9\u300D\u3068\u547C\u3076"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2188454819377160
+    m_Localized: "2001\u5E741\u670822\u65E5   \u6708\u66DC\u65E5"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2188454819377161
+    m_Localized: "\u76EE\u306F\u4E94\u3064\u3001\u907A\u4F53\u306F\u306A\u3057"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2188454819377162
+    m_Localized: "\u8AB0\u306E\u76EE\u306A\u306E\u304B\u3082\u5206\u304B\u3089\u305A"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2188454819377163
+    m_Localized: "\u30AB\u30E9\u30B9\u306E\u907A\u66F8"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2188454819377164
+    m_Localized: "\u300C\u6700\u5F8C\u307E\u3067\u898B\u3064\u3051\u3089\u308C\u307E\u305B\u3093\u3067\u3057\u305F\u306D\u3002\u300D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2188454819377165
+    m_Localized: "\u4E00\u5E74\u5F8C"
     m_Metadata:
       m_Items: []
   references:

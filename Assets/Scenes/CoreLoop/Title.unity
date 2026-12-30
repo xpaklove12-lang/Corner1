@@ -812,6 +812,7 @@ MonoBehaviour:
   _quitLabel: {fileID: 479169771}
   _unavailableAlpha: 0.18
   _firstScene: Investigation
+  _introScene: Intro
   _title:
     m_TableReference:
       m_TableCollectionName: GUID:713b092922eb48f0a8c88530ed798726

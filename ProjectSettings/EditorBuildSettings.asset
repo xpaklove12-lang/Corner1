@@ -12,6 +12,9 @@ EditorBuildSettings:
     path: Assets/Scenes/CoreLoop/Title.unity
     guid: 2810769a3fa74979ab4035eb065a4933
   - enabled: 1
+    path: Assets/Scenes/CoreLoop/Intro.unity
+    guid: ae147d9a7d350e549b0ca69fec03412b
+  - enabled: 1
     path: Assets/Scenes/CoreLoop/Investigation.unity
     guid: a2c6d93db2ebc294db005d69dcc91026
   - enabled: 1

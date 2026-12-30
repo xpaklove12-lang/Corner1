@@ -449,9 +449,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 197007433904140
     m_Localized: "\uAE4C\uB9C8\uADC0 \uC0AC\uAC74     /     \uD2B9\uBCC4\uC218\uC0AC\uBCF8\uBD80   
-      02-0112\n\n\uC811\uC218    [date] [time]. \uBCF8\uBD80\uB85C \uC628 \uC18C\uD3EC.\n\uB0B4\uC6A9   
-      \uC0AC\uB78C\uC758 \uB208.\n\uC8FC\uC778    \uC2E0\uC6D0 \uBBF8\uC0C1. \uC724\uD0DC\uD638
-      \uC544\uB2D8.\n\uC2DC\uC2E0    \uBC1C\uACAC\uB418\uC9C0 \uC54A\uC74C."
+      02-0112\n\n\uC811\uC218    2001\uB144 1\uC6D4 12\uC77C. \uC2DC\uCCAD\uC73C\uB85C
+      \uC628 \uC18C\uD3EC.\n\uB0B4\uC6A9    \uC0AC\uB78C\uC758 \uB208.\n\uC8FC\uC778   
+      \uC2E0\uC6D0 \uBBF8\uC0C1. \uC724\uD0DC\uD638 \uC544\uB2D8.\n\uC2DC\uC2E0   
+      \uBC1C\uACAC\uB418\uC9C0 \uC54A\uC74C."
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904141
@@ -461,7 +462,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 197007433904142
     m_Localized: "[\uAC15\uB825 2\uD300]   \uC18C\uD3EC \uC811\uC218 \uC870\uC0AC\n\n\uC811\uC218     
-      [date] [time]\n\uBC1C\uC2E0\uC778    \uAE30\uC7AC \uC5C6\uC74C\n\uC9C0\uBB38     
+      2001\uB144 1\uC6D4 12\uC77C [time]\n\uBC1C\uC2E0\uC778    \uAE30\uC7AC \uC5C6\uC74C\n\uC9C0\uBB38     
       \uAC80\uCD9C\uB418\uC9C0 \uC54A\uC74C\n\n\uC0C1\uC790\uC640 \uB048\uC774 \uC5B4\uC81C
       \uC18C\uD3EC\uC640 \uAC19\uC74C.\n\uBCF4\uB0B8 \uC7A5\uC18C\uB97C \uD2B9\uC815\uD558\uC9C0
       \uBABB\uD568."

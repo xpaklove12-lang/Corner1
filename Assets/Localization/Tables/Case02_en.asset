@@ -468,8 +468,8 @@ MonoBehaviour:
     m_Localized: 'The Crow / Special Unit   02-0112
 
 
-      Received   Parcel at
-      HQ, [date] [time]
+      Received   City Hall,
+      January 12, 2001
 
       Contents   Human eye
 
@@ -487,18 +487,18 @@ MonoBehaviour:
     m_Localized: '[Major Crimes 2] Parcel report
 
 
-      Received   [date] [time]
+      Received   January 12, 2001
+      [time]
 
-      Sender  
-      Not listed
+      Sender   Not listed
 
       Prints   None
 
 
-      Box and string match yesterday''s parcel.
+      Box and string
+      match yesterday''s parcel.
 
-      Origin
-      unknown.'
+      Origin unknown.'
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904145

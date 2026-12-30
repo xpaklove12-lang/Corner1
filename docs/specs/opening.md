@@ -9,7 +9,7 @@
 ```mermaid
 flowchart TD
     T[제목 화면 OPEN-11] -->|새 게임| Q{인트로가 있나 OPEN-28}
-    Q -->|있음| I[인트로]
+    Q -->|있음| I[까마귀 기사 인트로 OPEN-19]
     I --> N[사진 수사 Investigation]
     Q -->|없음| N
     T -->|이어하기| N
@@ -36,9 +36,17 @@ flowchart TD
 
 제목 화면에서 새 게임을 누를 때만 수사실보다 먼저 인트로가 나온다. 게임을 켤 때, 이어하기를 누를 때, 게임 중에 제목 화면으로 돌아올 때는 나오지 않는다.
 
-- 지금은 정해진 인트로가 없어 새 게임을 누르면 바로 수사실로 간다.
+- 지금 인트로는 까마귀 기사 인트로(OPEN-19)다.
 - 인트로는 제목 화면 설정의 인트로 칸에 씬 이름을 적어 넣는다. 칸이 비어 있거나 그 씬이 빌드에 없으면 바로 수사실로 간다.
 - 크레딧에서 건너뛸 수 있는 동안 오른쪽 위에 아이콘과 그 아래 “Esc”가 보인다. Esc나 패드 B를 누르면 원이 시계 방향으로 차고, 1초를 채우면 건너뛴다. 중간에 놓으면 원이 비워진다.
+
+### 까마귀 기사 인트로 (OPEN-19)
+
+새 게임을 누르면 수사실 앞에 약 40초짜리 장면이 나온다. 1년 전 까마귀 사건의 신문이 한 장씩 놓이고, 1년 뒤 새로 온 상자를 여는 순간 끊긴다.
+
+- 신문은 다섯 장이다. 눈이 든 소포가 구청, 시청, 방송국과 소방서로 오고, 시신을 못 찾은 채 "까마귀 사건 종결"로 끝난다. 마지막 신문은 4일차에 찾는 신문과 같고, 강연수의 이름은 나오지 않는다. 그 위에 까마귀의 유서 한 줄이 놓인다.
+- "1년 뒤" 다음에 장갑 낀 손이 상자의 끈을 풀고 뚜껑에 손을 댈 때 화면과 소리가 끊긴다. 상자 안은 보여 주지 않는다.
+- 글은 고른 언어로 나온다. Esc나 패드 B를 1초 누르면 건너뛴다.
 
 ### 제목 화면의 옵션 창 (OPEN-13)
 
@@ -168,6 +176,7 @@ OPEN-16에서 FacilityEnd 씬과 `ReturnToTitle`을 지우며 없앴다. 모니�
 - 옵션 창의 배색과 조작 상태는 [UI 창 디자인 가이드](../art/ui-windows.md)를 따른다. 드롭다운 목록 템플릿은 평소 비활성 상태이며, 세로 스크롤바에 `Assets/Prefabs/UI/Scrollbar.prefab`을 사용한다. 음량 조절용 슬라이더는 별도다.
 - 크레딧, 시신 발견, 헛걸음, 수사 제외 장면의 건너뛰기 아이콘과 원형 바, 조작키는 `Assets/Prefabs/UI/SkipIndicator.prefab`에서 함께 관리한다.
 - 제목 화면은 `Title` 씬이다. 시스템 묶음의 `제목 화면 (TitleScreen)`에 `SceneTransition`과 `TitleScreen`이 있고, 첫 씬 이름(`Investigation`)은 `TitleScreen`의 인스펙터에 있다. 이 씬에는 게임 흐름이 없어 어둠은 같은 캔버스의 `화면 전환 (Fade)` 그림에 칠한다.
+- 인트로는 `Intro` 씬이다. 신문의 자리와 각도는 씬에 놓인 대로 쓰고, 놓이는 시각, 손이 지나는 자리, 끊기는 시각은 `인트로 진행 (CrowIntro)`에서 고친다. 1~4번 신문의 글은 `Title` 표의 `intro.*`, 마지막 신문의 글은 4일차 신문의 글을 함께 쓴다.
 - 인트로 씬 이름은 `TitleScreen`의 `_introScene`에 적는다. 그 씬은 빌드 목록에 있어야 하고, 끝나면 `Investigation`을 불러온다.
 - 옵션 창(`Title`): UI 캔버스 안에 `옵션 버튼`과 처음에 꺼 둔 `옵션 창`(어두운 막, 판, 소리 줄 넷, 닫기 버튼)이 있다. `OptionsWindow`는 창이 꺼져 있어도 Esc를 읽도록 `제목 화면 (TitleScreen)` 오브젝트에 있다. 소리 줄의 슬라이더는 Whole Numbers 0~10이라 키 한 번이 10이다.
 - `▼`는 `텍스트 상자/속지` 아래 uGUI `Text`이고 `GameFlowUI._advanceMark`로 연결한다.
@@ -182,6 +191,7 @@ OPEN-16에서 FacilityEnd 씬과 `ReturnToTitle`을 지우며 없앴다. 모니�
 |---|---|
 | OPEN-01 | `OpeningMonologue` |
 | OPEN-11 | `GameInputManager.SubmitTitleSelection`, `TitleScreen.StartGame`, `TitleScreen.ResetProgress`, `Title` 씬 |
+| OPEN-19 | `CrowIntro`, `Intro` 씬 |
 | OPEN-28 | `TitleScreen.NewGameScene`, `TitleScreen.LeaveTitle`, 건너뛰기 `IntroSkip`, `SkipIndicator.ReadHold` |
 | OPEN-13 | `GameInputManager.BackPressed`, `OptionsWindow`, `VolumeOption`, `TitleScreen.OpenOptions`, `Scrollbar.prefab` |
 | OPEN-05 | `GameFlowUI.UpdateAdvanceMark` |
