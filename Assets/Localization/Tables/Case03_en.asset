@@ -480,7 +480,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893230
-    m_Localized: Note<indent=3em>Sawdust under nails</indent>
+    m_Localized: Note<indent=3em></indent>
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893232
@@ -496,7 +496,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893235
-    m_Localized: Note<indent=3em>Hair dye on fingertips</indent>
+    m_Localized: Note<indent=3em></indent>
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893237
