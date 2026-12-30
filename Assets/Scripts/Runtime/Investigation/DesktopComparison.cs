@@ -25,6 +25,8 @@ namespace EyeMaze
         [SerializeField, Range(0.3f, 0.7f)] private float _leftShare = 0.545f;
         [Tooltip("함께 보이는 창의 수. 넘으면 가장 오래 앞에 오지 않은 창이 작업 표시줄로 내려간다")]
         [SerializeField, Min(2)] private int _mostWindows = 4;
+        [Tooltip("처음 열 때 사진 창 너비의 몇 배까지 지도를 넓힐지 정한다. 0이면 저장된 너비를 쓴다.")]
+        [SerializeField, Min(0f)] private float _initialMapWidthRatio;
 
         [Header("신원 확인 자료의 첫 배치")]
         [Tooltip("검안서를 처음 대조할 때의 왼쪽 아래 좌표와 크기. 폭이나 높이가 0이면 배치하지 않는다.")]
@@ -60,11 +62,34 @@ namespace EyeMaze
                 if (entry.resizer.Maximized || entry.resizer.Kept) entry.resizer.RestoreFrame();
         }
 
-        /// <summary>새로 보이는 창 window가 사용자가 크기를 바꾼 창이면 기억한 크기와 자리로 놓는다. 비교하느라 배치한 창은 그대로 둔다.</summary>
+        /// <summary>새로 보이는 창 window의 저장된 배치를 복원하고 처음 여는 지도만 사진 옆 공간에 맞춰 넓힌다.</summary>
         internal void PlaceKept(DesktopWindow window)
         {
             foreach (var entry in _windows)
-                if (entry.window == window && (entry.resizer.Maximized || entry.resizer.Kept)) entry.resizer.RestoreFrame();
+            {
+                if (entry.window != window) continue;
+                if (entry.resizer.Maximized || entry.resizer.Kept) entry.resizer.RestoreFrame();
+                if (entry.resizer == _evidence.map && _placedReferences.Add(window)) PlaceInitialMap();
+                return;
+            }
+        }
+
+        /// <summary>사진의 복원 위치와 초기 너비 비율을 기준으로 지도에 옆 공간을 배정한다. 사진과 이미 넓은 지도는 그대로 둔다.</summary>
+        private void PlaceInitialMap()
+        {
+            if (_initialMapWidthRatio <= 0f) return;
+            // 사진보다 지도를 먼저 열어도 사진이 복원될 자리는 비워 둔다.
+            Rect photo = _evidence.photo.OpeningFrame;
+            Rect area = _workspace.Area;
+            area.xMin += _iconWidth;
+            area.xMax -= _gap;
+            Rect space = BesidePhoto(area, photo);
+            float width = Mathf.Min(space.width, photo.width * _initialMapWidthRatio);
+            if (space.Overlaps(photo) || width <= _evidence.map.DesktopFrame.width) return;
+
+            float left = space.xMin >= photo.xMax ? space.xMin : space.xMax - width;
+            _evidence.map.PlaceInitialFrame(new Rect(left, photo.yMax - _evidence.map.OriginalHeight,
+                width, _evidence.map.OriginalHeight));
         }
 
         /// <summary>현재 비교 상태에 따라 작업 표시줄 단추의 눌림과 현재 언어의 동작 안내를 갱신한다.</summary>

@@ -261,7 +261,7 @@ flowchart TD
 - 검안 정보는 사람마다 독립된 메모장으로 열린다. 두 사람을 맡은 날에는 첨부와 목록, 창 제목에 “02-0113-A.txt”처럼 사건 번호만 적고, 작업 표시줄에도 같은 번호를 적는다. 대화 상대를 바꾸거나 메신저를 닫아도 남는다. 같은 파일을 누르면 읽던 위치 그대로 앞으로 온다. 제목줄의 닫기 단추나 Esc로 해당 메모장만 닫는다.
 - 메모장은 제목 줄이 서로 어긋나도록 열리며 작업 표시줄에서 문서를 전환한다. 제목 줄의 최소화와 닫기는 단추 가장자리 바깥까지 누를 수 있다.
 - 단축키는 맨 앞 창에만 듣는다. 파견 대화 중에도 다른 창을 볼 수 있고, 그동안 대화는 넘어가지 않으며 고른 후보도 바뀌지 않는다. 수색 결과가 나오면 메신저가 맨 앞에 온다.
-- 사진을 받으면 사진과 지도를 나란히 연다. 작업 표시줄에는 사진과 지도 단추가 하나씩 있다. 지도 창을 최소화하거나 복원하거나 닫으면 그 안의 후보 목록도 함께 움직인다.
+- 사진을 받으면 사진과 지도를 나란히 연다. 처음에 지도가 좁으면 사진 옆 빈 공간에 맞춰 사진 창 너비의 약 1.7배까지 넓힌다. 작업 표시줄에는 사진과 지도 단추가 하나씩 있다. 지도 창을 최소화하거나 복원하거나 닫으면 그 안의 후보 목록도 함께 움직인다.
 - 실종자 조회를 연 채 별도 창에서 검안 정보를 읽을 수 있다. 신원을 확정하면 열어 둔 피해자 기록에도 이름이 적힌다.
 - 인계와 이후 연락은 같은 메신저 창과 작업 단추를 사용한다. 인계 중에도 수사 사진과 실종자 조회 아이콘은 각각 해당 창을 연다.
 
@@ -280,7 +280,7 @@ flowchart TD
 - 실종자 조회는 성별과 주 사용 손을 한 줄에 놓는다. 폭 606 미만이면 두 조건을 별도 줄로 나누고 각 조건의 선택지를 두 열로 배치한다. 이때 명단 한 행을 여러 줄로 나누고 신고 기록의 각 항목에 제목을 붙인다. 선택한 사람의 기록은 화면 아래에 가려지지 않게 스크롤한다.
 - 소지품 창에서는 그림의 비율을 유지하고 설명과 뒤집기 단추를 남긴다. 작은 창은 축소 그림 아래의 이름을 접고, 물건이 하나면 선택 목록 전체를 접는다.
 - 글을 읽을 수 있는 최소 크기보다 작아지지 않고, 화면과 작업 표시줄을 넘어 커지지 않는다.
-- 바꾼 크기는 최소화하거나 닫았다 열어도 유지한다. 이어 할 때 창의 위치와 크기, 자동 높이 여부를 복원한다. 수사 지도는 위치와 너비를 복원하고 검색 결과 유무에 맞춰 높이를 다시 정한다.
+- 바꾼 크기는 최소화하거나 닫았다 열어도 유지한다. 이어 할 때 창의 위치와 크기, 자동 높이 여부를 복원한다. 수사 지도는 처음 열 때만 사진 옆 공간과 저장된 너비를 비교해 넓히고 검색 결과 유무에 맞춰 높이를 다시 정한다.
 
 ### 작업 표시줄의 스피커 (CASE-40)
 
@@ -530,7 +530,7 @@ flowchart TD
 | CASE-18 | `DispatchReport.Reconsider`, `EvidenceReader.Resume` |
 | CASE-19 | `MemoryGlimpse.Play`, `MemoryGlimpse.Land`, `EvidencePuzzle.Glimpse`, `EvidencePuzzle.PassToComputer` |
 | CASE-21 | `MapWindowLayout.ShowCandidates`, `MapCandidates.FitMap`, `MapCandidates.RevealSelection`, `CandidateWindowLayout.Place`, `Scrollbar.prefab` |
-| CASE-22 | `CaseDesktop.ToggleDesktop`, `DesktopTaskbar.RefreshLabels`, `TaskbarHint.SetAction`, `작업 표시줄.prefab`, `CaseDesktop.OpenSearchWindows`, `DesktopComparison.Arrange`, `DesktopWindow.Bind`, `DesktopWindow.SetFront`, `DesktopTitleBar.Bind` |
+| CASE-22 | `CaseDesktop.ToggleDesktop`, `DesktopTaskbar.RefreshLabels`, `TaskbarHint.SetAction`, `작업 표시줄.prefab`, `CaseDesktop.OpenSearchWindows`, `DesktopComparison.PlaceInitialMap`, `DesktopComparison.Arrange`, `DesktopWindow.Bind`, `DesktopWindow.SetFront`, `DesktopTitleBar.Bind` |
 | CASE-23 | `DesktopIcon.OnEndDrag`, `DesktopIcon.BringInside` |
 | CASE-39 | `DesktopTitleBar.ToggleMaximize`, `DesktopResizer.SetMaximized`, `MapWindowLayout.Arrange`, `DesktopComparison.Bind`, `DesktopResizer.FitContentHeight`, `DesktopFrames.Store`, `DesktopComparison.Allocate`, `PhotoWindowLayout.Arrange`, `DesktopResizer.OnDrag`, `DesktopResizer.CursorAt`, `CaseChatLog.Refit`, `CompactWindowLayout.SetCompact`, `BelongingsWindow.Show`, `DesktopResizer.FitCell`, `DesktopTitleBar.KeepVisible` |
 | CASE-40 | `DesktopVolume.Toggle`, `CrtSlider.OnDrag`, `SoundVolume.ToggleMute` |

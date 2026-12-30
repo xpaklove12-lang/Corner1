@@ -6375,6 +6375,7 @@ MonoBehaviour:
   _gap: 12
   _leftShare: 0.545
   _mostWindows: 4
+  _initialMapWidthRatio: 1.67
   _autopsyFrame: {serializedVersion: 2, x: -470, y: 22, width: 416, height: 346}
   _belongingsFrame: {serializedVersion: 2, x: -470, y: -336, width: 416, height: 346}
 --- !u!1 &6263575919514320114

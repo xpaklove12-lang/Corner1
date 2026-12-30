@@ -61,6 +61,7 @@ namespace EyeMaze
         // 바탕 화면에 보이는 창의 영역
         internal Rect DesktopFrame => new Rect((Vector2)_window.localPosition + Vector2.Scale(_window.rect.min, WindowScale),
             Vector2.Scale(_window.rect.size, WindowScale));
+        internal Rect OpeningFrame => Kept ? Inside(_keptArea.Value) : DesktopFrame;
         // 사용자가 크기를 바꿔 그 모양을 지키는 창인지
         internal bool Kept => _keptArea.HasValue && !_released && !Maximized;
         internal bool Maximized => _restoreArea.HasValue;
@@ -144,6 +145,14 @@ namespace EyeMaze
             }
             _window.localScale = _originalScale;
             Place(_originalFrame);
+        }
+
+        /// <summary>첫 배치 영역 area를 작업 영역 안에 표시하고 복원할 창의 이번 배치를 맞춘다. 저장된 설정은 바꾸지 않는다.</summary>
+        internal void PlaceInitialFrame(Rect area)
+        {
+            area = Inside(area);
+            Show(area);
+            if (Kept) _keptArea = area;
         }
 
         /// <summary>released가 참이면 비교 전 크기를 보존하고 freeColumn인 경우에만 같은 열 안에서 높이 조절을 허용한다.</summary>
