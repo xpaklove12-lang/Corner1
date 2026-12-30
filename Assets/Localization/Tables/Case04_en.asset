@@ -160,31 +160,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000002
-    m_Localized: 'I contacted the families of Cho Hyeonsik and Park Eunju yesterday.
-
-      Another
-      parcel arrived this evening.'
+    m_Localized: "I contacted the families of Cho Hyeonsik and Park Eunju yesterday.\nOnly one of last year's eyes is left."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000003
-    m_Localized: How many this time?
+    m_Localized: "What happens once we find them all?"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000004
-    m_Localized: 'One.
-
-      It doesn''t belong to any of the previous victims.'
+    m_Localized: "Last year's case stays closed.\nThe Crow is already dead."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000005
-    m_Localized: Four days straight.
+    m_Localized: "There's still the new eye."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000006
-    m_Localized: 'Yes. Not a single day missed.
-
-      Again, we found nothing else
-      in the parcel.'
+    m_Localized: "Probably a copycat.\nWait for the Reading Room to contact you."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000007
@@ -198,15 +190,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000009
-    m_Localized: Send me the lens data.
+    m_Localized: "Send me the retinal data."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000010
-    m_Localized: Sending the lens file.
+    m_Localized: "Sending the retina file."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000011
-    m_Localized: Lens 0114.opt
+    m_Localized: "Retina 0114.opt"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000012
@@ -664,6 +656,18 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613100000000171
     m_Localized: Woo Byeongchan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000180
+    m_Localized: "This is the last of last year's eyes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000181
+    m_Localized: "When will the new eye be ready?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000182
+    m_Localized: "Tomorrow.\nInvestigator Kang asked me the same thing.\nSending the retina file."
     m_Metadata:
       m_Items: []
   references:

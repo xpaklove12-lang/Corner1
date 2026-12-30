@@ -13,7 +13,8 @@ namespace EyeMaze
     {
         private const string FIELD = "case.field";
         private const string LAB = "case.lab";
-        // 대화 속 수정체 파일의 번호. 이 번호부터 눈의 순서대로 매겨 받은 문서의 번호와 구분한다.
+        private const string READING = "case.reading";
+        // 대화 속 망막 파일의 번호. 이 번호부터 눈의 순서대로 매겨 받은 문서의 번호와 구분한다.
         private const int PROFILE_LINK = 999;
         private const int LENS_LINK = 1000;
 
@@ -127,6 +128,7 @@ namespace EyeMaze
         internal bool Filming => _report.Filming;
         private Conversation Current => _threads[_contact];
         private int Partner => System.Array.IndexOf(_contacts, CaseHandover.CONTACT);
+        private int ReadingRoom => System.Array.IndexOf(_contacts, READING);
         /// <summary>메신저를 맨 앞에 두고 강연수의 대화를 보고 있는지</summary>
         internal bool ViewingPartner => InFront && _contact == Partner;
         /// <summary>판독하는 동안이라 알림을 띄우지 않는지</summary>
@@ -206,13 +208,13 @@ namespace EyeMaze
             _sendLabel.text = (waiting ? _textBriefNext : _textBriefSend).GetLocalizedString();
         }
 
-        /// <summary>마지막 연락 뒤 수정체 수신을 시작하고 입력란을 대기 상태로 바꾼다.</summary>
+        /// <summary>마지막 연락 뒤 망막 수신을 시작하고 입력란을 대기 상태로 바꾼다.</summary>
         internal void ShowLens()
         {
             UpdateLensTransfer(0f);
         }
 
-        /// <summary>답장 칸에 지금 보는 눈의 수정체 파일 이름을 적고, 수신 완료 여부 ready에 맞춰 단추 문구를 바꾼다.</summary>
+        /// <summary>답장 칸에 지금 보는 눈의 망막 파일 이름을 적고, 수신 완료 여부 ready에 맞춰 단추 문구를 바꾼다.</summary>
         internal void RefreshLens(bool ready)
         {
             LocalizedString file = _reader.Day.DocumentOf(CaseHandover.CONTACT).File;
@@ -220,7 +222,7 @@ namespace EyeMaze
             _sendLabel.text = (ready ? _textView : _textReceiving).GetLocalizedString();
         }
 
-        /// <summary>수정체 수신 비율 progress를 확인하고 수신이 끝나면 받은 파일과 열기 동작을 등록한다.</summary>
+        /// <summary>망막 수신 비율 progress를 확인하고 수신이 끝나면 받은 파일과 열기 동작을 등록한다.</summary>
         internal void UpdateLensTransfer(float progress)
         {
             bool ready = progress >= 1f;
@@ -327,13 +329,14 @@ namespace EyeMaze
         /// <summary>index의 동료에게 대화 요청이나 메시지를 받았는지 반환한다.</summary>
         private bool HasContact(int index) =>
             _contacts[index] == CaseHandover.CONTACT || _threads[index].Messages.Count > 0 ||
-            (_contacts[index] == LAB && _threads[index].Pending > 0);
+            (_contacts[index] == LAB && _threads[index].Pending > 0) || (_contacts[index] == READING && _handover.Called);
 
-        /// <summary>연락처 번호 index를 선택하고 그 동료의 대화와 파일 상태를 복원한다.</summary>
+        /// <summary>연락처 번호 index를 선택하고 그 동료의 대화와 파일 상태를 복원한다. 인계 중에는 연락이 온 판독실만 고를 수 있고, 고르면 그 대화를 시작한다.</summary>
         public void SelectContact(int index)
         {
             if (!HasContact(index)) return;
-            if (_opened && _handover.Pending) return;
+            bool meeting = _handover.Called && index == ReadingRoom;
+            if (_opened && _handover.Pending && !meeting) return;
             _contact = index;
             _requested = -1;
             _opened = true;
@@ -344,6 +347,17 @@ namespace EyeMaze
             for (int i = 0; i < _selection.Length; i++) _selection[i].enabled = i == index;
             if (!_handover.Pending) RefreshReplyBox();
             _log.Show(Current.Messages, true);
+            if (meeting) _handover.MeetReadingRoom();
+        }
+
+        /// <summary>판독실의 대화를 연다.</summary>
+        internal void OpenReadingRoom() => SelectContact(ReadingRoom);
+
+        /// <summary>판독실의 이름을 목록에 꺼내 누를 수 있게 하고, 곧 받을 말 key로 연락이 왔음을 알린다.</summary>
+        internal void AnnounceReadingRoom(LocalizedString key)
+        {
+            _contactButtons[ReadingRoom].interactable = true;
+            Announce(ReadingRoom, key);
         }
 
         /// <summary>연락이 온 동료와 인원수를 표시하고 파견 보고 중에는 열 수 없는 대화의 안 읽은 수만 숨긴다.</summary>
@@ -513,15 +527,18 @@ namespace EyeMaze
         internal void ReceiveWantedLine(LocalizedString key, System.Action complete) =>
             ReceiveLines(Partner, key, _reader.Today, complete, canStart: () => ViewingPartner);
 
-        /// <summary>글이 도착하기 전에 강연수의 연락이 왔음을 소리와 안 읽은 수, 깜박이는 이름으로 알리고, 대화를 열 때까지 곧 받을 말 key의 첫 줄을 알림에 띄워 둔다.</summary>
-        internal void AnnouncePartner(LocalizedString key)
+        /// <summary>글이 도착하기 전에 곧 받을 말 key로 강연수의 연락이 왔음을 알린다.</summary>
+        internal void AnnouncePartner(LocalizedString key) => Announce(Partner, key);
+
+        /// <summary>글이 도착하기 전에 index의 동료에게서 연락이 왔음을 소리와 안 읽은 수, 깜박이는 이름으로 알리고, 대화를 열 때까지 곧 받을 말 key의 첫 줄을 알림에 띄워 둔다.</summary>
+        private void Announce(int index, LocalizedString key)
         {
             CaseDay day = _reader.Today;
-            Conversation thread = _threads[Partner];
+            Conversation thread = _threads[index];
             thread.FirstMessageUnread = true;
             thread.Unread++;
             RefreshContacts();
-            _desktop.Alert.Show(Partner, day.DocumentOf(CaseHandover.CONTACT).Title, () => LinesOf(day, _reader.ClockOf(day), key, null)[0], true);
+            _desktop.Alert.Show(index, day.DocumentOf(_contacts[index]).Title, () => LinesOf(day, _reader.ClockOf(day), key, null)[0], true);
             GameSound.Play(SoundCue.ChatArrive);
         }
 
@@ -581,7 +598,7 @@ namespace EyeMaze
             else Confirm();
         }
 
-        /// <summary>대화에서 누른 파일 번호 file의 문서를 연다. 수정체 파일이면 그 눈의 판독이나 사진으로 간다.</summary>
+        /// <summary>대화에서 누른 파일 번호 file의 문서를 연다. 망막 파일이면 그 눈의 판독이나 사진으로 간다.</summary>
         private void OpenLinked(int file)
         {
             if (file == PROFILE_LINK) _desktop.OpenProfile();
@@ -589,7 +606,7 @@ namespace EyeMaze
             else _desktop.OpenReceived(_documents[file]);
         }
 
-        /// <summary>오늘 맡은 눈마다 file이 고른 파일 이름으로 첨부 카드를 표시한다. 두 눈이 같은 파일을 쓰면 한 번만 적는다. lens에 따라 수정체 또는 접수 기록 링크를 남긴다.</summary>
+        /// <summary>오늘 맡은 눈마다 file이 고른 파일 이름으로 첨부 카드를 표시한다. 두 눈이 같은 파일을 쓰면 한 번만 적는다. lens에 따라 망막 파일 또는 접수 기록 링크를 남긴다.</summary>
         internal void AppendCaseFiles(System.Func<CaseDay, LocalizedString> file, bool lens = false)
         {
             for (int i = 0; i < _reader.CaseCount; i++)

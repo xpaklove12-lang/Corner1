@@ -323,6 +323,16 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
+  - _id: case.reading
+    _title:
+      m_TableReference:
+        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
+      m_TableEntryReference:
+        m_KeyId: 613000000000100
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
   - _id: case.brief
     _title:
       m_TableReference:

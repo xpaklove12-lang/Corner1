@@ -113,69 +113,51 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049758
-    m_Localized: 'Kang Yeonsu, Special Investigations.
-
-      Are you the new investigator?'
+    m_Localized: "Kang Yeonsu, Special Investigations.\nAre you the new investigator?"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049759
-    m_Localized: Yes. Today is my first day.
+    m_Localized: "Yes. Today is my first day."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049760
-    m_Localized: 'A parcel came to HQ this evening.
-
-      There was a human eye
-      inside.'
+    m_Localized: "Do you know last year's Crow case?\nSomeone sent human eyes to public offices."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049761
-    m_Localized: Who sent it?
+    m_Localized: "Didn't the killer take his own life?"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049762
-    m_Localized: 'The Crow.
-
-      A serial killer who gouges out both eyes of each
-      victim.'
+    m_Localized: "That's how it was closed. It was my case.\nWe never found a single body."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049763
-    m_Localized: Where's the body?
+    m_Localized: "Then why reopen it?"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049764
-    m_Localized: 'We haven''t found it.
-
-      We don''t even know whose eye this
-      is.'
+    m_Localized: "A few days ago, an eye arrived at HQ.\nIt came in the same kind of box as last year."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049765
-    m_Localized: So all we have is the eye.
+    m_Localized: "You're saying the Crow is alive?"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049766
-    m_Localized: 'Use the Optographer to read what the eye saw.
-
-      You''ll recover
-      three photos.
-
-      Find where the body is.'
+    m_Localized: "We don't know yet.\nThe Reading Room has built a device that can read last year's eyes.\nUse what they saw to find the bodies first."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049767
-    m_Localized: Send me the lens data.
+    m_Localized: "Where do I get the data?"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049768
-    m_Localized: 'Sending the lens file.
-
-      Open the file to start scanning.'
+    m_Localized: "The Reading Room will send it.\nOnly the assigned investigator can see it."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049769
-    m_Localized: Lens 0111.opt
+    m_Localized: "Retina 0111.opt"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049770
@@ -191,7 +173,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049774
-    m_Localized: Enter   Scan lens
+    m_Localized: "Enter Scan retina"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049778
@@ -656,6 +638,34 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 389062776971293
     m_Localized: "UNDER REPAIR"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613000000000100
+    m_Localized: "Oh Serim"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613000000000101
+    m_Localized: "Reading Room / Retinal data"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613000000000102
+    m_Localized: "The Reading Room is contacting you."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613000000000103
+    m_Localized: "Oh Serim is typing..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613000000000104
+    m_Localized: "This is Oh Serim, Reading Room.\nLast year's eyes are ready."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613000000000105
+    m_Localized: "What about the new eye?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613000000000106
+    m_Localized: "It will take a few days to process.\nI'll send last year's eyes first.\nOpen the file to start scanning."
     m_Metadata:
       m_Items: []
   references:

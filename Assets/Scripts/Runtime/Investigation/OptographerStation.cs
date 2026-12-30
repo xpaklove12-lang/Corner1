@@ -234,7 +234,7 @@ namespace EyeMaze
             return (_seatPosition, _seatRotation, _seatFov);
         }
 
-        /// <summary>저장된 이동 시간과 곡선으로 카메라를 이동하고 장비에 다가갈 때는 조리개까지 열린 뒤 입력을 허용한다. 판독할 수정체가 없으면 조리개에 맞춰 렌즈 안의 글과 불을 밝히고 다 열리면 안내음을 낸다.</summary>
+        /// <summary>저장된 이동 시간과 곡선으로 카메라를 이동하고 장비에 다가갈 때는 조리개까지 열린 뒤 입력을 허용한다. 판독할 망막 데이터가 없으면 조리개에 맞춰 렌즈 안의 글과 불을 밝히고 다 열리면 안내음을 낸다.</summary>
         private void MoveView()
         {
             _elapsed += Time.unscaledDeltaTime;
@@ -300,7 +300,7 @@ namespace EyeMaze
             _browser.enabled = enabled;
         }
 
-        /// <summary>목적지 destination을 지정하고 이동이 끝날 때까지 장비 조작을 잠근다. 장비로 다가갈 때는 수정체가 있는지에 따라 판독이나 렌즈 안 안내를 준비하고, 물러날 때는 조리개가 닫히는 소리를 낸다.</summary>
+        /// <summary>목적지 destination을 지정하고 이동이 끝날 때까지 장비 조작을 잠근다. 장비로 다가갈 때는 망막 데이터가 있는지에 따라 판독이나 렌즈 안 안내를 준비하고, 물러날 때는 조리개가 닫히는 소리를 낸다.</summary>
         private void MoveTo(View destination)
         {
             _approachLens = (_current == View.Seat || _current == View.Monitor) &&

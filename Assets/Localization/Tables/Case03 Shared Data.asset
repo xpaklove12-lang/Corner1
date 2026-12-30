@@ -331,14 +331,6 @@ MonoBehaviour:
     m_Key: day3.case.brief.line3
     m_Metadata:
       m_Items: []
-  - m_Id: 341576028893191
-    m_Key: day3.case.brief.reply3
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893192
-    m_Key: day3.case.brief.line4
-    m_Metadata:
-      m_Items: []
   - m_Id: 341576028893193
     m_Key: day3.case.brief.file
     m_Metadata:
@@ -573,6 +565,18 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 367256699519002
     m_Key: day3.case.belonging0.tag.place
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613000000000300
+    m_Key: day3.case.reading.line0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613000000000301
+    m_Key: day3.case.reading.reply0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613000000000302
+    m_Key: day3.case.reading.line1
     m_Metadata:
       m_Items: []
   m_Metadata:

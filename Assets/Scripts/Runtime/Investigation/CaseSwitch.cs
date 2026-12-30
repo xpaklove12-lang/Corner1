@@ -41,7 +41,7 @@ namespace EyeMaze
             _puzzle.ShowCase();
             _identity.ShowCase();
             _desktop.UpdateDocument();
-            // 수정체를 열기 전이면 답장 칸의 파일 이름도 고른 눈의 것으로 맞춘다.
+            // 망막 데이터를 열기 전이면 답장 칸의 파일 이름도 고른 눈의 것으로 맞춘다.
             if (_handover.Pending) _messenger.RefreshLens(true);
         }
 

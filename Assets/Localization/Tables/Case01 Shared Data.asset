@@ -591,6 +591,34 @@ MonoBehaviour:
     m_Key: case.dispatch.repair
     m_Metadata:
       m_Items: []
+  - m_Id: 613000000000100
+    m_Key: case.reading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613000000000101
+    m_Key: case.reading.team
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613000000000102
+    m_Key: case.reading.called
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613000000000103
+    m_Key: case.reading.typing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613000000000104
+    m_Key: case.reading.line0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613000000000105
+    m_Key: case.reading.reply0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613000000000106
+    m_Key: case.reading.line1
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

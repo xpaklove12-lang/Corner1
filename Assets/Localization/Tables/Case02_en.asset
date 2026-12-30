@@ -417,56 +417,35 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 197007391961088
-    m_Localized: 'I contacted Yun Taeho''s family yesterday.
-
-      Another parcel
-      arrived this evening.'
+    m_Localized: "I contacted Yun Taeho's family yesterday.\nAfter a year, they can finally hold a funeral."
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904128
-    m_Localized: Another eye?
+    m_Localized: "So the device was right."
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904129
-    m_Localized: 'Yes. It isn''t Yun Taeho''s.
-
-      There''s another victim.'
+    m_Localized: "Yes. I was surprised too.\nLast year we found nothing at all."
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904130
-    m_Localized: Have you found the body?
+    m_Localized: "Is the next eye from last year too?"
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904131
-    m_Localized: 'Not yet.
-
-      Use the three photos to find it, just like yesterday.'
+    m_Localized: "It was sent to City Hall last year.\nWe don't know whose it is."
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904132
-    m_Localized: Any idea who it might be?
+    m_Localized: "I'll need last year's missing persons list."
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904133
-    m_Localized: 'We''ve updated the missing persons list.
-
-      It now includes
-      the past day''s reports from across the country.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 197007433904134
-    m_Localized: Send me the lens data.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 197007433904135
-    m_Localized: 'Sending the lens file.
-
-      We need to find the victim before
-      the Crow picks another.'
+    m_Localized: "I've put together the reports from across the country.\nThe Reading Room will contact you soon."
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904137
-    m_Localized: Lens 0112.opt
+    m_Localized: "Retina 0112.opt"
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904139
@@ -601,6 +580,26 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 197007433912357
     m_Localized: "OP"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613000000000200
+    m_Localized: "This is the second eye.\nIt's in better shape than yesterday's."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613000000000201
+    m_Localized: "I saw red writing inside the eye yesterday."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613000000000202
+    m_Localized: "There's no such writing in the data."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613000000000203
+    m_Localized: "How is the new eye coming along?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613000000000204
+    m_Localized: "I can only make out light and dark so far.\nSending the retina file."
     m_Metadata:
       m_Items: []
   references:

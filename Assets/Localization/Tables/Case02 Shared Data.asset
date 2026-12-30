@@ -367,14 +367,6 @@ MonoBehaviour:
     m_Key: day2.case.brief.line3
     m_Metadata:
       m_Items: []
-  - m_Id: 197007433904134
-    m_Key: day2.case.brief.reply3
-    m_Metadata:
-      m_Items: []
-  - m_Id: 197007433904135
-    m_Key: day2.case.brief.line4
-    m_Metadata:
-      m_Items: []
   - m_Id: 197007433904136
     m_Key: day2.case.mail.body
     m_Metadata:
@@ -481,6 +473,26 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 197007433912357
     m_Key: case.photo.crossing.right
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613000000000200
+    m_Key: day2.case.reading.line0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613000000000201
+    m_Key: day2.case.reading.reply0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613000000000202
+    m_Key: day2.case.reading.line1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613000000000203
+    m_Key: day2.case.reading.reply1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613000000000204
+    m_Key: day2.case.reading.line2
     m_Metadata:
       m_Items: []
   m_Metadata:

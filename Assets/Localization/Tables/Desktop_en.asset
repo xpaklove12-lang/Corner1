@@ -226,9 +226,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000057
-    m_Localized: 'No photos received yet.
-
-      Scan the lens file you get in Messenger.'
+    m_Localized: "No photos received yet.\nScan the retina file you get in Messenger."
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000060
@@ -316,7 +314,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000110
-    m_Localized: Lens data   {0}_01-03.opt
+    m_Localized: "Retinal data {0}_01-03.opt"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000112
@@ -512,11 +510,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 250510000000010
-    m_Localized: Lens link not verified
+    m_Localized: "Retinal data link not verified"
     m_Metadata:
       m_Items: []
   - m_Id: 250510000000011
-    m_Localized: Register a lens with the reader
+    m_Localized: "Load retinal data into the reader"
     m_Metadata:
       m_Items: []
   - m_Id: 70286701916160

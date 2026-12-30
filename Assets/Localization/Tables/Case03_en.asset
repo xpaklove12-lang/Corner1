@@ -311,64 +311,39 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893184
-    m_Localized: 'I called Yang Gihun''s wife yesterday.
-
-      She says he went
-      out after a call offering to return his lost wallet.
-
-      Another parcel
-      came this evening. Two eyes.'
+    m_Localized: "I called Yang Gihun's wife yesterday.\nShe says he went out after a call offering to return his lost wallet."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893185
-    m_Localized: Did he send both eyes this time?
+    m_Localized: "Did she say that last year too?"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893186
-    m_Localized: 'That''s what we thought.
-
-      Forensics says the blood types
-      don''t match. Two people.'
+    m_Localized: "It isn't in last year's records.\nThis time there are two eyes."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893187
-    m_Localized: Two in one night?
+    m_Localized: "From one person?"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893188
-    m_Localized: 'Yes. Side by side in one box.
-
-      The same dirt was on both
-      eyes.'
+    m_Localized: "The blood types don't match. Two people.\nThey were sent to a TV station in one box."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893189
-    m_Localized: Then they must be in the same place.
+    m_Localized: "Then they must be in the same place."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893190
-    m_Localized: 'We think so.
-
-      Each eye holds only two photos. Overlay all
-      four on one map.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893191
-    m_Localized: Send me the lens data.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893192
-    m_Localized: 'Sending two lens files.
-
-      Open either one first.'
+    m_Localized: "We think so.\nEach eye holds only two photos.\nOverlay all four on one map."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893193
-    m_Localized: Lens 0113-A.opt
+    m_Localized: "Retina 0113-A.opt"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893194
-    m_Localized: Lens 0113-B.opt
+    m_Localized: "Retina 0113-B.opt"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893195
@@ -681,6 +656,18 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 367256699519002
     m_Localized: "Bottom of pit"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613000000000300
+    m_Localized: "The same dirt was on both eyes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613000000000301
+    m_Localized: "Anything from the new eye?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613000000000302
+    m_Localized: "Red. No shapes yet.\nSending two retina files.\nOpen either one first."
     m_Metadata:
       m_Items: []
   references:

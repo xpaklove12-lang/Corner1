@@ -112,7 +112,7 @@ namespace EyeMaze
             internal Texture2D Picture(bool back) => back ? _back : _front;
         }
 
-        /// <summary>강연수의 연락 하나와 그에 대한 답장</summary>
+        /// <summary>동료의 연락 하나와 그에 대한 답장</summary>
         [Serializable]
         internal sealed class Exchange
         {
@@ -187,6 +187,12 @@ namespace EyeMaze
         [Tooltip("켜면 첫 사진을 받은 뒤 현장팀이 소포 조사기록을 보낸다. 눈이 여럿인 날에는 첫 사건의 설정을 쓴다")]
         [SerializeField] private bool _sendsFieldReport;
 
+        [Header("판독실 연락")]
+        [Tooltip("강연수의 인계가 끝난 뒤 판독실과 주고받는 말. 눈이 여럿인 날에는 첫 사건의 글을 쓴다")]
+        [SerializeField] private Exchange[] _readingTalk = new Exchange[0];
+        [Tooltip("판독실의 마지막 말. 이 말 뒤에 망막 파일이 온다. 비우면 판독실의 연락 없이 강연수가 망막 파일을 보낸다")]
+        [SerializeField] private LocalizedString _readingLine = new LocalizedString();
+
         [Header("눈 퍼즐")]
         [Tooltip("이 날 푸는 판 수. 한 판에 사진 한 장을 받으며 나머지 판은 열리지 않는다")]
         [SerializeField, Min(1)] private int _plates = 3;
@@ -236,6 +242,8 @@ namespace EyeMaze
         internal int Replies => _answers.Length;
         internal LocalizedString[] Messages => _messages;
         internal LocalizedString[] Answers => _answers;
+        internal Exchange[] ReadingTalk => _readingTalk;
+        internal LocalizedString ReadingLine => _readingLine;
         internal LocalizedString BeforeDispatch => _beforeDispatch;
         internal LocalizedString FoundReport => _foundReport;
         internal Mail[] Mails => _mails;
