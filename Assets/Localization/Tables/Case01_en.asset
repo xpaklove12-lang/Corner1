@@ -702,6 +702,10 @@ MonoBehaviour:
       flicker?'
     m_Metadata:
       m_Items: []
+  - m_Id: 613000000000120
+    m_Localized: Han Seojin is typing...
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

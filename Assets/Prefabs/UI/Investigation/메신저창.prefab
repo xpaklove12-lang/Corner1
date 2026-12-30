@@ -4169,6 +4169,7 @@ MonoBehaviour:
   - {fileID: 4507992366208248964}
   - {fileID: 484764753571555449}
   - {fileID: 8001883669849059756}
+  _absentColor: {r: 0.5294118, g: 0.5294118, b: 0.5294118, a: 1}
   _sendText: {fileID: 1215518518878465596}
   _sendLabel: {fileID: 3961123372896528956}
   _searchDelay: 2.5
@@ -4343,6 +4344,15 @@ MonoBehaviour:
       m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
     m_TableEntryReference:
       m_KeyId: 613000000000103
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _textLabTyping:
+    m_TableReference:
+      m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
+    m_TableEntryReference:
+      m_KeyId: 613000000000120
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0

@@ -5,7 +5,7 @@ using UnityEngine.Localization;
 
 namespace EyeMaze
 {
-    /// <summary>인계를 마친 뒤 강연수나 오세림과 답장을 주고받는 대화를 진행한다. 수배 전단을 받기 전과 신원을 확정한 뒤, 경찰 자료를 검색하기 앞뒤의 대화가 함께 쓴다. 첫 연락은 알림만 먼저 보내고, 글은 메신저에서 그 대화를 볼 때 도착한다.</summary>
+    /// <summary>인계를 마친 뒤 강연수나 오세림, 한서진과 답장을 주고받는 대화를 진행한다. 수배 전단을 받기 전과 신원을 확정한 뒤, 경찰 자료를 검색하기 앞뒤, 살아 있는 눈 주인을 찾은 뒤의 대화가 함께 쓴다. 첫 연락은 알림만 먼저 보내고, 글은 메신저에서 그 대화를 볼 때 도착한다.</summary>
     public sealed class WantedTalk : MonoBehaviour
     {
         [Header("현지화 문구")]
@@ -13,6 +13,8 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _textTyping;
         [Tooltip("오세림이 글을 쓰는 동안 답장 칸에 나오는 글")]
         [SerializeField] private LocalizedString _textReadingTyping;
+        [Tooltip("한서진이 글을 쓰는 동안 답장 칸에 나오는 글")]
+        [SerializeField] private LocalizedString _textLabTyping;
 
         [Header("대화")]
         [SerializeField] private CaseMessenger _messenger;
@@ -36,6 +38,8 @@ namespace EyeMaze
         internal bool Active { get; private set; }
         /// <summary>지금 대화하는 연락처의 번호</summary>
         internal int Contact { get; private set; }
+        /// <summary>지금 상대가 글을 쓰는 동안 나오는 글</summary>
+        private LocalizedString TypingText => _messenger.IsReadingRoom(Contact) ? _textReadingTyping : _messenger.IsLab(Contact) ? _textLabTyping : _textTyping;
         /// <summary>내가 보낼 답장이 있는 대화인지</summary>
         internal bool HasReplies => _exchanges.Length > 0;
 
@@ -98,7 +102,7 @@ namespace EyeMaze
 
         /// <summary>대화 단계에 맞는 글을 현재 언어로 답장 칸에 적는다.</summary>
         internal void ShowDraft() => _messenger.ShowReply(
-            _typing ? (_messenger.IsReadingRoom(Contact) ? _textReadingTyping : _textTyping).GetLocalizedString() : _reader.Today.Text(_exchanges[_sent].Answer, _reader.ClockOf(_reader.Today)), _typing);
+            _typing ? TypingText.GetLocalizedString() : _reader.Today.Text(_exchanges[_sent].Answer, _reader.ClockOf(_reader.Today)), _typing);
 
         /// <summary>보낸 답장 수에 맞는 연락을 받고 답장을 준비한다. 답장을 모두 보냈으면 마지막 말을 받고, 마지막 말이 없으면 바로 잠깐 쉰 뒤 대화를 끝낸다.</summary>
         private void Receive()

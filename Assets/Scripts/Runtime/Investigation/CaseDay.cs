@@ -174,10 +174,11 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _clockFormat = new LocalizedString("Desktop", "case.desktop.clock");
 
         [Header("인계")]
+        [Tooltip("강연수의 말. 비우면 강연수 없이 판독실의 연락으로 하루를 시작한다")]
         [SerializeField] private LocalizedString[] _messages;
         [SerializeField] private LocalizedString[] _answers;
         [SerializeField] private LocalizedString _beforeDispatch;
-        [Tooltip("시신을 찾았을 때 강연수의 보고. 비우면 출동 보고 창의 기본 글이 나온다")]
+        [Tooltip("눈 주인을 찾았을 때의 보고. 비우면 출동 보고 창의 기본 글이 나온다")]
         [SerializeField] private LocalizedString _foundReport;
         [SerializeField] private Document[] _documents;
         [Tooltip("이 날 아침 받은 편지함에 들어와 있는 편지. 먼저 온 것부터 적는다. 눈이 여럿인 날에는 첫 사건의 편지를 쓴다")]
@@ -227,11 +228,9 @@ namespace EyeMaze
         [Tooltip("수배 전단 창에서 쓰는 사진과 수배자. 추가 기능에서 수배 전단을 켠 날에만 쓴다")]
         [SerializeField] private WantedList _wantedList;
 
-        [Header("마지막 대화")]
-        [Tooltip("신원을 확정한 뒤 강연수와 주고받는 말. 이 대화가 끝나야 하루를 마친다. 눈 주인이 명단에 없는 날에만 쓴다")]
-        [SerializeField] private Exchange[] _closingTalk = new Exchange[0];
-        [Tooltip("답장을 모두 보낸 뒤 오는 강연수의 마지막 말. 비우면 내 답장으로 대화가 끝난다")]
-        [SerializeField] private LocalizedString _closingLine = new LocalizedString();
+        [Header("산 사람을 찾는 날")]
+        [Tooltip("넣으면 신원을 확정하지 않는 날이다. 시신 대신 살아 있는 눈 주인을 찾고, 종결 기록을 고쳐 저장하면 하루를 마친다. 비우면 평소의 날이다")]
+        [SerializeField] private ClosingCase _closing;
 
         public string Number => _number;
         public DateTime StartTime => new DateTime(_year, _month, _day, _hour, _minute, 0);
@@ -276,8 +275,9 @@ namespace EyeMaze
         internal DesktopApps Apps => _apps;
         internal Exchange[] WantedTalk => _wantedTalk;
         internal WantedList WantedList => _wantedList;
-        internal Exchange[] ClosingTalk => _closingTalk;
-        internal LocalizedString ClosingLine => _closingLine;
+        internal ClosingCase Closing => _closing;
+        /// <summary>강연수의 인계 없이 판독실의 연락으로 시작하는 날인지. 이날은 강연수와 대화할 수 없다</summary>
+        internal bool PartnerAbsent => _messages.Length == 0;
 
         void OnValidate()
         {

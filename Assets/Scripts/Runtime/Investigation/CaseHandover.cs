@@ -64,10 +64,10 @@ namespace EyeMaze
         private string LineCue => _reading ? null : ClockCue.Message(_sent);
         private string ReplyCue => _reading ? null : ClockCue.Answer(_sent);
 
-        /// <summary>첫 접속 전에 강연수의 대화 요청을 책상과 메신저에 표시한다.</summary>
+        /// <summary>첫 접속 전에 강연수의 대화 요청이나, 강연수가 없는 날이면 판독실의 연락을 책상과 메신저에 표시한다.</summary>
         internal void Prepare()
         {
-            _previewMessage.text = Day.Text(_textInvite);
+            _previewMessage.text = Day.Text(Day.PartnerAbsent ? _textCalled : _textInvite);
             _messenger.PrepareHandover();
         }
 
@@ -99,6 +99,7 @@ namespace EyeMaze
         {
             if (_started) return;
             _started = true;
+            _reading = Day.PartnerAbsent;
             ReceivePage();
         }
 

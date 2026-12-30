@@ -19,6 +19,8 @@ namespace EyeMaze
         [SerializeField] private IdentityConfirmation _confirmation;
 
         [Header("하루 전환")]
+        [Tooltip("마지막 날을 마치면 불러올 씬")]
+        [SerializeField] private string _endScene = "Title";
         [SerializeField, Min(.01f)] private float _cutSeconds = .19f;
         [SerializeField, Min(.01f)] private float _darkSeconds = .9f;
         [SerializeField, Min(.01f)] private float _brightSeconds = 1.2f;
@@ -64,6 +66,9 @@ namespace EyeMaze
             _cover.blocksRaycasts = false;
         }
 
+        /// <summary>사건 day의 카드에 이름을 적어 게시판에 남긴다.</summary>
+        internal void Pin(CaseDay day) => _board.Record(day);
+
         /// <summary>업무 종료를 한 번만 받아 조작을 잠그고 다음 날 전환을 시작한다.</summary>
         internal void Begin()
         {
@@ -72,7 +77,7 @@ namespace EyeMaze
             StartCoroutine(Leave());
         }
 
-        /// <summary>조명을 끄고 암전 뒤에 달력을 한 번 넘겨 저장한 다음 수사실을 다시 연다.</summary>
+        /// <summary>조명을 끄고 암전 뒤에 달력을 한 번 넘겨 저장한 다음 수사실을 다시 연다. 다음 날이 없으면 저장한 날을 그대로 두고 마지막 씬을 연다.</summary>
         private IEnumerator Leave()
         {
             _board.LightsOut();
@@ -80,6 +85,12 @@ namespace EyeMaze
             GameSound.HushLoops(0f, _darkSeconds);
             yield return Fade(0f, 1f, _darkSeconds);
             yield return null;
+            if (!_calendar.HasNext)
+            {
+                Flags.ResetAll();
+                SceneManager.LoadScene(_endScene);
+                yield break;
+            }
             _calendar.Advance();
             Flags.ResetAll();
             _arriving = true;

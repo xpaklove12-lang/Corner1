@@ -1084,6 +1084,26 @@ MonoBehaviour:
     m_Localized: No wanted person matches all three features.
     m_Metadata:
       m_Items: []
+  - m_Id: 613200000000060
+    m_Localized: Closing Record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000061
+    m_Localized: Click what is wrong to correct it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000062
+    m_Localized: All corrected. Save the record.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000063
+    m_Localized: Saved.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000064
+    m_Localized: Save Record
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -623,6 +623,10 @@ MonoBehaviour:
     m_Key: case.red.message
     m_Metadata:
       m_Items: []
+  - m_Id: 613000000000120
+    m_Key: case.lab.typing
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

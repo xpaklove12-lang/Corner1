@@ -35,16 +35,6 @@ namespace EyeMaze
                 AllConfirmed = Matched && window.AllConfirmed();
                 Attempts = Matched ? string.Empty : window.AttemptsText;
             }
-
-            /// <summary>명단을 거치지 않고 확정한 사건 day의 눈 주인을 일치한 결과로 보관한다. 오늘의 다른 신원까지 끝났는지는 window에서 읽는다.</summary>
-            internal Result(IdentityWindow window, CaseDay day)
-            {
-                Day = day;
-                Name = day.Identity.OwnerName;
-                Matched = true;
-                AllConfirmed = window.AllConfirmed();
-                Attempts = string.Empty;
-            }
         }
 
         private sealed class Inquiry
@@ -206,7 +196,7 @@ namespace EyeMaze
         private bool Usable => !_desktop.AwaitingHandover && !Confirmed && !Busy;
         internal bool Confirmed => Now.Confirmed;
         internal bool Busy => _searching || _matching || AttemptsLeft == 0;
-        internal string OwnerName => Case.OwnerUnlisted ? Case.OwnerName : Case.NameOf(Now.Person);
+        internal string OwnerName => Case.NameOf(Now.Person);
 
         void Awake()
         {
@@ -331,8 +321,6 @@ namespace EyeMaze
                 _searching = false;
                 GameSound.Play(Now.Found.Exists(person => !IsClosed(person)) ? SoundCue.LookupDone : SoundCue.LookupFail);
                 Refresh();
-                // 너무 많아 비운 결과는 찾지 못한 것이 아니다.
-                if (Now.Found.Count == 0 && !_tooMany && Case.SeeksUnlisted(Now.Picks)) _messenger.NoteUnlisted();
                 return;
             }
             if (stopped == _stopped && _elapsed < _nextSwap) return;
@@ -424,20 +412,6 @@ namespace EyeMaze
             _desktop.CompleteIdentity(_dayTransition, new Result(this, person));
         }
 
-        /// <summary>수배자 조회로 알아낸 오늘 눈 주인의 신원을 확정하고, 명단에서 확정할 때와 같은 신원 기록표를 보인다.</summary>
-        internal void ConfirmUnlisted()
-        {
-            CaseDay day = _calendar.Today;
-            Inquiry inquiry = _inquiries.Of(day);
-            inquiry.Confirmed = true;
-            inquiry.Person = NONE;
-            inquiry.Message = _textIdentityDone;
-            GameSound.Play(SoundCue.IdentityPress);
-            _desktop.UpdateDocument();
-            if (isActiveAndEnabled) Refresh();
-            _desktop.CompleteIdentity(_dayTransition, new Result(this, day));
-        }
-
         /// <summary>불일치 결과창이 닫히면 명단에 오답을 표시하고 마지막 기회를 썼을 때 수사 제외 장면을 시작한다.</summary>
         internal void FinishRejection()
         {
@@ -456,15 +430,22 @@ namespace EyeMaze
             Refresh();
         }
 
-        /// <summary>오늘의 모든 신원과 필요한 수배 전단 보고나 경찰 자료 검색, 마지막 대화가 끝났고 다음 날이 있으면 자동으로 하루를 넘긴다.</summary>
+        /// <summary>오늘의 모든 신원과 필요한 수배 전단 보고나 경찰 자료 검색, 마지막 대화가 끝났고 다음 날이 있으면 자동으로 하루를 넘긴다. 종결 기록을 고치는 날은 마지막 대화만 끝나면 넘긴다.</summary>
         internal void TryFinishDay()
         {
-            if (!_calendar.HasNext || !AllConfirmed()) return;
             CaseDay today = _calendar.Today;
+            if (today.Closing)
+            {
+                if (_messenger.ClosingDone) _dayTransition.Begin();
+                return;
+            }
+            if (!_calendar.HasNext || !AllConfirmed()) return;
             if ((today.Apps & DesktopApps.WantedList) != 0 && !(today.WantedList.Archive != null ? _messenger.ClosingDone : _wanted.Solved)) return;
-            if (today.Identity.OwnerUnlisted && !_messenger.ClosingDone) return;
             _dayTransition.Begin();
         }
+
+        /// <summary>오늘 사건의 카드에 이름을 적어 게시판에 남긴다.</summary>
+        internal void PinToday() => _dayTransition.Pin(_calendar.Today);
 
         /// <summary>그날의 직업 목록을 조회하는 동안 검색 입력을 잠근다.</summary>
         public void BeginMatch()

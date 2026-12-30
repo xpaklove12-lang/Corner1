@@ -173,21 +173,16 @@ namespace EyeMaze
         [SerializeField] private Person[] _people = new Person[0];
         [Tooltip("눈 주인의 번호. 명단의 맨 위가 0이다")]
         [SerializeField, Min(0)] private int _owner;
-        [Tooltip("눈 주인이 명단에 없는 사건이면 그 이름을 넣는다. 이때는 명단의 누구를 확정해도 불일치다. 비우면 위의 번호가 주인이다")]
+        [Tooltip("신원을 확정하지 않는 날에 게시판 카드에 적을 이름. 비우면 위 번호의 사람이다")]
         [SerializeField] private LocalizedString _unlistedOwner = new LocalizedString();
-        [Tooltip("명단에 없는 눈 주인의 나이")]
-        [SerializeField, Min(0)] private int _unlistedAge;
-        [Tooltip("명단에 없는 눈 주인의 성별 번호. 맨 위가 0이다")]
-        [SerializeField, Min(0)] private int _unlistedGender;
         [Tooltip("검안 정보를 받으면 적히는 시신의 특징 문구 key")]
         [SerializeField] private LocalizedString[] _bodyFacts = Array.Empty<LocalizedString>();
 
         internal int Attempts => _attempts;
         internal int JobCount => JobOptions().Length;
         internal int PeopleCount => _people.Length;
-        /// <summary>눈 주인이 실종자 명단에 없는지</summary>
-        internal bool OwnerUnlisted => !_unlistedOwner.IsEmpty;
-        internal string OwnerName => OwnerUnlisted ? _unlistedOwner.GetLocalizedString() : NameOf(_owner);
+        /// <summary>게시판 카드에 적는 이름</summary>
+        internal string OwnerName => _unlistedOwner.IsEmpty ? NameOf(_owner) : _unlistedOwner.GetLocalizedString();
         internal LocalizedString[] BodyFacts => _bodyFacts;
         internal string Site => _site;
         internal int RangeCount => _ranges.Length;
@@ -223,14 +218,7 @@ namespace EyeMaze
         }
 
         /// <summary>실종자 번호 person이 눈 주인이면 참을 반환한다.</summary>
-        internal bool IsOwner(int person) => !OwnerUnlisted && person == _owner;
-
-        /// <summary>고른 값 picks에 명단에 없는 눈 주인의 나이대와 성별이 모두 들어 있으면 참을 반환한다. 주인이 명단에 있으면 늘 거짓이다.</summary>
-        internal bool SeeksUnlisted(int[] picks) => OwnerUnlisted
-            && picks[(int)Category.Age] == AgeGroup(_unlistedAge) && picks[(int)Category.Gender] == _unlistedGender;
-
-        /// <summary>나이 age가 속하는 나이대 값의 번호를 반환한다.</summary>
-        private int AgeGroup(int age) => Mathf.Clamp((age - _youngest) / 10, 0, _ages.Length - 1);
+        internal bool IsOwner(int person) => person == _owner;
 
         /// <summary>실종자 번호 person의 이름 문구 key를 반환한다. 다른 사건의 명단에 있는 같은 사람을 알아보는 데 쓴다.</summary>
         internal TableEntryReference KeyOf(int person) => _people[person].Key.TableEntryReference;
@@ -307,7 +295,7 @@ namespace EyeMaze
             switch (category)
             {
                 case Category.Job: return Array.FindIndex(JobOptions(), job => job.TableEntryReference.Equals(person.Job.TableEntryReference));
-                case Category.Age: return AgeGroup(person.Age);
+                case Category.Age: return Mathf.Clamp((person.Age - _youngest) / 10, 0, _ages.Length - 1);
                 case Category.Hand: return person.Hand;
                 case Category.Feature: return NONE;
                 default: return person.Gender;

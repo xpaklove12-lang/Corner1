@@ -1003,6 +1003,26 @@ MonoBehaviour:
     m_Key: case.wanted.missing
     m_Metadata:
       m_Items: []
+  - m_Id: 613200000000060
+    m_Key: case.closing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000061
+    m_Key: case.closing.guide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000062
+    m_Key: case.closing.ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000063
+    m_Key: case.closing.saved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000064
+    m_Key: case.closing.save
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -507,10 +507,6 @@ MonoBehaviour:
     m_Key: day4.case.wanted.suspect3
     m_Metadata:
       m_Items: []
-  - m_Id: 613100000000155
-    m_Key: day4.case.wanted.suspect5
-    m_Metadata:
-      m_Items: []
   - m_Id: 613100000000156
     m_Key: day4.case.wanted.suspect6
     m_Metadata:

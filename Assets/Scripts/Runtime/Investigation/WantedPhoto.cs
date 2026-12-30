@@ -66,9 +66,7 @@ namespace EyeMaze
 
         void OnEnable()
         {
-            if (Ready) return;
-            if (List.IdentifiesBody) ShowPlain();
-            else Draw();
+            if (!Ready) Draw();
         }
 
         void Update()
@@ -82,17 +80,6 @@ namespace EyeMaze
         {
             Destroy(_photoMaterial);
             Destroy(_passMaterial);
-        }
-
-        /// <summary>확대와 가공을 거치지 않고 사진을 정해 둔 자리로 바로 보인다. 스캔 단추와 띠는 숨기고 Finished로 알린다.</summary>
-        private void ShowPlain()
-        {
-            Ready = true;
-            _scanButton.SetActive(false);
-            _photo.color = List.View;
-            Develop(_photoMaterial, 0f, 0f);
-            _band.Reveal(List.Photo, List.View, _passMaterial, 0f);
-            Finished?.Invoke();
         }
 
         /// <summary>스캔 단추를 누르면 단추를 숨기고 확대와 가공을 시작한다.</summary>

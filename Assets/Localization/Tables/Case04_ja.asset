@@ -513,10 +513,6 @@ MonoBehaviour:
     m_Localized: "\u30C8\u30FB\u30AE\u30E7\u30F3\u30B9"
     m_Metadata:
       m_Items: []
-  - m_Id: 613100000000155
-    m_Localized: "\u30AF\u30FB\u30DC\u30F3\u30BD\u30AF"
-    m_Metadata:
-      m_Items: []
   - m_Id: 613100000000156
     m_Localized: "\u30DE\u30FB\u30BD\u30F3\u30C6"
     m_Metadata:
