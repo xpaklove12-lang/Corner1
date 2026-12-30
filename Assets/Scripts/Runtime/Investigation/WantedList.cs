@@ -45,7 +45,15 @@ namespace EyeMaze
             internal int[] Parts => _parts;
         }
 
+        [Header("쓰는 곳")]
+        [Tooltip("켜면 시신의 얼굴로 신원을 확정하는 자료다. 확대와 가공, 스캔 띠 없이 사진을 바로 보이고, 맞는 사람을 고르면 보고 대신 신원 기록표가 나온다")]
+        [SerializeField] private bool _identifiesBody;
+        [Tooltip("몽타주 부위와 수배자를 빌려 올 다른 날의 자료. 비우면 아래에 적은 것을 쓴다")]
+        [SerializeField] private WantedList _source;
+
         [Header("용의자가 찍힌 사진")]
+        [Tooltip("사진 위의 제목. 비우면 창에 정해 둔 글을 쓴다")]
+        [SerializeField] private LocalizedString _photoTitle = new LocalizedString();
         [SerializeField] private Texture2D _photo;
         [Tooltip("스캔 띠 안에 보이는 밝힌 사진. 어두운 사진과 구도가 같아야 한다")]
         [SerializeField] private Texture2D _scannedPhoto;
@@ -63,6 +71,14 @@ namespace EyeMaze
         [Tooltip("몽타주와 똑같이 닮은 사람이 여럿이면 앞사람을 찾는다. 부위가 모두 맞는 사람은 한 명이어야 한다")]
         [SerializeField] private Suspect[] _suspects = new Suspect[0];
 
+        [Header("보고")]
+        [Tooltip("보고 단추의 글. 비우면 창에 정해 둔 글을 쓴다")]
+        [SerializeField] private LocalizedString _reportLabel = new LocalizedString();
+        [Tooltip("강연수에게 보내는 말. {0}은 조회한 사람의 이름. 비우면 창에 정해 둔 글을 쓴다")]
+        [SerializeField] private LocalizedString _reply = new LocalizedString();
+        [Tooltip("맞는 사람을 고른 뒤 창에 남는 안내. 비우면 창에 정해 둔 글을 쓴다")]
+        [SerializeField] private LocalizedString _done = new LocalizedString();
+
         [Header("보고에 대한 답")]
         [Tooltip("틀린 사람을 이만큼 보고하면 수사에서 제외된다")]
         [SerializeField, Min(1)] private int _chances = 2;
@@ -73,13 +89,20 @@ namespace EyeMaze
         [Tooltip("틀린 사람을 보고해 기회가 다 떨어졌을 때")]
         [SerializeField] private LocalizedString _removed;
 
+        private WantedList Source => _source != null ? _source : this;
+        /// <summary>시신의 얼굴로 신원을 확정하는 자료인지</summary>
+        internal bool IdentifiesBody => _identifiesBody;
+        internal LocalizedString PhotoTitle => _photoTitle;
+        internal LocalizedString ReportLabel => _reportLabel;
+        internal LocalizedString Reply => _reply;
+        internal LocalizedString Done => _done;
         internal Texture2D Photo => _photo;
         internal Texture2D ScannedPhoto => _scannedPhoto;
         /// <summary>사진 필터에 넘기는 색. 빨강과 초록은 확대할 자리, 파랑은 보이는 범위다</summary>
         internal Color View => ViewAt(1f);
-        internal Texture2D PartSheet => _partSheet;
-        internal Feature[] Features => _features;
-        internal Suspect[] Suspects => _suspects;
+        internal Texture2D PartSheet => Source._partSheet;
+        internal Feature[] Features => Source._features;
+        internal Suspect[] Suspects => Source._suspects;
         internal int Chances => _chances;
         internal LocalizedString SolvedReply => _solved;
         internal LocalizedString WrongReply => _wrong;
@@ -91,17 +114,17 @@ namespace EyeMaze
         /// <summary>부위 순서 feature에서 번호 part의 그림이 부위 그림 안에 놓인 자리를 반환한다.</summary>
         internal Rect PartArea(int feature, int part)
         {
-            Feature shape = _features[feature];
+            Feature shape = Features[feature];
             float width = 1f / (shape.Count + 1);
             return new Rect(part * width, shape.Bottom, width, shape.Height);
         }
 
         /// <summary>몽타주 parts와 다른 부위가 가장 적은 수배자의 번호를 반환한다.</summary>
-        internal int Closest(int[] parts) => Enumerable.Range(0, _suspects.Length)
-            .OrderBy(suspect => parts.Where((part, feature) => _suspects[suspect].Parts[feature] != part).Count()).First();
+        internal int Closest(int[] parts) => Enumerable.Range(0, Suspects.Length)
+            .OrderBy(suspect => parts.Where((part, feature) => Suspects[suspect].Parts[feature] != part).Count()).First();
 
         /// <summary>번호 suspect의 부위가 사진 속 용의자와 모두 같으면 참을 반환한다.</summary>
         internal bool Matches(int suspect) =>
-            _features.Select((feature, index) => _suspects[suspect].Parts[index] == feature.Answer).All(same => same);
+            Features.Select((feature, index) => Suspects[suspect].Parts[index] == feature.Answer).All(same => same);
     }
 }

@@ -25,7 +25,7 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _textDifferent;
 
         [Header("사건")]
-        [SerializeField] private WantedList _list;
+        [SerializeField] private CaseCalendar _calendar;
 
         [Header("화면")]
         [Tooltip("칸을 다 민 뒤에 대조를 시작한다")]
@@ -68,6 +68,7 @@ namespace EyeMaze
         // 한 번이라도 조회를 마쳤는지. 다음 조회부터 빠르게 한다
         private bool _repeated;
 
+        private WantedList List => _calendar.Today.WantedList;
         /// <summary>조회를 시작해 아직 찾은 사람을 보이기 전인지</summary>
         internal bool Running { get; private set; }
 
@@ -120,7 +121,7 @@ namespace EyeMaze
         }
 
         /// <summary>몽타주의 부위 순서 feature가 찾은 사람과 같으면 참을 반환한다.</summary>
-        private bool IsSame(int feature) => _list.Suspects[_suspect].Parts[feature] == _parts[feature];
+        private bool IsSame(int feature) => List.Suspects[_suspect].Parts[feature] == _parts[feature];
 
         /// <summary>대조를 step초만큼 진행해 훑는 줄, 넘어가는 얼굴, 남은 후보의 수를 그린다. 부위를 모두 대조했으면 마무리한다.</summary>
         private void Compare(float step)
@@ -152,7 +153,7 @@ namespace EyeMaze
         /// <summary>몽타주에서 지금 대조하는 부위의 위에서 아래까지 가운데 amount(0~1)만큼 내려온 자리에 줄을 놓는다.</summary>
         private void PlaceLine(float amount)
         {
-            WantedList.Feature feature = _list.Features[_checked];
+            WantedList.Feature feature = List.Features[_checked];
             float height = feature.Bottom + feature.Height * (1f - Mathf.Clamp01(amount));
             _line.gameObject.SetActive(true);
             _line.anchorMin = new Vector2(0f, height);
@@ -164,10 +165,10 @@ namespace EyeMaze
         {
             for (int i = 0; i < _shown.Length; i++)
             {
-                int count = _list.Features[i].Count;
+                int count = List.Features[i].Count;
                 _shown[i] = i < _checked && IsSame(i) ? _parts[i] : (_shown[i] - 1 + Random.Range(1, count)) % count + 1;
             }
-            _face.Show(_list, _shown);
+            _face.Show(List, _shown);
         }
 
         /// <summary>대조를 마친 부위까지 일치한 수에 맞는 후보의 수를 반환한다. 방금 일치했으면 부위를 대조한 정도 amount에 따라 앞의 수에서 줄어든다.</summary>

@@ -96,6 +96,14 @@ MonoBehaviour:
       No scars or tattoos\n      No other marks on neck"
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000000300
+    m_Localized: "Sending the forensic findings.\nWe're still examining what was in the pocket."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000301
+    m_Localized: "02-0115 \u00B7 Found [date]\nLocation   [facility]\nSex & age   Male, est. 40\u201348 (tooth wear)\nEst. death   Jan 12, around 14:00\nCause   Ligature strangulation (homicide)\nFindings   Facial features still under examination"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

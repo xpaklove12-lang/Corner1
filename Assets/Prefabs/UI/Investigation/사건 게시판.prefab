@@ -35,6 +35,7 @@ RectTransform:
   - {fileID: 5837315603189302301}
   - {fileID: 5837315603189302401}
   - {fileID: 5837315603189302501}
+  - {fileID: 5837315603189302601}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -84,6 +85,7 @@ MonoBehaviour:
   - {fileID: 5837315603189302302}
   - {fileID: 5837315603189302402}
   - {fileID: 5837315603189302502}
+  - {fileID: 5837315603189302602}
   _lamps:
   - {fileID: 0}
   - {fileID: 0}
@@ -366,6 +368,63 @@ RectTransform:
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5900051331147221836, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
   m_PrefabInstance: {fileID: 5837315603189302500}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffe25a55313f4185965c3ad640c7aef2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CaseNameCard
+--- !u!1001 &5837315603189302600
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6974451391129904838}
+    m_Modifications:
+    - target: {fileID: 6075363477701595092, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_Name
+      value: "사건 카드 6"
+      objectReference: {fileID: 0}
+    - target: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -660
+      objectReference: {fileID: 0}
+    - target: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -758
+      objectReference: {fileID: 0}
+    - target: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.00610861
+      objectReference: {fileID: 0}
+    - target: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.99998134
+      objectReference: {fileID: 0}
+    - target: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0.7
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+--- !u!224 &5837315603189302601 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+  m_PrefabInstance: {fileID: 5837315603189302600}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5837315603189302602 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5900051331147221836, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+  m_PrefabInstance: {fileID: 5837315603189302600}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1

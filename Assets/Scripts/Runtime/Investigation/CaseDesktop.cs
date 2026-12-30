@@ -713,7 +713,8 @@ namespace EyeMaze
 
             if (!allConfirmed) yield break;
             if (_identityWindow.IsOpen) Hide(_identityWindow, true);
-            _messenger.OfferWanted();
+            if (_wanted.Window.IsOpen) Hide(_wanted.Window, true);
+            _messenger.ContinueAfterIdentity();
             _identity.TryFinishDay();
         }
 

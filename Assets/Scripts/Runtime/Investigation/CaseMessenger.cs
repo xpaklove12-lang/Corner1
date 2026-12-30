@@ -103,6 +103,9 @@ namespace EyeMaze
 
         [Header("수배 전단 대화")]
         [SerializeField] private WantedTalk _wantedTalk;
+        // 맞는 조건으로 찾아도 명단에 없었는지. 소지품까지 받으면 강연수의 대화를 예약하고 끈다
+        private bool _unlistedFound;
+        private bool _wantedOffered;
 
         [Header("받은 파일")]
         [SerializeField] private EvidenceReader _reader;
@@ -114,6 +117,8 @@ namespace EyeMaze
         internal bool BelongingsReceived => _documents.Exists(file => file.Same(FileOf(_reader.Today, CaseFile.BELONGINGS)));
         /// <summary>오늘의 수배 전단을 받았는지</summary>
         internal bool WantedReceived => HasReceived(_reader.Today, CaseFile.WANTED);
+        /// <summary>신원을 확정한 뒤 강연수와의 마지막 대화를 마쳤는지</summary>
+        internal bool ClosingDone { get; private set; }
         internal bool Transferring => _handover.ReceivingLens;
         internal bool InFront => _desktop.ViewingMessenger;
         internal bool InBriefing => _report.gameObject.activeSelf;
@@ -257,6 +262,7 @@ namespace EyeMaze
             if (InFront) MarkRead();
             if (_opened && isActiveAndEnabled) BlinkFirstContacts();
             TickBelongings();
+            TickUnlisted();
             _wantedTalk.Tick();
         }
 
@@ -469,10 +475,38 @@ namespace EyeMaze
             }, cue: ClockCue.Offer(id));
         }
 
-        /// <summary>오늘 수배 전단을 쓰면 보던 창을 그대로 둔 채 강연수와의 대화를 예약한다. 전단은 그 대화의 끝에 받는다.</summary>
-        internal void OfferWanted()
+        /// <summary>신원을 모두 확정하면 보던 창을 그대로 둔 채 강연수와의 다음 대화를 예약한다. 눈 주인이 명단에 없던 날이면 마지막 대화를, 수배 전단을 쓰는 날이면 전단을 받는 대화를 시작한다.</summary>
+        internal void ContinueAfterIdentity()
         {
-            if ((_reader.Today.Apps & DesktopApps.WantedList) != 0) _wantedTalk.Begin(_reader);
+            CaseDay day = _reader.Today;
+            if (day.Identity.OwnerUnlisted) _wantedTalk.Begin(_reader, day.ClosingTalk, day.ClosingLine, FinishClosing);
+            else if ((day.Apps & DesktopApps.WantedList) != 0) OfferWanted();
+        }
+
+        /// <summary>검안 정보를 받은 뒤 맞는 조건으로 찾아도 눈 주인이 명단에 없었음을 받는다. 강연수의 대화는 소지품을 받은 뒤에 시작한다.</summary>
+        internal void NoteUnlisted()
+        {
+            if (!_wantedOffered && HasReceived(_reader.Today, CaseFile.AUTOPSY)) _unlistedFound = true;
+        }
+
+        /// <summary>눈 주인이 명단에 없음을 알았고 오늘의 소지품까지 받았으면 수배 전단을 받는 대화를 한 번만 예약한다.</summary>
+        private void TickUnlisted()
+        {
+            if (!_unlistedFound || (_reader.Today.Belongings.Length > 0 && !BelongingsReceived)) return;
+            _unlistedFound = false;
+            _wantedOffered = true;
+            OfferWanted();
+        }
+
+        /// <summary>강연수와의 대화를 예약하고 그 끝에 오늘의 수배 전단을 받게 한다.</summary>
+        private void OfferWanted() =>
+            _wantedTalk.Begin(_reader, _reader.Today.WantedTalk, _reader.Today.DocumentOf(CaseFile.WANTED).Message, FinishWanted);
+
+        /// <summary>마지막 대화를 마친 것으로 남기고 하루를 마칠 수 있는지 확인한다.</summary>
+        private void FinishClosing()
+        {
+            ClosingDone = true;
+            _identity.TryFinishDay();
         }
 
         /// <summary>보던 창을 그대로 둔 채 강연수의 말 key를 예약한다. 그 대화를 볼 때 받기 시작하고, 수신이 끝나면 complete를 실행한다.</summary>
@@ -491,12 +525,8 @@ namespace EyeMaze
             GameSound.Play(SoundCue.ChatArrive);
         }
 
-        /// <summary>답장 칸을 치우고 강연수의 대화에 오늘의 수배 전단 파일을 저장한다.</summary>
-        internal void FinishWanted()
-        {
-            RefreshReplyBox();
-            CompleteTransfer(_threads[Partner], FileOf(_reader.Today, CaseFile.WANTED));
-        }
+        /// <summary>강연수의 대화에 오늘의 수배 전단 파일을 저장한다.</summary>
+        private void FinishWanted() => CompleteTransfer(_threads[Partner], FileOf(_reader.Today, CaseFile.WANTED));
 
         /// <summary>수배 전단 대화 중에 강연수의 대화를 보고 있으면 답장 칸을 꺼내 단계에 맞는 글을 적고, 아니면 치운다.</summary>
         internal void RefreshReplyBox()

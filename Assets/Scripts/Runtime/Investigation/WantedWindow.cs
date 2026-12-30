@@ -3,6 +3,7 @@ using System.Linq;
 
 using UnityEngine;
 using UnityEngine.Localization;
+using UnityEngine.Localization.Components;
 using UnityEngine.UI;
 
 using TMPro;
@@ -32,12 +33,13 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _textRecord;
 
         [Header("사건")]
-        [SerializeField] private WantedList _list;
+        [SerializeField] private CaseCalendar _calendar;
         [SerializeField] private CaseMessenger _messenger;
         [SerializeField] private IdentityWindow _identity;
 
         [Header("용의자가 찍힌 사진")]
         [SerializeField] private WantedPhoto _photo;
+        [SerializeField] private LocalizeStringEvent _photoTitle;
         [SerializeField] private WantedScanBand _band;
         [SerializeField] private TMP_Text _notes;
 
@@ -67,6 +69,7 @@ namespace EyeMaze
         [Header("보고")]
         [SerializeField] private TMP_Text _status;
         [SerializeField] private Button _report;
+        [SerializeField] private LocalizeStringEvent _reportLabel;
 
         // 보고했다가 무관한 것으로 밝혀진 수배자들의 번호
         private readonly HashSet<int> _cleared = new HashSet<int>();
@@ -76,13 +79,16 @@ namespace EyeMaze
         // 보고를 보내고 강연수의 답이나 다시 하기를 기다리는 중인지
         private bool _waiting;
 
+        private WantedList List => _calendar.Today.WantedList;
         internal DesktopWindow Window => GetComponent<DesktopWindow>();
         /// <summary>맞는 사람을 보고했는지</summary>
         internal bool Solved { get; private set; }
 
         void Awake()
         {
-            _parts = new int[_list.Features.Length];
+            _parts = new int[List.Features.Length];
+            if (!List.PhotoTitle.IsEmpty) _photoTitle.StringReference = List.PhotoTitle;
+            if (!List.ReportLabel.IsEmpty) _reportLabel.StringReference = List.ReportLabel;
         }
 
         void OnEnable()
@@ -111,7 +117,7 @@ namespace EyeMaze
         /// <summary>완성한 몽타주와 가장 닮은 수배자를 찾고, 사진을 치운 뒤 대조 과정을 거쳐 몽타주와 나란히 보인다.</summary>
         public void Search()
         {
-            _found = _list.Closest(_parts);
+            _found = List.Closest(_parts);
             _slide.Show(true);
             _lookup.Begin(_parts, _found);
             GameSound.Play(SoundCue.LookupStart);
@@ -127,23 +133,30 @@ namespace EyeMaze
             Refresh();
         }
 
-        /// <summary>조회한 사람을 강연수에게 보고하고 답이 올 때까지 창을 잠근다. 답은 맞는 사람인지와 남은 기회에 따라 달라진다.</summary>
+        /// <summary>조회한 사람을 강연수에게 보고하고 답이 올 때까지 창을 잠근다. 답은 맞는 사람인지와 남은 기회에 따라 달라진다. 시신의 신원을 찾는 날에 맞는 사람이면 보고 대신 신원을 확정한다.</summary>
         public void Report()
         {
             int suspect = _found;
-            LocalizedString answer = _list.Matches(suspect) ? _list.SolvedReply
-                : _cleared.Count + 1 < _list.Chances ? _list.WrongReply : _list.RemovedReply;
+            if (List.IdentifiesBody && List.Matches(suspect))
+            {
+                Solved = true;
+                Refresh();
+                _identity.ConfirmUnlisted();
+                return;
+            }
+            LocalizedString answer = List.Matches(suspect) ? List.SolvedReply
+                : _cleared.Count + 1 < List.Chances ? List.WrongReply : List.RemovedReply;
             _waiting = true;
             Refresh();
             _messenger.ReportWanted(
-                () => string.Format(_textReply.GetLocalizedString(), NameOf(suspect)),
+                () => string.Format(Pick(List.Reply, _textReply), NameOf(suspect)),
                 answer, () => NameOf(suspect), () => ReceiveAnswer(suspect));
         }
 
         /// <summary>부위 순서 feature의 번호를 step만큼 넘기고 이전 조회 결과를 지운다. 끝을 넘으면 반대쪽 끝으로 이어지고 빈 칸으로는 돌아가지 않는다.</summary>
         private void ChangePart(int feature, int step)
         {
-            int count = _list.Features[feature].Count;
+            int count = List.Features[feature].Count;
             int current = _parts[feature];
             _parts[feature] = current == 0 ? (step > 0 ? 1 : count) : (current - 1 + step + count) % count + 1;
             _found = NONE;
@@ -153,9 +166,9 @@ namespace EyeMaze
         /// <summary>용의자 suspect에 대한 답을 다 받으면 정답일 때 업무 종료를 확인한다. 오답은 도장을 찍고 기회를 모두 썼으면 수사에서 제외된다.</summary>
         private void ReceiveAnswer(int suspect)
         {
-            Solved = _list.Matches(suspect);
+            Solved = List.Matches(suspect);
             if (!Solved) _cleared.Add(suspect);
-            _waiting = !Solved && _cleared.Count >= _list.Chances;
+            _waiting = !Solved && _cleared.Count >= List.Chances;
             if (isActiveAndEnabled) Refresh();
             if (_waiting) _messenger.Dismiss(Restart);
             else if (Solved) _identity.TryFinishDay();
@@ -174,8 +187,11 @@ namespace EyeMaze
             if (isActiveAndEnabled) Refresh();
         }
 
+        /// <summary>오늘의 글 own이 비어 있지 않으면 그것을, 비어 있으면 창에 정해 둔 글 usual을 현재 언어로 반환한다.</summary>
+        private static string Pick(LocalizedString own, LocalizedString usual) => (own.IsEmpty ? usual : own).GetLocalizedString();
+
         /// <summary>번호 index인 수배자의 이름을 현재 언어로 반환한다.</summary>
-        private string NameOf(int index) => _list.Suspects[index].Name.GetLocalizedString();
+        private string NameOf(int index) => List.Suspects[index].Name.GetLocalizedString();
 
         /// <summary>몽타주와 조회 결과, 보고 상태에 맞춰 창의 모든 칸과 안내를 현재 언어로 갱신한다.</summary>
         private void Refresh()
@@ -187,15 +203,15 @@ namespace EyeMaze
             bool settled = _found != NONE && _slide.Settled;
             bool shown = settled && !_lookup.Running;
             // 스캔 단추를 눌러 확대와 가공을 마치기 전에는 스캔하거나 몽타주를 맞출 수 없으므로 안내를 비워 둔다.
-            _notes.text = _photo.Ready ? _textNotes.GetLocalizedString() : string.Empty;
-            _montage.Show(_list, _parts);
+            _notes.text = _photo.Ready && !List.IdentifiesBody ? _textNotes.GetLocalizedString() : string.Empty;
+            _montage.Show(List, _parts);
             foreach (Button arrow in _arrows) arrow.interactable = usable;
             _search.interactable = usable && complete && _found == NONE;
             _revise.interactable = usable && shown;
             _result.gameObject.SetActive(settled);
             ShowResult(shown, cleared);
             _status.text = !_photo.Ready || _found != NONE && !shown ? string.Empty
-                : Solved ? _textDone.GetLocalizedString()
+                : Solved ? Pick(List.Done, _textDone)
                 : cleared ? _textLastChance.GetLocalizedString()
                 : _found != NONE ? string.Format(_textPicked.GetLocalizedString(), NameOf(_found), _parts.Length, _lookup.SameCount)
                 : (complete ? _textReady : _textGuide).GetLocalizedString();
@@ -208,9 +224,9 @@ namespace EyeMaze
             _stamp.SetActive(shown && cleared);
             _result.alpha = shown && cleared ? _clearedAlpha : 1f;
             if (!shown) return;
-            WantedList.Suspect suspect = _list.Suspects[_found];
+            WantedList.Suspect suspect = List.Suspects[_found];
             _lookup.ShowMarks();
-            _face.Show(_list, suspect.Parts);
+            _face.Show(List, suspect.Parts);
             _name.text = NameOf(_found);
             _record.text = string.Format(_textRecord.GetLocalizedString(), suspect.Age, suspect.Charge.GetLocalizedString());
         }

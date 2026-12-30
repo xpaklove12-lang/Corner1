@@ -1,0 +1,455 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Case05_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: c6ef18652fcf021e6ec53aa6627746e6, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 613300000000001
+    m_Localized: "Hwabong Photo Lab"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000002
+    m_Localized: "Days, 3 staff / Film developing, photo prints"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000003
+    m_Localized: "Hwabong Barbershop"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000004
+    m_Localized: "Closed last year, 0 staff / Haircuts, shaves"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000005
+    m_Localized: "Hwabong Print Shop"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000006
+    m_Localized: "2 shifts, 7 staff / Film platemaking, flyers"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000007
+    m_Localized: "Saebit Photo Studio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000008
+    m_Localized: "Closed last year, 0 staff / ID photos, film developing"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000009
+    m_Localized: "Hwabong Little Theater"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000010
+    m_Localized: "Closed for winter, 0 staff / Plays, stage makeup"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000011
+    m_Localized: "Hwabong News Archive"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000012
+    m_Localized: "Days, 2 staff / Photo prints, newspaper storage"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000013
+    m_Localized: "Photo 01 / Photos are developed here"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000014
+    m_Localized: "Photo 02 / People sit here"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000015
+    m_Localized: "Photo 03 / No location clue"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000100
+    m_Localized: "Photographer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000101
+    m_Localized: "Printer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000102
+    m_Localized: "Office worker"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000103
+    m_Localized: "Roommate"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000104
+    m_Localized: "Missing the tip of the right little finger."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000105
+    m_Localized: "Has a scar on the arm."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000106
+    m_Localized: "Calendar printer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000107
+    m_Localized: "Trading company"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000108
+    m_Localized: "Insurance company"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000109
+    m_Localized: "Card printer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000110
+    m_Localized: "Newspaper press"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000111
+    m_Localized: "Packaging printer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000112
+    m_Localized: "Magazine"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000113
+    m_Localized: "Construction company"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000114
+    m_Localized: "Boiler repair shop"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000115
+    m_Localized: "Parking lot"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000116
+    m_Localized: "Wedding hall"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000117
+    m_Localized: "Travel agency"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000118
+    m_Localized: "Local photo studio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000119
+    m_Localized: "Kang Boyeong"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000120
+    m_Localized: "No contact since she left after working late."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000121
+    m_Localized: "Kuk Junghyeon"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000122
+    m_Localized: "Picked up a fare and never came back to the garage."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000123
+    m_Localized: "Kwon Ojun"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000124
+    m_Localized: "Went out for lunch and never came back."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000125
+    m_Localized: "Mun Jeongae"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000126
+    m_Localized: "No contact since she went to meet a client."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000127
+    m_Localized: "Bae Jinu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000128
+    m_Localized: "They say he never came back to the dorm."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000129
+    m_Localized: "Bong Mansu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000130
+    m_Localized: "No contact since he left work before dawn."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000131
+    m_Localized: "Son Byeongcheol"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000132
+    m_Localized: "Said he was going to the hospital and never came back."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000133
+    m_Localized: "Shin Hyeran"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000134
+    m_Localized: "No contact since she finished a photo shoot."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000135
+    m_Localized: "Ahn Jungsik"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000136
+    m_Localized: "Left on a business trip, but they say he never arrived."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000137
+    m_Localized: "Eom Gicheol"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000138
+    m_Localized: "Went out on a repair job and never came back."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000139
+    m_Localized: "U Sanggil"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000140
+    m_Localized: "Did not show up for the shift change."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000141
+    m_Localized: "Im Hansol"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000142
+    m_Localized: "No contact since he went to drop off his camera for repair."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000143
+    m_Localized: "Cho Malsun"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000144
+    m_Localized: "Only her car was left by the road."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000145
+    m_Localized: "Ji Eunsol"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000146
+    m_Localized: "No contact since her way home from work."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000147
+    m_Localized: "Tak Jaegu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000148
+    m_Localized: "No contact since he closed the shop in the evening."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000200
+    m_Localized: "Victim 06"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000201
+    m_Localized: "We haven't found Gu Bonseok yet.\nEvery known address was empty."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000202
+    m_Localized: "Did he run?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000203
+    m_Localized: "We believe so.\nBut another parcel arrived this evening."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000204
+    m_Localized: "Just one again?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000205
+    m_Localized: "One.\nForensics says it's older than the previous eyes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000206
+    m_Localized: "Lens 0115.opt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000207
+    m_Localized: "02-0115 / Dispatch"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000208
+    m_Localized: "We found the body at {0}.\nIt was wrapped in plastic and hidden behind a hanging cloth.\nBoth eyes are missing from the body.\nForensics just finished the examination. The findings will follow shortly."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000209
+    m_Localized: "The whole room is red. Water drips from paper hung on a line.\nEvery sheet shows the same building."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000210
+    m_Localized: "There is a chair in front of a hanging cloth.\nNo one is sitting in it."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000211
+    m_Localized: "A man is sitting in the chair that was empty.\nHe is looking this way. His face is too dark to see."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000212
+    m_Localized: "The red room"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000213
+    m_Localized: "A red lamp lights the room. Paper hangs from a line, dripping water. Every sheet shows the same building."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000214
+    m_Localized: "Chair before the cloth"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000215
+    m_Localized: "A single chair stands in front of a hanging cloth. It is empty."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000216
+    m_Localized: "The man in the chair"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000217
+    m_Localized: "A man sits in the chair before the cloth, looking this way. His face is too dark to see."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000218
+    m_Localized: "We found a key in the pocket.\nIt fits the door of the photo studio where the body was found.\nSending photos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000219
+    m_Localized: "Tagged key"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000220
+    m_Localized: "The tag reads \"Saebit Photo Studio\"."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000221
+    m_Localized: "The tag reads \"Back door\".\nThe writing is faded from handling."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000222
+    m_Localized: "Have you identified the victim?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000223
+    m_Localized: "Not on the missing persons list."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000224
+    m_Localized: "It may be someone who was never reported missing."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000225
+    m_Localized: "You mean no one was looking?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000226
+    m_Localized: "If the victim was in hiding, yes.\nPlease check against the wanted records.\nSending a photo of the face."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000227
+    m_Localized: "Face Photo.jpg"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000228
+    m_Localized: "Victim's Face"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000229
+    m_Localized: "Confirm Identity"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000230
+    m_Localized: "The victim is {0}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000231
+    m_Localized: "Identity confirmed."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000232
+    m_Localized: "It isn't {0}.\nSomeone reported a sighting last night.\nOne more mistake and you're off the case."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000233
+    m_Localized: "Wrong person again.\nHand over the case file."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000234
+    m_Localized: "...Gu Bonseok?\nThat's the man we were looking for yesterday.\nHe was a photographer before he was wanted.\nThat studio was rented under someone else's name."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000235
+    m_Localized: "Look at the time of death. Afternoon of the 12th."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000236
+    m_Localized: "Seo Miran was alive until the morning of the 13th."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000237
+    m_Localized: "Then the man in the photo isn't Gu Bonseok."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000238
+    m_Localized: "...You're saying there's another man with the same face?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000239
+    m_Localized: "There's one more thing. Look at the paper hanging in the red room."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000240
+    m_Localized: "...Isn't that your office?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000241
+    m_Localized: "There's only one card on the board. That's the day after the first case closed."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000242
+    m_Localized: "No one entered that room that day."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000000243
+    m_Localized: "The paper was still wet."
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

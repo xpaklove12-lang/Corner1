@@ -212,6 +212,14 @@ namespace EyeMaze
         [Header("수배 전단")]
         [Tooltip("신원을 확정한 뒤 전단을 받기 전에 강연수와 주고받는 말. 전단과 함께 오는 마지막 말은 수배 전단 문서의 연락에 적는다. 비우면 그 말만 온다")]
         [SerializeField] private Exchange[] _wantedTalk = new Exchange[0];
+        [Tooltip("수배 전단 창에서 쓰는 사진과 수배자. 추가 기능에서 수배 전단을 켠 날에만 쓴다")]
+        [SerializeField] private WantedList _wantedList;
+
+        [Header("마지막 대화")]
+        [Tooltip("신원을 확정한 뒤 강연수와 주고받는 말. 이 대화가 끝나야 하루를 마친다. 눈 주인이 명단에 없는 날에만 쓴다")]
+        [SerializeField] private Exchange[] _closingTalk = new Exchange[0];
+        [Tooltip("답장을 모두 보낸 뒤 오는 강연수의 마지막 말. 비우면 내 답장으로 대화가 끝난다")]
+        [SerializeField] private LocalizedString _closingLine = new LocalizedString();
 
         public string Number => _number;
         public DateTime StartTime => new DateTime(_year, _month, _day, _hour, _minute, 0);
@@ -246,6 +254,9 @@ namespace EyeMaze
         internal float BelongingsDelay => _belongingsDelay;
         internal DesktopApps Apps => _apps;
         internal Exchange[] WantedTalk => _wantedTalk;
+        internal WantedList WantedList => _wantedList;
+        internal Exchange[] ClosingTalk => _closingTalk;
+        internal LocalizedString ClosingLine => _closingLine;
 
         void OnValidate()
         {

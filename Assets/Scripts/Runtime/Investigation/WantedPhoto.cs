@@ -16,7 +16,7 @@ namespace EyeMaze
         private static readonly int GLARE = Shader.PropertyToID("_Glare");
 
         [Header("사건")]
-        [SerializeField] private WantedList _list;
+        [SerializeField] private CaseCalendar _calendar;
 
         [Header("시작")]
         [Tooltip("확대와 가공을 시작하는 단추. 누르면 사라진다")]
@@ -45,6 +45,7 @@ namespace EyeMaze
         private bool _started;
         private float _elapsed;
 
+        private WantedList List => _calendar.Today.WantedList;
         /// <summary>확대와 가공을 마쳤는지</summary>
         internal bool Ready { get; private set; }
 
@@ -55,7 +56,7 @@ namespace EyeMaze
         {
             _photo = GetComponent<RawImage>();
             _band = GetComponent<WantedScanBand>();
-            _photo.texture = _list.Photo;
+            _photo.texture = List.Photo;
             // 가공 중인 사진만 바뀌도록 다른 사진과 함께 쓰는 재질을 복사해 쓴다.
             _photoMaterial = new Material(_photo.material);
             _passMaterial = new Material(_photo.material);
@@ -65,7 +66,9 @@ namespace EyeMaze
 
         void OnEnable()
         {
-            if (!Ready) Draw();
+            if (Ready) return;
+            if (List.IdentifiesBody) ShowPlain();
+            else Draw();
         }
 
         void Update()
@@ -79,6 +82,17 @@ namespace EyeMaze
         {
             Destroy(_photoMaterial);
             Destroy(_passMaterial);
+        }
+
+        /// <summary>확대와 가공을 거치지 않고 사진을 정해 둔 자리로 바로 보인다. 스캔 단추와 띠는 숨기고 Finished로 알린다.</summary>
+        private void ShowPlain()
+        {
+            Ready = true;
+            _scanButton.SetActive(false);
+            _photo.color = List.View;
+            Develop(_photoMaterial, 0f, 0f);
+            _band.Reveal(List.Photo, List.View, _passMaterial, 0f);
+            Finished?.Invoke();
         }
 
         /// <summary>스캔 단추를 누르면 단추를 숨기고 확대와 가공을 시작한다.</summary>
@@ -101,12 +115,12 @@ namespace EyeMaze
                 return;
             }
 
-            _photo.color = _list.ViewAt(zoomed);
+            _photo.color = List.ViewAt(zoomed);
             bool brightening = time >= cycle;
             Develop(_photoMaterial, brightening ? 0f : _zoomBlur * zoomed, 0f);
             Develop(_passMaterial, 0f, brightening ? _brightness : 0f);
             float pass = (brightening ? time - cycle : time) - _pauseSeconds;
-            _band.Reveal(_list.Photo, _list.View, _passMaterial, Mathf.Clamp01(pass / _passSeconds));
+            _band.Reveal(List.Photo, List.View, _passMaterial, Mathf.Clamp01(pass / _passSeconds));
         }
 
         /// <summary>재질 material로 그리는 사진의 흐린 정도 blur와 밝기 brightness를 바꾼다.</summary>
@@ -120,10 +134,10 @@ namespace EyeMaze
         private void Finish()
         {
             Ready = true;
-            _photo.color = _list.View;
+            _photo.color = List.View;
             Develop(_photoMaterial, 0f, _brightness);
             _band.enabled = true;
-            _band.Show(_list.ScannedPhoto, _list.View);
+            _band.Show(List.ScannedPhoto, List.View);
             _band.ResetPlace();
             Finished?.Invoke();
         }

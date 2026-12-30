@@ -1237,6 +1237,7 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
+  _wantedList: {fileID: 11400000, guid: 0068a49386f74078bf4551e9e83388df, type: 2}
   references:
     version: 2
     RefIds: []
