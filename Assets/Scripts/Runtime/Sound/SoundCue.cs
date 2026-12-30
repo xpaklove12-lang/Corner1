@@ -206,5 +206,7 @@ namespace EyeMaze
         IdentityWrong,
         /// <summary>로고 화면: 글자가 내려앉고 로고 둘이 차례로 나오는 동안의 소리. 영상의 첫 장과 함께 시작한다</summary>
         LogoScreen,
+        /// <summary>출동 장면 D7의 현장 소리. 유리 천장이 있는 실내 수영장, 젖은 타일과 고인 물</summary>
+        DispatchD7,
     }
 }
