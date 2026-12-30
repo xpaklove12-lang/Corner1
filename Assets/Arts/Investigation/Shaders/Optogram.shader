@@ -11,6 +11,7 @@ Shader "Investigation/Optogram"
         _Lid ("Eyelid",Range(0,1)) = 0
         _Blur ("Defocus",Range(0,0.2)) = 0
         _Glare ("Glare",Range(0,2)) = 0
+        _SignalRed ("Preserve signal red",Range(0,1)) = 0
         _Digits ("Digits mode, clock, sink and rest",Vector) = (0,0,0,0)
         _Heat ("Brightness of the spreading edge",Range(0,1)) = 0
         _Slide ("Seconds, strength, first and last lock",Vector) = (0,0,0,0)
@@ -37,7 +38,7 @@ Shader "Investigation/Optogram"
             float _Density, _Steps, _Dither, _Aspect;
             float4 _View;
             float4 _ClipRect;
-            float _Lid, _Blur, _Glare;
+            float _Lid, _Blur, _Glare, _SignalRed;
             float4 _Digits;
             float _Heat;
             float4 _Slide;
@@ -211,6 +212,9 @@ Shader "Investigation/Optogram"
                 float3 light=float3(.95,1,.80);
                 float3 col=lerp(dark,middle,saturate(level*2));
                 col=lerp(col,light,saturate(level*2-1));
+                // 붉은 경고등은 도트의 명암을 유지하면서 식별할 수 있게 한다.
+                float signal = smoothstep(.19,.45,source.r-max(source.g,source.b)) * _SignalRed;
+                col = lerp(col, float3(.56+.44*level,.035+.24*level,.018+.10*level),signal*(1-data));
                 col=lerp(col,float3(.93,1,.88),hot);
                 col+=max(0,1.05-col)*lit*.3;
                 col*=.975+.025*fmod(p.y,2);

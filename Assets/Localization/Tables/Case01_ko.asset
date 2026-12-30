@@ -723,7 +723,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001006
-    m_Localized: "첫 번째 기록 렌즈를 전송합니다. 고리를 돌려 빛을 맞추면 사진이 한 장씩 복원됩니다.\n세 장을 대조해 사망 장소를 찾고 회수물로 동료의 신원을 확인하십시오."
+    m_Localized: "기록 렌즈 F-01을 전송합니다. 고리를 맞출 때마다 사진 한 장이 복원됩니다.\n도면에 설비를 고정하고 사진을 넘겨 보십시오. 남은 방은 시설 기록으로 구별합니다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001007
@@ -747,7 +747,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001012
-    m_Localized: "서쪽 구역 · 이송 설비\n관찰창을 사이에 두고 사람을 넘기는 방에는 의자가 고정돼 있다. 침대는 바닥에 박은 두 줄의 레일을 따라 움직인다.\n\n정전 때 통로를 열어 두려면 손잡이를 계속 당겨야 한다."
+    m_Localized: "서쪽 구역 · 이송 설비\n유리 너머로 보이는 것이 사람을 앉히는 자리인지 운전석인지 확인할 것. 침대와 화물은 모두 바닥의 두 줄 레일을 쓴다.\n\n정전 때 통로를 열어 두려면 손잡이를 계속 당겨야 한다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001013
@@ -763,7 +763,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001016
-    m_Localized: "유리 칸막이가 있는 서쪽 구역"
+    m_Localized: "관찰창·유리 칸막이"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001017
@@ -779,7 +779,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001020
-    m_Localized: "이송 경로 대조 중"
+    m_Localized: "이송 레일"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001021
@@ -795,7 +795,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001024
-    m_Localized: "비상 조명 회로 대조 중"
+    m_Localized: "비상등 회로"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001025
@@ -803,7 +803,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001026
-    m_Localized: "야간, 2명 / 관찰창 안쪽 고정석 3개. 이동은 휠체어만 허용."
+    m_Localized: "야간, 2명 / 관찰창 안쪽 고정석 3개. 비상등. 휠체어 전용."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001027
@@ -811,7 +811,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001028
-    m_Localized: "야간, 1명 / 급수관과 침대용 복선. 벽은 사방이 타일로 막혀 있다."
+    m_Localized: "야간, 1명 / 급수관과 침대용 복선, 비상등. 창 없는 타일 벽."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001029
@@ -819,7 +819,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001030
-    m_Localized: "상시, 1명 / 복선 운반대. 유리 너머에는 냉장고만 있다."
+    m_Localized: "상시, 1명 / 복선 운반대. 유리 너머 냉장고. 일반등만 설치."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001031
@@ -827,7 +827,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001032
-    m_Localized: "야간, 2명 / 관찰창 안쪽 고정석 3개. 침대용 복선이 통로와 이어진다."
+    m_Localized: "야간, 2명 / 관찰창 안쪽 고정석 3개. 침대용 복선과 비상등."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001033
@@ -835,7 +835,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001034
-    m_Localized: "상시, 2명 / 유리 너머 대기석 3개. 침대는 바퀴로만 움직인다."
+    m_Localized: "상시, 2명 / 유리 너머 대기석 3개. 바퀴식 침대. 일반등만 설치."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001035
@@ -843,7 +843,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001036
-    m_Localized: "야간, 1명 / 화물용 복선. 유리 부스 안에 운전석 하나."
+    m_Localized: "야간, 1명 / 화물용 복선과 비상등. 유리 부스 안 운전석 하나."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001037
@@ -859,11 +859,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001045
-    m_Localized: "손잡이 안에 뜯긴 봉인 조각이 끼어 있다."
+    m_Localized: "집게의 연결축 옆에 붉은 봉인 조각이 끼어 있다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001046
-    m_Localized: "지워진 각인에서 T-6을 판독했다. 지급 대장에 따르면 이송반 전용이다."
+    m_Localized: "집게 뒷면에 T-6이 새겨져 있다. 지급 대장에는 이송반 전용으로 적혀 있다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001047

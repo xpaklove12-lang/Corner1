@@ -124,7 +124,8 @@ namespace EyeMaze
             _step = Step.Deploy;
             gameObject.SetActive(true);
             _reader.KeepReportTime();
-            _messenger.AppendReply(_textOperationReport, _facility, ClockCue.REPORT, _reader.MapPhotoCount);
+            _messenger.AppendReply(_textOperationReport, _facility, ClockCue.REPORT,
+                _reader.MapCase.Identity.IsFacility ? _reader.MapCase.Identity.SpatialPhotoCount : _reader.MapPhotoCount);
             AskDeploy();
         }
 
@@ -231,7 +232,8 @@ namespace EyeMaze
             if (_found) _district = _reader.Site;
             _messenger.BringToFront();
             // 화면이 다 가려진 뒤에 시계를 옮기고 창을 닫아 바뀌는 모습이 보이지 않게 한다.
-            (_found ? _foundScene : _emptyScene).Play(_district, _reader.FinishTrip);
+            FacilityEquipment equipment = _reader.MapCase.Identity.EquipmentIn(_district);
+            (_found ? _foundScene : _emptyScene).PlayRoom(_district, equipment, _reader.FinishTrip);
             _step = Step.Search;
         }
 

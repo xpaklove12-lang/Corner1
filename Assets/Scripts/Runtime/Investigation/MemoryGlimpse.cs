@@ -153,12 +153,13 @@ namespace EyeMaze
 
         public void OnPointerClick(PointerEventData eventData) => Continue();
 
-        /// <summary>조사 글 survey와 차례로 볼 곳 looks로 연출을 처음부터 시작한다. 볼 곳을 다 본 뒤에 조사 글을 적는다. 바탕 소리를 가라앉히고 장면이 떠오르는 소리를 낸다. 광경은 미리 Photo에 넣어 둔다.</summary>
-        internal void Play(string survey, CaseDay.Look[] looks, bool firstPhoto)
+        /// <summary>조사 글 survey와 볼 곳 looks로 기억을 재생한다. 첫 사진 여부 firstPhoto에 따라 대기하고 시설 사진이면 경고등의 붉은색을 남긴다.</summary>
+        internal void Play(string survey, CaseDay.Look[] looks, bool firstPhoto, bool facility)
         {
             _firstPhoto = firstPhoto;
             // 켜져야 광경의 재질이 만들어지므로 시선을 준비하기 전에 켠다.
             gameObject.SetActive(true);
+            _material.SetFloat("_SignalRed", facility ? 1f : 0f);
             _survey.text = survey;
             _gaze.Begin(looks, WindowView(), _darkSeconds);
             _surveyAt = _gaze.EndsAt;

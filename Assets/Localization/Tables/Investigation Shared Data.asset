@@ -532,6 +532,22 @@ MonoBehaviour:
     m_Key: case.card.stamp
     m_Metadata:
       m_Items: []
+  - m_Id: 719890090000001
+    m_Key: foundation.plan.pin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000002
+    m_Key: foundation.plan.unpin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000003
+    m_Key: foundation.plan.rooms
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000004
+    m_Key: foundation.identity.waitForItems
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

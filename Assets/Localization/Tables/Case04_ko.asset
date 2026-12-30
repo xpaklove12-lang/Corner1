@@ -713,11 +713,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003015
-    m_Localized: "모니터마다 다른 복도가 보인다. 화면이 하나씩 희어지기 시작한다."
+    m_Localized: "여러 화면에 복도와 계단, 설비실이 보인다. 화면이 하나씩 희어지기 시작한다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003016
-    m_Localized: "중앙 감시망 대조 중"
+    m_Localized: "다중 감시 단말"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003017
@@ -725,15 +725,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003018
-    m_Localized: "촘촘한 철망 너머로 차단문이 내려온다."
+    m_Localized: "촘촘한 철망 너머로 차단문이 닫힌다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003019
-    m_Localized: "철망 너머로 육중한 문이 보인다. 문이 바닥에 닿는 순간, 두 번 두드리는 소리가 들린다."
+    m_Localized: "철망 너머로 육중한 철문이 보인다. 양쪽 문이 맞물리는 순간, 두 번 두드리는 소리가 들린다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003020
-    m_Localized: "격리 구획 대조 중"
+    m_Localized: "철망 차단문"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003021
@@ -745,11 +745,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003023
-    m_Localized: "제2판독실 앞을 비추는 실시간 화면이다. 흰 복도 한가운데 검은 형체가 있다. 손을 들자 스피커에서 두 번, 등 뒤에서 또 두 번 울린다."
+    m_Localized: "제2판독실 앞을 비추는 실시간 화면이다. 흰 복도에 검은 형체가 두 팔을 늘어뜨리고 서 있다. 스피커에서 똑, 똑. 등 뒤에서도 똑, 똑."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003024
-    m_Localized: "제2판독실 영상 수신처"
+    m_Localized: "제2판독실 영상 배선"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003025
@@ -757,7 +757,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003026
-    m_Localized: "\uC57C\uAC04, 2\uBA85 / \uCCA0\uB9DD \uB108\uBA38 \uCC28\uB2E8\uBB38. \uC5EC\uB7EC \uD654\uBA74\uC5D0 \uD310\uB3C5\uC2E4 \uC55E \uC2E4\uC2DC\uAC04 \uC601\uC0C1 \uC218\uC2E0."
+    m_Localized: "야간, 2명 / 철망 너머 차단문. 여러 화면에 판독실 앞 실시간 영상."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003027
@@ -765,7 +765,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003028
-    m_Localized: "상시, 1명 / 철망 너머 차단문. 판독실 앞을 보는 화면은 한 대뿐."
+    m_Localized: "상시, 1명 / 철망 너머 차단문. 판독실 앞 실시간 화면 한 대뿐."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003029
@@ -773,7 +773,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003030
-    m_Localized: "야간, 2명 / 차단문 앞 강화유리. 감시 화면 4대에 판독실 영상 수신."
+    m_Localized: "야간, 2명 / 차단문 앞 강화유리. 여러 화면에 판독실 실시간 영상."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003031
@@ -781,7 +781,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003032
-    m_Localized: "상시, 1명 / 철망 너머 차단문. 화면 8대는 전날 녹화분만 재생."
+    m_Localized: "상시, 1명 / 철망 너머 차단문. 여러 화면에 판독실 전날 녹화분만 재생."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003033
@@ -789,7 +789,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003034
-    m_Localized: "야간, 1명 / 철망 너머 차단문. 감시 화면 3대 모두 지상 출구 전용."
+    m_Localized: "야간, 1명 / 철망 너머 차단문. 여러 화면 모두 지상 출구 전용."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003035
@@ -797,7 +797,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003036
-    m_Localized: "상시, 2명 / 감시 화면 5대에 판독실 영상 수신. 창이 없는 내화벽."
+    m_Localized: "상시, 2명 / 창 없는 내화벽. 여러 화면에 판독실 실시간 영상."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003037
@@ -813,7 +813,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003045
-    m_Localized: "송신 단추가 눌려 있다. 마지막 녹음에 두 번의 노크가 반복된다."
+    m_Localized: "무전기에 붉은 등이 켜져 있다. 마지막 녹음에서 두 번씩 두드리는 소리가 반복된다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003046
@@ -829,7 +829,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003049
-    m_Localized: "수신용 원본은 각 반 야간 반장에게만 배부된다. 발신은 제2판독실. 이름은 번졌지만 야간 통제관 직인이 남았다."
+    m_Localized: "종이 뒤로 야간 통제관의 붉은 직인이 희미하게 비친다. 발송 대장에 따르면 제2판독실에서 각 반 야간 반장에게만 원본을 보냈다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003050

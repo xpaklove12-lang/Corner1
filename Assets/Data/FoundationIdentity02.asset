@@ -21,7 +21,8 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
-  _site: K6
+  _isFacility: 1
+  _site: J4
   _attempts: 2
   _candidates:
   - _key:
@@ -43,6 +44,7 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _block: K2
+    _equipment: 8
   - _key:
       m_TableReference:
         m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
@@ -61,7 +63,8 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-    _block: L5
+    _block: L3
+    _equipment: 40
   - _key:
       m_TableReference:
         m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
@@ -80,7 +83,8 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-    _block: J4
+    _block: L5
+    _equipment: 48
   - _key:
       m_TableReference:
         m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
@@ -99,7 +103,8 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-    _block: L8
+    _block: K6
+    _equipment: 24
   - _key:
       m_TableReference:
         m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
@@ -118,7 +123,8 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-    _block: K6
+    _block: J4
+    _equipment: 56
   - _key:
       m_TableReference:
         m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
@@ -137,137 +143,15 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-    _block: L3
+    _block: L8
+    _equipment: 32816
   _ranges:
-  - _areas:
-    - _shape: 0
-      _center: {x: 3.2, y: 1.6}
-      _end: {x: 0, y: 0}
-      _radius: 1.1
-      _angle: 70
-      _direction: 0
-    - _shape: 0
-      _center: {x: 10.75, y: 1.9}
-      _end: {x: 0, y: 0}
-      _radius: 1.35
-      _angle: 70
-      _direction: 0
-    - _shape: 0
-      _center: {x: 6.4, y: 2.2}
-      _end: {x: 0, y: 0}
-      _radius: 1.2
-      _angle: 70
-      _direction: 0
-    - _shape: 0
-      _center: {x: 1.6, y: 5.2}
-      _end: {x: 0, y: 0}
-      _radius: 1
-      _angle: 70
-      _direction: 0
-    - _shape: 0
-      _center: {x: 9.6, y: 3.5}
-      _end: {x: 0, y: 0}
-      _radius: 0.95
-      _angle: 70
-      _direction: 0
-    - _shape: 0
-      _center: {x: 4.6, y: 5}
-      _end: {x: 0, y: 0}
-      _radius: 1.2
-      _angle: 70
-      _direction: 0
-    - _shape: 0
-      _center: {x: 11.3, y: 4.5}
-      _end: {x: 0, y: 0}
-      _radius: 0.85
-      _angle: 70
-      _direction: 0
-    - _shape: 0
-      _center: {x: 7.6, y: 5.4}
-      _end: {x: 0, y: 0}
-      _radius: 1.1
-      _angle: 70
-      _direction: 0
-    - _shape: 0
-      _center: {x: 10.5, y: 5.7}
-      _end: {x: 0, y: 0}
-      _radius: 0.95
-      _angle: 70
-      _direction: 0
-    - _shape: 0
-      _center: {x: 2.8, y: 7.8}
-      _end: {x: 0, y: 0}
-      _radius: 1.1
-      _angle: 70
-      _direction: 0
-    - _shape: 0
-      _center: {x: 11.2, y: 7.4}
-      _end: {x: 0, y: 0}
-      _radius: 0.95
-      _angle: 70
-      _direction: 0
-    - _shape: 0
-      _center: {x: 6.2, y: 8}
-      _end: {x: 0, y: 0}
-      _radius: 1
-      _angle: 70
-      _direction: 0
-    - _shape: 0
-      _center: {x: 8.6, y: 7.6}
-      _end: {x: 0, y: 0}
-      _radius: 0.8
-      _angle: 70
-      _direction: 0
-  - _areas:
-    - _shape: 1
-      _center: {x: 7.8, y: 1.4}
-      _end: {x: 0, y: 0}
-      _radius: 4.4
-      _angle: 64
-      _direction: 95
-    - _shape: 1
-      _center: {x: 5.2, y: 2.2}
-      _end: {x: 0, y: 0}
-      _radius: 2.6
-      _angle: 75
-      _direction: -60
-    - _shape: 1
-      _center: {x: 7.4, y: 4.7}
-      _end: {x: 0, y: 0}
-      _radius: 4.5
-      _angle: 64
-      _direction: 88
-    - _shape: 1
-      _center: {x: 3.6, y: 6.4}
-      _end: {x: 0, y: 0}
-      _radius: 2.4
-      _angle: 80
-      _direction: -130
-    - _shape: 1
-      _center: {x: 8.4, y: 8.2}
-      _end: {x: 0, y: 0}
-      _radius: 3.7
-      _angle: 64
-      _direction: 62
-    - _shape: 1
-      _center: {x: 5.8, y: 6.2}
-      _end: {x: 0, y: 0}
-      _radius: 2.2
-      _angle: 75
-      _direction: 165
-    - _shape: 1
-      _center: {x: 2, y: 3.4}
-      _end: {x: 0, y: 0}
-      _radius: 2.2
-      _angle: 70
-      _direction: 120
-  - _areas:
-    - _shape: 2
-      _center: {x: 10.29, y: 0}
-      _end: {x: 11.23, y: 9}
-      _radius: 1.4
-      _angle: 70
-      _direction: 0
+  - _equipment: 0
+    _areas: []
+  - _equipment: 8
+    _areas: []
+  - _equipment: 16
+    _areas: []
   _ages:
   - m_TableReference:
       m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
@@ -336,31 +220,7 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
-  _features:
-  - m_TableReference:
-      m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
-    m_TableEntryReference:
-      m_KeyId: 4095049925
-      m_Key:
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  - m_TableReference:
-      m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
-    m_TableEntryReference:
-      m_KeyId: 4095049926
-      m_Key:
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  - m_TableReference:
-      m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
-    m_TableEntryReference:
-      m_KeyId: 4095049927
-      m_Key:
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
+  _features: []
   _genders:
   - m_TableReference:
       m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a

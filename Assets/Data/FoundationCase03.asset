@@ -19,29 +19,29 @@ MonoBehaviour:
   _sharedMap: 0
   _year: 2002
   _month: 1
-  _day: 13
-  _hour: 20
-  _minute: 0
+  _day: 12
+  _hour: 0
+  _minute: 1
   _schedule:
     _firstReading:
       _dayOffset: 0
-      _hour: 20
-      _minute: 15
+      _hour: 0
+      _minute: 16
     _dispatch:
       _dayOffset: 0
-      _hour: 20
-      _minute: 34
+      _hour: 0
+      _minute: 35
     _discovery:
       _dayOffset: 0
-      _hour: 20
-      _minute: 56
+      _hour: 0
+      _minute: 57
     _autopsyReceived:
       _dayOffset: 0
-      _hour: 21
-      _minute: 27
+      _hour: 1
+      _minute: 28
   _photoGaps: 0b000000
-  _endHour: 23
-  _endMinute: 45
+  _endHour: 2
+  _endMinute: 10
   _clockNodes: []
   _date:
     m_TableReference:
@@ -704,7 +704,7 @@ MonoBehaviour:
       _center: {x: 0.5, y: 0.5}
       _zoom: 1
       _looks: []
-    _point: {x: 151.67, y: 55.00}
+    _point: {x: 128.33, y: 45}
   _belongings:
   - _name:
       m_TableReference:

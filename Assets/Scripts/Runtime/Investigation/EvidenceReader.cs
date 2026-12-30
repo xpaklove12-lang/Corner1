@@ -119,8 +119,12 @@ namespace EyeMaze
                 return;
             }
             if (!_desktop.ViewingPhotos) return;
-            if (GameInputManager.PreviousRecordPressed) _browser.NextFile(-1);
-            if (GameInputManager.NextRecordPressed) _browser.NextFile(1);
+            int direction = GameInputManager.PreviousRecordPressed ? -1 : GameInputManager.NextRecordPressed ? 1 : 0;
+            if (direction != 0)
+            {
+                if (MapCase.Identity.IsFacility) _search.Turn(direction);
+                else _browser.NextFile(direction);
+            }
             if (GameInputManager.TryConsumeConfirm()) Confirm();
         }
 

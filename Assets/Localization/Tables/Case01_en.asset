@@ -731,7 +731,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001006
-    m_Localized: "Sending the first record lens. Align the beams with the rings to recover each image.\nCompare all three to locate the death, then use the recovered items to identify your colleague."
+    m_Localized: "Sending lens F-01. Each solved ring restores a photo.\nPin a layer, then turn the page to compare rooms. Check the room records before sending the unit."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001007
@@ -755,7 +755,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001012
-    m_Localized: "West wing · Transfers\nRooms for handover under observation have fixed chairs behind glass. Beds run on twin rails set into the floor.\n\nDuring a power cut the passage stays open only while the handle is held."
+    m_Localized: "West wing · Transport\nCheck what lies beyond the glass. A seat may be for a patient or a driver. Beds and freight both use twin rails.\n\nDuring a blackout, keep pulling the handle to hold the passage open."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001013
@@ -771,7 +771,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001016
-    m_Localized: "West wing · Glass partitions"
+    m_Localized: "Observation glass"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001017
@@ -787,7 +787,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001020
-    m_Localized: "Matching transfer routes"
+    m_Localized: "Transport rails"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001021
@@ -803,7 +803,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001024
-    m_Localized: "Matching emergency lights"
+    m_Localized: "Emergency lights"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001025
@@ -811,7 +811,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001026
-    m_Localized: "Night, 2 staff / Three seats behind glass. Wheelchairs only, no track."
+    m_Localized: "Night, 2 / Three fixed seats behind glass. Emergency light. Wheelchairs only."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001027
@@ -819,7 +819,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001028
-    m_Localized: "Night, 1 staff / Water supply and twin bed rails. Solid tiled walls, no window."
+    m_Localized: "Night, 1 / Water pipe, bed rails and emergency light. No windows."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001029
@@ -827,7 +827,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001030
-    m_Localized: "24 h, 1 staff / Twin trolley tracks. Only fridges behind the glass."
+    m_Localized: "All hours, 1 / Twin rails. Refrigerators behind glass. Normal lights only."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001031
@@ -835,7 +835,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001032
-    m_Localized: "Night, 2 staff / Three seats behind glass. Twin bed rails lead to the passage."
+    m_Localized: "Night, 2 / Three fixed seats behind glass. Bed rails and emergency light."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001033
@@ -843,7 +843,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001034
-    m_Localized: "24 h, 2 staff / Three seats behind glass. Free-rolling beds, no rails."
+    m_Localized: "All hours, 2 / Three seats behind glass. Wheeled beds. Normal lights only."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001035
@@ -851,7 +851,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001036
-    m_Localized: "Night, 1 staff / Twin freight rails. One seat in the glass booth."
+    m_Localized: "Night, 1 / Freight rails and emergency light. One driver’s seat behind glass."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001037
@@ -867,11 +867,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001045
-    m_Localized: "A torn seal is caught between the handles."
+    m_Localized: "A scrap of red seal is caught beside the crimper’s hinge."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001046
-    m_Localized: "The worn stamp reads T-6. The log assigns that series only to Transfer."
+    m_Localized: "T-6 is stamped on the back. The issue log reserves that series for Transfer."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001047

@@ -5,6 +5,8 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using UnityEngine.Video;
 
+using static EyeMaze.FacilityEquipment;
+
 namespace EyeMaze
 {
     /// <summary>
@@ -200,14 +202,20 @@ namespace EyeMaze
             GameSound.HushLoops(1f, _returnSeconds);
         }
 
+        /// <summary>설비 정보가 없는 장소 block의 장면을 재생하고 화면이 다 가려지면 covered를 한 번 부른다.</summary>
+        public void Play(string block, Action covered = null) => PlayRoom(block, None, covered);
+
+        /// <summary>방의 설비 equipment에 각 항목 x, y, z, w가 있는지 회수기 영상에 전달할 네 값으로 반환한다.</summary>
+        private static Vector4 Channels(FacilityEquipment equipment, FacilityEquipment x, FacilityEquipment y,
+            FacilityEquipment z, FacilityEquipment w) => new Vector4(
+                (equipment & x) != None ? 1f : 0f, (equipment & y) != None ? 1f : 0f,
+                (equipment & z) != None ? 1f : 0f, (equipment & w) != None ? 1f : 0f);
+
         /// <summary>
-        /// 장소 번호 block의 장면을 처음부터 재생하고 아래 UI의 입력을 막는다.
-        /// _places에서 고른 장소를 _place에 두고 그 영상을 _player에 넣어 미리 불러온 뒤, 화면이 어두워지는 단계부터 시작한다.
-        /// 전용 영상이 없는 장소면 영상 없이 어두워졌다가 돌아온다.
-        /// covered는 화면이 다 가려졌을 때 한 번 부른다.
+        /// 장소 block의 설비 equipment로 회수기 화면을 준비하거나 장소별 영상을 불러와 재생한다.
+        /// 아래 UI의 입력을 막고 화면이 다 가려지면 covered를 한 번 부른다.
         /// </summary>
-        // 화면이 다 가려진 때를 알리는 covered 추가
-        public void Play(string block, Action covered = null)
+        internal void PlayRoom(string block, FacilityEquipment equipment, Action covered = null)
         {
             _place = _feed == null ? Array.Find(_places, p => p.Block == block) : null;
             _covered = covered;
@@ -217,6 +225,10 @@ namespace EyeMaze
             {
                 _feed.SetFloat("_Column", block[0] - 'A');
                 _feed.SetFloat("_Row", block[1] - '1');
+                _feed.SetVector("_Observation", Channels(equipment, Window, ThreeSeats, Rails, WaterSupply));
+                _feed.SetVector("_Power", Channels(equipment, Battery, Lever, RedLamp, EmergencyLight));
+                _feed.SetVector("_Security", Channels(equipment, MultipleScreens, SingleScreen, ReadingFeed, Live));
+                _feed.SetVector("_Barrier", Channels(equipment, MeshDoor, GlassDoor, ColdStorage, Generator));
                 _feed.SetFloat("_Progress", 0f);
                 _hint.Show();
             }

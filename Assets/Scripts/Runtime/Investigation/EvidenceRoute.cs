@@ -60,6 +60,7 @@ namespace EyeMaze
         private void LoadCase()
         {
             _loaded = _reader.Day;
+            _lensMaterial.SetFloat("_SignalRed", _loaded.Identity.IsFacility ? 1f : 0f);
             _points = new Vector2[Frames.Length];
             for (int i = 0; i < Frames.Length; i++) _points[i] = Frames[i].Point;
         }

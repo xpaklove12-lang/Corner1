@@ -530,6 +530,22 @@ MonoBehaviour:
     m_Localized: "\u78BA\u8A8D"
     m_Metadata:
       m_Items: []
+  - m_Id: 719890090000001
+    m_Localized: "図面に固定"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000002
+    m_Localized: "固定を解除"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000003
+    m_Localized: "{0}  ·  一致 {1}室  /  固定 {2}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000004
+    m_Localized: "回収品と勤務記録を受信中です。"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

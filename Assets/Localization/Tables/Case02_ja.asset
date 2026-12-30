@@ -553,7 +553,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002016
-    m_Localized: "第２判読室付近の動線"
+    m_Localized: "事故前の記憶・位置照合の対象外"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002017
@@ -569,7 +569,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002020
-    m_Localized: "予備電源設備を照合中"
+    m_Localized: "壁面蓄電池"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002021
@@ -585,7 +585,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002024
-    m_Localized: "切替回路を照合中"
+    m_Localized: "手動切替器"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002025
@@ -601,7 +601,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002028
-    m_Localized: "夜間、1名／壁面に充電台。赤い充電灯の下は押しボタンのみ。"
+    m_Localized: "夜間、1名／壁面蓄電池の充電台。赤い充電灯の下には押しボタンのみ。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002029
@@ -617,7 +617,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002032
-    m_Localized: "夜間、1名／壁面に蓄電池と手動切替器。表示灯は緑が1個。"
+    m_Localized: "夜間、1名／壁面蓄電池と手動切替器。レバーの下に緑の表示灯。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002033
@@ -625,7 +625,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002034
-    m_Localized: "夜間、1名／壁面固定の蓄電池。赤い表示灯の下に引き式切替器。"
+    m_Localized: "夜間、1名／壁面蓄電池と手動切替器。レバーの上に赤い表示灯。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002035
@@ -665,7 +665,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002049
-    m_Localized: "接点に夜間交換用の印。各班の当直技師に1個ずつ支給。"
+    m_Localized: "金属の口金に黄色い三日月の印がある。この印のヒューズは夜間交換用で、各班の当直技師に一個ずつ支給される。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002050

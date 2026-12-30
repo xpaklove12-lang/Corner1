@@ -668,7 +668,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002016
-    m_Localized: "Routes past Reading Room 2"
+    m_Localized: "Earlier memory · No location data"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002017
@@ -684,7 +684,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002020
-    m_Localized: "Matching backup equipment"
+    m_Localized: "Battery banks"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002021
@@ -700,7 +700,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002024
-    m_Localized: "Matching transfer circuits"
+    m_Localized: "Manual switches"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002025
@@ -716,7 +716,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002028
-    m_Localized: "Night, 1 staff / Wall chargers. Push buttons under red lights."
+    m_Localized: "Night, 1 / Wall battery rack. Push button below red charging light. No lever."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002029
@@ -732,7 +732,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002032
-    m_Localized: "Night, 1 staff / Wall batteries and lever. A single green lamp."
+    m_Localized: "Night, 1 / Wall batteries. A green lamp below the manual lever."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002033
@@ -740,7 +740,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002034
-    m_Localized: "Night, 1 staff / Wall-mounted batteries. Pull lever under red lamp."
+    m_Localized: "Night, 1 / Wall batteries. A red lamp above the manual lever."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002035
@@ -780,7 +780,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002049
-    m_Localized: "Marked for night replacement. One issued to each unit's duty engineer."
+    m_Localized: "A yellow crescent marks the metal end cap. Each unit’s duty engineer receives one such fuse for night replacements."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002050

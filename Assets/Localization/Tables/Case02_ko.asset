@@ -631,7 +631,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002016
-    m_Localized: "제2판독실 주변 동선"
+    m_Localized: "사고 전 기억 · 위치 대조 제외"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002017
@@ -647,7 +647,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002020
-    m_Localized: "예비 전력 설비 대조 중"
+    m_Localized: "벽면 축전지"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002021
@@ -663,7 +663,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002024
-    m_Localized: "전환기 회로 대조 중"
+    m_Localized: "수동 전환기"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002025
@@ -679,7 +679,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002028
-    m_Localized: "야간, 1명 / 벽면 충전대. 붉은 충전등 아래 누름단추만 설치."
+    m_Localized: "야간, 1명 / 벽면 축전지 충전대. 붉은 충전등 아래 누름단추만 설치."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002029
@@ -695,7 +695,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002032
-    m_Localized: "야간, 1명 / 벽면 축전지와 수동 전환기. 표시등은 녹색 한 개."
+    m_Localized: "야간, 1명 / 벽면 축전지와 수동 전환기. 녹색 등은 레버 아래에 있다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002033
@@ -703,7 +703,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002034
-    m_Localized: "야간, 1명 / 벽면에 고정한 축전지. 붉은 표시등 아래 당김식 전환기."
+    m_Localized: "야간, 1명 / 벽면 축전지와 수동 전환기. 붉은 등은 레버 위에 있다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002035
@@ -743,7 +743,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002049
-    m_Localized: "접점에 야간 교체용 표시가 있다. 각 반의 당직 기사에게 한 개씩 지급한다."
+    m_Localized: "금속 마개에 노란 초승달이 찍혀 있다. 야간 교체용으로 각 반의 당직 기사에게 한 개씩 지급한다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002050

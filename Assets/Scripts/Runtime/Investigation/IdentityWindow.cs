@@ -119,6 +119,7 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _textIdentityJobs;
         [SerializeField] private LocalizedString _textIdentityJobWait;
         [SerializeField] private LocalizedString _textIdentityHandover;
+        private readonly LocalizedString _textWaitForItems = new("Investigation", "foundation.identity.waitForItems");
         private readonly LocalizedString _textIdentityStart = new("Investigation", "case.identity.start");
         private readonly LocalizedString _textSearch = new("Investigation", "scene.eyereader.search.0");
         private readonly LocalizedString _textIdentityMany = new("Investigation", "case.identity.many");
@@ -182,6 +183,7 @@ namespace EyeMaze
         private readonly CaseStates<Inquiry> _inquiries = new();
         private readonly HashSet<TableEntryReference> _identified = new();
         private bool _autopsyShown;
+        private bool _waitingForItems;
         private bool _awaitingHandover;
         private bool _tooMany;
         private float _elapsed;
@@ -194,6 +196,7 @@ namespace EyeMaze
         private int AttemptsLeft => MAX_ATTEMPTS - Now.Rejected.Count;
         private string AttemptsText => string.Format(_attempts.GetLocalizedString(), AttemptsLeft, MAX_ATTEMPTS);
         private bool Usable => !_desktop.AwaitingHandover && !Confirmed && !Busy;
+        private bool ItemsReady => !Case.IsFacility || _calendar.Current.Belongings.Length == 0 || _messenger.BelongingsReceived;
         internal bool Confirmed => Now.Confirmed;
         internal bool Busy => _searching || _matching || AttemptsLeft == 0;
         internal string OwnerName => Case.NameOf(Now.Person);
@@ -222,11 +225,9 @@ namespace EyeMaze
 
         void Update()
         {
-            if (_awaitingHandover != _desktop.AwaitingHandover || _autopsyShown != _messenger.AutopsyReceived)
-            {
-                if (_messenger.AutopsyReceived && Now.Person != NONE && !Confirmed) Now.Message = null;
+            if (_awaitingHandover != _desktop.AwaitingHandover || _autopsyShown != _messenger.AutopsyReceived ||
+                (_waitingForItems && ItemsReady))
                 Refresh();
-            }
             if (!Busy || OptionsWindow.BlocksInput) return;
             _elapsed += Time.unscaledDeltaTime;
             if (_searching) TickSearch();
@@ -386,9 +387,9 @@ namespace EyeMaze
             Refresh();
         }
 
-        /// <summary>직접 제외하지 않은 후보 중 검안 정보가 준비된 사람만 확정할 수 있다.</summary>
+        /// <summary>검안 정보와 사건에 필요한 회수물이 도착한 뒤 제외하지 않은 후보만 확정할 수 있다.</summary>
         private bool CanSubmit => Usable && Now.Person != NONE && !IsClosed(Now.Person)
-            && !Now.Excluded.Contains(Now.Person) && _messenger.AutopsyReceived;
+            && !Now.Excluded.Contains(Now.Person) && _messenger.AutopsyReceived && ItemsReady;
 
         /// <summary>고른 사람의 신원을 판정하고 정답은 기록에 추가한다. 오답은 한 번만 차감하고 제출한 이름을 결과창에 넘긴다.</summary>
         public void Submit()
@@ -508,6 +509,8 @@ namespace EyeMaze
                 (Now.Person != NONE || (Now.Searched && Now.AnyPicked)))
                 _messenger.NoteSearched(_calendar.Current);
             _autopsyShown = received;
+            _waitingForItems = received && !ItemsReady;
+            if (received && Now.Message == _textIdentityWait) Now.Message = null;
             if (!Confirmed && Now.Person != NONE && IsTaken(Now.Person))
             {
                 Now.Person = NONE;
@@ -600,6 +603,7 @@ namespace EyeMaze
             }
 
             string left = AttemptsText;
+            if (_waitingForItems && !_matching) message = _textWaitForItems.GetLocalizedString();
             if (wrong) message = _textIdentityRejected.GetLocalizedString();
             _status.text = message.Length == 0 ? left : message + "\n" + left;
         }

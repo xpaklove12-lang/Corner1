@@ -98,8 +98,13 @@ namespace EyeMaze
             top = PlaceChoices(_hands, CHOICE_LEFT + second, top, half, 2);
             SetRect(_filterLabels[2], 18f, top, LABEL_WIDTH, 32f);
             top = PlaceChoices(_ages, CHOICE_LEFT, top, space, stacked ? 2 : 4);
-            SetRect(_filterLabels[3], 18f, top, LABEL_WIDTH, 32f);
-            top = PlaceChoices(_features, CHOICE_LEFT, top, space, stacked ? 2 : 3);
+            bool hasFeatures = Array.Exists(_features, choice => choice.gameObject.activeSelf);
+            _filterLabels[3].gameObject.SetActive(hasFeatures);
+            if (hasFeatures)
+            {
+                SetRect(_filterLabels[3], 18f, top, LABEL_WIDTH, 32f);
+                top = PlaceChoices(_features, CHOICE_LEFT, top, space, stacked ? 2 : 3);
+            }
             SetRect(_filterLabels[4], 18f, top, LABEL_WIDTH, 32f);
             SetRect(_jobButton, CHOICE_LEFT, top, 147f, 32f);
             float notice = TextHeight(_jobNotice, space, 32f);

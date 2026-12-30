@@ -669,7 +669,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001006
-    m_Localized: "最初の記録レンズを送ります。輪を回して光を合わせると写真が1枚ずつ復元されます。\n3枚を照合して死亡場所を探し、回収品から同僚の身元を確認してください。"
+    m_Localized: "記録レンズF-01を送信します。輪を合わせるたびに写真が一枚復元されます。\n設備を図面に固定して写真をめくり、候補の部屋を設備台帳で見分けてください。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001007
@@ -693,7 +693,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001012
-    m_Localized: "西区画・移送設備\n観察窓を挟んで人を引き渡す部屋には固定椅子がある。寝台は床に埋め込んだ2本のレールを走る。\n\n停電時は取っ手を引き続けなければ通路が閉まる。"
+    m_Localized: "西区画・搬送設備\nガラスの向こうが患者用の椅子か運転席かを確認すること。寝台と貨物はどちらも床の複線レールを使う。\n\n停電時は取っ手を引き続けないと通路が閉じる。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001013
@@ -709,7 +709,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001016
-    m_Localized: "西区画・ガラスの間仕切り"
+    m_Localized: "観察窓・ガラス仕切り"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001017
@@ -725,7 +725,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001020
-    m_Localized: "移送経路を照合中"
+    m_Localized: "搬送レール"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001021
@@ -741,7 +741,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001024
-    m_Localized: "非常灯の回路を照合中"
+    m_Localized: "非常灯回路"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001025
@@ -749,7 +749,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001026
-    m_Localized: "夜間、2名／観察窓の奥に固定席3脚。車椅子のみで軌道なし。"
+    m_Localized: "夜間、2名／観察窓の奥に固定席3脚。非常灯あり。車椅子専用。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001027
@@ -757,7 +757,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001028
-    m_Localized: "夜間、1名／給水管と寝台用の複線。四方ともタイル壁で窓なし。"
+    m_Localized: "夜間、1名／給水管、寝台用複線、非常灯。窓のないタイル壁。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001029
@@ -765,7 +765,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001030
-    m_Localized: "常時、1名／複線の運搬台。ガラスの向こうは冷蔵庫のみ。"
+    m_Localized: "常時、1名／複線台車。ガラス越しに冷蔵庫。通常照明のみ。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001031
@@ -773,7 +773,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001032
-    m_Localized: "夜間、2名／観察窓の奥に固定席3脚。寝台用の複線が通路につながる。"
+    m_Localized: "夜間、2名／観察窓の奥に固定席3脚。寝台用複線と非常灯。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001033
@@ -781,7 +781,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001034
-    m_Localized: "常時、2名／ガラス越しに待合席3脚。寝台は車輪式で軌道なし。"
+    m_Localized: "常時、2名／ガラス越しに待合席3脚。車輪式寝台。通常照明のみ。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001035
@@ -789,7 +789,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001036
-    m_Localized: "夜間、1名／貨物用の複線。ガラス張りの詰所に運転席1脚。"
+    m_Localized: "夜間、1名／貨物用複線と非常灯。ガラスブース内に運転席1席。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001037
@@ -805,11 +805,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001045
-    m_Localized: "柄の間にちぎれた封印が挟まっている。"
+    m_Localized: "留め具の支点の脇に赤い封印のかけらが挟まっている。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001046
-    m_Localized: "摩耗した刻印はT-6。支給台帳では移送班専用。"
+    m_Localized: "裏にT-6の刻印がある。支給台帳では移送班専用だ。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001047

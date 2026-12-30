@@ -727,11 +727,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003015
-    m_Localized: "Each monitor shows a different corridor. One by one the images begin to turn white."
+    m_Localized: "The monitors show corridors, stairs and an equipment room. One by one, the screens begin to turn white."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003016
-    m_Localized: "Matching camera feeds"
+    m_Localized: "Monitor banks"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003017
@@ -739,15 +739,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003018
-    m_Localized: "A barrier drops beyond the wire mesh."
+    m_Localized: "Beyond the wire mesh, the two halves of a barrier swing shut."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003019
-    m_Localized: "A heavy door drops beyond the mesh. The moment it hits the floor, I hear two knocks."
+    m_Localized: "Beyond the mesh, two heavy steel doors swing shut. As they meet, I hear two knocks."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003020
-    m_Localized: "Matching isolation zones"
+    m_Localized: "Mesh barriers"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003021
@@ -759,11 +759,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003023
-    m_Localized: "The live feed outside Reading Room 2 shows a black figure in the white hall. It lifts a hand. Two knocks from the speaker. Two more behind me."
+    m_Localized: "A live feed of the hall outside Reading Room 2. A black figure stands in the white corridor, arms at its sides. Two knocks from the speaker. Two more behind me."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003024
-    m_Localized: "Reading Room 2 feed receivers"
+    m_Localized: "Room 2 video circuit"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003025
@@ -771,7 +771,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003026
-    m_Localized: "Night, 2 staff / Gate behind mesh. Live reading room feed on multiple monitors."
+    m_Localized: "Night, 2 / Gate behind mesh. Multiple screens with live view outside Room 2."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003027
@@ -779,7 +779,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003028
-    m_Localized: "24 h, 1 staff / Gate beyond mesh. One screen only, live reading room feed."
+    m_Localized: "All hours, 1 / Gate behind mesh. One screen only, live view outside Room 2."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003029
@@ -787,7 +787,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003030
-    m_Localized: "Night, 2 staff / Glass faces gate. Four monitors with live reading room feed."
+    m_Localized: "Night, 2 / Reinforced glass at gate. Multiple live screens including Room 2."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003031
@@ -795,7 +795,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003032
-    m_Localized: "24 h, 1 staff / Gate beyond mesh. Eight monitors play yesterday's tapes only."
+    m_Localized: "All hours, 1 / Gate behind mesh. Multiple screens replay yesterday’s Room 2 video only."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003033
@@ -803,7 +803,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003034
-    m_Localized: "Night, 1 staff / Gate beyond mesh. Three monitors show surface exits only."
+    m_Localized: "Night, 1 / Gate behind mesh. All monitors cover surface exits only."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003035
@@ -811,7 +811,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003036
-    m_Localized: "24 h, 2 staff / Five screens with live reading room feed. Windowless fire wall."
+    m_Localized: "All hours, 2 / Solid fire wall. Multiple live screens including Room 2."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003037
@@ -827,7 +827,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003045
-    m_Localized: "Transmit button stuck down. The last recording repeats a pair of knocks."
+    m_Localized: "A red light glows on the radio. The last recording plays the same two knocks over and over."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003046
@@ -843,7 +843,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003049
-    m_Localized: "Only night chiefs receive originals. Sent from Reading Room 2. The name has run, but the night controller's seal remains."
+    m_Localized: "The night controller’s red seal shows faintly through the paper. The dispatch log says Reading Room 2 sent originals only to each unit’s night chief."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003050

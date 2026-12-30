@@ -541,6 +541,22 @@ MonoBehaviour:
     m_Localized: VERIFIED
     m_Metadata:
       m_Items: []
+  - m_Id: 719890090000001
+    m_Localized: "Pin layer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000002
+    m_Localized: "Unpin layer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000003
+    m_Localized: "{0}  ·  Matches {1}  /  Pinned {2}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000004
+    m_Localized: "Receiving items and duty log."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

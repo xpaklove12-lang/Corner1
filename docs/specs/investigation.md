@@ -14,7 +14,7 @@ flowchart TD
     PC -->|화면 보호기를 깨움 CASE-50, 첫 연락| J[재단 자동 단말의 인계 CASE-66]
     J -->|수정체 파일 열기| C[눈 판독 한 판]
     C -->|떠오르는 기억 CASE-19| P[새 사진과 지도 열람 CASE-04]
-    P <-->|사진을 모두 모아 대조| G[후보 고르기 CASE-21]
+    P <-->|설비 고정과 사진 넘김 CASE-06| G[시설 기록 대조와 후보 고르기 CASE-21]
     P -->|다음 판독| C
     P -->|Esc| A
     G -->|후보를 골라 파견| R[무인 회수기 수색 CASE-07]
@@ -51,7 +51,8 @@ flowchart TD
 
 기억을 잃은 당직자가 재단의 기록 렌즈 세 개를 판독하고 문밖의 노크에 어떻게 대응할지 결정한다.
 
-- 매번 고리 세 판을 풀어 사진 세 장을 복원한다. 시설 도면에서 여섯 곳의 기록을 대조하고, 회수기를 보내 시신을 찾으면 검안 정보와 회수물 두 점의 앞뒤를 확인할 수 있다.
+- 사고 당일 저녁부터 다음 날 새벽까지 기록 렌즈 세 개를 판독한다. 렌즈마다 고리 세 판을 풀어 사진 세 장을 복원한다. 여섯 방의 설비 기록을 대조하고 회수기를 보낸다. 회수기 화면에는 선택한 방의 설비가 보인다.
+- 검안 정보와 회수물 두 점, 근무 기록을 받은 뒤 신원을 확정할 수 있다. 수신을 기다리는 동안에는 사람을 골라 두어도 확정 기회를 쓰지 않는다.
 - 지급 부서와 사용 권한이 일치하는 직원을 고른다. 인계실 이송반장, 비상 전원실 당직 기사, 보안 관제실 야간 반장 순서다. 두 번째 눈에서는 과전류와 화상을 근거로 사망 경위도 고른다.
 - 마지막에는 출입띠 번호와 직인 사용 권한을 대조한다. 잘못 고르면 어긋나는 근거를 읽고 다시 고른다. 본인이 보낸 공지를 복원하면 두 번의 노크에 답하거나 침묵할 수 있다.
 - 다음 눈으로 넘어갈 때 진행을 저장한다. 결말을 선택하면 재단 진행을 비우고, 마지막 기록을 읽은 뒤 제목 화면으로 돌아간다. 이전 경찰 사건의 저장은 유지한다.
@@ -137,7 +138,16 @@ flowchart TD
 - 1일차 사진은 탈의실, 선박 인양 설비, 가스통이다. 드러난 일터는 신원 확인의 눈 단서로 다시 쓴다.
 - 지도와 구역은 가상 사건의 설정이다.
 
-### 수사관의 지도 대조 (CASE-06)
+### 사진과 설비 도면 대조 (CASE-06)
+
+재단에서는 보고 있는 사진의 설비가 있는 방과 연결 경로를 도면에 표시한다. “도면에 고정”을 누르고 화살표, A/D 또는 방향키로 사진을 넘기면 고정한 설비와 현재 설비를 함께 갖춘 방이 진하게 남는다. 고정한 사진에서 “고정 해제”로 되돌린다.
+
+- 첫째 눈은 유리 칸막이, 이송 레일, 비상등 회로를 겹친 뒤 고정석 수를 본다. 물이 보였다는 이유로 급수관이 있는 방을 고를 필요는 없다.
+- 둘째 눈의 첫 장은 사고 전의 기억이다. 도면에 고정할 수 없고 장소 대조에도 쓰지 않는다. 나머지 두 장에서 축전지와 수동 전환기를 찾아 표시등의 위치와 색을 대조한다.
+- 셋째 눈은 다중 감시 단말, 철망 차단문과 제2판독실 영상 배선을 겹친다. 시설 기록에서 실시간 수신과 녹화 재생을 구별한다.
+- 제목에는 현재 설비명과 일치하는 방 수, 고정한 수가 나온다. 사진을 바꾸거나 다시 열어도 고정한 설비와 고른 후보가 유지된다.
+
+#### 이전 경찰 사건의 지리 지도
 
 사진을 한 장 받을 때마다 그 사진의 단서와 일치하는 범위를 지도에 반투명하게 칠한다. 지도 제목 줄에는 검색 중인 단서 설명만 잠시 표시하고 사진 번호와 장수는 적지 않는다. 수사 사진 창에서 사진을 바꾸면 지도에서 그 범위의 테두리를 굵게 그린다. 새 사진의 범위가 펼쳐진 뒤 이전 범위와 겹치지 않는 곳은 사라지고 공통 구역만 남는다. 같은 사진을 다시 열어도 연출을 반복하지 않는다.
 
@@ -148,7 +158,9 @@ flowchart TD
 
 ### 후보 고르기 (CASE-21)
 
-처음에는 지도만 보인다. 검색을 마치면 지도 아래로 지도 높이의 두 배만큼 후보 선택 영역이 펼쳐진다. 지도에 남은 곳의 번호와 아래 목록의 시설 기록을 대조해 파견할 곳을 고른다.
+처음에는 도면만 보인다. 세 장을 복원하고 후보 검색을 마치면 사진 속 설비가 하나라도 있는 방 여섯 곳이 도면 아래에 펼쳐진다. 현재 조건에 맞는 방의 번호를 목록에서도 강조한다. 모든 설비를 겹쳐도 두 곳이 남는다. 어느 곳이든 수색할 수 있지만 이미 헛걸음한 방은 다시 고를 수 없다.
+
+#### 이전 경찰 사건의 지리 지도
 
 - 사진 수신 시 범위가 원이나 부채꼴 여러 개로 나뉘어 하나씩 나타난다. 강가는 지도의 강을 따라 상류부터 띠로 칠해진다. 후보 검색을 누르면 진행 단추에 진행률이 보이고, 재생 중인 연출이 끝나면 결과가 나온다.
 - 두 번째 사진부터는 다 칠한 뒤 앞 사진과 겹치지 않는 조각이 하나씩 회색으로 바뀌었다가 사라진다. 겹친 곳은 진하게, 한쪽에만 든 곳은 연하게 보인다.
@@ -172,13 +184,13 @@ flowchart TD
 
 - 출발 전에 위치를 바꿀 수 있다. 회수기 영상이 끝나면 수색 결과가 도착한다.
 - 시신을 찾으면 선택이 잠긴다. 메신저에서 검안 정보를 요청하고 회수물 파일을 열어 인사 기록과 대조한다.
-- 시신이 없는 방은 후보에서 지워진다. 수색 기회를 모두 쓰면 도면 대조부터 다시 할 수 있다.
+- 시신이 없는 방은 수색한 곳으로 표시되고 다시 선택할 수 없다. 수색 기회를 모두 쓰면 도면 대조부터 다시 할 수 있다.
 
 ### 회수기 카메라와 현장 영상 (CASE-63)
 
-회수기의 전진과 스캔 진행률을 보여 준다. 시신을 찾은 곳에서는 바닥의 인체 윤곽과 조준선이 주황색으로 밝아진다.
+회수기의 전진과 스캔 진행률을 보여 준다. 시신을 찾은 곳에서는 손잡이, 레버, 격리 스위치에 손을 남긴 인체 윤곽과 조준선이 주황색으로 밝아진다.
 
-- 서쪽의 레일, 동쪽의 축전지, 중앙의 감시 화면과 철망이 구역을 구분한다. Esc나 패드 B를 길게 눌러 건너뛸 수 있다.
+- 방마다 도면과 같은 설비 기록을 사용한다. 서쪽은 좌석과 레일, 동쪽은 축전지와 표시등, 중앙은 실시간 화면과 녹화 화면, 철망과 강화유리를 구별할 수 있다. Esc나 패드 B를 길게 눌러 건너뛸 수 있다.
 - 회수기 연출을 연결하지 않은 장면에서는 기존 장소별 캠코더 영상을 사용한다.
 
 ### 출동 전 번복 (CASE-18)
@@ -220,7 +232,7 @@ flowchart TD
 
 - 명단 안내는 CaseChat으로 표시한다. 직업 필터는 창 너비에 따라 한 줄에 두세 개씩 배치하고 판정 안내는 단추 위에 따로 표시한다.
 
-검안 정보를 받은 뒤 실종자 조회에서 한 사람을 골라 "신원 확정"을 누른다.
+검안 정보를 받은 뒤 조회 창에서 한 사람을 골라 "신원 확정"을 누른다. 재단 사건은 회수물과 근무 기록까지 도착해야 확정할 수 있다.
 
 - 신원 확정은 피해자별로 세 번까지 시도한다. 틀리면 그 사람만 잠기고 하단에 남은 기회가 표시된다. 마지막 한 번은 붉게 표시한다. 세 번 틀리면 수사 제외 장면과 게임오버로 이어진다. 다시 하기는 해당 피해자의 오답과 선택만 지우고 자료와 직접 제외한 표시는 유지한다. 수사팀 출동 횟수와 별개다(CASE-49).
 - 맞으면 선택이 잠긴다. 접수 기록을 보내는 날이면 그 기록에 이름이 적힌다.
@@ -229,7 +241,11 @@ flowchart TD
 - 맞힌 경우에만 결과를 보여 준 뒤 그 사람의 검안서와 소지품 창을 닫는다. 다른 사람의 신원을 확인할 일이 남아 있으면 실종자 조회 창과 공용 소지품은 그대로 둔다.
 - 모두 확정하면 실종자 조회와 남은 검안서·소지품 창을 최소화한 것까지 닫는다. 수배 전단을 쓰는 날에는 강연수의 연락으로 이어지고, 남은 업무가 없으면 자동으로 다음 날로 넘어간다(CASE-51).
 
-### 실종자 조회 (CASE-13)
+### 인사 조회와 실종자 조회 (CASE-13)
+
+재단 사건에서는 직원의 성별, 주 사용 손, 나이대와 소속을 조회한다. 등록된 특이사항이 없으면 해당 조건 줄을 숨긴다. 검안 정보가 먼저 도착하면 회수물과 근무 기록을 기다리는 안내가 나온다. 자료가 도착하면 고른 후보를 유지한 채 확정 단추가 켜진다.
+
+#### 이전 경찰 사건의 명단
 
 바탕 화면의 실종자 조회 아이콘으로 명단을 연다. 인계 중에는 강연수에게 답장해 인계를 마치라는 안내가 나온다. 인계가 끝나면 조건을 고르고 검색을 누른다. 맞는 사람이 다섯 명 이하일 때만 이름이 나온다. (2026-12-29 사용자 결정)
 
@@ -488,6 +504,9 @@ flowchart TD
 
 ### 주의
 
+- 재단의 방은 `FoundationIdentity01~03`의 후보마다 구역과 설비를 함께 편집한다. 범위에는 사진 순서대로 한 설비씩 지정한다. 사고 전 기억은 설비를 비운다. 실제 방, 도면 강조, 회수기 화면이 이 설비를 같이 사용한다. 시설명과 대장 문구는 각 사건 표에서 따로 맞춘다. 구역은 공용 도면에 핀이 연결된 자리만 쓴다.
+- 재단에서 세 판독의 시작 시각은 1월 11일 20시, 21시 52분, 12일 0시 1분이다. 시각을 바꿀 때는 한 번 헛걸음한 뒤 회수해도 다음 판독 시작보다 늦어지지 않도록 종료 시각과 함께 맞춘다.
+
 - 재단 사건은 하루에 눈 하나씩 세 개다. 두 번째와 세 번째 사건의 번호는 사고 경위와 본인 확인을 여는 조건이다. 자료를 바꿀 때는 회수기 화면의 구역과 [기획안](../design/investigation-ideas.md)의 단서를 함께 확인한다.
 - 기록 열람 창은 사고 경위와 퇴실 때 선택지를 표시한다. 이때 일반 파일 열기와 창 조작을 막고 기존 문서 단추를 사용한다.
 
@@ -524,13 +543,13 @@ flowchart TD
 
 | 기능 | 찾을 곳 |
 |---|---|
-| CASE-66 | `CaseDesktop.CloseIdentityAfterResult`, `FoundationExit.Run` |
+| CASE-66 | `FoundCutscene.PlayRoom`, `CaseDesktop.CloseIdentityAfterResult`, `FoundationExit.Run` |
 | CASE-01 | `OptographerStation.MonitorHit`, `OptographerStation.UpdateHints`, `DeskSilhouette.Project`, `DeskHighlightSettings.ApplyStyle`, `DeskHint.SetStyle`, `DeskHint.Show`, `DeskHint.DrawParts`, `DeskProjection.SourcePixel`, `DeskHint.shader`, `GameInputManager.TryEnterScope`, `GameInputManager.TurnLeft`, `GameInputManager.TurnRight`, `GameInputManager.TryConsumeConfirm`, `OptographerStation.Update`, `OptographerStation.MoveView`, `OptographerAperture.Open`, `OptographerFans.Advance`, `EvidencePuzzle.PrepareReading`, `OptographerStation.LensFraming`, `IrisScope.FollowApproach`, `CaseDesktop.AttachScreen`, `DesktopWorkspace.FitWorkspace`, `CrtSurface.ModifyMesh`, `CrtDisplay.Awake`, `CrtDisplay.TryPixel`, `CrtDisplay.ScreenPoint`, `CrtRaycaster.Raycast`, `CrtScrollRect.OnDrag`, `CrtScrollbar.OnDrag`, `MemoryGlimpse.PhotoPoint`, `EvidencePuzzle.EnterScope`, `IrisScope.Open`, `IrisScope.Advance`, `OptographerStation.ZoomLens`, `IrisOverlay.Radius`, `IrisOverlay.Beam`, `IrisDial.Advance`, `EvidencePuzzle.BoardPoint`, `IrisScan.shader` |
 | CASE-02 | `메신저창.prefab`의 ContactViewport와 ContactList, `CrtScrollRect`, `CaseDesktop.RefreshReceived`, `CaseDesktop.OpenMonitor`, `DesktopWorkspace.FitWorkspace`, `DesktopTitleBar.KeepVisible`, `CaseMessageFeed.Enqueue`, `CaseMessageFeed.Reveal`, `EvidenceReader.Receive`, `CaseMessenger.ReceiveFirstContact`, `CaseMessenger.HasContact`, `DialogueFlow.Attachments`, `CaseMessenger.ReceiveLines`, `CaseMessenger.RefreshContacts`, `CaseMessenger.CompleteTransfer`, `CaseMessenger.OpenLinked`, `CaseChatLog.Incoming`, `CaseChatLog.Outgoing`, `CaseChatLog.FileCard`, `ChatCardLayer.ModifyMesh`, `CaseMessenger.EnsureConversations`, `CaseMessenger.BlinkFirstContacts`, `CaseChatLog.Show`, `CaseMessenger.ShowReplyBox`, `MessengerLayout.Arrange`, `Scrollbar.prefab` |
 | CASE-03 | `GameInputManager.PreviousRecordPressed`, `GameInputManager.NextRecordPressed`, `EvidenceReader.Receive`, `EvidenceReader.Confirm`, `CaseDesktop.Close`, `CaseDesktop.OpenScope`, `OptographerStation.Resume` |
 | CASE-04 | `CaseDay.Shot.ReportTitle`, `CaseDay.Shot.ReportBody`, `PhotoInvestigation.ShowSurvey`, `PhotoInvestigation.Turn`, `PhotoInvestigation.Enlarge`, `EvidenceRoute.SelectPhoto`, `EvidenceRoute.ShowPhoto`, `PhotoInvestigation.ToggleMap` |
 | CASE-05 | `GameInputManager.PreviousChatPressed`, `CaseHandover.ReceivePage`, `CaseHandover.Advance` |
-| CASE-06 | `PhotoInvestigation.RefreshSearch`, `MapCandidates.AdvancePreview` |
+| CASE-06 | `PhotoInvestigation.UseMapLink`, `FacilityOverlay.Draw`, `MapCandidates.AdvancePreview` |
 | CASE-07 | `SkipIndicator.ReadHold`, `DispatchReport.Advance`, `DispatchReport.Depart`, `EvidenceReader.Search`, `EvidenceReader.FinishTrip`, `CaseDesktop.CloseEvidence`, `FoundCutscene.Play` |
 | CASE-08 | `IrisBeamStage.TraceBranch`, `IrisBeamStage.TraceExit`, `EvidencePuzzle.GuideRefraction` |
 | CASE-09 | `DispatchReport.Conclude`, `DispatchReport.RetryFromMap`, `EvidenceReader.PrepareRetry`, `EvidenceReader.Reopen` |
@@ -542,7 +561,7 @@ flowchart TD
 | CASE-14 | `CaseNotepad.Read`, `CrtDocumentField.ShowText`, `CrtDocumentField.CopySelection`, `Scrollbar.prefab` |
 | CASE-18 | `DispatchReport.Reconsider`, `EvidenceReader.Resume` |
 | CASE-19 | `MemoryGlimpse.Play`, `MemoryGlimpse.Land`, `EvidencePuzzle.Glimpse`, `EvidencePuzzle.PassToComputer` |
-| CASE-21 | `MapWindowLayout.ShowCandidates`, `MapCandidates.FitMap`, `MapCandidates.RevealSelection`, `CandidateWindowLayout.Place`, `Scrollbar.prefab` |
+| CASE-21 | `MapCandidates.Matches`, `MapWindowLayout.ShowCandidates`, `MapCandidates.FitMap`, `MapCandidates.RevealSelection`, `CandidateWindowLayout.Place`, `Scrollbar.prefab` |
 | CASE-22 | `CaseDesktop.ToggleDesktop`, `DesktopTaskbar.RefreshLabels`, `TaskbarHint.SetAction`, `작업 표시줄.prefab`, `CaseDesktop.OpenSearchWindows`, `DesktopComparison.PlaceInitialMap`, `DesktopComparison.Arrange`, `DesktopWindow.Bind`, `DesktopWindow.SetFront`, `DesktopTitleBar.Bind` |
 | CASE-23 | `DesktopIcon.OnEndDrag`, `DesktopIcon.BringInside` |
 | CASE-39 | `DesktopTitleBar.ToggleMaximize`, `DesktopResizer.SetMaximized`, `MapWindowLayout.Arrange`, `DesktopComparison.Bind`, `DesktopResizer.FitContentHeight`, `DesktopFrames.Store`, `DesktopComparison.Allocate`, `PhotoWindowLayout.Arrange`, `DesktopResizer.OnDrag`, `DesktopResizer.CursorAt`, `CaseChatLog.Refit`, `CompactWindowLayout.SetCompact`, `BelongingsWindow.Show`, `DesktopResizer.FitCell`, `DesktopTitleBar.KeepVisible` |

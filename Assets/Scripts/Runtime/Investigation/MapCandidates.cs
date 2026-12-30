@@ -39,11 +39,12 @@ namespace EyeMaze
             /// <summary>줄을 감춘다.</summary>
             internal void Hide() => _row.gameObject.SetActive(false);
 
-            /// <summary>후보 번호와 시설명, 작업 내역을 표시하고 수색한 시설은 흐리게 표시해 재선택을 막는다.</summary>
-            internal void Show(int number, LocalizedString key, LocalizedString record, LocalizedString searchedLabel, bool chosen, bool searched, bool usable)
+            /// <summary>후보 number의 이름과 기록을 표시한다. 도면과 일치하는 번호는 강조하고 이미 수색한 시설은 흐리게 표시한다.</summary>
+            internal void Show(int number, LocalizedString key, LocalizedString record, LocalizedString searchedLabel, bool chosen, bool searched, bool usable, bool matches)
             {
                 _row.gameObject.SetActive(true);
-                _name.text = $"{number:00}<pos=42><b>{key.GetLocalizedString()}</b>";
+                string tag = matches && !chosen && !searched ? $"<mark=#9FDBFF><color=#062E75><b>{number:00}</b></color></mark>" : $"{number:00}";
+                _name.text = $"{tag}<pos=42><b>{key.GetLocalizedString()}</b>";
                 ShowRecord(record.GetLocalizedString(), searched ? searchedLabel.GetLocalizedString() : "");
                 Color ink = searched ? new Color32(104, 113, 119, 255) : new Color32(32, 46, 66, 255);
                 _name.color = _record.color = _state.color = chosen ? Color.white : ink;
@@ -116,13 +117,14 @@ namespace EyeMaze
             internal int[] Photos { get; set; } = new int[0];
             /// <summary>현재 열람 중인 사진의 지도 번호</summary>
             internal int Selected { get; set; } = NONE;
+            internal FacilityEquipment Pinned { get; set; }
             internal float SearchStart { get; set; }
             internal bool Finished { get; set; }
             internal float Elapsed { get; set; }
             internal bool Searching { get; set; }
             /// <summary>첫 검색에서 핀을 꽂은 후보</summary>
             internal int[] Listed { get; set; } = new int[0];
-            /// <summary>대조를 마친 사진의 범위에 모두 드는 후보. 이 순서가 화면의 번호다</summary>
+            /// <summary>시설 대조 또는 지리 검색에서 찾은 후보. 이 순서가 화면의 번호다</summary>
             internal int[] Remaining { get; set; } = new int[0];
             internal int Pick { get; set; } = NONE;
             internal HashSet<int> Searched { get; } = new HashSet<int>();
@@ -189,6 +191,7 @@ namespace EyeMaze
         private static Color32 PhotoColor(int photo) => PhotoColors[photo % PhotoColors.Length];
 
         private Texture2D _texture;
+        private FacilityOverlay _floor;
         private Rect _visibleMap;
         private Color32[] _dots;
         private Button _hoverTarget;
@@ -209,8 +212,33 @@ namespace EyeMaze
         internal bool Searching => Now.Searching;
         /// <summary>검색을 한 번이라도 마쳐 지도에 핀이 있는지</summary>
         internal bool HasResult => Now.Finished;
+        internal int MatchingRooms { get; private set; }
+
+        /// <summary>사진 번호 photo의 설비를 현재 도면에 고정했으면 참을 반환한다.</summary>
+        internal bool Pinned(int photo) => (Now.Pinned & Case.LayerAt(photo)) != 0;
+
+        private FacilityEquipment ActiveLayers
+        {
+            get
+            {
+                if (!Case.IsFacility || _site != null) return FacilityEquipment.None;
+                FacilityEquipment layer = Case.LayerAt(Photo >= 0 ? Photo : Now.Selected);
+                // 사고 전 기억을 보는 동안만 설비를 모두 숨기고, 다음 사진에서 고정 상태를 복원한다.
+                return layer == FacilityEquipment.None ? layer : Now.Pinned | layer;
+            }
+        }
+
+        /// <summary>도면에서 고정해 둔 설비를 유지하거나 해제한다. 위치가 없는 사진은 건너뛴다.</summary>
+        internal void ToggleLayer(int photo)
+        {
+            if (!Case.IsFacility || Searching || _site != null || !Now.Photos.Contains(photo)) return;
+            Now.Pinned ^= Case.LayerAt(photo);
+        }
+
+        /// <summary>지금 고정한 사진의 수를 반환한다.</summary>
+        internal int PinnedCount => Now.Photos.Count(Pinned);
         // 지도에 필요한 사진을 모두 대조해 후보의 이름을 보여 줄 수 있는지. 한 번에 모두 검색하면 핀을 꽂을 때부터 번호를 붙인다.
-        private bool Narrowed => Compared >= Case.RangeCount;
+        private bool Narrowed => Compared >= Case.SpatialPhotoCount;
         /// <summary>대조했거나 대조하는 중인 사진 수</summary>
         private int Compared => Now.Photos.Length;
         /// <summary>대조를 마친 사진으로 남은 후보 수</summary>
@@ -235,18 +263,26 @@ namespace EyeMaze
         /// <summary>수신 순서 step의 사진이 지도에 나타나기 시작하는 누적 연출 시간을 반환한다. 지도에 처음 칠하는 사진은 지우는 시간이 없다.</summary>
         private float StartOf(int step)
         {
+            if (Case.IsFacility) return step * (_sweepSeconds + _holdSeconds);
             return step * (_sweepSeconds + _holdSeconds) + Mathf.Max(0, step - 1) * (_eraseSeconds + _holdSeconds);
         }
 
         /// <summary>지도에 새로 도착한 사진 번호만 끝에 추가해 먼저 받은 범위와 연출 시간을 보존한다.</summary>
         private void ReceiveRanges(List<int> received)
         {
+            if (Case.IsFacility)
+            {
+                if (Compared < Case.SpatialPhotoCount && received.Count > Compared)
+                    Now.Photos = received.Where(photo => Case.LayerAt(photo) != FacilityEquipment.None).ToArray();
+                return;
+            }
             if (received.Count > Compared) Now.Photos = Now.Photos.Union(received).ToArray();
         }
 
         /// <summary>사진이 드러날 때부터 seconds만큼 새 범위를 펼치고 이전 범위 밖의 점을 지운다.</summary>
         internal void AdvancePreview(float seconds)
         {
+            if (Case.IsFacility) return;
             Board board = Now;
             if (board.Finished || board.Elapsed >= RangesEnd) return;
             board.Elapsed = Mathf.Min(board.Elapsed + seconds, RangesEnd);
@@ -262,6 +298,7 @@ namespace EyeMaze
             _texture.filterMode = FilterMode.Bilinear;
             _texture.wrapMode = TextureWrapMode.Clamp;
             _overlay.texture = _preview.texture = _texture;
+            _floor = new FacilityOverlay(_dots, size.x, _dotsPerBlock, PhotoColors, _overlapColor, _edgeColor);
         }
 
         /// <summary>관할도의 점마다 지금 쓰는 지도의 사진별 범위의 깊이와 차례를 재어 board에 둔다.</summary>
@@ -397,9 +434,11 @@ namespace EyeMaze
             Now.Searching = true;
         }
 
-        /// <summary>대조하는 사진의 범위에 모두 드는 후보의 번호를 반환한다.</summary>
+        /// <summary>시설에서는 관련 설비가 하나라도 있는 방을, 지리 지도에서는 공통 범위 안의 후보를 반환한다.</summary>
         private int[] Matches() => Enumerable.Range(0, Case.CandidateCount)
-            .Where(candidate => Now.Photos.All(photo => Case.InRange(photo, candidate))).ToArray();
+            .Where(candidate => Case.IsFacility
+                ? Now.Photos.Any(photo => Case.InRange(photo, candidate))
+                : Now.Photos.All(photo => Case.InRange(photo, candidate))).ToArray();
 
         /// <summary>검색 시간을 seconds만큼 진행하고 마지막 핀까지 꽂으면 완료 상태로 바꾸고 참을 반환한다.</summary>
         internal bool Advance(float seconds)
@@ -419,18 +458,18 @@ namespace EyeMaze
             if (!listed) _revealSelection = false;
             ClearHover();
             if (_texture == null) Initialize();
-            if (Now.Depths == null) Measure(Now);
+            if (!Case.IsFacility && Now.Depths == null) Measure(Now);
             ReceiveRanges(received);
             _panel.SetActive(listed);
             _scroll.gameObject.SetActive(Narrowed);
             _crowded.SetActive(!Narrowed);
             _progressBar.SetActive(Searching);
             _progressFill.fillAmount = Progress;
+            Now.Selected = selected;
             ShowEntries(usable);
             RowsChanged?.Invoke();
             foreach (Pin pin in _pins) ShowPin(pin, usable && Narrowed && !Searching, site);
             RefreshNameplate();
-            Now.Selected = selected;
             Paint(site);
         }
 
@@ -439,8 +478,13 @@ namespace EyeMaze
         {
             for (int i = 0; i < _entries.Length; i++)
                 if (!Now.Remaining.Contains(i)) _entries[i].Hide();
+            FacilityEquipment active = ActiveLayers;
             foreach (int i in Now.Remaining)
-                _entries[i].Show(NumberOf(i), Case.CandidateKey(i), Case.CandidateRecord(i), _searchedLabel, Now.Pick == i, Now.Searched.Contains(i), usable);
+            {
+                bool matches = active != FacilityEquipment.None && (Case.EquipmentAt(i) & active) == active;
+                _entries[i].Show(NumberOf(i), Case.CandidateKey(i), Case.CandidateRecord(i), _searchedLabel,
+                    Now.Pick == i, Now.Searched.Contains(i), usable, matches);
+            }
         }
 
         /// <summary>각 행을 width에 맞춰 줄바꿈하고 기본 창에서 먼저 보일 visibleRows개 높이와 간격을 합해 반환한다.</summary>
@@ -553,6 +597,13 @@ namespace EyeMaze
         /// <summary>점마다 범위가 겹친 정도에 맞는 색을 두 지도에 칠한다. 구역 이름 site가 있으면 그 구역만 칠하고 나머지는 비운다.</summary>
         private void Paint(string site)
         {
+            if (Case.IsFacility && site == null)
+            {
+                MatchingRooms = _floor.Draw(Case, Now.Photos, ActiveLayers);
+                _texture.SetPixels32(_dots);
+                _texture.Apply(false);
+                return;
+            }
             int count = Step;
             float time = Now.Elapsed - StartOf(count);
             float sweep = time / _sweepSeconds;

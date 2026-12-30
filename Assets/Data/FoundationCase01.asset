@@ -36,8 +36,8 @@ MonoBehaviour:
       _hour: 21
       _minute: 20
   _photoGaps: 07000000
-  _endHour: 23
-  _endMinute: 43
+  _endHour: 21
+  _endMinute: 50
   _date:
     m_TableReference:
       m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
@@ -675,7 +675,7 @@ MonoBehaviour:
       _center: {x: 0.5, y: 0.5}
       _zoom: 1
       _looks: []
-    _point: {x: 35.00, y: 65.00}
+    _point: {x: 35, y: 45}
   _belongings:
   - _name:
       m_TableReference:
