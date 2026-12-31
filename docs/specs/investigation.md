@@ -1,6 +1,6 @@
 # 옵토그래퍼와 수사 단말
 
-접두어 `CASE` · 다음 번호 `CASE-72`
+접두어 `CASE` · 다음 번호 `CASE-73`
 
 왼쪽 옵토그래퍼로 눈 퍼즐을 풀면 오른쪽 컴퓨터가 사진을 받는다. 사진으로 시신이 있는 곳을 찾고, 눈과 시신의 단서를 합쳐 눈 주인의 신원을 밝힌다. 메신저와 사진, 지도, 신원 확인은 컴퓨터에서만 한다.
 
@@ -17,6 +17,7 @@ flowchart TD
     C -->|떠오르는 기억 CASE-19| P[새 사진과 지도 열람 CASE-04]
     P <-->|사진을 모두 모아 대조| G[후보 고르기 CASE-21]
     P -->|다음 판독| C
+    P <-.->|1~4일차, 하지 않아도 됨| AR[눈 사진으로 기사 찾기 CASE-72]
     C -->|눈의 마지막 판, 떠오르는 기억 CASE-19| K[눈 안의 붉은 글 CASE-70]
     K --> P
     P -->|Esc| A
@@ -192,6 +193,15 @@ flowchart TD
 - 맞춘 몽타주가 옆에 남고, 지금까지 받은 눈 사진을 창 안에서 넘겨 볼 수 있다. 무엇을 찾아야 하는지는 글로 알려 주지 않는다.
 - 틀린 사람은 다시 고를 수 없다. 두 번 틀리면 수사에서 제외되고, 다시 하면 신문을 찾은 때부터 이어진다.
 - 맞히면 얼굴이 확대되고 가려진 사진 설명에서 강연수의 이름이 드러난다. 오세림과 대화한 뒤 강연수가 한마디를 묻고, 답장 없이 하루가 끝난다.
+
+### 눈 사진으로 기사 찾기 (CASE-72)
+
+1~4일차에 첫 눈 사진을 받으면 바탕 화면에 "경찰 자료 검색" 아이콘이 나온다. 사진을 넣어 1년 전의 신문에서 이어지는 기사를 찾는다. 하지 않아도 하루가 끝난다.
+
+- 오늘 받은 눈 사진이 아래에 놓인다. 칸에 끌어 넣거나 눌러서 넣고, 다시 누르거나 칸 밖으로 끌면 뺀다. 한 번에 한 장만 넣는다.
+- 검색을 누르면 신문이 넘어가다 기사에서 멈춘다. 이어지는 기사가 없으면 "일치하는 자료가 없습니다."가 나온다. 한 번 검색한 사진은 다시 넣으면 결과가 바로 나온다.
+- 기사는 하루에 하나다. 시신이 있는 곳, 눈 주인의 이름과 직업, 강연수의 이름은 나오지 않는다. 대신 까마귀가 경찰 안에 있다는 것을 조금씩 흘린다.
+- 4일차의 몽타주 검색(CASE-67)은 이름이 같지만 수배 전단 창에서 여는 다른 창이다. 5일차에는 아이콘이 나오지 않는다.
 
 ### 새로 온 눈의 주인 (CASE-66)
 
@@ -593,6 +603,7 @@ flowchart TD
 | CASE-70 | `RedMessage.ShowSymbol`, `EvidencePuzzle.ShowMessage`, `MemoryGlimpse.ReturnToLens`, `CaseSave` |
 | CASE-67 | `ArchiveWindow.Confirm`, `ArchiveCase.Matches`, `WantedTalk`, `CaseMessenger.CallArchive`, `경찰 자료 검색 창.prefab` |
 | CASE-66 | `ClosingCase`, `CaseMessenger.MeetOwner`, `CaseDay.PartnerAbsent` |
+| CASE-72 | `PhotoLookupWindow`, `PressArticle`, `CaseDesktop.OpenPhotoLookup`, 사건 자료의 사진마다 `Article`, `눈 사진 검색 창.prefab` |
 | CASE-71 | `EyeRecordWindow`, `EyeRecordWindow.Rewrite`, `RecordPhoto`, `EyeRecord.ReportOf`, `CaseDesktop.BeginRecords`, `안구 기록 창.prefab` |
 | CASE-69 | `ClosingRecordWindow`, `CaseMessenger.FinishRecord`, `IdentityWindow.PinToday`, `종결 기록 창.prefab` |
 | CASE-06 | `PhotoInvestigation.RefreshSearch`, `MapCandidates.AdvancePreview` |

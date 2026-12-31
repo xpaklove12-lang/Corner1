@@ -1160,6 +1160,22 @@ MonoBehaviour:
     m_Localized: "Rewrite"
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000001152
+    m_Localized: "Place an eye photo in the slot and press Search.\nLast year's records will be checked for a related article."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001153
+    m_Localized: "No matching records."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001154
+    m_Localized: "Search"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001155
+    m_Localized: "Eye Photos"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

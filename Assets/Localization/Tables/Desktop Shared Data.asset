@@ -1079,6 +1079,22 @@ MonoBehaviour:
     m_Key: case.record.label.rewrite
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000001152
+    m_Key: case.lookup.guide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001153
+    m_Key: case.lookup.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001154
+    m_Key: case.lookup.search
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001155
+    m_Key: case.lookup.photos
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

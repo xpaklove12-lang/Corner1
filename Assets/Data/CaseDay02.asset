@@ -928,6 +928,7 @@ MonoBehaviour:
         _focusSeconds: 0.35
         _glare: 0
         _holdSeconds: 0.5
+      _article: {fileID: 0}
     - _survey:
         m_TableReference:
           m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
@@ -1004,6 +1005,7 @@ MonoBehaviour:
         _focusSeconds: 0.35
         _glare: 0
         _holdSeconds: 0.5
+      _article: {fileID: 0}
     - _survey:
         m_TableReference:
           m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
@@ -1062,6 +1064,7 @@ MonoBehaviour:
         _focusSeconds: 0.35
         _glare: 0
         _holdSeconds: 0.5
+      _article: {fileID: 11400000, guid: 0be5d85dd81fab640ab1c561814bfa52, type: 2}
     _point: {x: 237, y: 60}
   - _flag: case_gate
     _photos:
@@ -1105,6 +1108,7 @@ MonoBehaviour:
       _center: {x: 0.45, y: 0.405}
       _zoom: 2.45
       _looks: []
+      _article: {fileID: 0}
     - _survey:
         m_TableReference:
           m_TableCollectionName: 
@@ -1145,6 +1149,7 @@ MonoBehaviour:
       _center: {x: 0.5, y: 0.5}
       _zoom: 1
       _looks: []
+      _article: {fileID: 0}
     - _survey:
         m_TableReference:
           m_TableCollectionName: 
@@ -1185,6 +1190,7 @@ MonoBehaviour:
       _center: {x: 0.52, y: 0.46}
       _zoom: 1.65
       _looks: []
+      _article: {fileID: 0}
     _point: {x: 134, y: 21}
   - _flag: case_ticket
     _photos:
@@ -1228,6 +1234,7 @@ MonoBehaviour:
       _center: {x: 0.6666, y: 0.5}
       _zoom: 1
       _looks: []
+      _article: {fileID: 0}
     - _survey:
         m_TableReference:
           m_TableCollectionName: 
@@ -1268,6 +1275,7 @@ MonoBehaviour:
       _center: {x: 0.5, y: 0.5}
       _zoom: 1
       _looks: []
+      _article: {fileID: 0}
     - _survey:
         m_TableReference:
           m_TableCollectionName: 
@@ -1308,6 +1316,7 @@ MonoBehaviour:
       _center: {x: 0.5, y: 0.747}
       _zoom: 1
       _looks: []
+      _article: {fileID: 0}
     _point: {x: 38, y: 65}
   _redMessage:
     m_TableReference:
@@ -1445,7 +1454,7 @@ MonoBehaviour:
     _front: {fileID: 2800000, guid: 930533594be6c6f4da90dbbdd8bf3e25, type: 3}
     _back: {fileID: 2800000, guid: a3042eb13deeafc48b6d68463943a14e, type: 3}
   _belongingsDelay: 20
-  _apps: 0
+  _apps: 4
   _wantedTalk: []
   _wantedList: {fileID: 0}
   _eyeRecord: {fileID: 11400000, guid: e655045becc783e42abf8d0f3250ef18, type: 2}

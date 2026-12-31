@@ -749,6 +749,22 @@ MonoBehaviour:
     m_Localized: "The victim, Yun Taeho, walked between the lockers in a changing room and was looking at a ship hanging from a crane when he was killed in a workshop with gas cylinders."
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000001601
+    m_Localized: "Thursday, January 11, 2001"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001602
+    m_Localized: "Crane Moves Alone at Night"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001603
+    m_Localized: "Residents heard metal until dawn; police find nothing wrong"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001604
+    m_Localized: "On the night of the 9th, a caller reported a crane moving inside a closed workshop. The noise went on until dawn.\n\nThe detective who visited the site said nothing was wrong. Police will not look into it further."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

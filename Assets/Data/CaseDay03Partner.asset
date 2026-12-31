@@ -784,6 +784,7 @@ MonoBehaviour:
         _focusSeconds: 0.35
         _glare: 0
         _holdSeconds: 0.5
+      _article: {fileID: 11400000, guid: f6dff3dced848f14082e867f0a2f32ca, type: 2}
     - _survey:
         m_TableReference:
           m_TableCollectionName: GUID:b3fed1be48d14018817a858928297c8c
@@ -851,6 +852,7 @@ MonoBehaviour:
         _focusSeconds: 0.35
         _glare: 0
         _holdSeconds: 0.5
+      _article: {fileID: 0}
     _point: {x: 237, y: 60}
   _redMessage:
     m_TableReference:

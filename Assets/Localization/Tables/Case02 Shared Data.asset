@@ -539,6 +539,22 @@ MonoBehaviour:
     m_Key: day2.case.record.report7
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000001611
+    m_Key: day2.case.article.date
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001612
+    m_Key: day2.case.article.headline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001613
+    m_Key: day2.case.article.lead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001614
+    m_Key: day2.case.article.body
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

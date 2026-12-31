@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace EyeMaze
 {
-    /// <summary>안구 기록 창에서 끌어 칸에 넣는 눈 사진 한 장. 누르거나 놓은 것을 창에 알리고 자리는 창이 정한다.</summary>
+    /// <summary>안구 기록 창과 경찰 자료 검색 창에서 끌어 칸에 넣는 눈 사진 한 장. 누르거나 놓은 것을 창에 알리고 자리는 창이 정한다.</summary>
     [RequireComponent(typeof(Button))]
     public sealed class RecordPhoto : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
     {

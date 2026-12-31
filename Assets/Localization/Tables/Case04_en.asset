@@ -785,6 +785,22 @@ MonoBehaviour:
     m_Localized: "The victim, Seo Miran, checked her watch in a dark corridor and was looking at a hooded figure when she was killed in a room lined with empty bathtubs."
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000001631
+    m_Localized: "Monday, January 15, 2001"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001632
+    m_Localized: "\"A Detective Was Already There\""
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001633
+    m_Localized: "Call from a dark building; no officers sent"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001634
+    m_Localized: "On the night of the 13th, a caller reported a stranger in a building with its lights out. Police sent no one after a radio message said a detective had already arrived.\n\nThere is no record of who that detective was. The caller cannot be reached."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

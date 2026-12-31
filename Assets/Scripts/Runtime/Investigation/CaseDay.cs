@@ -56,6 +56,8 @@ namespace EyeMaze
             [SerializeField, Range(1f, 4f)] private float _zoom = 1f;
             [Tooltip("기억을 떠올릴 때 눈을 깜빡이며 차례로 볼 곳. 비우면 눈을 한 번 떠 사진 전체를 본다")]
             [SerializeField] private Look[] _looks = Array.Empty<Look>();
+            [Tooltip("이 사진으로 경찰 자료를 검색하면 나오는 기사. 비우면 일치하는 자료가 없다")]
+            [SerializeField] private PressArticle _article;
 
             internal LocalizedString Survey => _survey;
             internal LocalizedString ReportTitle => _reportTitle;
@@ -65,6 +67,7 @@ namespace EyeMaze
             internal Vector2 Center => _center;
             internal float Zoom => _zoom;
             internal Look[] Looks => _looks;
+            internal PressArticle Article => _article;
         }
 
         /// <summary>기록 하나에 묶인 사진들과 지도 위의 자리</summary>
