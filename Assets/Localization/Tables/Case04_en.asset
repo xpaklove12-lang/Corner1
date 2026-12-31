@@ -898,6 +898,238 @@ MonoBehaviour:
     m_Localized: "Leads night security radio. Receives isolation orders and original notices."
     m_Metadata:
       m_Items: []
+  - m_Id: 719890000004000
+    m_Localized: "Three eye records read.\nDeaths confirmed. Lee Do-yun, Seo Yu-jin, Kang Tae-o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004001
+    m_Localized: "That’s all three of their names. What’s mine?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004002
+    m_Localized: "Two employees match the available records.\nWristband scan failed. Unable to distinguish them."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004003
+    m_Localized: "Two of us… Is someone else still alive?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004004
+    m_Localized: "One vital signal in the Foundation.\nEye record F-04 restored from the other employee."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004005
+    m_Localized: "I’ll see what they saw when they died? Is the camera off?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004006
+    m_Localized: "Live camera off. Only still images can be recovered.\nNo recorded injuries from viewing stills."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004007
+    m_Localized: "Record lens F-04.opt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004008
+    m_Localized: "Fourth eye"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004009
+    m_Localized: "Archive relay"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004010
+    m_Localized: "Kang Tae-o’s last transmission"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004011
+    m_Localized: "Night notice received\n“Live capture prohibited. Verify identity using employee ID records only.”\n\nKang Tae-o’s last transmission\n“Gate locked. I’m alone in here. Whose hands are… Kill the camera. I can see my back.”"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004012
+    m_Localized: "Underground wing · South\nEach room in the archives has two or three rows of shelves. Each long rectangle on the plan represents one row.\n\nAn X-brace on a metal gate across the hall marks a freight lift."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004013
+    m_Localized: "Three rows of shelves"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004014
+    m_Localized: "Three tall rows of shelving run parallel."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004015
+    m_Localized: "Three parallel rows of files. The shelves are evenly spaced, all the same height. Above my head, I hear pages turning."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004016
+    m_Localized: "Parallel shelves"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004017
+    m_Localized: "Across the hall"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004018
+    m_Localized: "A freight lift faces the open doorway.\nAn X spans its metal gate."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004019
+    m_Localized: "I look through the open door. Directly across the hall, two thick braces form an X on the metal gate of a freight lift."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004020
+    m_Localized: "X-braced gate"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004021
+    m_Localized: "Falling up"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004022
+    m_Localized: "The white arrow on the green exit sign turns up.\nA chair and papers fall toward the ceiling."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004023
+    m_Localized: "The white arrow on the green exit sign points at the ceiling. Papers fall first, then a chair. My hand falls toward the ceiling too. The floor recedes beneath my feet."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004024
+    m_Localized: "Exit arrow"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004025
+    m_Localized: "Copy Archive"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004026
+    m_Localized: "Stores reading copies. No originals permitted."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004027
+    m_Localized: "Sorting Room"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004028
+    m_Localized: "Incoming records sorted by department."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004029
+    m_Localized: "Dispatch Archive"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004030
+    m_Localized: "Holds approved documents awaiting dispatch."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004031
+    m_Localized: "Preservation Archive"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004032
+    m_Localized: "Return permanent records after checking originals."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004033
+    m_Localized: "Reading Hall"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004034
+    m_Localized: "Check the file count after each reading session."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004035
+    m_Localized: "Disposal Holding"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004036
+    m_Localized: "Expired records stay sealed until disposal."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004037
+    m_Localized: "{0} floor scan complete. No bodies.\nScan redirected. One body detected on ceiling."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004038
+    m_Localized: "Papers, a chair and a man lie together on the ceiling. The white arrow on the green exit sign points to the spot where all three struck."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004044
+    m_Localized: "Blue triangular key"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004045
+    m_Localized: "Navy paint has chipped off the triangular grip. The tip is triangular too."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004046
+    m_Localized: "Two nested triangles are engraved on the back. The issue log reserves this key for Site Control."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004047
+    m_Localized: "Brass seal case"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004048
+    m_Localized: "The brass lid is worn at the corners. Red seal ink stains the central clasp."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004049
+    m_Localized: "A square seal with a double red border marks the back below the hinge. Only the night controller and acting controller hold these cases."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004050
+    m_Localized: "Handover notebook · Checking originals\nA passage we erased is back on the copied plan. Going to the archive to check the original. The acting controller will issue notices in my absence.<page>Night seal log\nOriginal opened in the Preservation Archive.\nBefore the file was returned, the acting controller’s seal was used in Reading Room 2.\nNotice issued prohibiting live capture."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004051
+    m_Localized: "Memory Lab"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004052
+    m_Localized: "Site Control"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004053
+    m_Localized: "Night controller"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004054
+    m_Localized: "Registrar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004055
+    m_Localized: "Han Jae-yeong"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004056
+    m_Localized: "Files memory readings. Takes custody of a seal case when the night controller is absent."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004057
+    m_Localized: "An Jae-min"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004058
+    m_Localized: "Keeps original access logs for Site Control. Issued a unit key."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004059
+    m_Localized: "Nam Eun-chae"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004060
+    m_Localized: "Catalogs Memory Lab photos. Maintains lenses and files."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004061
+    m_Localized: "Lee Su-hyeon"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004062
+    m_Localized: "Revises site plans and issues night notices. Holds a seal case."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

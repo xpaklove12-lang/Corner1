@@ -2,7 +2,7 @@
 
 인물 설정, 세계관, 시나리오 같은 이야기 자료를 둔다.
 
-현재 재단 사고와 세 동료의 관계는 [Inside the Eyes · 제2판독실의 생존자](../design/investigation-ideas.md)에 정리했다. 게임에서 읽는 사건은 `Assets/Data/CaseCalendar.asset`에 연결된 세 기록이다. 실제 대사와 단서는 `Assets/Localization/Tables/`의 `foundation.`으로 시작하는 항목을 따른다.
+현재 재단 사고와 네 동료의 관계는 [Inside the Eyes · 제2판독실의 생존자](../design/investigation-ideas.md)에 정리했다. 게임에서 읽는 사건은 `Assets/Data/CaseCalendar.asset`에 연결된 네 기록이다. 실제 대사와 단서는 `Assets/Localization/Tables/`의 `foundation.`으로 시작하는 항목을 따른다.
 
 ## 이전 이야기 자료
 

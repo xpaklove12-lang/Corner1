@@ -164,6 +164,26 @@ MonoBehaviour:
     m_Localized: "Body thickness 1 mm"
     m_Metadata:
       m_Items: []
+  - m_Id: 719890000004039
+    m_Localized: "F-04 · Found [date]\nLocation   [facility]\nBody   Male, estimated 30s\nHead and shoulder trauma. Ceiling material in wounds.\nNo impact marks on floor. Body, chair and papers on ceiling.\nCause   Head injury from impact with ceiling"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004040
+    m_Localized: "Male, 30s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004041
+    m_Localized: "No impact marks on floor"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004042
+    m_Localized: "Head and shoulder trauma"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004043
+    m_Localized: "Ceiling material in wounds"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

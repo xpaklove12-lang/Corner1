@@ -11,6 +11,7 @@ Shader "Investigation/RecoveryFeed"
         _Reservoir ("Pool, bridge, submerged steps, emergency light", Vector) = (0,0,0,0)
         _Security ("Monitor bank, single monitor, reading room, live", Vector) = (0,0,0,0)
         _Barrier ("Mesh, glass, cold storage, tanks", Vector) = (0,0,0,0)
+        _Archive ("Archive, three stacks, freight lift, exit sign", Vector) = (0,0,0,0)
     }
     SubShader
     {
@@ -28,7 +29,7 @@ Shader "Investigation/RecoveryFeed"
             #include "UnityCG.cginc"
 
             float _Progress, _Contact, _Column, _Row;
-            float4 _Observation, _Reservoir, _Security, _Barrier;
+            float4 _Observation, _Reservoir, _Security, _Barrier, _Archive;
             struct Capture { float4 position:SV_POSITION; float2 uv:TEXCOORD0; float alpha:COLOR; };
             Capture vert(appdata_full vertex)
             {
@@ -256,6 +257,80 @@ Shader "Investigation/RecoveryFeed"
                 return d;
             }
 
+            // 서가 끝의 철제 프레임 안에 층별로 제본된 기록철과 흰색 분류표를 넣는다.
+            float stacks(float2 p)
+            {
+                float2 cell = float2(frac(p.x)-.5,frac(p.y*2.4)-.5);
+                float light = .09+.16*panel(cell,float2(.42,.44));
+                float label = noiseAt(floor(p*float2(7,2.4)));
+                float spine = frac(p.x*7)-.5;
+                float file = panel(float2(spine,cell.y+.07),float2(.42,.31+.10*label))*step(abs(cell.x),.41);
+                light += file*(.12+.27*label+.37*panel(float2(spine,cell.y-.07),float2(.32,.09)));
+                light += .55*step(.46,abs(cell.y))*step(abs(cell.x),.45);
+                return light;
+            }
+
+            // 열린 문 너머에는 승강기 격자문이 보인다. 중력이 뒤집힌 방에서만 유도등이 위를 향한다.
+            float archiveWall(float2 p, inout float3 emission)
+            {
+                float2 door = p-float2(1.59,1.2);
+                float light = .37-.28*panel(door,float2(.99,1.24));
+                if ((abs(door.x)<.85) && abs(door.y)<1.16)
+                {
+                    light = .22+.14*step(.5,frac(door.x*5));
+                    if (_Archive.z>.5)
+                    {
+                        float brace = abs(abs(door.x)-abs(door.y)*.74);
+                        light += .56*step(brace,.07)-.2*step(brace,.10);
+                        light += .25*step(abs(door.x),.028);
+                    }
+                }
+                float2 shelf = p-float2(-2.55,.15);
+                if (shelf.x>0 && shelf.x<2+_Archive.y && shelf.y>0 && shelf.y<2.5)
+                    light = stacks(shelf);
+                if (_Archive.w>.5)
+                {
+                    float2 signPos = p-float2(1.59,2.77);
+                    light *= 1-panel(signPos,float2(.60,.34));
+                    float angle = _Contact*smoothstep(.15,.32,_Progress)*1.570796;
+                    float2 axis = float2(cos(angle),sin(angle));
+                    float2 arrow = float2(dot(signPos,axis),dot(signPos,float2(-axis.y,axis.x)));
+                    float tip = stroke(float2(arrow.x,abs(arrow.y)),float2(.03,.16),float2(.19,0),.044);
+                    float stem = panel(arrow+float2(.03,0),float2(.20,.044));
+                    emission = float3(.01,.85,.30)*(panel(signPos,float2(.55,.285))+.27*exp(-5*dot(signPos,signPos)));
+                    emission += max(stem,tip);
+                }
+                return light;
+            }
+
+            // 천장에 붙은 종이와 몸은 평면에 비추고 의자는 좌판 아래로 뻗은 네 다리까지 투영한다.
+            float ceilingDebris(float3 eye, float3 ray, float2 p, inout float target)
+            {
+                float2 page = p*1.42;
+                float seed = noiseAt(floor(page));
+                float2 axis = float2(cos(seed*6.28),sin(seed*6.28));
+                float2 local = frac(page)-.5;
+                float2 sheet = float2(dot(local,axis),dot(local,float2(axis.y,-axis.x)));
+                float paper = panel(sheet,float2(.152,.215))*step(.32,seed);
+                float light = .32+.05*seed+.54*paper;
+                light -= .21*paper*step(.76,frac(sheet.y*18))*step(abs(sheet.x),.12);
+                float2 body = p-float2(.31,5.4);
+                float shape = silhouette(float2(body.y,-body.x));
+                target = shape*smoothstep(.46,.81,_Progress);
+                light *= 1-.91*shape;
+                float3 origin = float3(-1.12,3.10,5.72);
+                float2 seat = eye.xz+ray.xz*((origin.y-eye.y)/ray.y)-origin.xz;
+                light = lerp(light,.09,panel(seat,float2(.31,.30)));
+                float3 dir = normalize(ray);
+                [unroll] for (int n=0;n<4;n++)
+                {
+                    float3 foot = origin+float3(n<2?-.27:.27,0,n%2==0?-.26:.26);
+                    float d = limb(eye,dir,foot,foot-float3(0,.52,0),.026);
+                    light = lerp(light,.08,1-smoothstep(0,.015,d));
+                }
+                return light;
+            }
+
             float4 frag(Capture i):SV_Target
             {
                 float2 pixel = floor(i.uv * float2(576,324));
@@ -266,6 +341,7 @@ Shader "Investigation/RecoveryFeed"
                 float seed = _Row*12 + _Column;
                 bool pool = _Reservoir.x > .5;
                 bool control = _Security.x + _Security.y > .5;
+                bool archive = _Archive.x > .5;
                 float2 grip = control ? float2(1.4,.93) : float2(-.71,.64);
                 float travel = smoothstep(0, .85, t);
                 float3 eye = float3(.38*sin(t*4 + seed)*(1-travel), 1.1 + .014*sin(t*35), 2.65*travel);
@@ -275,6 +351,11 @@ Shader "Investigation/RecoveryFeed"
                     eye.y += .38;
                     eye.z *= .80;
                     ray.y -= .15;
+                }
+                if (archive)
+                {
+                    eye.y += .35;
+                    ray.y = v.y-.06+.89*_Contact*smoothstep(.24,.87,t);
                 }
                 float side = (2.75 - sign(ray.x)*eye.x) / max(abs(ray.x), .001);
                 float level = (ray.y > 0 ? 3.2-eye.y : eye.y) / max(abs(ray.y), .001);
@@ -293,6 +374,7 @@ Shader "Investigation/RecoveryFeed"
                         if (pool) light = reservoirFloor(p.xz,t,emission,target);
                         else light += .17*step(abs(p.x),.02)*step(.5,frac(p.z));
                     }
+                    else if (archive && _Contact>.5) light = ceilingDebris(eye,ray,p.xz,target);
                     else light += 1.45 * panel(float2(p.x,frac(p.z*.4)-.5),float2(.7,.037));
                 }
                 else if (side < end)
@@ -340,6 +422,7 @@ Shader "Investigation/RecoveryFeed"
                     float2 door = p.xy - float2(0,1.21);
                     light = .37 - .26*panel(door,float2(1.05,1.24));
                     light += .47*panel(door,float2(.014,1.12));
+                    if (archive) light = archiveWall(p.xy,emission);
                     if (_Observation.x > .5) light = observationWindow(p.xy);
                     if (_Observation.x*_Observation.y*_Observation.z > .5)
                     {
@@ -394,7 +477,7 @@ Shader "Investigation/RecoveryFeed"
                     emission = lerp(emission,float3(.98,.72,.10),bars);
                     target *= 1-bars;
                 }
-                else if (_Contact > .5 && !control)
+                else if (_Contact > .5 && !control && !archive)
                 {
                     float d = heat(eye,normalize(ray),grip,1);
                     light *= 1 - .92*(1-smoothstep(0,.12,d));

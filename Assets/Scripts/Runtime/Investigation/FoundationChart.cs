@@ -113,6 +113,7 @@ namespace EyeMaze
         private int _changedFrame;
 
         internal bool IsOpen => gameObject.activeSelf;
+        internal bool AllRecovered => _known == _branches.Length;
         internal string ChosenName => _names[_selected];
         internal string Mismatch => _staff[_selected].Mismatch(_room, _digits);
 
@@ -152,7 +153,7 @@ namespace EyeMaze
         internal IEnumerator Reveal(CaseDay day)
         {
             _known = Array.FindIndex(_branches, branch => branch.Day == day) + 1;
-            Open(_known == _branches.Length ? Mode.Identify : Mode.Report);
+            Open(AllRecovered ? Mode.Identify : Mode.Report);
             while (IsOpen) yield return null;
         }
 
@@ -396,7 +397,13 @@ namespace EyeMaze
             if (confirm) _prompt.text = string.Format(Text("warn"), ChosenName);
             else if (_mode == Mode.Identify && _action.interactable) _prompt.text = string.Format(Text("chosen"), ChosenName);
             else if (_mode == Mode.Identify) _prompt.text = new LocalizedString("Game", "foundation.exit.choose").GetLocalizedString();
-            else _prompt.text = Text(_known == 0 ? "start" : _known == 1 ? "first" : "second");
+            else _prompt.text = Text(_known switch
+            {
+                0 => "start",
+                1 => "first",
+                2 => "second",
+                _ => "third"
+            });
         }
     }
 }

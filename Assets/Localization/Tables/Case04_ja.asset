@@ -817,6 +817,238 @@ MonoBehaviour:
     m_Localized: "保安無線網の夜間責任者。隔離命令と通達原本を受領。"
     m_Metadata:
       m_Items: []
+  - m_Id: 719890000004000
+    m_Localized: "眼球記録3件の判読完了。\n死亡確認。イ・ドユン、ソ・ユジン、カン・テオ。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004001
+    m_Localized: "三人の名前は分かった。私の名前は？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004002
+    m_Localized: "現在の記録に該当する職員は2名。\n入館バンドの認識失敗。両者を識別できず。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004003
+    m_Localized: "二人……私の他にも生きてる人がいるの？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004004
+    m_Localized: "財団内の生体反応1件。\nもう一人の眼球記録F-04を復元。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004005
+    m_Localized: "その人が死ぬ時に見たものを私も見るの？　カメラは切れてる？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004006
+    m_Localized: "ライブカメラ停止中。静止画のみ復元可能。\n静止画の閲覧による被害0件。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004007
+    m_Localized: "記録レンズ F-04.opt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004008
+    m_Localized: "四番目の眼"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004009
+    m_Localized: "保管室・自動送信"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004010
+    m_Localized: "カン・テオの最後の無線"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004011
+    m_Localized: "受信した夜間通達\n「リアルタイム撮影禁止。本人確認は職員番号の記録のみで行うこと。」\n\nカン・テオの最後の無線\n「遮断扉を施錠した。ここには俺一人だ。あの手は誰の……カメラを切れ。俺の背中が見える」"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004012
+    m_Localized: "財団地下棟・南区画\n記録保管区画の書架は部屋ごとに二列または三列。平面図の細長い長方形一つが書架一列を示す。\n\n廊下の向こうにＸ字の補強材がある鉄扉は貨物用昇降機。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004013
+    m_Localized: "三列の書架"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004014
+    m_Localized: "背の高い書架が三列、平行に並ぶ。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004015
+    m_Localized: "記録簿を収めた書架が三列、平行に並ぶ。奥まで同じ高さ、同じ間隔だ。頭上でページをめくる音がする。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004016
+    m_Localized: "並ぶ書架"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004017
+    m_Localized: "廊下の向こう"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004018
+    m_Localized: "開いた扉の正面に貨物用昇降機。\n鉄扉にＸ字が見える。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004019
+    m_Localized: "開いた扉から廊下が見える。真向かいの貨物用昇降機の鉄扉に、太い補強材が二本、Ｘ字に交差している。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004020
+    m_Localized: "Ｘ字の鉄扉"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004021
+    m_Localized: "上に落ちる"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004022
+    m_Localized: "緑の非常口誘導灯の白い矢印が上を向く。\n椅子と書類が天井へ落ちていく。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004023
+    m_Localized: "緑の誘導灯の白い矢印が天井を指す。書類が落ち、続いて椅子が落ちる。私の手も天井へ落ちていく。足元から床が遠ざかる。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004024
+    m_Localized: "非常口の矢印"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004025
+    m_Localized: "複写書庫"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004026
+    m_Localized: "閲覧用の写しを保管。原本の持ち込み禁止。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004027
+    m_Localized: "分類室"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004028
+    m_Localized: "新着記録を部署別に分類。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004029
+    m_Localized: "搬出書庫"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004030
+    m_Localized: "搬出許可済みの文書を引き渡しまで保管。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004031
+    m_Localized: "保存書庫"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004032
+    m_Localized: "永久保存記録は原本照合後に返却。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004033
+    m_Localized: "閲覧室"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004034
+    m_Localized: "閲覧終了時に資料の点数を確認。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004035
+    m_Localized: "廃棄待機室"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004036
+    m_Localized: "保存期限切れの文書を廃棄まで封印。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004037
+    m_Localized: "{0}の床面捜索完了。遺体0体。\n捜索方向変更。天井に遺体1体を確認。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004038
+    m_Localized: "天井に書類と椅子と人が重なって落ちている。緑の誘導灯の白い矢印が三つの衝突点を指している。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004044
+    m_Localized: "青い三角鍵"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004045
+    m_Localized: "三角の持ち手の紺色の塗装が剥がれている。鍵の先も三角形だ。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004046
+    m_Localized: "持ち手の裏に二重の三角形が刻まれている。支給台帳によると施設統制室専用の鍵だ。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004047
+    m_Localized: "真鍮の公印箱"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004048
+    m_Localized: "真鍮のふたの角がすり減っている。中央の留め金の脇に赤い朱肉が付着。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004049
+    m_Localized: "蝶番の下に赤い二重枠の四角い印影。この公印箱を持つのは夜間統制官とその代行者だけだ。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004050
+    m_Localized: "引継ぎ手帳・原本照合\n図面の写しに消したはずの通路が描き戻されている。書庫で原本を確認してくる。不在中の通達は代行者に任せる。<page>公印使用台帳・夜間\n保存書庫で原本の閲覧を開始。\n閲覧終了前に第２判読室で代行者の公印を使用。\n発令内容はリアルタイム撮影禁止。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004051
+    m_Localized: "記憶研究室"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004052
+    m_Localized: "施設統制室"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004053
+    m_Localized: "夜間統制官"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004054
+    m_Localized: "記録担当"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004055
+    m_Localized: "ハン・ジェヨン"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004056
+    m_Localized: "記憶判読資料を整理。夜間統制官の不在時に公印箱を引き継ぐ。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004057
+    m_Localized: "アン・ジェミン"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004058
+    m_Localized: "施設統制室の入退室記録原本を管理。専用鍵を受領。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004059
+    m_Localized: "ナム・ウンチェ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004060
+    m_Localized: "記憶研究室の判読写真を分類。レンズと記録簿を管理。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004061
+    m_Localized: "イ・スヒョン"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004062
+    m_Localized: "施設図面の訂正と夜間通達の発令を担当。公印箱を管理。"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

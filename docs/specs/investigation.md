@@ -2,7 +2,7 @@
 
 접두어 `CASE` · 다음 번호 `CASE-68`
 
-왼쪽 옵토그래퍼로 동료 세 사람의 기억을 판독한다. 오른쪽 단말에서 사망 장소와 소속, 직책을 대조해 동료와 생존자 본인의 신원을 확인한다. 현재 재단 사건의 내용과 순서는 CASE-66을 따른다. 아래 경찰 사건별 자료는 공용 시스템의 이전 구성 예다.
+왼쪽 옵토그래퍼로 동료 네 사람의 기억을 판독한다. 오른쪽 단말에서 사망 장소와 소속, 직책을 대조해 동료와 생존자 본인의 신원을 확인한다. 현재 재단 사건의 내용과 순서는 CASE-66을 따른다. 아래 경찰 사건별 자료는 공용 시스템의 이전 구성 예다.
 
 ## 흐름
 
@@ -36,11 +36,11 @@ flowchart TD
     U -->|세 번째 불일치| T
     I -->|맞음| E[사건 기록에 이름 기록]
     E -->|다른 피해자가 남음| S
-    E -->|시신 신원 확인| W[세 사건별 사인 재구성 CASE-66]
+    E -->|시신 신원 확인| W[네 사건의 사인 재구성 CASE-66]
     W -->|일치| TREE[조직도와 내 단서 복원 CASE-67]
     W -->|불일치| W
-    TREE -->|첫째와 둘째| N[다음 판독 준비 CASE-51]
-    TREE -->|셋째| V[퇴실자 본인 확정]
+    TREE -->|첫째부터 셋째까지| N[다음 판독 준비 CASE-51]
+    TREE -->|넷째| V[퇴실자 본인 확정]
     V -->|다른 이름 확정| DEAD[사망과 제목 복귀]
     V -->|일치| K[발신함과 동료들의 마지막 기록]
     K -->|실시간 얼굴 촬영| DEAD
@@ -52,11 +52,11 @@ flowchart TD
 
 ### 제2판독실의 생존자 (CASE-66)
 
-재단에 살아 있는 사람은 기억을 잃은 주인공 한 명이다. 직원 세 명이 남긴 마지막 기억과 사인을 밝혀 자기 이름을 찾아야 한다.
+재단에 살아 있는 사람은 기억을 잃은 주인공 한 명이다. 직원 네 명이 남긴 마지막 기억과 사인을 밝혀 자기 이름을 찾아야 한다.
 
-- 사고 당일 저녁부터 다음 날 새벽까지 기록 렌즈 세 개를 판독한다. 렌즈마다 고리 세 판을 풀어 사진 세 장을 복원한다. 사진과 평면도를 대조해 여섯 방 중 한 곳에 회수기를 보낸다. 회수기 화면에는 선택한 방의 설비가 보인다.
+- 사고 당일 저녁부터 다음 날 새벽까지 기록 렌즈 네 개를 판독한다. 렌즈마다 고리 세 판을 풀어 사진 세 장을 복원한다. 사진과 평면도를 대조해 여섯 방 중 한 곳에 회수기를 보낸다. 회수기 화면에는 선택한 방의 설비가 보인다.
 - 검안 정보와 회수물 두 점, 근무 기록을 받은 뒤 신원을 확정할 수 있다. 수신을 기다리는 동안에는 사람을 골라 두어도 확정 기회를 쓰지 않는다.
-- 신원을 맞히면 마지막 장면과 검안 기록을 대조해 사인을 고른다. 이도윤은 관찰창 너머 외눈과 시선이 닿는 순간 심장이 멎었다. 서유진은 수중 괴물이 부르는 노래를 듣고 스스로 계단을 내려가 익사했다. 강태오는 실시간 카메라에 찍히자 검은 두 손에 눌려 두께 1mm의 필름처럼 화면에 붙었다. 틀리면 어긋나는 증거를 확인하고 다시 고른다.
+- 신원을 맞히면 마지막 장면과 검안 기록을 대조해 사인을 고른다. 이도윤은 관찰창 너머 외눈과 시선이 닿는 순간 심장이 멎었다. 서유진은 수중 괴물이 부르는 노래를 듣고 스스로 계단을 내려가 익사했다. 강태오는 실시간 카메라에 찍히자 검은 두 손에 눌려 두께 1mm의 필름처럼 화면에 붙었다. 이수현은 보존 서고의 비상구 화살표가 위를 향한 순간 중력이 뒤집혀 천장에 추락했다. 틀리면 어긋나는 증거를 확인하고 다시 고른다.
 - 남의 이름을 확정하면 관찰창이 열려 외눈과 눈을 마주치고 죽는다. 본인 이름을 찾으면 발신함의 촬영 금지 공지와 마지막 퇴실 인증이 열린다. 실시간 얼굴 촬영은 사망으로, 사번 기록 대조는 생환으로 이어진다. 사망 시 직전 렌즈의 시작 지점에서 이어 할 수 있고, 탈출하면 재단 진행만 지운다.
 
 ### 재단 조직도와 퇴실자 확인 (CASE-67)
@@ -64,9 +64,9 @@ flowchart TD
 PC의 “조직도”에는 본부장, 부서장 4명과 8개 팀 직원 24명이 소속별로 다른 색의 바탕에 배치된다. 파란 화살표는 보고, 붉은 화살표는 업무 인계 방향이다. 명부와 관계도에서 같은 조사 기록을 읽는다.
 
 - 미조사자는 실루엣과 물음표, 일련번호로 표시한다. 클릭하거나 A·D, 좌우 방향키로 조사하면 이름과 얼굴이 드러난다. 인사 조회에서 직접 열람한 직원도 반영한다. 인물을 가리키면 연결선과 인사 기록이 강조되고 마우스를 떼면 고정한 직원에게 돌아온다.
-- 시신 신원과 사인을 맞히면 이름에 취소선과 사망 표시가 붙고 마지막 사진과 내 단서가 복원된다. 첫째와 둘째는 “다음 눈 열기”로 넘어가며 이때 조사한 직원도 함께 저장한다. 기존 날짜만 있는 저장에서는 이전 사건의 사망자부터 복원한다.
-- 수동으로 연 문을 통과한 야간 근무자의 배정실, 판독되지 않는 출입띠의 사번 끝자리, 공지에 찍힌 직인의 사용 권한이 순서대로 드러난다. 그에 맞춰 인사 기록의 배정실, 사번 끝자리, 직책도 공개한다. 조건이 맞지 않는 사람도 같은 밝기로 보인다.
-- 마지막에는 사망이 확인된 세 명을 제외한 누구든 고정해 “이 이름 선택”을 누를 수 있다. 확인 중에는 가리키거나 클릭해도 이름이 바뀌지 않는다. “다시 선택” 또는 Esc로 돌아갈 수 있다. “내 이름 확정”을 누르면 되돌릴 수 없다. 조직도 뒤의 수사 창은 입력을 받지 않는다.
+- 시신 신원과 사인을 맞히면 이름에 취소선과 사망 표시가 붙고 마지막 사진과 내 단서가 복원된다. 세 번째 사건까지는 “다음 눈 열기”로 넘어가며 이때 조사한 직원도 함께 저장한다. 기존 날짜만 있는 저장에서는 이전 사건의 사망자부터 복원한다.
+- 수동으로 연 문을 통과한 야간 근무자의 배정실, 판독되지 않는 출입띠의 사번 끝자리, 공지에 찍힌 직인의 사용 권한이 순서대로 드러난다. 그에 맞춰 인사 기록의 배정실, 사번 끝자리, 직책도 공개한다. 네 번째 시신을 확인하면 세 조건을 만족한 두 사람 중 한 명이 사망자로 표시된다. 조건이 맞지 않는 사람도 같은 밝기로 보인다.
+- 마지막에는 사망이 확인된 네 명을 제외한 누구든 고정해 “이 이름 선택”을 누를 수 있다. 확인 중에는 가리키거나 클릭해도 이름이 바뀌지 않는다. “다시 선택” 또는 Esc로 돌아갈 수 있다. “내 이름 확정”을 누르면 되돌릴 수 없다. 조직도 뒤의 수사 창은 입력을 받지 않는다.
 
 ### 옵토그래퍼와 수사실 (CASE-01)
 
@@ -156,6 +156,7 @@ PC의 “조직도”에는 본부장, 부서장 4명과 8개 팀 직원 24명�
 - 서쪽 구역은 관찰창 너머 의자 세 개와 열린 문 바로 건너편 붉은 난간 계단을 찾는다.
 - 동쪽 구역은 수조 한가운데를 가로지르는 보행교와 수면 아래로 이어진 계단을 찾는다. 사고 전 판독기에 손목을 다시 대는 사진은 위치 없이 신원 단서로만 쓴다.
 - 중앙 구역은 감시 화면 왼쪽으로 보인 원통형 탱크와 철망 차단문을 확인한다. 감시 화면의 수와 생중계 수신 여부도 대조할 수 있다.
+- 남쪽 구역은 서가 세 줄과 문 맞은편의 X자 승강기를 대조한다. 비상구 유도등의 방향이 달라진 이유는 사인 문항에서 추리한다.
 - 제목에는 건물과 구역 이름이 나온다. 단말은 사진과 일치하는 방의 수나 정답을 알려 주지 않는다.
 
 #### 이전 경찰 사건의 지리 지도
@@ -184,14 +185,14 @@ PC의 “조직도”에는 본부장, 부서장 4명과 8개 팀 직원 24명�
 
 ### 비상 연락과 기록 렌즈 수신 (CASE-05)
 
-무인 복구 단말에 주인공이 질문하면 기계는 접속자의 생체 신호 수, 격리된 음성이나 촬영 중단 공지 등 조회 결과를 반환한다. 사진은 정지 화면이며 현장 음성은 격리되어 있다.
+무인 복구 단말에 주인공이 질문하면 기계는 접속자의 생체 신호 수, 격리된 음성이나 촬영 중단 공지 등 조회 결과를 반환한다. 네 번째 눈이 도착할 때는 근무 조건이 일치하는 두 명 중 한 사람만 생존했다고 알린다. 사진은 정지 화면이며 현장 음성은 격리되어 있다.
 
 - 메신저에서 Enter로 수신 중인 글을 끝까지 보고 준비된 답장을 보낸다. 이전 기록은 스크롤로 다시 볼 수 있다.
 - 마지막 답장 뒤 받은 기록 렌즈 파일을 열면 옵토그래퍼에서 판독을 시작한다. 판독 방법은 첨부된 절차 문서에 남아 있다. 검안 기록은 직원이 사망한 뒤에도 자동으로 발송된다.
 
 ### 무인 회수기 파견과 수색 결과 (CASE-07)
 
-평면도에서 방을 고르고 단말의 확인 요청에 응답해 무인 회수기를 보낸다.
+평면도에서 방을 고르고 단말의 확인 요청에 응답해 무인 회수기를 보낸다. 보존 서고에서는 바닥 수색이 끝난 뒤 천장에서 시신이 발견된다.
 
 - 출발 전에 위치를 바꿀 수 있다. 회수기 영상이 끝나면 수색 결과가 도착한다.
 - 시신을 찾으면 선택이 잠긴다. 메신저에서 검안 정보를 요청하고 회수물 파일을 열어 인사 기록과 대조한다.
@@ -201,7 +202,7 @@ PC의 “조직도”에는 본부장, 부서장 4명과 8개 팀 직원 24명�
 
 회수기의 전진과 스캔 진행률을 보여 준다. 현장에서 문손잡이를 쥔 사람, 물에 잠긴 사람, 화면에 납작하게 눌린 사람의 윤곽을 확인한다.
 
-- 회수기와 평면도는 같은 방 자료를 사용한다. 서쪽은 관찰창과 계단, 동쪽은 수조와 보행교, 중앙은 창밖의 탱크와 철망을 구분한다. Esc나 패드 B를 길게 눌러 건너뛸 수 있다.
+- 회수기와 평면도는 같은 방 자료를 사용한다. 서쪽은 관찰창과 계단, 동쪽은 수조와 보행교, 중앙은 창밖의 탱크와 철망, 남쪽은 서가와 승강기를 구분한다. 보존 서고에서 유도등이 돌아가면 회수기가 천장에 붙은 서류와 의자, 시신을 비춘다. Esc나 패드 B를 길게 눌러 건너뛸 수 있다.
 - 회수기 연출을 연결하지 않은 장면에서는 기존 장소별 캠코더 영상을 사용한다.
 
 ### 출동 전 번복 (CASE-18)
@@ -430,7 +431,7 @@ PC의 “조직도”에는 본부장, 부서장 4명과 8개 팀 직원 24명�
 
 오늘 맡은 사람의 신원을 모두 확인하고 필요한 보고까지 마치면 별도 단추 없이 다음 날로 넘어간다.
 
-- 재단 사건은 사인 재구성 후 조직도에서 다음 눈을 열면 스탠드가 꺼진다. 세 번째 기록 뒤에는 조직도에서 퇴실자를 고른다.
+- 재단 사건은 사인 재구성 후 조직도에서 다음 눈을 열면 스탠드가 꺼진다. 네 번째 기록 뒤에는 조직도에서 퇴실자를 고른다.
 - 수배 전단이 있는 날에는 보고한 수배자가 맞다는 답을 끝까지 받아야 한다. 달력에 다음 날이 없으면 날짜를 넘기지 않는다.
 - 화면이 완전히 어두워지면 다음 날을 저장하고 다음 날 책상이 밝아진다. 전환 중에는 다른 조작을 받지 않는다.
 - 게시판에는 오늘의 “신원 미상” 카드가 걸려 있다. 신원을 확인한 사람의 이름은 해당 카드에 남고 이어하기로 들어와도 지난 이름이 보인다.
@@ -515,10 +516,10 @@ PC의 “조직도”에는 본부장, 부서장 4명과 8개 팀 직원 24명�
 
 ### 주의
 
-- `FoundationIdentity01~03`의 후보마다 방의 구역 코드, 평면도상의 사각형과 회수기 설비를 함께 편집한다. 720×276 도면의 왼쪽 위가 원점이다. 계단실은 복도 맞은편 방의 문 위치와 맞춘다. 사진 범위의 사고 전 기억 표시는 파견 시 대조 사진 수에서 제외한다. 구역 코드는 핀이 연결된 자리만 사용한다.
-- 재단에서 세 판독의 시작 시각은 1월 11일 20시, 21시 52분, 12일 0시 1분이다. 시각을 바꿀 때는 한 번 헛걸음한 뒤 회수해도 다음 판독 시작보다 늦어지지 않도록 종료 시각과 함께 맞춘다.
+- `FoundationIdentity01~04`의 후보마다 방의 구역 코드, 평면도상의 사각형과 회수기 설비를 함께 편집한다. 720×276 도면의 왼쪽 위가 원점이다. 계단실은 복도 맞은편 방의 문 위치와 맞춘다. 사진 범위의 사고 전 기억 표시는 파견 시 대조 사진 수에서 제외한다. 구역 코드는 핀이 연결된 자리만 사용한다.
+- 재단에서 네 판독의 시작 시각은 1월 11일 20시, 21시 52분, 12일 0시 1분, 2시 24분이다. 시각을 바꿀 때는 한 번 헛걸음한 뒤 회수해도 다음 판독 시작보다 늦어지지 않도록 종료 시각과 함께 맞춘다.
 
-- 재단의 세 사건 번호 F-01~03은 각 사인 문항과 퇴실 분기를 고른다. `재단 조직도.prefab`은 사건 순서와 직원 순번을 저장에 쓰므로 기존 순서는 유지한다. 직원, 관계도 단추, 명부 행과 증명사진 칸 수를 맞춘다. 보고·인계선 양끝과 경유점, 소속 색상은 이 프리팹에 저장한다. 제2판독실 배정 8명 중 끝자리 17은 3명이고 그중 야간 통제관 또는 대행은 1명이다.
+- 재단의 사건 번호 F-01~04로 사인 문항을 고르고 조직도 기록이 모두 복원되면 퇴실을 신청한다. `재단 조직도.prefab`은 사건 순서와 직원 순번을 저장에 쓰므로 기존 순서는 유지한다. 직원, 관계도 단추, 명부 행과 증명사진 칸 수를 맞춘다. 보고·인계선 양끝과 경유점, 소속 색상은 이 프리팹에 저장한다. 제2판독실 배정 8명 중 끝자리 17은 3명이고 그중 직인 권한을 가진 직원은 통제관과 대행 2명이다. 통제관의 사망을 확인하면 대행 1명만 남는다.
 - 기록 열람 창은 사고 경위와 퇴실 때 선택지를 표시한다. 이때 일반 파일 열기와 창 조작을 막고 기존 문서 단추를 사용한다.
 
 - 게시판의 카드 칸은 확인할 직원 수 이상으로 둔다. 재단 사건은 세 칸을 사용하며 이전에 확인한 이름은 저장된 날짜와 정답에서 읽는다.
@@ -555,7 +556,7 @@ PC의 “조직도”에는 본부장, 부서장 4명과 8개 팀 직원 24명�
 | 기능 | 찾을 곳 |
 |---|---|
 | CASE-66 | `FoundCutscene.PlayRoom`, `CaseDesktop.CloseIdentityAfterResult`, `FoundationExit.ReconstructIncident`, `FoundationExit.Run` |
-| CASE-67 | `FoundationChart.ShowProfile`, `FoundationNetwork.ModifyMesh`, `FoundationEmployee.Mismatch`, `CaseCalendar.InspectStaff`, `CaseSave.Store` |
+| CASE-67 | `FoundationChart.Reveal`, `FoundationChart.ShowProfile`, `FoundationNetwork.ModifyMesh`, `FoundationEmployee.Mismatch`, `CaseCalendar.InspectStaff`, `CaseSave.Store` |
 | CASE-01 | `OptographerStation.MonitorHit`, `OptographerStation.UpdateHints`, `DeskSilhouette.Project`, `DeskHighlightSettings.ApplyStyle`, `DeskHint.SetStyle`, `DeskHint.Show`, `DeskHint.DrawParts`, `DeskProjection.SourcePixel`, `DeskHint.shader`, `GameInputManager.TryEnterScope`, `GameInputManager.TurnLeft`, `GameInputManager.TurnRight`, `GameInputManager.TryConsumeConfirm`, `OptographerStation.Update`, `OptographerStation.MoveView`, `OptographerAperture.Open`, `OptographerFans.Advance`, `EvidencePuzzle.PrepareReading`, `OptographerStation.LensFraming`, `IrisScope.FollowApproach`, `CaseDesktop.AttachScreen`, `DesktopWorkspace.FitWorkspace`, `CrtSurface.ModifyMesh`, `CrtDisplay.Awake`, `CrtDisplay.TryPixel`, `CrtDisplay.ScreenPoint`, `CrtRaycaster.Raycast`, `CrtScrollRect.OnDrag`, `CrtScrollbar.OnDrag`, `MemoryGlimpse.PhotoPoint`, `EvidencePuzzle.EnterScope`, `IrisScope.Open`, `IrisScope.Advance`, `OptographerStation.ZoomLens`, `IrisOverlay.Radius`, `IrisOverlay.Beam`, `IrisDial.Advance`, `EvidencePuzzle.BoardPoint`, `IrisScan.shader` |
 | CASE-02 | `메신저창.prefab`의 ContactViewport와 ContactList, `CrtScrollRect`, `CaseDesktop.RefreshReceived`, `CaseDesktop.OpenMonitor`, `DesktopWorkspace.FitWorkspace`, `DesktopTitleBar.KeepVisible`, `CaseMessageFeed.Enqueue`, `CaseMessageFeed.Reveal`, `EvidenceReader.Receive`, `CaseMessenger.ReceiveFirstContact`, `CaseMessenger.HasContact`, `DialogueFlow.Attachments`, `CaseMessenger.ReceiveLines`, `CaseMessenger.RefreshContacts`, `CaseMessenger.CompleteTransfer`, `CaseMessenger.OpenLinked`, `CaseChatLog.Incoming`, `CaseChatLog.Outgoing`, `CaseChatLog.FileCard`, `ChatCardLayer.ModifyMesh`, `CaseMessenger.EnsureConversations`, `CaseMessenger.BlinkFirstContacts`, `CaseChatLog.Show`, `CaseMessenger.ShowReplyBox`, `MessengerLayout.Arrange`, `Scrollbar.prefab` |
 | CASE-03 | `GameInputManager.PreviousRecordPressed`, `GameInputManager.NextRecordPressed`, `EvidenceReader.Receive`, `EvidenceReader.Confirm`, `CaseDesktop.Close`, `CaseDesktop.OpenScope`, `OptographerStation.Resume` |

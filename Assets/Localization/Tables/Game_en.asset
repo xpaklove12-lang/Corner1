@@ -223,7 +223,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000003
-    m_Localized: "Find my name in the three records. The wrong name will kill me."
+    m_Localized: "Find my name in four records. A false name will kill me."
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000004
@@ -255,7 +255,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000011
-    m_Localized: "Read the last three records"
+    m_Localized: "Read the four final records"
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000012
@@ -263,7 +263,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000013
-    m_Localized: "After sending the notice, I crossed the white corridor back to Reading Room 2.\n\n<b>Lee Do-yun</b>    He held the door for 46 seconds to let me pass. A single eye opened in the middle seat beyond the glass. His heart stopped as their eyes met.\n\n<b>Seo Yu-jin</b>    She went to check the drain pump at the emergency reservoir. A mouth rose above the water and sang. She walked down the submerged steps alone.\n\n<b>Kang Tae-o</b>    His own back appeared on the monitor. A flat creature behind him pressed him into the screen with both hands. His body was one millimetre thick."
+    m_Localized: "I sent the notice, then crossed the white hall back to Reading Room 2.\n\n<b>Lee Do-yun</b>    He held the door for 46 seconds. His heart stopped when he met the eye beyond the glass.\n\n<b>Seo Yu-jin</b>    She planned to replace my band in the morning. She followed a song into the water.\n\n<b>Kang Tae-o</b>    He asked us to cut the camera. His body lay 1 mm thick on the screen.\n\n<b>Lee Su-hyeon</b>    He left the seal with me. When the exit arrow turned, he and his papers fell to the ceiling."
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000014
@@ -271,7 +271,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000015
-    m_Localized: "<b>AUTOMATED RECOVERY TERMINAL    /    ALL SECTORS</b>\nAlive    Han Jae-yeong, 1\nAll other staff    Deceased\n\nRecord lenses restored    3\nEligible for exit    1\n\n<b>Surface arrivals    0</b>"
+    m_Localized: "<b>AUTOMATED RECOVERY TERMINAL    /    ALL SECTORS</b>\nAlive    Han Jae-yeong, 1\nAll other staff    Deceased\n\nRecord lenses restored    4\nEligible for exit    1\n\n<b>Surface arrivals    0</b>"
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000016
@@ -315,7 +315,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000026
-    m_Localized: "EMPLOYEE ID MATCHED    /    NO IMAGE CAPTURED\n\nThe camera light stayed dark. The passage to the surface opened.\n\nI wrote my name in the empty shelter register. Han Jae-yeong.\nBefore I put the pen down, I added three names beneath mine.\nLee Do-yun. Seo Yu-jin. Kang Tae-o.\n\n<b>Surface arrivals    1    /    Han Jae-yeong</b>"
+    m_Localized: "EMPLOYEE ID MATCHED    /    NO IMAGE CAPTURED\n\nThe camera light stayed dark. The passage to the surface opened.\n\nI wrote my name in the empty shelter register. Han Jae-yeong.\nBefore I put the pen down, I added four names beneath mine.\nLee Do-yun. Seo Yu-jin. Kang Tae-o. Lee Su-hyeon.\n\n<b>Surface arrivals    1    /    Han Jae-yeong</b>"
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000027
@@ -812,6 +812,50 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 673010000000063
     m_Localized: "Handoff"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890100000001
+    m_Localized: "Cause of death   /   Lee Su-hyeon"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890100000002
+    m_Localized: "<b>SCENE</b>    Floor intact. Papers and a chair rest on the ceiling.\n<b>LAST SIGHT</b>    The exit arrow turns upward. The ceiling lights rush closer.\n<b>EXAM</b>    The head injury matches a dent in the ceiling."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890100000003
+    m_Localized: "<b>Which way did Lee Su-hyeon fall?</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890100000004
+    m_Localized: "He fell from a shelf to the floor."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890100000005
+    m_Localized: "Gravity reversed in the room. He fell onto the ceiling."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890100000006
+    m_Localized: "He fell down the freight lift shaft."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890100000007
+    m_Localized: "<b>CHECK</b>    No impact on the floor. The chair and the papers went the same way."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890100000008
+    m_Localized: "<b>CHECK</b>    The lift is across the hall. What matches his head injury?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890100000009
+    m_Localized: "Fell onto the archive ceiling"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890100000010
+    m_Localized: "Archive victim\nController Lee"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890100000011
+    m_Localized: "Two staff match the ID and seal. One of their eyes remains."
     m_Metadata:
       m_Items: []
   references:

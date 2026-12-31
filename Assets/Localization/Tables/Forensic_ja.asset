@@ -146,6 +146,26 @@ MonoBehaviour:
     m_Localized: "全身の厚さ1 mm"
     m_Metadata:
       m_Items: []
+  - m_Id: 719890000004039
+    m_Localized: "F-04・[date]発見\n発見場所   [facility]\n身体   男性・30代と推定\n頭部と肩に強い衝撃。傷口から天井の仕上げ材を検出。\n床に衝突痕なし。天井に遺体と椅子、書類が集まっている。\n死因   天井への衝突による頭部損傷"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004040
+    m_Localized: "男性・30代"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004041
+    m_Localized: "床に衝突痕なし"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004042
+    m_Localized: "頭部と肩に打撲"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004043
+    m_Localized: "傷口から天井の仕上げ材"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

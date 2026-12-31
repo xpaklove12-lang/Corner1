@@ -756,7 +756,7 @@ namespace EyeMaze
                 OpenFoundationRecord(day.Number);
                 yield return _exit.ReconstructIncident(day.Number);
                 yield return _chart.Reveal(day);
-                if (day.Number == "F-03")
+                if (_chart.AllRecovered)
                 {
                     yield return _exit.Run(_chart);
                     transition.Begin(returnToTitle: true);

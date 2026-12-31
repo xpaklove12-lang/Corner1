@@ -165,6 +165,26 @@ MonoBehaviour:
     m_Localized: "전신 두께 1 mm"
     m_Metadata:
       m_Items: []
+  - m_Id: 719890000004039
+    m_Localized: "F-04 · [date] 발견\n발견 장소   [facility]\n신체   남성 · 30대 추정\n머리와 어깨에 강한 충격. 상처에서 천장 마감재 검출.\n바닥에는 충돌 흔적 없음. 천장에 시신과 의자, 서류가 모여 있다.\n사인   천장과 충돌해 입은 두부 손상"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004040
+    m_Localized: "남성 · 30대"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004041
+    m_Localized: "바닥에 충돌 흔적 없음"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004042
+    m_Localized: "머리와 어깨에 충격"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004043
+    m_Localized: "상처에서 천장 마감재 검출"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

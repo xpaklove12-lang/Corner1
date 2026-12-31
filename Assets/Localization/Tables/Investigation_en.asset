@@ -557,6 +557,10 @@ MonoBehaviour:
     m_Localized: "Receiving items and duty log…"
     m_Metadata:
       m_Items: []
+  - m_Id: 719890090000005
+    m_Localized: "Underground wing   /   South floor plan"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

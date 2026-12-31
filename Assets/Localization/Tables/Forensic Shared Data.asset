@@ -123,6 +123,26 @@ MonoBehaviour:
     m_Key: foundation.03.forensic.fact4
     m_Metadata:
       m_Items: []
+  - m_Id: 719890000004039
+    m_Key: foundation.04.forensic.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004040
+    m_Key: foundation.04.forensic.fact1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004041
+    m_Key: foundation.04.forensic.fact2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004042
+    m_Key: foundation.04.forensic.fact3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000004043
+    m_Key: foundation.04.forensic.fact4
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

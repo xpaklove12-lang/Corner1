@@ -546,6 +546,10 @@ MonoBehaviour:
     m_Localized: "回収品と勤務記録を受信中…"
     m_Metadata:
       m_Items: []
+  - m_Id: 719890090000005
+    m_Localized: "財団地下棟   /   南区画平面図"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

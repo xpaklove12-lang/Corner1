@@ -669,7 +669,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001006
-    m_Localized: "判読可能な眼球3点。\n一つ目の眼球に二つの視線を検出。"
+    m_Localized: "判読可能な眼球4点。\n一つ目の眼球に二つの視線を検出。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001007

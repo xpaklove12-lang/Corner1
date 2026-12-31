@@ -814,6 +814,50 @@ MonoBehaviour:
     m_Key: foundation.chart.handoverKey
     m_Metadata:
       m_Items: []
+  - m_Id: 719890100000001
+    m_Key: foundation.exit.ceiling
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890100000002
+    m_Key: foundation.exit.ceilingClues
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890100000003
+    m_Key: foundation.exit.ceilingQuestion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890100000004
+    m_Key: foundation.exit.shelf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890100000005
+    m_Key: foundation.exit.inversion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890100000006
+    m_Key: foundation.exit.lift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890100000007
+    m_Key: foundation.exit.noShelf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890100000008
+    m_Key: foundation.exit.noLift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890100000009
+    m_Key: foundation.chart.cause4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890100000010
+    m_Key: foundation.chart.clue4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890100000011
+    m_Key: foundation.chart.third
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

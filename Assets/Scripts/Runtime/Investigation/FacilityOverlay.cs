@@ -96,6 +96,11 @@ namespace EyeMaze
             int w = room.width - 20;
             int y = room.y < HEIGHT / 2 ? room.y + 9 : room.yMax - 36;
             int center = (int)room.center.x;
+            if ((equipment & Archive) != 0)
+            {
+                Stacks(room, equipment);
+                return;
+            }
             if ((equipment & Pool) != 0)
             {
                 Reservoir(room, equipment);
@@ -142,6 +147,62 @@ namespace EyeMaze
                     Fill(x + 10 + i * (w - 20) / 20, y + 22 - i, 3, 2, Detail);
                 }
             }
+        }
+
+        /// <summary>서고 room의 서가 줄 수와 유도등, 맞은편 승강기를 equipment에 맞춰 표시한다.</summary>
+        private void Stacks(RectInt room, FacilityEquipment equipment)
+        {
+            bool north = room.y < HEIGHT / 2;
+            int count = (equipment & ThreeStacks) != 0 ? 3 : 2;
+            int x = room.x + 11;
+            int w = room.width - 22;
+            for (int row = 0; row < count; row++)
+            {
+                int y = north ? room.y + 10 + 18 * row : room.yMax - 22 - 18 * row;
+                Frame(x, y, w, 12, 2, Ink, new Color32(200, 184, 148, 255));
+                for (int shelf = x + 16; shelf < x + w - 4; shelf += 16)
+                    Fill(shelf, y + 2, 2, 8, Detail);
+            }
+            if ((equipment & ExitSign) != 0)
+            {
+                int y = north ? room.yMax - 22 : room.y + 22;
+                Fill(x, y - 10, 30, 20, new Color32(8, 123, 72, 255));
+                Fill(x + 5, y - 2, 13, 4, Paper);
+                for (int i = 0; i < 8; i++) Fill(x + 16 + i, y - 7 + i, 2, 15 - 2 * i, Paper);
+            }
+            if ((equipment & FreightLift) != 0) LiftAcross(room);
+        }
+
+        /// <summary>서고 room의 문 맞은편 양옆 방 사이에 X자 승강기와 복도 쪽 이중문을 그린다.</summary>
+        private void LiftAcross(RectInt room)
+        {
+            int center = (int)room.center.x;
+            int left = 0;
+            int right = WIDTH;
+            RectInt opposite = default;
+            for (int i = 0; i < _plan.CandidateCount; i++)
+            {
+                RectInt other = _plan.RoomAt(i);
+                if ((other.y < HEIGHT / 2) == (room.y < HEIGHT / 2)) continue;
+                if (other.xMax <= center) left = Mathf.Max(left, other.xMax);
+                if (other.xMin > center && other.xMin < right)
+                {
+                    right = other.xMin;
+                    opposite = other;
+                }
+            }
+            if (left == 0 || right == WIDTH) return;
+            Frame(left, opposite.y, right - left, opposite.height, WALL, Ink, new Color32(208, 218, 219, 255));
+            int h = opposite.height - 24;
+            for (int i = 0; i <= h; i++)
+            {
+                int dx = i * (right - left - 24) / h;
+                Fill(left + 10 + dx, opposite.y + 10 + i, 4, 4, Ink);
+                Fill(right - 14 - dx, opposite.y + 10 + i, 4, 4, Ink);
+            }
+            int door = opposite.y < HEIGHT / 2 ? opposite.yMax - 5 : opposite.y;
+            Fill(center - 21, door, 42, 5, Hall);
+            Fill(center - 1, door, 3, 5, Ink);
         }
 
         /// <summary>수조실 room의 통로와 계단을 equipment에 맞춰 서로 다른 위치에 놓는다.</summary>

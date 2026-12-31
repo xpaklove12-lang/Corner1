@@ -30,7 +30,11 @@ namespace EyeMaze
         SingleScreen = 8192,
         ColdStorage = 16384,
         Generator = 32768,
-        Tanks = 65536
+        Tanks = 65536,
+        Archive = 131072,
+        ThreeStacks = 262144,
+        FreightLift = 524288,
+        ExitSign = 1048576
     }
 
     /// <summary>눈 하나로 시작하는 사건의 정답 장소와 출동 횟수, 실종자 명단과 검색 항목.</summary>

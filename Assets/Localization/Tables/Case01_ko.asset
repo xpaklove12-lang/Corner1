@@ -723,7 +723,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001006
-    m_Localized: "판독 가능 안구 3점.\n첫 번째 눈에 남은 시선 2개."
+    m_Localized: "판독 가능 안구 4점.\n첫 번째 눈에 남은 시선 2개."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001007

@@ -67,6 +67,10 @@ namespace EyeMaze
                     yield return Solve("film", "filmClues", "filmQuestion",
                         ("liveFeed", null), ("intruder", "noEntry"), ("press", "noPress"));
                     break;
+                case "F-04":
+                    yield return Solve("ceiling", "ceilingClues", "ceilingQuestion",
+                        ("shelf", "noShelf"), ("inversion", null), ("lift", "noLift"));
+                    break;
             }
         }
 
