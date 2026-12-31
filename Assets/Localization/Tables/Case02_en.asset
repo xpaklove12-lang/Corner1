@@ -672,15 +672,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002017
-    m_Localized: "A singing mouth"
+    m_Localized: "To the far end"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002018
-    m_Localized: "A yellow-railed bridge bisects a rectangular tank.\nRipples spread from a mouth above the water."
+    m_Localized: "A yellow-railed bridge bisects the rectangular tank.\nI flee the singing. The path is clear to the end."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002019
-    m_Localized: "Webbed fingers below the surface, a singing mouth above. I walk the straight bridge down the center of the tank in time with the song, clear to the end."
+    m_Localized: "I flee the song. The bridge down the center of the tank is clear all the way across. My wet glove slips off the yellow rail."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002020
@@ -688,15 +688,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002021
-    m_Localized: "Submerged steps"
+    m_Localized: "Water at eye level"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002022
-    m_Localized: "Steps lead straight into the water from the bridge.\nA mouth breaks the surface."
+    m_Localized: "I step off the bridge and down the flooded stairs.\nA glimpse of singing lips as the water reaches my eyes."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002023
-    m_Localized: "I step off the bridge and down the wide concrete steps. A mouth sings at the end of the yellow rail. One more line. One more step."
+    m_Localized: "Drawn by the song, I walk down the concrete steps at the far end of the bridge. As the water reaches my eyes, I glimpse part of a pale lip still singing."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002024
@@ -756,7 +756,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002038
-    m_Localized: "A mouth rose above the surface and began to sing. She walked down the steps alone, continuing until her feet no longer touched bottom."
+    m_Localized: "She ran from the song, then slowed at the end of the bridge. Alone, she walked down the steps in time with it. Part of a mouth came into view just before she went under."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002044
@@ -784,7 +784,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002050
-    m_Localized: "Duty log · Before drainage pump check\nReader working. Only the night worker in Reading Room 2 failed the scan.\nLong scratch on the band. ID ends in 17. Replacement requested. I’ll fit it in the morning.<page>Inspection transcript · Singing removed\n“Pump power off. …Is someone there? How can they sing that long underwater? A little closer and I could make out the words.”\nFootsteps at even intervals."
+    m_Localized: "Duty log · Before drainage pump check\nReader working. Only the night worker in Reading Room 2 failed the scan.\nLong scratch on the band. ID ends in 17. Replacement requested. I’ll fit it in the morning.<page>Inspection transcript · Singing removed\n“Pump power off. …Why can I still hear it when I run?”\nRunning footsteps stop.\n“Just one more line.”\nSteps descend in time with the song."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002051

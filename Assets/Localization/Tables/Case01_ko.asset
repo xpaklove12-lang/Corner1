@@ -751,15 +751,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001013
-    m_Localized: "반쯤 뜬 눈"
+    m_Localized: "빈 의자 셋"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001014
-    m_Localized: "관찰창 너머 초록 의자 셋. 가운데서\n긴 목이 솟아 외눈으로 옆을 본다."
+    m_Localized: "관찰창 옆을 달린다. 유리 너머\n초록 의자 세 개가 모두 비어 있다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001015
-    m_Localized: "관찰창 너머 초록 의자 셋. 가운데 의자 뒤에서 기다란 목이 기울었다. 반쯤 열린 외눈의 검은 동공이 왼쪽 벽을 향해 있다."
+    m_Localized: "왼쪽 관찰창 너머로 빈 초록 의자 셋이 스친다. 철문까지 달려가 손잡이에 손을 뻗는다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001016
@@ -767,15 +767,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001017
-    m_Localized: "손잡이 위의 눈"
+    m_Localized: "놓지 못한 손잡이"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001018
-    m_Localized: "열린 문 정면에 붉은 난간 계단.\n문손잡이 위 금속판에 외눈이 비친다."
+    m_Localized: "문을 잡고 버틴다. 열린 문 정면,\n복도 건너에 붉은 난간 계단이 보인다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001019
-    m_Localized: "손잡이를 당긴다. 복도 바로 건너편, 붉은 난간 계단엔 아무도 없다. 손잡이 위 금속판에 비친 외눈이 내가 연 문 쪽으로 돌아간다."
+    m_Localized: "복도 바로 건너 붉은 난간 계단이 문과 마주 본다. 손잡이를 잡고 버틴 46초 동안 한 사람이 지나간다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001020
@@ -783,15 +783,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001021
-    m_Localized: "마주친 시선"
+    m_Localized: "돌아본 순간"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001022
-    m_Localized: "붉은 경광등 아래 외눈이 활짝 열렸다.\n검은 동공이 한가운데 멎는다."
+    m_Localized: "어깨 너머로 돌아본다. 차광막의 좁은 틈.\n그 안에서 갈색 눈 하나가 나를 본다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001023
-    m_Localized: "관찰창을 돌아본다. 가운데 의자 뒤에서 긴 목이 곧게 섰다. 아까 벽을 보던 외눈이 활짝 열려 있다. 이번엔 나와 눈이 마주쳤다."
+    m_Localized: "손잡이를 쥔 채 어깨 너머로 관찰창을 돌아본다. 차광막 틈의 갈색 외눈과 시선이 닿는다. 눈앞이 캄캄해진다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001024

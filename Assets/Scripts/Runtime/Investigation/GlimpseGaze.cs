@@ -26,6 +26,8 @@ namespace EyeMaze
         private CaseDay.Look[] _looks;
         private Vector3 _whole;
         private float _startAt;
+        private float _closeAt;
+        private float _finalCloseSeconds;
 
         /// <summary>보고 있는 곳의 중심(x, y)과 담는 범위(z)</summary>
         internal Vector3 View { get; private set; }
@@ -36,21 +38,32 @@ namespace EyeMaze
         /// <summary>볼 곳을 다 보아 글이 나와도 되는 시각</summary>
         internal float EndsAt { get; private set; }
 
-        /// <summary>startAt초에 눈을 뜨기 시작해 looks를 차례로 보도록 준비한다. looks가 비었으면 사진 전체 whole만 본다. 끝나는 시각을 EndsAt에 저장한다.</summary>
-        internal void Begin(CaseDay.Look[] looks, Vector3 whole, float startAt)
+        /// <summary>사진 shot을 startAt초부터 판독한다. 시선이 없으면 whole을 보고 마지막 눈 감김까지의 시간을 EndsAt에 저장한다.</summary>
+        internal void Begin(CaseDay.Shot shot, Vector3 whole, float startAt)
         {
-            _looks = looks;
+            _looks = shot.Looks;
             _whole = whole;
             _startAt = startAt;
-            EndsAt = startAt;
-            for (int i = 0; i < looks.Length; i++) EndsAt += Length(i);
-            if (looks.Length == 0) EndsAt += _openSeconds + _focusSeconds + _holdSeconds;
+            _closeAt = startAt;
+            for (int i = 0; i < _looks.Length; i++) _closeAt += Length(i);
+            if (_looks.Length == 0) _closeAt += _openSeconds + _focusSeconds + _holdSeconds;
+            _finalCloseSeconds = shot.FinalCloseSeconds;
+            EndsAt = _closeAt + _finalCloseSeconds;
             Move(0f);
         }
+
+        /// <summary>경과 시간 elapsed가 사진에 지정한 마지막 눈 감김을 지났으면 참을 반환한다.</summary>
+        internal bool HasFaded(float elapsed) => _finalCloseSeconds > 0f && elapsed >= EndsAt;
 
         /// <summary>연출이 시작된 뒤 elapsed초가 지난 순간의 시선과 눈의 상태를 구해 저장한다.</summary>
         internal void Move(float elapsed)
         {
+            if (_finalCloseSeconds > 0f && elapsed >= _closeAt)
+            {
+                float closing = Mathf.SmoothStep(0f, 1f, (elapsed - _closeAt) / _finalCloseSeconds);
+                Set(_looks.Length == 0 ? _whole : ViewOf(_looks[^1]), closing, _closeBlur * closing, 0f);
+                return;
+            }
             float time = elapsed - _startAt;
             if (_looks.Length == 0)
             {

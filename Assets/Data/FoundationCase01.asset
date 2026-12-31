@@ -555,7 +555,7 @@ MonoBehaviour:
   _frames:
   - _flag: case_lock
     _photos:
-    - _photo: {fileID: 2800000, guid: 5a710000000000000000000000000011, type: 3}
+    - _photo: {fileID: 2800000, guid: 6ae70000000000000000000000000011, type: 3}
       _survey:
         m_TableReference:
           m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
@@ -594,8 +594,27 @@ MonoBehaviour:
         m_LocalVariables: []
       _center: {x: 0.5, y: 0.5}
       _zoom: 1
-      _looks: []
-    - _photo: {fileID: 2800000, guid: 5a710000000000000000000000000012, type: 3}
+      _looks:
+      - _center: {x: 0.38, y: 0.49}
+        _size: 0.8
+        _pullSeconds: 0
+        _closeSeconds: 0.11
+        _shutSeconds: 0.05
+        _openSeconds: 0.205
+        _focusSeconds: 0.22
+        _glare: 0.18
+        _holdSeconds: 0.36
+      - _center: {x: 0.745, y: 0.48}
+        _size: 0.48
+        _pullSeconds: 0.225
+        _closeSeconds: 0.11
+        _shutSeconds: 0.05
+        _openSeconds: 0.205
+        _focusSeconds: 0.22
+        _glare: 0.18
+        _holdSeconds: 0.37
+      _finalCloseSeconds: 0
+    - _photo: {fileID: 2800000, guid: 2c3a1cefad2f4a56a8f128aad9165c14, type: 3}
       _survey:
         m_TableReference:
           m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
@@ -632,10 +651,29 @@ MonoBehaviour:
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
-      _center: {x: 0.55, y: 0.5}
+      _center: {x: 0.5, y: 0.5}
       _zoom: 1
-      _looks: []
-    - _photo: {fileID: 2800000, guid: 912fac3f953f4449b9b9539232267e2d, type: 3}
+      _looks:
+      - _center: {x: 0.765, y: 0.49}
+        _size: 0.47
+        _pullSeconds: 0
+        _closeSeconds: 0.11
+        _shutSeconds: 0.05
+        _openSeconds: 0.205
+        _focusSeconds: 0.22
+        _glare: 0.18
+        _holdSeconds: 0.16
+      - _center: {x: 0.49, y: 0.44}
+        _size: 0.82
+        _pullSeconds: 0.21
+        _closeSeconds: 0.11
+        _shutSeconds: 0.05
+        _openSeconds: 0.205
+        _focusSeconds: 0.22
+        _glare: 0.18
+        _holdSeconds: 0.64
+      _finalCloseSeconds: 0
+    - _photo: {fileID: 2800000, guid: 6ae70000000000000000000000000013, type: 3}
       _survey:
         m_TableReference:
           m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
@@ -672,10 +710,28 @@ MonoBehaviour:
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
-      _center: {x: 0.5, y: 0.5}
+      _center: {x: 0.535, y: 0.5}
       _zoom: 1
-      _looks: []
-    _point: {x: 35, y: 45}
+      _looks:
+      - _center: {x: 0.27, y: 0.42}
+        _size: 0.6
+        _pullSeconds: 0
+        _closeSeconds: 0.11
+        _shutSeconds: 0.05
+        _openSeconds: 0.16
+        _focusSeconds: 0.15
+        _glare: 0.18
+        _holdSeconds: 0.39
+      - _center: {x: 0.688, y: 0.514}
+        _size: 0.39
+        _pullSeconds: 0.145
+        _closeSeconds: 0.11
+        _shutSeconds: 0.05
+        _openSeconds: 0.16
+        _focusSeconds: 0.15
+        _glare: 0.18
+        _holdSeconds: 0.22
+      _finalCloseSeconds: 0.125
   _belongings:
   - _name:
       m_TableReference:

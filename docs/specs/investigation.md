@@ -149,12 +149,12 @@ PC의 “조직도”에는 본부장, 부서장 4명과 8개 팀 직원 24명�
 - 1일차 사진은 탈의실, 선박 인양 설비, 가스통이다. 드러난 일터는 신원 확인의 눈 단서로 다시 쓴다.
 - 지도와 구역은 가상 사건의 설정이다.
 
-#### 렌즈마다 처음 보이는 괴물
+#### 도망치며 본 장소와 마지막 시야
 
-- 인계실에서 벽을 보는 외눈이 문손잡이 위 금속판에 비치고, 마지막에 눈이 마주친다.
-- 비상 저수조의 첫 장에 보행교 옆 수면의 입과 물속 손가락이 보인다. 둘째는 사고 전 출입띠 기억이다. 마지막에는 노래를 따라 계단을 내려간다.
-- 보안 관제실의 여러 화면에 걸친 검은 손이 둘째 사진의 휴대용 화면에서 철망을 통과한 뒤 촬영 대상자의 등 뒤에 나타난다.
-- 보존 서고의 검은 제복이 천장을 걷다 녹색 유도등을 돌린다. 화살표가 위를 향하면 의자와 사람이 천장으로 떨어진다.
+- 인계실의 빈 의자 셋이 관찰창 옆으로 스친다. 붉은 난간의 계단이 보이는 문을 붙잡고 뒤돌아본 순간 차광막 틈에 눈 하나가 보인다.
+- 비상 저수조의 첫 장은 사고 전 출입띠 기억이다. 둘째 장에서 노래를 피해 보행교를 달린다. 다리 끝 계단을 내려가 물이 눈에 찰 때 수면 아래 입술이 스친다.
+- 보안 관제실에서 왼쪽 탱크 창을 지나 달려가지만 철망 앞에서 차단문이 닫힌다. 마지막에 생중계 화면 속 등 뒤에 검은 손끝만 보인다.
+- 보존 서고에서는 서가 세 줄 사이를 지나 X자 승강기가 마주 보이는 문으로 도망친다. 오른쪽 유도등의 화살표가 위로 돌아가고 검은 구두 한 짝이 천장을 딛는다.
 
 ### 기억 사진과 건물 평면도 대조 (CASE-06)
 
@@ -417,9 +417,9 @@ PC의 “조직도”에는 본부장, 부서장 4명과 8개 팀 직원 24명�
 판을 풀면 렌즈가 어두워지고 받은 사진의 광경이 둥근 렌즈 안에 떠오른다. 눈을 깜빡이며 볼 곳을 차례로 본 뒤 광경 아래에 조사 글이 적힌다.
 
 - 사진 위에는 글이 뜨지 않는다. 광경은 흔들리지 않는다.
-- 볼 곳은 사진마다 정한다. 정하지 않은 사진은 눈을 한 번 떠 전체를 보여 준다.
+- 볼 곳은 사진마다 정한다. 정하지 않은 사진은 눈을 한 번 떠 전체를 보여 준다. 재단 사건의 마지막 장에서는 괴물의 일부에 시선이 약 0.2초 머물고 눈이 완전히 감긴 뒤 조사 글이 나타난다.
 - 첫 사진은 조사 글이 완성된 뒤 1.5초가 지나면 자동으로 단말에 열린다. 다음 사진은 입력을 기다린다. Enter나 클릭 한 번에 남은 조사 글이 모두 보이고, 다시 누르면 넘어간다. Esc와 Tab은 바로 넘어간다. 글이 다 나오면 아래 안내의 "모두 보기"가 "사진 열기"로 바뀐다.
-- 넘어갈 때 본 곳에서 0과 1이 번져 광경을 덮고 어둠에 잠긴다. 이어서 컴퓨터의 사진 칸에서 어긋난 숫자 줄들이 맞물리며 사진이 된다.
+- 일반 사진은 넘어갈 때 본 곳에서 0과 1이 번져 광경을 덮는다. 마지막에 눈을 감은 사진은 어둠을 유지한다. 이어서 단말에서 정지 사진이 복구되며 놓친 부분을 확대해 확인할 수 있다.
 - 사진을 받고 기억을 다 보기 전에 컴퓨터로 가면 남은 기억을 건너뛰고 사진 창에서 이어서 읽는다.
 - 끝난 뒤 다시 푸는 판에서는 나오지 않는다.
 
@@ -580,7 +580,7 @@ PC의 “조직도”에는 본부장, 부서장 4명과 8개 팀 직원 24명�
 | CASE-13 | `IdentityWindow.Search`, `IdentityWindow.TickSearch`, `IdentityWindow.ApplyFilter`, `IdentityWindow.ResetFilters`, `IdentityWindow.FilterPeople`, `IdentityWindow.ScrollTo`, `IdentityWindowLayout.ArrangeFilters`, `IdentityCase.Matches`, `IdentityCase.TraitsOf`, `CaseDesktop.OpenIdentity`, `CaseDesktop.IdentityFileReceived`, `CaseDesktop.OpenReceived` |
 | CASE-14 | `CaseNotepad.Read`, `CrtDocumentField.ShowText`, `CrtDocumentField.CopySelection`, `Scrollbar.prefab` |
 | CASE-18 | `DispatchReport.Reconsider`, `EvidenceReader.Resume` |
-| CASE-19 | `MemoryGlimpse.Play`, `MemoryGlimpse.Land`, `EvidencePuzzle.Glimpse`, `EvidencePuzzle.PassToComputer` |
+| CASE-19 | `EvidencePuzzle.Glimpse`, `GlimpseGaze.Move`, `MemoryGlimpse.Play`, `CaseDay.Shot.FinalCloseSeconds` |
 | CASE-21 | `MapCandidates.ChangeWing`, `MapCandidates.MarkRoom`, `MapPin.FitRoom` |
 | CASE-22 | `CaseDesktop.ToggleDesktop`, `DesktopTaskbar.RefreshLabels`, `TaskbarHint.SetAction`, `작업 표시줄.prefab`, `CaseDesktop.OpenSearchWindows`, `DesktopComparison.PlaceInitialMap`, `DesktopComparison.Arrange`, `DesktopWindow.Bind`, `DesktopWindow.SetFront`, `DesktopTitleBar.Bind` |
 | CASE-23 | `DesktopIcon.OnEndDrag`, `DesktopIcon.BringInside` |

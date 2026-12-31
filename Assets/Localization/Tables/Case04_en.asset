@@ -719,15 +719,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003013
-    m_Localized: "A hand across screens"
+    m_Localized: "Out of the chair"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003014
-    m_Localized: "A cylindrical tank outside the left window.\nOne black hand spans several monitors."
+    m_Localized: "I jump up in front of a bank of monitors.\nA cylindrical tank fills the window on my left."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003015
-    m_Localized: "A silver cylindrical tank fills the window left of the monitors. A blank black face on the middle row. A palm on the next screen, fingertips on the next."
+    m_Localized: "My chair clatters back. I turn from the monitors and the cylindrical tank outside the window to their left. I run for the exit."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003016
@@ -735,15 +735,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003017
-    m_Localized: "This side of the mesh"
+    m_Localized: "Sealed gate"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003018
-    m_Localized: "Lockdown. The gate beyond the mesh is shut.\nOnly on the handheld screen is a hand on my side."
+    m_Localized: "I grab the mesh. Just beyond it, the two halves\nof the gate close. Lockdown complete."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003019
-    m_Localized: "The two gates meet just beyond the mesh. Lockdown. The mesh is intact. Only on my handheld screen does a black hand reach through and press the glass."
+    m_Localized: "I run up and clutch the mesh with my left hand. The two gates meet just beyond it. The lock light turns red. I’m sealed in."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003020
@@ -755,11 +755,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003022
-    m_Localized: "Red live light. Camera time matches the clock.\nTwo hands press the glass from behind me."
+    m_Localized: "Red live light. Camera time matches the clock.\nBlack fingertips press the glass behind my back."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003023
-    m_Localized: "Red live light. Both clocks match. I see my back in the chair, a black face over my left shoulder. The flat thing presses me to the screen with both hands."
+    m_Localized: "The time by the red live light matches the terminal clock. Three black fingertips flicker behind my back. My body flattens. The feed cuts out."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003024
@@ -819,7 +819,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003038
-    m_Localized: "As the live camera caught him from behind, two black hands pressed him against the screen. His body remained as a sheet of film 1 mm thick."
+    m_Localized: "Only black fingertips were visible pressing the glass behind him on the live feed. When the feed cut out, his body lay against the screen, 1 mm thick."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003044
@@ -847,7 +847,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003050
-    m_Localized: "Access log · Reading Room 2\nScan failed. Manual override. One person entered. No further traffic before the notice.\nSeal used inside. Only the night controller or their deputy has access.<page>Last transmission · After notice receipt\n“Gate locked. I’m alone in here. Whose hands are… Kill the camera. I can see my back.”\nJust before the live feed cut out, subject depth locked at 1 mm."
+    m_Localized: "Access log · Reading Room 2\nScan failed. Manual override. One person entered. No further traffic before the notice.\nSeal used inside. Only the night controller or their deputy has access.<page>Last transmission · After notice receipt\n“Too late. The gate shut. Those fingers at the edge of the screen… Kill the camera. I can see my back.”\nJust before the live feed cut out, subject depth locked at 1 mm."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003051
@@ -943,7 +943,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004011
-    m_Localized: "Night notice received\n“Live capture prohibited. Verify identity using employee ID records only.”\n\nKang Tae-o’s last transmission\n“Gate locked. I’m alone in here. Whose hands are… Kill the camera. I can see my back.”"
+    m_Localized: "Night notice received\n“Live capture prohibited. Verify identity using employee ID records only.”\n\nKang Tae-o’s last transmission\n“Too late. The gate shut. Those fingers at the edge of the screen… Kill the camera. I can see my back.”"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004012
@@ -951,15 +951,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004013
-    m_Localized: "Walking on the ceiling"
+    m_Localized: "Between the stacks"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004014
-    m_Localized: "Three parallel rows of shelves.\nSomething in a black uniform walks on the ceiling."
+    m_Localized: "I run between three rows of shelves.\nOne more footstep after I stop."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004015
-    m_Localized: "Three parallel rows of shelves. A long figure in black walks on the ceiling lights. No eyes or mouth on its white face. Papers drift up to its shoes."
+    m_Localized: "I run between three rows of shelves. I stop. One more footstep overhead. I duck and sprint to the door at the end of the aisle."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004016
@@ -967,15 +967,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004017
-    m_Localized: "The tilting arrow"
+    m_Localized: "Open exit"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004018
-    m_Localized: "An X-braced freight lift faces the doorway.\nA white hand touches the green sign on the right."
+    m_Localized: "The X-braced freight lift faces the door.\nThe exit arrow on the right wall points right."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004019
-    m_Localized: "I face the door from inside. An X-braced freight lift faces me across the hall. White fingers reach down from the ceiling, tilting the green sign on my right."
+    m_Localized: "I grab the doorframe. An X-braced freight lift faces me across the hall. The arrow on the green sign to my right is level."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004020
@@ -987,11 +987,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004022
-    m_Localized: "The white arrow on the green sign turns up.\nA chair and papers hit the ceiling."
+    m_Localized: "The white arrow turns up.\nA black shoe steps across the ceiling and vanishes."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004023
-    m_Localized: "The white arrow on the green sign right of the door turns up. The figure is gone. A chair and papers stick between the lights. My left hand falls up too."
+    m_Localized: "The arrow turns up. Papers and a chair stick to the ceiling. A black shoe steps across it. I see only the ankle before I fall up too."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004024

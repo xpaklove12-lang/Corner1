@@ -327,7 +327,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000029
-    m_Localized: "<b>SCENE</b>    Drain pump inspection at the Emergency Reservoir. One set of footprints leads down the steps into the water.\n<b>LAST SIGHT</b>    A mouth above the surface sings. She descends in time with the song.\n<b>EXAM</b>    Reservoir water in both lungs. No electrical injury or sign of struggle."
+    m_Localized: "<b>SCENE</b>    Drain pump inspection at the Emergency Reservoir. One set of footprints leads down the steps into the water.\n<b>LAST SIGHT</b>    Her running steps slowed to the song’s beat and led down the stairs. Lips flashed just below the surface.\n<b>EXAM</b>    Reservoir water in both lungs. No electrical injury or sign of struggle."
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000030
@@ -363,7 +363,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000002
-    m_Localized: "<b>SCENE</b>    Transfer Room glass intact. One person crossed while Do-yun held the door for 46 seconds.\n<b>LAST SIGHT</b>    Three seats beyond the glass. His pulse stopped when a tall thing in the middle opened its only eye.\n<b>EXAM</b>    No injuries. Both pupils hard and white. The same single eye imprinted on both retinas."
+    m_Localized: "<b>SCENE</b>    Transfer Room glass intact. One person crossed while Do-yun held the door for 46 seconds.\n<b>LAST SIGHT</b>    Still holding the door, he looked back. His heart stopped when he met the eye in the slit.\n<b>EXAM</b>    No injuries. Both pupils hard and white. The same single eye imprinted on both retinas."
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000003
@@ -395,7 +395,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000010
-    m_Localized: "<b>ACCESS LOG</b>    No entry after the Security Control Room was sealed. No press in the room.\n<b>LIVE FEED</b>    The camera came on. Tae-o saw his own back. Two long hands reached around him.\n<b>EXAM</b>    His body adheres to the screen like a sheet of film, 1 mm thick. No blood."
+    m_Localized: "<b>ACCESS LOG</b>    No entry after the Security Control Room was sealed. No press in the room.\n<b>LIVE FEED</b>    The camera showed his back. Three dark fingertips pressed against the edge of the screen. The feed cut out.\n<b>EXAM</b>    His body adheres to the screen like a sheet of film, 1 mm thick. No blood."
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000011
@@ -819,7 +819,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890100000002
-    m_Localized: "<b>SCENE</b>    Floor intact. Papers and a chair rest on the ceiling.\n<b>LAST SIGHT</b>    The exit arrow turns upward. The ceiling lights rush closer.\n<b>EXAM</b>    The head injury matches a dent in the ceiling."
+    m_Localized: "<b>SCENE</b>    Floor intact. Papers and a chair rest on the ceiling.\n<b>LAST SIGHT</b>    The arrow points up. A black shoe steps across the ceiling. The lights rush toward him.\n<b>EXAM</b>    The head injury matches a dent in the ceiling."
     m_Metadata:
       m_Items: []
   - m_Id: 719890100000003

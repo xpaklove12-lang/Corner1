@@ -153,19 +153,19 @@ namespace EyeMaze
 
         public void OnPointerClick(PointerEventData eventData) => Continue();
 
-        /// <summary>조사 글 survey와 볼 곳 looks로 기억을 재생한다. 첫 사진 여부 firstPhoto에 따라 대기하고 시설 사진이면 경고등의 붉은색을 남긴다.</summary>
-        internal void Play(string survey, CaseDay.Look[] looks, bool firstPhoto, bool facility)
+        /// <summary>사진 shot의 시선과 조사 글을 재생한다. 첫 사진 firstPhoto는 자동으로 넘기고 시설 사진 facility에서는 경고등의 붉은색을 남긴다.</summary>
+        internal void Play(CaseDay.Shot shot, bool firstPhoto, bool facility)
         {
             _firstPhoto = firstPhoto;
             // 켜져야 광경의 재질이 만들어지므로 시선을 준비하기 전에 켠다.
             gameObject.SetActive(true);
             _material.SetFloat("_SignalRed", facility ? 1f : 0f);
-            _survey.text = survey;
-            _gaze.Begin(looks, WindowView(), _darkSeconds);
+            _survey.text = shot.Survey.GetLocalizedString();
+            _gaze.Begin(shot, WindowView(), _darkSeconds);
             _surveyAt = _gaze.EndsAt;
             _leaving = false;
             PhotoDigits.Clear(_material);
-            _digits.Find(looks, new Vector2(_photo.color.r, _photo.color.g));
+            _digits.Find(shot.Looks, new Vector2(_photo.color.r, _photo.color.g));
             _darkMaterial.SetVector(Light, Vector4.zero);
             _elapsed = 0f;
             Holding = true;
@@ -222,7 +222,7 @@ namespace EyeMaze
         private void Show()
         {
             SetAlpha(_dark, _elapsed / _darkSeconds);
-            _photo.gameObject.SetActive(_elapsed > _darkSeconds);
+            _photo.gameObject.SetActive(_elapsed > _darkSeconds && !_gaze.HasFaded(_elapsed));
             _gaze.Move(_elapsed);
             ShowGaze();
             _survey.alpha = 1f;

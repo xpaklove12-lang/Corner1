@@ -759,15 +759,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001013
-    m_Localized: "Half-open eye"
+    m_Localized: "Three empty chairs"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001014
-    m_Localized: "Three green chairs behind glass. A long neck\nrises behind the middle one. One eye looks left."
+    m_Localized: "I run past the observation window.\nThree green chairs behind it, all empty."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001015
-    m_Localized: "Three green chairs behind the glass. A long neck tilts behind the middle seat. Its one eye is half open, the pupil turned toward the left wall."
+    m_Localized: "Three empty green chairs flash past behind the observation window on my left. I sprint to the steel door and reach for the handle."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001016
@@ -775,15 +775,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001017
-    m_Localized: "Eye above the handle"
+    m_Localized: "Holding the door"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001018
-    m_Localized: "Red-railed stairs face the open door.\nOne eye reflected in the plate above the handle."
+    m_Localized: "I hold the door open. Straight across the hall,\na staircase with a red railing."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001019
-    m_Localized: "I pull the handle. The red-railed stairs straight across the hall are empty. In the metal plate above my hand, the eye turns toward my open door."
+    m_Localized: "Red-railed stairs face the door across the hall. I hold the handle for 46 seconds. One person slips past."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001020
@@ -791,15 +791,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001021
-    m_Localized: "Eye contact"
+    m_Localized: "One glance back"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001022
-    m_Localized: "The eye opens wide under the red warning light.\nThe pupil stops dead center."
+    m_Localized: "I glance over my shoulder. One eye in the slats.\nFor an instant, our eyes meet."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001023
-    m_Localized: "I turn back to the glass. The long neck behind the middle chair straightens. The eye that watched the wall is wide open. This time our eyes meet."
+    m_Localized: "Still gripping the handle, I glance back at the observation window. A single brown eye meets mine through the slats. My vision closes in."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001024

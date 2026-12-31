@@ -178,9 +178,9 @@ MonoBehaviour:
     _door: 3
     _equipment: 8
   _ranges:
-  - _memoryOnly: 0
-    _areas: []
   - _memoryOnly: 1
+    _areas: []
+  - _memoryOnly: 0
     _areas: []
   - _memoryOnly: 0
     _areas: []

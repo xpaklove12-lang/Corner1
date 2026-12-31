@@ -208,7 +208,7 @@ namespace EyeMaze
             Now.Glimpsed = true;
             if (!InScope) return;
             _route.Project(_glimpse.Photo, Plate - 1);
-            _glimpse.Play(_photos.SurveyOf(Plate - 1), _photos.LooksOf(Plate - 1), Plate == 1, _reader.Day.Identity.IsFacility);
+            _glimpse.Play(_photos.MemoryOf(Plate - 1), Plate == 1, _reader.Day.Identity.IsFacility);
         }
 
         /// <summary>

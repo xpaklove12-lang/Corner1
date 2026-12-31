@@ -697,15 +697,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001013
-    m_Localized: "半開きの目"
+    m_Localized: "三つの空席"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001014
-    m_Localized: "観察窓の奥に緑の椅子が三脚。中央に長い首。\n一つ目は横を向いている。"
+    m_Localized: "観察窓の横を走る。ガラスの奥に\n緑の椅子が三脚。どれも空だ。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001015
-    m_Localized: "観察窓の向こうに緑の椅子が三脚。真ん中の椅子の後ろで長い首が傾く。半開きの一つ目の黒い瞳は左の壁を向いている。"
+    m_Localized: "左の観察窓の奥に空の緑の椅子が三脚。鉄扉まで走り、取っ手に手を伸ばす。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001016
@@ -713,15 +713,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001017
-    m_Localized: "取っ手の上の目"
+    m_Localized: "離せない取っ手"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001018
-    m_Localized: "開いた扉の正面に赤い手すりの階段。\n取っ手の上の金属板に一つ目が映る。"
+    m_Localized: "扉を押さえる。開いた扉の真向かいに\n廊下を挟んで赤い手すりの階段が見える。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001019
-    m_Localized: "取っ手を引く。廊下の真向かい、赤い手すりの階段には誰もいない。手元の金属板に映る一つ目が、私の開けた扉を追う。"
+    m_Localized: "廊下を挟んだ扉の正面に赤い手すりの階段。取っ手を握って耐えた46秒の間に、一人が通り抜ける。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001020
@@ -729,15 +729,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001021
-    m_Localized: "目が合った"
+    m_Localized: "振り返った瞬間"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001022
-    m_Localized: "赤い警告灯の下で一つ目が大きく開く。\n黒い瞳が真ん中で止まる。"
+    m_Localized: "肩越しに振り返る。遮光板の隙間に目が一つ。\n一瞬、目が合う。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001023
-    m_Localized: "観察窓を振り返る。中央の椅子の後ろで長い首がまっすぐ立つ。壁を見ていた一つ目が大きく開いた。今度は私と目が合った。"
+    m_Localized: "取っ手を握ったまま肩越しに観察窓を振り返る。遮光板の隙間で茶色の一つ目と目が合う。視界が閉じる。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001024

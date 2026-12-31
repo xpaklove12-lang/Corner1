@@ -281,11 +281,8 @@ namespace EyeMaze
         /// <summary>사건 day에서 받은 순서 index의 사진을 반환한다.</summary>
         private static CaseDay.Shot ShotAt(CaseDay day, int index) => day.Frames[index / day.PhotosPerGroup].Photos[index % day.PhotosPerGroup];
 
-        /// <summary>받은 순서 index의 사진에 붙은 조사 글을 반환한다.</summary>
-        internal string SurveyOf(int index) => ShotAt(_reader.Day, index).Survey.GetLocalizedString();
-
-        /// <summary>받은 순서 index의 사진을 떠올릴 때 차례로 볼 곳을 반환한다.</summary>
-        internal CaseDay.Look[] LooksOf(int index) => ShotAt(_reader.Day, index).Looks;
+        /// <summary>받은 순서 index에 해당하는 기억의 조사 글과 시선 연출이 담긴 사진을 반환한다.</summary>
+        internal CaseDay.Shot MemoryOf(int index) => ShotAt(_reader.Day, index);
 
         /// <summary>받은 순서 index의 사진을 다른 창의 사진 칸 target에 넣는다.</summary>
         internal void Project(RawImage target, int index) => _route.Project(target, index);
