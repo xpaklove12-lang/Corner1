@@ -1,6 +1,6 @@
 # 옵토그래퍼와 수사 단말
 
-접두어 `CASE` · 다음 번호 `CASE-80`
+접두어 `CASE` · 다음 번호 `CASE-82`
 
 왼쪽 옵토그래퍼로 눈 퍼즐을 풀면 오른쪽 컴퓨터가 사진을 받는다. 사진으로 시신이 있는 곳을 찾고, 눈과 시신의 단서를 합쳐 눈 주인의 신원을 밝힌다. 메신저와 사진, 지도, 신원 확인은 컴퓨터에서만 한다.
 
@@ -196,6 +196,16 @@ flowchart TD
 - 캄캄한 채로 정적이 흐른 뒤 사이렌이 다가와 멈추고, 문밖에서 뛰어오는 발소리, 몸싸움, 수갑 소리가 난다. 그동안 조작은 막힌다.
 - 조용한 노크가 두 번 나고 한서진의 연락이 도착하면 화면이 다시 밝아진다. 강연수의 이름은 회색이 되고, 그날 받은 글은 계속 열어 볼 수 있다. 이 연락이 끝나면 하루가 끝난다.
 
+### 눈 사진 폴더 (CASE-80)
+
+1일차부터 바탕 화면에 "눈 사진" 폴더가 있다. 이제까지 받은 눈 사진이 모두 모인다.
+
+- 사진을 받을 때마다 저절로 들어가고, 날이 바뀌거나 이어하기를 해도 남는다. 아직 받지 않은 사진은 보이지 않고, 소지품 사진은 들어가지 않는다.
+- "제1호", "제2호"처럼 눈마다 한 줄씩 나눈다. 받은 사진이 없으면 "받은 사진이 없습니다."가 나온다.
+- 사진을 누르면 크게 보이고 앞뒤로 넘길 수 있다.
+- 끌면 원본은 남고 복사본이 마우스를 따라온다. 경찰 자료 검색의 칸(CASE-67)에만 넣을 수 있다.
+- 오늘의 사진과 조사 글은 "수사 사진"에서 본다.
+
 ### 증거 제출 (CASE-79)
 
 5일차에 강연수를 찾은 뒤 오세림의 말이 끝나면 바탕 화면에 "증거 제출" 아이콘이 나온다. 검색에 쓴 눈 사진 여섯 장을 상황실에 보낸다.
@@ -226,17 +236,17 @@ flowchart TD
 
 5일차에는 강연수와의 대화 뒤에 오세림이 연락해 검색 프로그램을 보낸다. 연락을 다 읽으면 바탕 화면에 "경찰 자료 검색" 아이콘이 나온다.
 
-- 창에는 "제1호"부터 "제6호"까지 빈 칸 여섯 개와 지금까지 받은 눈 사진이 있다. 눈마다 까마귀가 찍힌 사진을 한 장씩 끌어 넣는다. 사진을 누르면 크게 보이고, 다른 눈의 칸에 넣으면 "이 눈의 사진이 아닙니다."가 나온다. 칸 밖으로 끌면 뺀다.
+- 창에는 "제1호"부터 "제6호"까지 빈 칸 여섯 개가 있고, 창을 열면 눈 사진 폴더(CASE-80)가 옆에 함께 열린다. 폴더에서 눈마다 까마귀가 찍힌 사진을 한 장씩 끌어 넣는다. 폴더의 사진은 그대로 남는다. 넣은 사진을 누르면 폴더에서 크게 보이고, 다른 눈의 칸에 넣으면 "이 눈의 사진이 아닙니다."가 나온다. 칸 밖으로 끌면 뺀다.
 - 여섯 칸을 채워야 "검색"을 누를 수 있다. 틀리면 맞은 수만 알려 주고 어느 칸이 틀렸는지는 알려 주지 않는다. 벌은 없다.
-- 여섯 장이 모두 맞으면 신문이 차례로 넘어가다 1년 전 기사 "까마귀 사건 종결"에서 멈춘다. 플레이어가 단체 사진의 여섯 사람 중 한 명을 골라 확정한다.
-- 4일차에 맞춘 몽타주가 옆에 보이고, 지금까지 받은 눈 사진을 창 안에서 넘겨 볼 수 있다.
+- 여섯 장이 모두 맞으면 창이 넓어지고 신문이 차례로 넘어가다 1년 전 기사 "까마귀 사건 종결"에서 멈춘다. 플레이어가 단체 사진의 여섯 사람 중 한 명을 골라 확정한다.
+- 4일차에 맞춘 몽타주가 옆에 보이고, 기사를 찾은 뒤에는 지금까지 받은 눈 사진을 창 안에서 넘겨 볼 수 있다.
 - 틀린 사람은 다시 고를 수 없다. 두 번 틀리면 수사에서 제외되고, 다시 하면 신문을 찾은 때부터 이어진다.
 - 맞히면 얼굴이 확대되고 가려진 사진 설명에서 강연수의 이름이 드러난다. 오세림과 대화한 뒤 증거를 제출한다(CASE-79).
 
 6일차에는 같은 창에서 어머니의 기사를 찾는다.
 
 - 눈 사진 세 장을 모두 받으면 오세림이 연락하고 바탕 화면에 "경찰 자료 검색" 아이콘이 나온다.
-- 빈 칸은 하나다. 오늘 받은 사진 가운데 한 장을 넣고 검색한다. 거울 사진이면 신문이 넘어가다 어머니의 기사에서 멈추고 거울 속 얼굴이 나란히 나온다. 다른 사진이면 "일치하는 자료가 없습니다."가 나오고 벌은 없다. 사람을 고르는 일은 없다.
+- 이름이 없는 빈 칸 하나에 폴더의 사진 가운데 한 장을 넣고 검색한다. 지난 날의 사진도 넣을 수 있다. 거울 사진이면 신문이 넘어가다 어머니의 기사에서 멈추고 거울 속 얼굴이 나란히 나온다. 다른 사진이면 "일치하는 자료가 없습니다."가 나오고 벌은 없다. 사람을 고르는 일은 없다.
 
 ### 어머니의 기사 세 개 (CASE-76)
 
@@ -438,7 +448,7 @@ flowchart TD
 
 ### 아이콘 옮기기 (CASE-23)
 
-바탕 화면에는 메신저, 수사 사진, 신원 확인, 사건 기록을 위에서부터 한 열에 둔다. 시작 메뉴에는 사건 기록, 받은 편지함, 메신저만 있다. 아이콘을 끌면 따라오고, 놓으면 가까운 칸에 맞춰진다.
+바탕 화면에는 메신저, 수사 사진, 눈 사진, 신원 확인, 사건 기록을 위에서부터 한 열에 둔다. 시작 메뉴에는 사건 기록, 받은 편지함, 메신저만 있다. 아이콘을 끌면 따라오고, 놓으면 가까운 칸에 맞춰진다.
 
 - 다른 아이콘이 있는 칸에 놓으면 원래 자리로 돌아간다. 화면 밖이나 작업 표시줄 밑으로는 나가지 않는다.
 - 끌고 나서는 프로그램이 열리지 않는다. 한 번 클릭하면 열린다.
@@ -665,9 +675,10 @@ flowchart TD
 | CASE-05 | `GameInputManager.PreviousChatPressed`, `CaseHandover.ReceivePage`, `CaseHandover.Advance` |
 | CASE-68 | `CaseHandover.Advance`, `CaseMessenger.AnnounceReadingRoom`, `CaseDay`의 Reading Talk |
 | CASE-70 | `RedMessage.ShowSymbol`, `EvidencePuzzle.ShowMessage`, `MemoryGlimpse.ReturnToLens`, `CaseSave` |
-| CASE-67 | `ArchiveWindow.Confirm`, `ArchiveCase.Matches`, `ArchiveCase.OnePhoto`, `WantedTalk`, `CaseMessenger.CallArchive`, `ArchiveWindow.Drop`, `RecordPhoto`, `CaseDay.Shot`의 Shows Crow, `경찰 자료 검색 창.prefab` |
+| CASE-67 | `ArchiveWindow.Confirm`, `ArchiveCase.Matches`, `ArchiveCase.OnePhoto`, `WantedTalk`, `CaseMessenger.CallArchive`, `ArchiveWindow.OnDrop`, `ArchiveWindow.Move`, `DesktopResizer.Reshape`, `RecordPhoto`, `CaseDay.Shot`의 Shows Crow, `경찰 자료 검색 창.prefab` |
 | CASE-74 | `ArchiveCase`의 Arrest Talk, `CaseMessenger.FinishArchive`, `CaseMessenger.DimPartner`, `CaseDay.EndsWithTalk` |
 | CASE-79 | `SubmissionWindow`, `DoorPressure`, `ArchiveCase`의 Press Lines, Knock Lines, Pound Lines, `CaseDesktop.BeginSubmission`, `CaseMessenger.Press`, `MessageAlert.Piling`, `DayTransition.Shade`, `증거 제출 창.prefab` |
+| CASE-80 | `EyePhotoWindow`, `EyePhotoFile`, `CaseDesktop.OpenEyePhotos`, `눈 사진 창.prefab` |
 | CASE-77 | `WantedList.NoMatch`, `WantedWindow.FinishLookup`, `CaseMessenger.FinishWithoutMatch`, `CaseDay.FindsCrow`, `ArchiveCase.Montage` |
 | CASE-76 | `ArchiveWindow.TurnArticle`, `ArchiveWindow.ShowPlainArticle` |
 | CASE-75 | `CaseDay04.asset`, `IdentityCase04.asset`, `EyeRecord05.asset`, `CasePiano` 문구 표 |

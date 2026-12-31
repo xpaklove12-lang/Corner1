@@ -49,12 +49,15 @@ namespace EyeMaze
         private Vector2 _contentSize;
         // 사용자가 손으로 크기를 바꾼 창의 보이는 영역. 자동 정렬은 이 값을 바꾸지 않는다.
         private Rect? _keptArea;
+        // 기본 모양을 바꾼 창이 영역을 저장할 이름. 비어 있으면 창의 이름을 쓴다.
+        private string _frameKey;
         private bool _released;
         private float _heightBeforeComparison;
         private bool _freeColumn;
         private bool _manualHeight;
         private bool _startManualHeight;
 
+        private string FrameKey => _frameKey ?? _window.name;
         private Vector2 WindowScale => _window.localScale;
         private Rect Frame => new Rect((Vector2)_window.localPosition / WindowScale + _window.rect.min, _window.rect.size);
         private Rect WorkArea => Rect.MinMaxRect(_desktop.rect.xMin, _desktop.rect.yMin + _taskbar.rect.height, _desktop.rect.xMax, _desktop.rect.yMax);
@@ -90,11 +93,25 @@ namespace EyeMaze
         internal void LoadFrame()
         {
             RememberFrame();
-            if (DesktopFrames.TryLoad(_window.name, out Rect area, out bool autoHeight))
+            if (DesktopFrames.TryLoad(FrameKey, out Rect area, out bool autoHeight))
             {
                 _keptArea = area;
                 _manualHeight = !autoHeight;
             }
+        }
+
+        /// <summary>창의 처음 자리와 크기를 바탕 화면의 영역 area로 바꾸고 내용도 그 크기에 맞춘다. 앞으로 저장하고 불러올 이름은 key이며, 저장한 영역이 있으면 그 자리로 놓는다.</summary>
+        internal void Reshape(Rect area, string key)
+        {
+            _frameKey = key;
+            _keptArea = null;
+            _released = false;
+            _window.localScale = _originalScale;
+            area = ClampToWorkArea(area);
+            _contentSize = area.size / (Vector2)_originalScale + Vector2.up * _content.anchoredPosition.y;
+            Place(WindowSpace(area));
+            LoadFrame();
+            RestoreFrame();
         }
 
         /// <summary>비교를 시작할 때 창의 현재 위치와 크기, 배율을 복원용으로 기억한다. 사용자가 크기를 바꾼 창은 처음 값을 그대로 둔다.</summary>
@@ -175,7 +192,7 @@ namespace EyeMaze
         /// <summary>사용자가 크기를 바꾼 창이면 기억한 영역을 저장한다. 입력값은 없으며 저장된 창 크기를 바꾼다.</summary>
         internal void StoreFrame()
         {
-            if (Kept) DesktopFrames.Store(_window.name, _keptArea.Value, Responsive && !_manualHeight);
+            if (Kept) DesktopFrames.Store(FrameKey, _keptArea.Value, Responsive && !_manualHeight);
         }
 
         /// <summary>기억한 영역 area를 지금 작업 영역 안에 다 들어오게 줄이고 옮겨 반환한다. 비율을 지키는 창은 왼쪽 위를 붙박아 두고 가로와 세로를 함께 줄인다.</summary>

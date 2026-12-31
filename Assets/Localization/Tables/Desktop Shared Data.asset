@@ -1163,6 +1163,14 @@ MonoBehaviour:
     m_Key: case.submission.done
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000002500
+    m_Key: case.eyePhotos.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002501
+    m_Key: case.eyePhotos.empty
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

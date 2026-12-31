@@ -79,6 +79,13 @@ namespace EyeMaze
         /// <summary>최대화한 창만 이전 크기로 되돌리고 제목 표시줄 그림도 복원한다.</summary>
         internal void RestoreSize() => _controls.RestoreSize();
 
+        /// <summary>최대화를 풀고 창의 기본 자리와 크기를 바탕 화면의 영역 area로 바꾼다. 사용자가 바꾼 크기는 이름 key로 따로 저장한다.</summary>
+        internal void Reshape(Rect area, string key)
+        {
+            RestoreSize();
+            GetComponentInChildren<DesktopResizer>(true).Reshape(area, key);
+        }
+
         /// <summary>창과 작업 단추를 모두 없앤다.</summary>
         internal void Close()
         {

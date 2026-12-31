@@ -39,6 +39,7 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _textArchive;
         [SerializeField] private LocalizedString _textSubmission;
         [SerializeField] private LocalizedString _textClosing;
+        [SerializeField] private LocalizedString _textEyePhotos;
         private readonly LocalizedString _textMap = new("Desktop", "evidence.map");
 
         [Header("바탕 화면")]
@@ -74,6 +75,7 @@ namespace EyeMaze
         [SerializeField] private SubmissionWindow _submission;
         [SerializeField] private ClosingRecordWindow _closing;
         [SerializeField] private EyeRecordWindow _record;
+        [SerializeField] private EyePhotoWindow _eyePhotos;
         [Tooltip("하루 사건의 바탕 화면 추가 기능에서 켠 날, 쓸 때가 되면 나오는 아이콘")]
         [SerializeField] private AppIcon[] _appIcons;
         [Tooltip("신원 확인 아이콘. 신원을 확정하지 않는 날에는 숨긴다")]
@@ -132,7 +134,7 @@ namespace EyeMaze
             foreach (CaseNotepad pad in _notepads) _windows.Add(pad.Window);
             _windows.AddRange(new[] { _photoWindow, _mapWindow, _identityWindow });
             _windows.AddRange(_belongings.Select(belongings => belongings.Window));
-            _windows.AddRange(new[] { _messengerWindow, _documentWindow, _mail.Window, _phoneBook.Window, _wanted.Window, _archive.Window, _submission.Window, _closing.Window, _record.Window });
+            _windows.AddRange(new[] { _messengerWindow, _documentWindow, _mail.Window, _phoneBook.Window, _wanted.Window, _archive.Window, _submission.Window, _closing.Window, _record.Window, _eyePhotos.Window });
             _fileButtons = _receivedButtons.Prepend(_profileButton).ToArray();
             _fileLabels = _receivedLabels.Prepend(_profileLabel).ToArray();
             for (int i = 0; i < _fileButtons.Length; i++)
@@ -291,6 +293,7 @@ namespace EyeMaze
             _archive.Window.RefreshTitle(_textArchive.GetLocalizedString());
             _submission.Window.RefreshTitle(_textSubmission.GetLocalizedString());
             _closing.Window.RefreshTitle(_textClosing.GetLocalizedString());
+            _eyePhotos.Window.RefreshTitle(_textEyePhotos.GetLocalizedString());
             if (_record.Window.IsOpen) _record.Window.RefreshTitle(RecordOf(_record.Case).ShortName);
             _mail.Window.RefreshTitle(DocumentFor(MAIL).Title.GetLocalizedString());
             foreach (BelongingsWindow belongings in _belongings)
@@ -540,10 +543,17 @@ namespace EyeMaze
             ShowWindow(_wanted.Window, _textWanted.GetLocalizedString());
         }
 
-        /// <summary>아이콘이나 수배 전단 창의 단추를 누르면 경찰 자료 검색 창을 넣은 사진과 고른 사람, 결과를 그대로 둔 채 맨 앞에 연다.</summary>
+        /// <summary>아이콘이나 수배 전단 창의 단추를 누르면 경찰 자료 검색 창을 넣은 사진과 고른 사람, 결과를 그대로 둔 채 맨 앞에 연다. 기사를 찾기 전이면 눈 사진 폴더도 함께 연다.</summary>
         public void OpenArchive()
         {
+            if (!_archive.Matched) OpenEyePhotos();
             ShowWindow(_archive.Window, _textArchive.GetLocalizedString());
+        }
+
+        /// <summary>눈 사진 아이콘을 누르면 보던 사진을 그대로 둔 채 이제까지 받은 눈 사진의 폴더를 맨 앞에 연다.</summary>
+        public void OpenEyePhotos()
+        {
+            ShowWindow(_eyePhotos.Window, _textEyePhotos.GetLocalizedString());
         }
 
         /// <summary>증거 제출 아이콘을 누르면 보내던 사진을 그대로 둔 채 증거 제출 창을 맨 앞에 연다.</summary>
