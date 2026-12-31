@@ -524,10 +524,6 @@ MonoBehaviour:
     m_Localized: Has a tattoo on the neck.
     m_Metadata:
       m_Items: []
-  - m_Id: 1801335521259520
-    m_Localized: Has a scar on the eyebrow.
-    m_Metadata:
-      m_Items: []
   - m_Id: 1801335521259521
     m_Localized: Identity Record
     m_Metadata:
@@ -558,6 +554,18 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613300000002603
     m_Localized: 'Drum: 90 cm. Height: about 184 cm.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002604
+    m_Localized: Drag an eye photo here to compare.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002605
+    m_Localized: Nothing matches.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002606
+    m_Localized: It's the same watch.
     m_Metadata:
       m_Items: []
   references:

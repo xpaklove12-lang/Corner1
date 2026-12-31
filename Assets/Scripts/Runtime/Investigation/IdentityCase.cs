@@ -46,8 +46,6 @@ namespace EyeMaze
             [SerializeField] private int[] _marks;
             [Tooltip("성별 값의 번호. 맨 위가 0이다")]
             [SerializeField, Min(0)] private int _gender;
-            [Tooltip("켜면 사망자 기록이다. 사망자 기록을 포함해 찾을 때만 나오고, 신고자 칸에는 사망한 날과 곳을, 신고 내용에는 기록을 적는다. 결과의 맨 끝에 나오게 명단 끝에 둔다")]
-            [SerializeField] private bool _deceased;
 
             internal LocalizedString Key => _key;
             internal LocalizedString Note => _note;
@@ -60,7 +58,6 @@ namespace EyeMaze
             internal bool HandReported => _handReported;
             internal int[] Marks => _marks;
             internal int Gender => _gender;
-            internal bool Deceased => _deceased;
         }
 
         /// <summary>수색할 수 있는 시설 하나의 문구 key와 구역</summary>
@@ -176,9 +173,9 @@ namespace EyeMaze
         [SerializeField] private Person[] _people = new Person[0];
         [Tooltip("눈 주인의 번호. 명단의 맨 위가 0이다")]
         [SerializeField, Min(0)] private int _owner;
-        [Tooltip("신원을 확정하지 않는 날에 게시판 카드에 적을 이름. 비우면 위 번호의 사람이다")]
+        [Tooltip("명단에서 고르지 않는 날에 게시판 카드에 적을 이름. 비우면 위 번호의 사람이다")]
         [SerializeField] private LocalizedString _unlistedOwner = new LocalizedString();
-        [Tooltip("신원을 확정했을 때 실종자 조회에 적는 글. {0}에 이름이 들어간다. 비우면 공통 글을 쓴다")]
+        [Tooltip("유품으로 신원을 밝혔을 때 소지품 창에 적는 글. {0}에 이름이 들어간다")]
         [SerializeField] private LocalizedString _ownerNote = new LocalizedString();
         [Tooltip("게시판 카드의 이름 아래에 적는 글. 비우면 적지 않는다")]
         [SerializeField] private LocalizedString _ownerRole = new LocalizedString();
@@ -196,8 +193,6 @@ namespace EyeMaze
         internal LocalizedString OwnerRole => _ownerRole;
         internal LocalizedString CorrectedRole => _correctedRole;
         internal LocalizedString[] BodyFacts => _bodyFacts;
-        /// <summary>명단에 사망자 기록이 있는지</summary>
-        internal bool HasDeceased => Array.Exists(_people, person => person.Deceased);
         internal string Site => _site;
         internal int RangeCount => _ranges.Length;
         internal int CandidateCount => _candidates.Length;
@@ -233,9 +228,6 @@ namespace EyeMaze
 
         /// <summary>실종자 번호 person이 눈 주인이면 참을 반환한다.</summary>
         internal bool IsOwner(int person) => person == _owner;
-
-        /// <summary>번호 person이 실종자가 아니라 사망자 기록이면 참을 반환한다.</summary>
-        internal bool IsDeceased(int person) => _people[person].Deceased;
 
         /// <summary>실종자 번호 person의 이름 문구 key를 반환한다. 다른 사건의 명단에 있는 같은 사람을 알아보는 데 쓴다.</summary>
         internal TableEntryReference KeyOf(int person) => _people[person].Key.TableEntryReference;

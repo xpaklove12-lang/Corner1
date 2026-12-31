@@ -15,56 +15,8 @@ MonoBehaviour:
   m_TableCollectionName: Case04
   m_TableCollectionNameGuidString: c1cf02e215a84c4183a2b9c5d7f46766
   m_Entries:
-  - m_Id: 6542196801020
-    m_Key: workplace.hospitalPharmacy
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6542196801021
-    m_Key: workplace.seongun
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6542196801022
-    m_Key: workplace.baeksong
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6542196801023
-    m_Key: workplace.hanseo
-    m_Metadata:
-      m_Items: []
   - m_Id: 6542196801024
     m_Key: workplace.school
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6542196801025
-    m_Key: workplace.jeongnim
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6542196801026
-    m_Key: workplace.eyeClinic
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6542196801027
-    m_Key: workplace.hospital
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6542196801028
-    m_Key: workplace.haeon
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6542196801029
-    m_Key: workplace.ruralClinic
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6542196801030
-    m_Key: workplace.pharmacy
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6542196801031
-    m_Key: workplace.pediatrics
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6542196801032
-    m_Key: workplace.care
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800220
@@ -239,184 +191,8 @@ MonoBehaviour:
     m_Key: day4.case.identity.body1
     m_Metadata:
       m_Items: []
-  - m_Id: 613100000000041
-    m_Key: day4.case.roster.job0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000042
-    m_Key: day4.case.roster.job1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000043
-    m_Key: day4.case.roster.job2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000044
-    m_Key: day4.case.person0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000045
-    m_Key: day4.case.person0.note
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000046
-    m_Key: day4.case.person1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000047
-    m_Key: day4.case.person1.note
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000048
-    m_Key: day4.case.person2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000049
-    m_Key: day4.case.person2.note
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000050
-    m_Key: day4.case.person3
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000051
-    m_Key: day4.case.person3.note
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000052
-    m_Key: day4.case.person4
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000053
-    m_Key: day4.case.person4.note
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000054
-    m_Key: day4.case.person5
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000055
-    m_Key: day4.case.person5.note
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000056
-    m_Key: day4.case.person6
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000057
-    m_Key: day4.case.person6.note
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000058
-    m_Key: day4.case.person7
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000059
-    m_Key: day4.case.person7.note
-    m_Metadata:
-      m_Items: []
   - m_Id: 613100000000060
     m_Key: day4.case.person8
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000061
-    m_Key: day4.case.person8.note
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000062
-    m_Key: day4.case.person9
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000063
-    m_Key: day4.case.person9.note
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000064
-    m_Key: day4.case.person11
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000065
-    m_Key: day4.case.person11.note
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000066
-    m_Key: day4.case.person12
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000067
-    m_Key: day4.case.person12.note
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000068
-    m_Key: day4.case.person13
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000069
-    m_Key: day4.case.person13.note
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000070
-    m_Key: day4.case.person15
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000071
-    m_Key: day4.case.person15.note
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000072
-    m_Key: day4.case.person16
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000073
-    m_Key: day4.case.person16.note
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000074
-    m_Key: day4.case.person18
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000075
-    m_Key: day4.case.person18.note
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000076
-    m_Key: day4.case.person19
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000077
-    m_Key: day4.case.person19.note
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000078
-    m_Key: day4.case.person20
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000079
-    m_Key: day4.case.person20.note
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000080
-    m_Key: day4.case.person21
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000081
-    m_Key: day4.case.person21.note
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000082
-    m_Key: day4.case.person22
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000083
-    m_Key: day4.case.person22.note
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000084
-    m_Key: day4.case.person23
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000085
-    m_Key: day4.case.person23.note
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000089
@@ -445,10 +221,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613100000000105
     m_Key: day4.case.belonging2.back
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000106
-    m_Key: day4.case.roster.job3
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000120
@@ -675,14 +447,6 @@ MonoBehaviour:
     m_Key: day4.case.record.report7
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001711
-    m_Key: workplace.photoStudio
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001712
-    m_Key: day4.case.person8.death
-    m_Metadata:
-      m_Items: []
   - m_Id: 613300000001713
     m_Key: day4.case.site.note
     m_Metadata:
@@ -761,6 +525,22 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613300000002420
     m_Key: day5.case.pound.four
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002610
+    m_Key: day4.case.belonging3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002611
+    m_Key: day4.case.belonging3.front
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002612
+    m_Key: day4.case.belonging3.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002613
+    m_Key: day4.case.belonging3.engraving
     m_Metadata:
       m_Items: []
   m_Metadata:

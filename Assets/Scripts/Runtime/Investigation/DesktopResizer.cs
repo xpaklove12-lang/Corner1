@@ -108,7 +108,7 @@ namespace EyeMaze
             _released = false;
             _window.localScale = _originalScale;
             area = ClampToWorkArea(area);
-            _contentSize = area.size / (Vector2)_originalScale + Vector2.up * _content.anchoredPosition.y;
+            if (_content != null) _contentSize = area.size / (Vector2)_originalScale + Vector2.up * _content.anchoredPosition.y;
             Place(WindowSpace(area));
             LoadFrame();
             RestoreFrame();

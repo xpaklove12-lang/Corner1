@@ -120,6 +120,29 @@ namespace EyeMaze
             internal LocalizedString Body => _body;
         }
 
+        /// <summary>눈 사진에 찍힌 물건의 자리. 비어 있으면 눈 사진과 견주지 않는 물건이다</summary>
+        [Serializable]
+        internal sealed class Twin
+        {
+            [Tooltip("이 물건이 찍힌 눈 사진. 비우면 견주지 않는다")]
+            [SerializeField] private Texture2D _eyePhoto;
+            [Tooltip("눈 사진에서 물건이 있는 자리. 왼쪽 아래가 0, 오른쪽 위가 1이다")]
+            [SerializeField] private Vector2 _eyeCenter = new Vector2(0.5f, 0.5f);
+            [Tooltip("나란히 보일 때 눈 사진을 키우는 배율")]
+            [SerializeField, Min(1f)] private float _eyeZoom = 1f;
+            [Tooltip("나란히 보일 때 물건 앞면 그림에서 잘라 낼 자리")]
+            [SerializeField] private Rect _spot = new Rect(0f, 0f, 1f, 1f);
+
+            internal bool Exists => _eyePhoto;
+            internal Texture2D EyePhoto => _eyePhoto;
+            internal Vector2 EyeCenter => _eyeCenter;
+            internal float EyeZoom => _eyeZoom;
+            internal Rect Spot => _spot;
+
+            /// <summary>눈 사진 photo에 이 물건이 찍혀 있으면 참을 반환한다.</summary>
+            internal bool Accepts(Texture2D photo) => Exists && photo == _eyePhoto;
+        }
+
         /// <summary>시신에서 나온 물건 하나의 글과 앞뒷면 그림</summary>
         [Serializable]
         internal sealed class Belonging
@@ -129,10 +152,13 @@ namespace EyeMaze
             [SerializeField] private LocalizedString _backNote;
             [SerializeField] private Texture2D _front;
             [SerializeField] private Texture2D _back;
+            [Tooltip("눈 사진에 찍힌 물건이면 채운다. 맞는 눈 사진을 끌어다 놓으면 신원이 밝혀진다")]
+            [SerializeField] private Twin _twin;
 
             internal LocalizedString Name => _name;
             internal LocalizedString FrontNote => _frontNote;
             internal LocalizedString BackNote => _backNote;
+            internal Twin Twin => _twin;
 
             /// <summary>뒷면을 보는지 back에 따라 앞면이나 뒷면 그림을 반환한다.</summary>
             internal Texture2D Picture(bool back) => back ? _back : _front;
@@ -313,6 +339,8 @@ namespace EyeMaze
         internal int PhotoTotal => _groups * PhotosPerGroup;
         internal Frame[] Frames => _frames;
         internal Belonging[] Belongings => _belongings;
+        /// <summary>실종자 명단 대신 유품을 눈 사진과 견줘 신원을 밝히는 날인지</summary>
+        internal bool NamedByBelonging => Array.Exists(_belongings, item => item.Twin.Exists);
         internal float BelongingsDelay => _belongingsDelay;
         internal DesktopApps Apps => _apps;
         internal Exchange[] WantedTalk => _wantedTalk;

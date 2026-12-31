@@ -174,7 +174,7 @@ namespace EyeMaze
             _terminal.SetActive(true);
         }
 
-        /// <summary>오늘 켜는 추가 기능 가운데 전화번호부는 소지품을, 수배 전단은 전단을, 경찰 자료 검색과 증거 제출은 오세림의 연락을 받은 뒤에만 아이콘을 보인다. 신원을 확정하지 않는 날에는 신원 확인을, 읽을 눈이 없는 날에는 수사 사진도 숨긴다. 오늘의 사건과 받은 파일을 읽어 아이콘을 켜거나 끈다.</summary>
+        /// <summary>오늘 켜는 추가 기능 가운데 전화번호부는 소지품을, 수배 전단은 전단을, 경찰 자료 검색과 증거 제출은 오세림의 연락을 받은 뒤에만 아이콘을 보인다. 신원을 확정하지 않거나 유품으로 밝히는 날에는 신원 확인을, 읽을 눈이 없는 날에는 수사 사진도 숨긴다. 오늘의 사건과 받은 파일을 읽어 아이콘을 켜거나 끈다.</summary>
         internal void RefreshApps()
         {
             DesktopApps ready = DesktopApps.None;
@@ -183,7 +183,7 @@ namespace EyeMaze
             if (_messenger.ArchiveReady) ready |= DesktopApps.Archive;
             if (_submission.Ready) ready |= DesktopApps.Submission;
             foreach (AppIcon icon in _appIcons) icon.Show(_reader.Today.Apps & ready);
-            _identityIcon.SetActive(!_reader.Today.Closing);
+            _identityIcon.SetActive(!_reader.Today.Closing && !_reader.Today.NamedByBelonging);
         }
 
         void Start()
@@ -656,12 +656,13 @@ namespace EyeMaze
             _identity.TryFinishDay();
         }
 
-        /// <summary>file을 맡은 소지품 창을 우선 사용하고 표시한 창을 반환한다.</summary>
+        /// <summary>file을 맡은 소지품 창을 우선 사용하고 표시한 창을 반환한다. 유품으로 신원을 밝히는 날에는 견줄 눈 사진 폴더도 함께 연다.</summary>
         private DesktopWindow OpenBelongings(CaseFile file)
         {
             BelongingsWindow belongings = _belongings.FirstOrDefault(item => item.Case == file.Case)
                 ?? _belongings.FirstOrDefault(item => item.Case == null) ?? _belongings.OrderBy(item => Depth(item.Window)).First();
             belongings.Show(file);
+            if (file.Case.NamedByBelonging && !_identity.IsConfirmed(file.Case)) OpenEyePhotos();
             ShowWindow(belongings.Window, file.ShortName);
             return belongings.Window;
         }

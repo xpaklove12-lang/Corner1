@@ -512,10 +512,6 @@ MonoBehaviour:
     m_Key: case.roster.trait.neckTattoo
     m_Metadata:
       m_Items: []
-  - m_Id: 1801335521259520
-    m_Key: case.roster.trait.eyebrowScar
-    m_Metadata:
-      m_Items: []
   - m_Id: 1801335521259521
     m_Key: case.card.heading
     m_Metadata:
@@ -546,6 +542,18 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613300000002603
     m_Key: case.photo.height.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002604
+    m_Key: case.belongings.twin.guide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002605
+    m_Key: case.belongings.twin.wrong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002606
+    m_Key: case.belongings.twin.same
     m_Metadata:
       m_Items: []
   m_Metadata:

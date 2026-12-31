@@ -18,82 +18,35 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
-  - m_Id: 6542196801020
-    m_Localized: Wedding hall
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6542196801021
-    m_Localized: Seongun Hospital
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6542196801022
-    m_Localized: Baeksong Hospital
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6542196801023
-    m_Localized: Hanseo Hospital
-    m_Metadata:
-      m_Items: []
   - m_Id: 6542196801024
     m_Localized: School
     m_Metadata:
       m_Items: []
-  - m_Id: 6542196801025
-    m_Localized: Jeongnim Hospital
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6542196801026
-    m_Localized: Eye clinic
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6542196801027
-    m_Localized: Hospital
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6542196801028
-    m_Localized: Haeon Hospital
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6542196801029
-    m_Localized: Rural clinic
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6542196801030
-    m_Localized: Newspaper
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6542196801031
-    m_Localized: Pediatrics
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6542196801032
-    m_Localized: Care facility
-    m_Metadata:
-      m_Items: []
   - m_Id: 6542196800220
-    m_Localized: The dark corridor
+    m_Localized: The dark room
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800221
-    m_Localized: Doors line both sides of the dark corridor. Someone holding a camera
-      checks a watch.
+    m_Localized: Light comes in under the closed door. Someone holding a camera checks
+      a watch.
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800222
-    m_Localized: Two rows of bathtubs
+    m_Localized: The empty chair by the cloth
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800223
-    m_Localized: Empty tubs line both sides of the aisle. The tiled floor is dry.
+    m_Localized: A wooden chair stands in front of a hanging cloth. There is a lamp
+      on each side.
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800224
-    m_Localized: Beside the IV stand
+    m_Localized: The figure at the door
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800225
-    m_Localized: A hooded figure stands beside an IV stand. The light from behind
-      obscures the face. An IV bag hangs from the stand.
+    m_Localized: A hooded figure stands at the door. The light from behind obscures
+      the face. Chemical bottles and shallow trays sit on the shelves.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000001
@@ -108,19 +61,13 @@ MonoBehaviour:
     m_Localized: Both eyes missing, both wrists bound
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001712
-    m_Localized: Feb 2, 2001, Hwabong Nursing Home
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001711
-    m_Localized: Photo studio
-    m_Metadata:
-      m_Items: []
   - m_Id: 613100000000089
     m_Localized: 'There is no body at {0}.
 
-      We already checked that place last
-      year.'
+      That is where Ju Hamin, the Crow,
+      died last year.
+
+      It was his photo studio. It closed after that.'
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000032
@@ -211,268 +158,84 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000015
-    m_Localized: Photo 02 / Bathing area
+    m_Localized: Photo 02    /    Photos are taken here
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000016
-    m_Localized: Photo 03 / Patients are treated here
+    m_Localized: Photo 03    /    Film is developed here
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000017
-    m_Localized: 'All the lights in the hallway are off.
+    m_Localized: 'The lights in the room are off.
 
-      I''m holding a camera
-      and checking the watch.'
+      I''m holding a camera and
+      checking the watch.'
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000018
-    m_Localized: 'Empty bathtubs stand in a row.
+    m_Localized: 'A chair stands in front of a hanging cloth.
 
-      The floor is completely dry.'
+      No one is sitting
+      in it.'
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000019
-    m_Localized: 'An IV stand has been left here.
+    m_Localized: 'Chemical bottles line a shelf.
 
-      Someone is standing beside
-      it.'
+      Someone is standing at the
+      door.'
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000020
-    m_Localized: Hwabong Nursing Home
+    m_Localized: Saebit Photo Studio
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000021
-    m_Localized: Closed in 2000, 0 staff / Patient care, bath therapy
+    m_Localized: Closed in 2001, 0 staff  /  Portraits, film developing
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000022
-    m_Localized: Hwabong Rehab Clinic
+    m_Localized: Hwabong Photo Lab
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000023
-    m_Localized: Days, 3 staff / Gait training, IV therapy
+    m_Localized: Days, 3 staff  /  Film developing, printing
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000024
-    m_Localized: Old Hwabong Orthopedics
+    m_Localized: Old Hwabong Newspaper
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000025
-    m_Localized: Closed in 2000, 0 staff / Bone surgery, inpatient care
+    m_Localized: Closed in 2000, 0 staff  /  Newspaper printing, film developing
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000026
-    m_Localized: Medical Supply Warehouse
+    m_Localized: Photo Chemical Warehouse
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000027
-    m_Localized: Weekends, 2 staff / Bed storage, IV stand storage
+    m_Localized: Weekends, 2 staff  /  Chemical storage, film developing
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000028
-    m_Localized: Hwabong Bathhouse
+    m_Localized: Hwabong Wedding Hall
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000029
-    m_Localized: Closed for repairs, 0 staff / Baths, sauna
+    m_Localized: Closed for repairs, 0 staff  /  Weddings, group photos
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000030
-    m_Localized: Hwabong Inn
+    m_Localized: Hwabong Costume Shop
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000031
-    m_Localized: Winter closure, 1 staff / Rooms, shared bath
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000041
-    m_Localized: Nurse
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000042
-    m_Localized: Doctor
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000043
-    m_Localized: Caregiver
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000044
-    m_Localized: Gyeong Manbok
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000045
-    m_Localized: Went out without his medicine and was not back even after dark.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000046
-    m_Localized: Bae Doyun
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000047
-    m_Localized: He called to say the shoot was done and he was coming home. No word
-      since.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000048
-    m_Localized: Geum Bora
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000049
-    m_Localized: Said she would come to our house after her night shift but never
-      did.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000050
-    m_Localized: No Eungyeong
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000051
-    m_Localized: We parted outside the hospital after the night shift. No contact
-      since.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000052
-    m_Localized: Min Jiyeong
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000053
-    m_Localized: Called after a night on call to say she would get some sleep. No
-      contact since.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000054
-    m_Localized: Ban Sangdo
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000055
-    m_Localized: Left for church on Sunday morning and never came back.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000056
-    m_Localized: Do Hyerin
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000057
-    m_Localized: Was going to pick up our child after her night shift but never came.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000058
-    m_Localized: Bang Sujin
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000059
-    m_Localized: Called to say she was stopping at a pharmacy on her way home. No
-      word since.
+    m_Localized: Winter closure, 1 staff  /  Costume rental, portraits
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000060
     m_Localized: Ju Hamin
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000061
-    m_Localized: Suspect in the Crow case. Suicide, left a note. Closed.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000062
-    m_Localized: Seok Gyeongae
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000063
-    m_Localized: They say she never came to work, with patients waiting for her.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000064
-    m_Localized: Yeo Misuk
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000065
-    m_Localized: They say she left on her pre-dawn rounds and never returned to her
-      post.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000066
-    m_Localized: Ok Hana
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000067
-    m_Localized: The hospital says she left in the morning, but she never came home.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000068
-    m_Localized: Yuk Donghyeon
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000069
-    m_Localized: Left on a house call, but the patient says he never came.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000070
-    m_Localized: Moon Seonggi
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000071
-    m_Localized: He left before dawn to photograph the mountains and never came back.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000072
-    m_Localized: Jegal Sun
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000073
-    m_Localized: Said she would bring me kimchi but never came. She is not answering
-      her phone.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000074
-    m_Localized: Jin Sehun
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000075
-    m_Localized: Said he was going to work out after his night shift, but the gym
-      says he never came.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000076
-    m_Localized: Chu Okhui
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000077
-    m_Localized: They say she left once her patient was asleep, but she never came
-      home.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000078
-    m_Localized: Ji Hyeonsuk
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000079
-    m_Localized: No one has seen her since she left the hospital after her shift.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000080
-    m_Localized: Ha Yunju
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000081
-    m_Localized: Said she would call when she got off in the morning. No word since.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000082
-    m_Localized: Ham Chorom
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000083
-    m_Localized: Said she would come and see my new place but never did.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000084
-    m_Localized: Heo Dalsu
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000085
-    m_Localized: Called to say he was getting off the bus but never came home.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000100
@@ -503,10 +266,6 @@ MonoBehaviour:
     m_Localized: 'Written in pen.
 
       "Customer picks up Feb 3"'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000106
-    m_Localized: Photographer
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000120
@@ -590,7 +349,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000161
-    m_Localized: Last year's report says both his eyes were missing.
+    m_Localized: 'Last year''s report says both his eyes were missing.
+
+      The
+      watch seen by that eye is his, too.'
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000162
@@ -740,9 +502,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000204
-    m_Localized: 'Police went to arrest the Crow and found him dead. His note: "The
-      police cannot punish me." Boxes like those the eyes came in were at his home.
-      "Nothing more to look at," said the lead investigator.'
+    m_Localized: 'Police went to arrest the Crow and found him dead in his studio.
+      His note: "The police cannot punish me." Boxes like those the eyes came in
+      were at his home. "Nothing more to look at," said the lead investigator.'
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001032
@@ -758,17 +520,18 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001121
-    m_Localized: The victim, Ju Hamin, was checking his watch in a dark corridor
-      when he was killed.
+    m_Localized: The victim, Ju Hamin, was checking his watch in a dark room when
+      he was killed.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001122
-    m_Localized: The victim, Ju Hamin, was killed in a room lined with empty bathtubs.
+    m_Localized: The victim, Ju Hamin, was killed in a room where an empty chair
+      stood before a cloth.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001123
-    m_Localized: The victim, Ju Hamin, was checking his watch in a dark corridor
-      when he was killed in a room lined with empty bathtubs.
+    m_Localized: The victim, Ju Hamin, was checking his watch in a dark room when
+      he was killed in a room where an empty chair stood before a cloth.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001124
@@ -777,26 +540,27 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001125
-    m_Localized: The victim, Ju Hamin, checked his watch in a dark corridor and was
-      looking at a hooded figure when he was killed.
+    m_Localized: The victim, Ju Hamin, checked his watch in a dark room and was looking
+      at a hooded figure when he was killed.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001126
     m_Localized: The victim, Ju Hamin, was looking at a hooded figure when he was
-      killed in a room lined with empty bathtubs.
+      killed in a room where an empty chair stood before a cloth.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001127
-    m_Localized: The victim, Ju Hamin, checked his watch in a dark corridor and was
-      looking at a hooded figure when he was killed in a room lined with empty bathtubs.
+    m_Localized: The victim, Ju Hamin, checked his watch in a dark room and was looking
+      at a hooded figure when he was killed in a room where an empty chair stood
+      before a cloth.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001713
-    m_Localized: No body at {0}. It was already checked last year.
+    m_Localized: No body at {0}. Ju Hamin ran it, and died there last year.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001714
-    m_Localized: Understood.
+    m_Localized: Show me last year's records.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001715
@@ -873,6 +637,24 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613300000002420
     m_Localized: Open it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002610
+    m_Localized: Wristwatch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002611
+    m_Localized: 'The glass is cracked.
+
+      It stopped at 3:40.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002612
+    m_Localized: '"Hamin" is engraved on the back.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002613
+    m_Localized: Hamin
     m_Metadata:
       m_Items: []
   references:

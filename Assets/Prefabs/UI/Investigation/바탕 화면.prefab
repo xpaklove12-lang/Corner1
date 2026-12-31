@@ -12651,6 +12651,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8043628569078429959, guid: 329359ec140feec429bccfa4a4de6ed1, type: 3}
+      propertyPath: _folder
+      value: 
+      objectReference: {fileID: 4583890932072008753}
+    - target: {fileID: 8043628569078429959, guid: 329359ec140feec429bccfa4a4de6ed1, type: 3}
+      propertyPath: _identity
+      value: 
+      objectReference: {fileID: 5771430903238378926}
     - target: {fileID: 8298678430028603966, guid: 329359ec140feec429bccfa4a4de6ed1, type: 3}
       propertyPath: m_Name
       value: "\uC18C\uC9C0\uD488 \uCC3D 2"
@@ -14462,6 +14470,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8043628569078429959, guid: 329359ec140feec429bccfa4a4de6ed1, type: 3}
+      propertyPath: _folder
+      value: 
+      objectReference: {fileID: 4583890932072008753}
+    - target: {fileID: 8043628569078429959, guid: 329359ec140feec429bccfa4a4de6ed1, type: 3}
+      propertyPath: _identity
+      value: 
+      objectReference: {fileID: 5771430903238378926}
     - target: {fileID: 8298678430028603966, guid: 329359ec140feec429bccfa4a4de6ed1, type: 3}
       propertyPath: m_Name
       value: "\uC18C\uC9C0\uD488 \uCC3D"
