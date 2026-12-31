@@ -183,7 +183,7 @@ namespace EyeMaze
             if (_messenger.ArchiveReady) ready |= DesktopApps.Archive;
             if (_submission.Ready) ready |= DesktopApps.Submission;
             foreach (AppIcon icon in _appIcons) icon.Show(_reader.Today.Apps & ready);
-            _identityIcon.SetActive(!_reader.Today.Closing && !_reader.Today.NamedByBelonging);
+            _identityIcon.SetActive(!_reader.Today.Closing && !_reader.Today.NamedByArticle);
         }
 
         void Start()
@@ -550,6 +550,9 @@ namespace EyeMaze
             ShowWindow(_archive.Window, _textArchive.GetLocalizedString());
         }
 
+        /// <summary>경찰 자료 검색 창에 이번에 찾을 자료 archive를 넘긴다.</summary>
+        internal void PrepareArchive(ArchiveCase archive) => _archive.Prepare(archive);
+
         /// <summary>눈 사진 아이콘을 누르면 보던 사진을 그대로 둔 채 이제까지 받은 눈 사진의 폴더를 맨 앞에 연다.</summary>
         public void OpenEyePhotos()
         {
@@ -656,13 +659,12 @@ namespace EyeMaze
             _identity.TryFinishDay();
         }
 
-        /// <summary>file을 맡은 소지품 창을 우선 사용하고 표시한 창을 반환한다. 유품으로 신원을 밝히는 날에는 견줄 눈 사진 폴더도 함께 연다.</summary>
+        /// <summary>file을 맡은 소지품 창을 우선 사용하고 표시한 창을 반환한다.</summary>
         private DesktopWindow OpenBelongings(CaseFile file)
         {
             BelongingsWindow belongings = _belongings.FirstOrDefault(item => item.Case == file.Case)
                 ?? _belongings.FirstOrDefault(item => item.Case == null) ?? _belongings.OrderBy(item => Depth(item.Window)).First();
             belongings.Show(file);
-            if (file.Case.NamedByBelonging && !_identity.IsConfirmed(file.Case)) OpenEyePhotos();
             ShowWindow(belongings.Window, file.ShortName);
             return belongings.Window;
         }
@@ -813,6 +815,23 @@ namespace EyeMaze
             if (!allConfirmed) yield break;
             if (_identityWindow.IsOpen) Hide(_identityWindow, true);
             if (_wanted.Window.IsOpen) Hide(_wanted.Window, true);
+            if (!_reader.Today.NamedByArticle)
+            {
+                OpenRecords();
+                yield break;
+            }
+            if (_archive.Window.IsOpen) Hide(_archive.Window, true);
+            _messenger.OfferOwnerFiles(() =>
+            {
+                OpenRecords();
+                // 새로 알게 된 사실을 먼저 읽게 검안서를 기록 앞에 놓는다.
+                OpenNotepad(_messenger.ReceivedDocuments().First(file => file.Id == CaseFile.AUTOPSY));
+            });
+        }
+
+        /// <summary>오늘 채울 안구 기록이 있으면 첫 기록을 열고, 없으면 바로 다음 업무로 잇는다.</summary>
+        private void OpenRecords()
+        {
             if (BeginRecords(LeaveRecords)) OpenRecord(_reader.CaseAt(0));
         }
 

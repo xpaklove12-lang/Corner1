@@ -237,9 +237,31 @@ namespace EyeMaze
             Line("한서진  ·  마지막 말", CHAT + "FinishRecord", _closing.FindProperty("_lastLine"));
         }
 
+        /// <summary>기사로 눈 주인을 찾는 날에 자료 search를 알리는 오세림의 말과, 신원을 밝힌 뒤 한서진과 주고받는 말을 순서대로 추가한다.</summary>
+        private void OwnerSearch(SerializedObject search)
+        {
+            Line("오세림  ·  기사 검색 안내", CHAT + "OfferOwnerSearch", search.FindProperty("_callLine"));
+            Line("기사의 문신 대조  ·  신원 확정", "TattooMatch.Begin");
+            var talk = _day.FindProperty("_ownerTalk");
+            for (int i = 0; i < talk.arraySize; i++)
+            {
+                Line($"한서진  ·  수신 {i + 1}", CHAT + "OfferOwnerFiles", talk.GetArrayElementAtIndex(i).FindPropertyRelative("_message"));
+                Line($"수사관  ·  답장 전송 {i + 1}", CHAT + "OfferOwnerFiles", talk.GetArrayElementAtIndex(i).FindPropertyRelative("_answer"));
+            }
+            Line("감식반  ·  검안 정보와 소지품 도착", CHAT + "OfferOwnerFiles", Document("case.autopsy", "_message"));
+            _stage = CaseStage.AutopsyReceived;
+            TimeNode();
+            Line("검안 정보 열기", "CaseDesktop.OpenNotepad", Document("case.autopsy", "_body"), stage: CaseStage.Discovery);
+        }
+
         /// <summary>시신을 찾은 뒤 검안 정보와 소지품을 받는 순서를 추가한다.</summary>
         private void Autopsy()
         {
+            if (_day.FindProperty("_ownerSearch").objectReferenceValue is ArchiveCase search)
+            {
+                OwnerSearch(new SerializedObject(search));
+                return;
+            }
             Line("감식반  ·  검안 정보 도착", CHAT + "OfferAutopsy", Document("case.autopsy", "_message"), cue: ClockCue.Offer("case.autopsy"));
             _stage = CaseStage.AutopsyReceived;
             Line("검안 정보 수신 완료", CHAT + "CompleteTransfer");

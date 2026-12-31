@@ -414,10 +414,10 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 유품의 물건이 눈 사진에 찍힌 것과 같다고 밝혀지면 명단을 거치지 않고 지금 사건의 신원을 확정한다.
+        /// 기사의 사람이 눈 주인이라고 밝혀지면 명단을 거치지 않고 지금 사건의 신원을 확정한다.
         /// 지금 사건의 확정 여부를 바꾸고 눈 주인의 이름을 결과창에 넘긴다.
         /// </summary>
-        internal void ConfirmByBelonging()
+        internal void ConfirmByArticle()
         {
             Now.Confirmed = true;
             _desktop.UpdateDocument();

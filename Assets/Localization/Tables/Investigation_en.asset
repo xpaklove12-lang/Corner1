@@ -556,18 +556,6 @@ MonoBehaviour:
     m_Localized: 'Drum: 90 cm. Height: about 184 cm.'
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000002604
-    m_Localized: Drag an eye photo here to compare.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002605
-    m_Localized: Nothing matches.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002606
-    m_Localized: It's the same watch.
-    m_Metadata:
-      m_Items: []
   references:
     version: 2
     RefIds: []

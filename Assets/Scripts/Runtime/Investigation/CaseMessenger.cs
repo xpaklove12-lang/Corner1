@@ -484,6 +484,21 @@ namespace EyeMaze
             SelectContact(lab);
         }
 
+        /// <summary>맞는 곳에 시신이 없어 신원 확인을 접으라는 보고를 받은 뒤, 눈 주인의 기사를 찾게 해 주는 오세림의 연락을 예약한다.</summary>
+        internal void OfferOwnerSearch() => CallArchive(_reader.Today.OwnerSearch);
+
+        /// <summary>기사로 신원을 밝힌 뒤 한서진과의 대화를 예약하고, 끝나면 눈 주인의 검안 정보와 소지품을 받은 뒤 complete를 실행한다.</summary>
+        internal void OfferOwnerFiles(System.Action complete)
+        {
+            CaseDay today = _reader.Today;
+            _wantedTalk.Begin(Lab, _reader, today.OwnerTalk, today.DocumentOf(CaseFile.AUTOPSY).Message, () =>
+            {
+                CompleteTransfer(_threads[Lab], FileOf(today, CaseFile.AUTOPSY));
+                CompleteTransfer(_threads[Lab], FileOf(today, CaseFile.BELONGINGS));
+                complete();
+            });
+        }
+
         /// <summary>눈 searched의 값을 하나라도 고른 명단 검색을 시작했음을 받는다. 검안 정보를 받은 뒤면 소지품 연락을 예약한다.</summary>
         internal void NoteSearched(CaseDay searched)
         {
@@ -565,11 +580,12 @@ namespace EyeMaze
             _identity.TryFinishDay();
         }
 
-        /// <summary>경찰 자료 검색을 알려 주는 오세림과의 대화를 archive에서 읽어 예약하고, 끝나면 바탕 화면에 검색 아이콘을 내놓는다.</summary>
+        /// <summary>경찰 자료 검색을 알려 주는 오세림과의 대화를 archive에서 읽어 예약하고, 끝나면 검색 창에 archive를 넘기고 바탕 화면에 검색 아이콘을 내놓는다.</summary>
         private void CallArchive(ArchiveCase archive) =>
             _wantedTalk.Begin(ReadingRoom, _reader, archive.CallTalk, archive.CallLine, () =>
             {
                 ArchiveReady = true;
+                _desktop.PrepareArchive(archive);
                 _desktop.RefreshApps();
             });
 

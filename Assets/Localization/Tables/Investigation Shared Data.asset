@@ -544,18 +544,6 @@ MonoBehaviour:
     m_Key: case.photo.height.result
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000002604
-    m_Key: case.belongings.twin.guide
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002605
-    m_Key: case.belongings.twin.wrong
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002606
-    m_Key: case.belongings.twin.same
-    m_Metadata:
-      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

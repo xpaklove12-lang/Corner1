@@ -167,10 +167,6 @@ MonoBehaviour:
     m_Key: day4.case.candidate5.record
     m_Metadata:
       m_Items: []
-  - m_Id: 613100000000032
-    m_Key: day4.case.belongings.hello
-    m_Metadata:
-      m_Items: []
   - m_Id: 613100000000033
     m_Key: day4.case.belonging0
     m_Metadata:
@@ -527,20 +523,28 @@ MonoBehaviour:
     m_Key: day5.case.pound.four
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000002610
-    m_Key: day4.case.belonging3
+  - m_Id: 613300000002700
+    m_Key: day4.case.owner.call
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000002611
-    m_Key: day4.case.belonging3.front
+  - m_Id: 613300000002701
+    m_Key: day4.case.owner.line0
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000002612
-    m_Key: day4.case.belonging3.back
+  - m_Id: 613300000002702
+    m_Key: day4.case.owner.reply0
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000002613
-    m_Key: day4.case.belonging3.engraving
+  - m_Id: 613300000002703
+    m_Key: day4.case.owner.date
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002704
+    m_Key: day4.case.owner.headline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002705
+    m_Key: day4.case.owner.body
     m_Metadata:
       m_Items: []
   m_Metadata:

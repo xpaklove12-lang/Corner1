@@ -120,29 +120,6 @@ namespace EyeMaze
             internal LocalizedString Body => _body;
         }
 
-        /// <summary>눈 사진에 찍힌 물건의 자리. 비어 있으면 눈 사진과 견주지 않는 물건이다</summary>
-        [Serializable]
-        internal sealed class Twin
-        {
-            [Tooltip("이 물건이 찍힌 눈 사진. 비우면 견주지 않는다")]
-            [SerializeField] private Texture2D _eyePhoto;
-            [Tooltip("눈 사진에서 물건이 있는 자리. 왼쪽 아래가 0, 오른쪽 위가 1이다")]
-            [SerializeField] private Vector2 _eyeCenter = new Vector2(0.5f, 0.5f);
-            [Tooltip("나란히 보일 때 눈 사진을 키우는 배율")]
-            [SerializeField, Min(1f)] private float _eyeZoom = 1f;
-            [Tooltip("나란히 보일 때 물건 앞면 그림에서 잘라 낼 자리")]
-            [SerializeField] private Rect _spot = new Rect(0f, 0f, 1f, 1f);
-
-            internal bool Exists => _eyePhoto;
-            internal Texture2D EyePhoto => _eyePhoto;
-            internal Vector2 EyeCenter => _eyeCenter;
-            internal float EyeZoom => _eyeZoom;
-            internal Rect Spot => _spot;
-
-            /// <summary>눈 사진 photo에 이 물건이 찍혀 있으면 참을 반환한다.</summary>
-            internal bool Accepts(Texture2D photo) => Exists && photo == _eyePhoto;
-        }
-
         /// <summary>시신에서 나온 물건 하나의 글과 앞뒷면 그림</summary>
         [Serializable]
         internal sealed class Belonging
@@ -152,13 +129,10 @@ namespace EyeMaze
             [SerializeField] private LocalizedString _backNote;
             [SerializeField] private Texture2D _front;
             [SerializeField] private Texture2D _back;
-            [Tooltip("눈 사진에 찍힌 물건이면 채운다. 맞는 눈 사진을 끌어다 놓으면 신원이 밝혀진다")]
-            [SerializeField] private Twin _twin;
 
             internal LocalizedString Name => _name;
             internal LocalizedString FrontNote => _frontNote;
             internal LocalizedString BackNote => _backNote;
-            internal Twin Twin => _twin;
 
             /// <summary>뒷면을 보는지 back에 따라 앞면이나 뒷면 그림을 반환한다.</summary>
             internal Texture2D Picture(bool back) => back ? _back : _front;
@@ -284,6 +258,12 @@ namespace EyeMaze
         [Tooltip("수배 전단 창에서 쓰는 사진과 수배자. 추가 기능에서 수배 전단을 켠 날에만 쓴다")]
         [SerializeField] private WantedList _wantedList;
 
+        [Header("기사로 눈 주인을 찾는 날")]
+        [Tooltip("넣으면 실종자 명단 대신 옛 기사로 신원을 밝히는 날이다. 맞는 곳에 다녀온 뒤 오세림이 검색을 보내고, 눈 사진 한 장으로 찾은 기사에서 눈 주인을 확인한다. 비우면 평소의 날이다")]
+        [SerializeField] private ArchiveCase _ownerSearch;
+        [Tooltip("기사로 신원을 밝힌 뒤 한서진과 주고받는 말. 마지막 말은 검안 정보 문서의 연락에 적고, 그 뒤에 검안 정보와 소지품이 함께 온다")]
+        [SerializeField] private Exchange[] _ownerTalk = new Exchange[0];
+
         [Header("경찰 자료 검색")]
         [Tooltip("오늘의 눈 한 장으로 기사를 찾는 자료를 넣으면 사진을 다 받은 뒤 오세림이 검색을 열어 주고, 기사를 마지막까지 보면 한서진이 연락한다. 이제까지의 눈으로 까마귀를 찾는 자료를 넣으면 안구 기록을 모두 쓴 뒤 열어 주고, 까마귀를 찾아야 하루를 마친다")]
         [SerializeField] private ArchiveCase _archive;
@@ -339,8 +319,6 @@ namespace EyeMaze
         internal int PhotoTotal => _groups * PhotosPerGroup;
         internal Frame[] Frames => _frames;
         internal Belonging[] Belongings => _belongings;
-        /// <summary>실종자 명단 대신 유품을 눈 사진과 견줘 신원을 밝히는 날인지</summary>
-        internal bool NamedByBelonging => Array.Exists(_belongings, item => item.Twin.Exists);
         internal float BelongingsDelay => _belongingsDelay;
         internal DesktopApps Apps => _apps;
         internal Exchange[] WantedTalk => _wantedTalk;
@@ -349,6 +327,11 @@ namespace EyeMaze
         internal bool UsesWanted => (_apps & DesktopApps.WantedList) != 0;
         /// <summary>오늘 쓰는 경찰 자료 검색. 쓰지 않는 날이면 없다</summary>
         internal ArchiveCase Archive => _archive;
+        /// <summary>눈 주인의 기사를 찾는 자료. 기사로 신원을 밝히지 않는 날이면 없다</summary>
+        internal ArchiveCase OwnerSearch => _ownerSearch;
+        /// <summary>실종자 명단 대신 옛 기사로 신원을 밝히는 날인지</summary>
+        internal bool NamedByArticle => _ownerSearch;
+        internal Exchange[] OwnerTalk => _ownerTalk;
         /// <summary>오늘 받은 눈 사진 한 장으로 기사를 찾는 날인지</summary>
         internal bool FindsArticle => _archive && _archive.OnePhoto;
         /// <summary>안구 기록을 모두 쓴 뒤 이제까지의 눈 사진으로 까마귀를 찾는 날인지</summary>

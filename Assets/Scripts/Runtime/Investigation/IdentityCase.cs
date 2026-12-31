@@ -175,7 +175,7 @@ namespace EyeMaze
         [SerializeField, Min(0)] private int _owner;
         [Tooltip("명단에서 고르지 않는 날에 게시판 카드에 적을 이름. 비우면 위 번호의 사람이다")]
         [SerializeField] private LocalizedString _unlistedOwner = new LocalizedString();
-        [Tooltip("유품으로 신원을 밝혔을 때 소지품 창에 적는 글. {0}에 이름이 들어간다")]
+        [Tooltip("기사로 신원을 밝혔을 때 경찰 자료 검색 창에 적는 글. {0}에 이름이 들어간다")]
         [SerializeField] private LocalizedString _ownerNote = new LocalizedString();
         [Tooltip("게시판 카드의 이름 아래에 적는 글. 비우면 적지 않는다")]
         [SerializeField] private LocalizedString _ownerRole = new LocalizedString();

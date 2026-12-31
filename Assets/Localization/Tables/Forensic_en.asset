@@ -84,19 +84,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000086
-    m_Localized: 'This is Han Seojin from Forensics.
-
-      Sending last year''s
-      report on Ju Hamin.
-
-      Both eyes were missing.'
+    m_Localized: A request came in this morning under your name. Here are last year's
+      report and the belongings.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000087
     m_Localized: "Forensic report, last year\nName   Ju Hamin\nLocation   [facility]\nSex
       & age   Male, est. 28\u201335 (tooth wear)\nEst. death   Before dawn, Feb 2,
-      2001\nFindings   Both eyes missing\n      Both wrists bound\nRuling   Suicide.
-      Confirmed by lead investigator"
+      2001\nFindings   Both eyes missing\n      Both wrists bound\n      Camera tattoo
+      on left arm\nRuling   Suicide. Confirmed by lead investigator"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000300

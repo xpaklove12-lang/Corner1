@@ -1179,6 +1179,26 @@ MonoBehaviour:
     m_Key: case.archive.one.other
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000002710
+    m_Key: case.archive.owner.guide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002711
+    m_Key: case.archive.owner.photo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002712
+    m_Key: case.archive.owner.clue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002713
+    m_Key: case.archive.owner.matching
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002714
+    m_Key: case.archive.owner.same
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

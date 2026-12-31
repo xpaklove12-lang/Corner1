@@ -28,7 +28,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6542196800221
     m_Localized: Light comes in under the closed door. Someone holding a camera checks
-      a watch.
+      a watch. There is a camera tattoo on the left arm.
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800222
@@ -63,21 +63,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000089
-    m_Localized: 'There is no body at {0}.
-
-      That is where Ju Hamin, the Crow,
-      died last year.
-
-      It was his photo studio. It closed after that.'
+    m_Localized: There is no body at {0}. That place was already searched last year.
+      Without a body, there's no identity to confirm. Leave No. 6 as unidentified
+      and wrap it up.
     m_Metadata:
       m_Items: []
-  - m_Id: 613100000000032
-    m_Localized: 'We also kept his belongings.
-
-      No one ever claimed them.
-
-      Sending
-      photos.'
+  - m_Id: 613300000002700
+    m_Localized: This is Oh Serim from the Reading Room. There's a way to find out
+      even without a body. I'm sending a program that searches old newspapers with
+      an eye photo. Don't tell headquarters.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000033
@@ -350,10 +344,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000161
-    m_Localized: 'Last year''s report says both his eyes were missing.
-
-      The
-      watch seen by that eye is his, too.'
+    m_Localized: Last year's report says both his eyes were missing. The tattoo seen
+      by that eye is his, too.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000162
@@ -434,15 +426,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000192
-    m_Localized: 'The killer may not be a wanted man.
-
-      I''m sending a program
-      that searches every police record.
-
-      Put in every photo of the Crow from
-      the eyes you''ve read.
-
-      Don''t tell headquarters.'
+    m_Localized: The killer may not be a wanted man. In the program I sent earlier,
+      put in every photo of the Crow from the eyes you've read.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000193
@@ -557,11 +542,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001713
-    m_Localized: No body at {0}. Ju Hamin ran it, and died there last year.
+    m_Localized: No body at {0}. It was already searched last year.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001714
-    m_Localized: Show me last year's records.
+    m_Localized: Understood.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001715
@@ -640,22 +625,27 @@ MonoBehaviour:
     m_Localized: Open it.
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000002610
-    m_Localized: Wristwatch
+  - m_Id: 613300000002704
+    m_Localized: Crow Found Dead in His Own Studio
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000002611
-    m_Localized: 'The glass is cracked.
-
-      It stopped at 3:40.'
+  - m_Id: 613300000002703
+    m_Localized: Friday, February 2, 2001   Evening Edition
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000002612
-    m_Localized: '"Hamin" is engraved on the back.'
+  - m_Id: 613300000002702
+    m_Localized: I never requested that.
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000002613
-    m_Localized: Hamin
+  - m_Id: 613300000002701
+    m_Localized: This is Han Seojin from Forensics. Sending the information you requested
+      on Ju Hamin.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002705
+    m_Localized: Ju Hamin (32), the suspect in the Crow case, was found dead in Saebit
+      Photo Studio, which he ran. A note was found at the scene. Police believe he
+      took his own life.
     m_Metadata:
       m_Items: []
   references:

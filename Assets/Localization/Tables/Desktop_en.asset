@@ -1272,6 +1272,26 @@ MonoBehaviour:
     m_Localized: Not the same person. Select again.
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000002710
+    m_Localized: From the Eye Photos folder, drag one photo into the slot.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002711
+    m_Localized: Selected Photo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002712
+    m_Localized: Find a clue in the article photo that confirms whose eye this is.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002713
+    m_Localized: Comparing with the eye photo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002714
+    m_Localized: It's the same tattoo.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
