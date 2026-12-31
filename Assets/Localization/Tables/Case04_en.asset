@@ -45,8 +45,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800225
-    m_Localized: A hooded figure stands at the door. The light from behind obscures
-      the face. Chemical bottles and shallow trays sit on the shelves.
+    m_Localized: A hooded figure stands at the door, holding a thin knife in one
+      hand. The light from behind obscures the face. Chemical bottles and shallow
+      trays sit on the shelves.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000001

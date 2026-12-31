@@ -1597,7 +1597,7 @@ MonoBehaviour:
         y: 0.3223
         width: 0.3667
         height: 0.4889
-  _belongingsDelay: 20
+  _belongingsDelay: 4
   _apps: 12
   _wantedTalk: []
   _wantedList: {fileID: 0}
