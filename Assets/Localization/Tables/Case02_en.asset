@@ -648,7 +648,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002011
-    m_Localized: "One extra meal for the night shift. Take it to Reading Room 2.\n\nTell them to stay out of the corridor. I’ll pick up the empty box tomorrow."
+    m_Localized: "Faulty band on the night shift in Reading Room 2. Open the door manually.\n\nIt shuts the instant you let go of the handle. Hold it until they’re through."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002012
@@ -656,15 +656,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002013
-    m_Localized: "One packed meal"
+    m_Localized: "The light stays red"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002014
-    m_Localized: "Lee Do-yun holds out a meal.\nA long scratch marks the recipient’s wristband."
+    m_Localized: "The wrist touches the reader again. Still red.\nA long scratch runs across the band."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002015
-    m_Localized: "A hand takes the meal from Lee Do-yun. A long scratch runs down the wristband. The last two digits are still legible. 17."
+    m_Localized: "Someone presses a wrist to the reader again. Still red. A long gouge across the band has erased the name and most of the ID. Only the last two digits remain. 17."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002016
@@ -784,7 +784,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002050
-    m_Localized: "Duty log · Before drainage pump check\nOne night worker in Reading Room 2. Long scratch on the wristband I saw when they took the meal. Ends in 17. Get them a new one tomorrow.<page>Inspection transcript · Singing removed\n“Pump power off. …Is someone there? How can they sing that long underwater? A little closer and I could make out the words.”\nFootsteps at even intervals."
+    m_Localized: "Duty log · Before drainage pump check\nReader working. Only the night worker in Reading Room 2 failed the scan.\nLong scratch on the band. ID ends in 17. Replacement requested. I’ll fit it in the morning.<page>Inspection transcript · Singing removed\n“Pump power off. …Is someone there? How can they sing that long underwater? A little closer and I could make out the words.”\nFootsteps at even intervals."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002051

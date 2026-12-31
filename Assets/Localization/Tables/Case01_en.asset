@@ -887,7 +887,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001050
-    m_Localized: "Handover notebook · Folded corner\nOne extra meal for Reading Room 2. Collect the empty box tomorrow.<page>Passage sensor · Door open 46 seconds\nOne night worker from Reading Room 2 passed while the handle was held.\nAt 46 seconds the man turns to the observation window. The two gazes meet across the glass. His heart stops."
+    m_Localized: "Handover notebook · Folded corner\nFaulty band on the night shift in Reading Room 2. Open the door manually.\nIt shuts the instant you let go of the handle.<page>Passage sensor · Door open 46 seconds\nOne night worker from Reading Room 2 passed while the handle was held.\nAt 46 seconds the man turns to the observation window. The two gazes meet across the glass. His heart stops."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001051

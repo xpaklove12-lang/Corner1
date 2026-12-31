@@ -575,7 +575,7 @@ MonoBehaviour:
   _frames:
   - _flag: case_lock
     _photos:
-    - _photo: {fileID: 2800000, guid: f0a12100000000000000000000000000, type: 3}
+    - _photo: {fileID: 2800000, guid: 9c426edb6add4190ac5c18192728532a, type: 3}
       _survey:
         m_TableReference:
           m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df

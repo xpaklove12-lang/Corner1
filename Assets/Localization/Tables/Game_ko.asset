@@ -428,7 +428,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000017
-    m_Localized: "도시락을 받은 나의 야간 근무지는 제2판독실이었다."
+    m_Localized: "판독기가 읽지 못한 출입띠의 주인은 제2판독실 야간 근무자였다."
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000018
@@ -700,7 +700,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 673010000000034
-    m_Localized: "야식 수량 재확인. 식당에서 빈 그릇이 늘 하나 더 돌아온다고 한다."
+    m_Localized: "야간 출입 인원 재확인. 통로 센서가 센 인원보다 판독기에 찍힌 사번이 하나 적다."
     m_Metadata:
       m_Items: []
   - m_Id: 673010000000035

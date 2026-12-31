@@ -423,7 +423,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000017
-    m_Localized: "I was on night duty in Reading Room 2 when I took the meal."
+    m_Localized: "The unreadable band belonged to the night worker in Reading Room 2."
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000018
@@ -695,7 +695,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 673010000000034
-    m_Localized: "Checked the meal count again. The kitchen always gets one extra empty bowl back."
+    m_Localized: "Rechecked night access. The passage sensor counted one more person than the reader logged."
     m_Metadata:
       m_Items: []
   - m_Id: 673010000000035

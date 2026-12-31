@@ -711,7 +711,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003011
-    m_Localized: "One night worker in Reading Room 2. Chief Lee Do-yun brought dinner.\n\nLong scratch on the wristband of the person taking the meal. Last digits 17. Must replace it tomorrow."
+    m_Localized: "Reader working. Only the night worker in Reading Room 2 failed the scan.\n\nLong scratch on the band. ID ends in 17. Replacement requested. I’ll fit it in the morning."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003012
@@ -847,7 +847,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003050
-    m_Localized: "Access log · Reading Room 2\nThe person who took the meal was alone until the notice went out. No one entered or left.\nSeal used at the room terminal. Only the night controller or acting controller has clearance.<page>Last transmission · After notice receipt\n“Gate locked. I’m alone in here. Whose hands are… Kill the camera. I can see my back.”\nJust before the live feed cut out, subject depth locked at 1 mm."
+    m_Localized: "Access log · Reading Room 2\nScan failed. Manual override. One person entered. No further traffic before the notice.\nSeal used inside. Only the night controller or their deputy has access.<page>Last transmission · After notice receipt\n“Gate locked. I’m alone in here. Whose hands are… Kill the camera. I can see my back.”\nJust before the live feed cut out, subject depth locked at 1 mm."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003051

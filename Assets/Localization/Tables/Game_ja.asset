@@ -423,7 +423,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000017
-    m_Localized: "弁当を受け取った私の夜勤先は第２判読室だった。"
+    m_Localized: "読み取れなかった入館バンドの持ち主は第２判読室の夜勤者だった。"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000018
@@ -695,7 +695,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 673010000000034
-    m_Localized: "夜食の食数を再確認。食堂には毎回、空の器が一つ余分に戻るという。"
+    m_Localized: "夜間の入室者数を再確認。通路センサーの人数よりも読み取り機の記録が一名分少ない。"
     m_Metadata:
       m_Items: []
   - m_Id: 673010000000035
