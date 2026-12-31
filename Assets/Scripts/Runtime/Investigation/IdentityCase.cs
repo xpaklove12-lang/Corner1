@@ -262,6 +262,14 @@ namespace EyeMaze
         /// <summary>후보 번호 candidate의 구역을 반환한다.</summary>
         internal string BlockOf(int candidate) => _candidates[candidate].Block;
 
+        /// <summary>이 도면에 포함된 방 코드 block의 후보 번호를 반환하며 다른 구역이면 -1을 반환한다.</summary>
+        internal int IndexOfRoom(string block)
+        {
+            for (int i = 0; i < _candidates.Length; i++)
+                if (_candidates[i].Block == block) return i;
+            return -1;
+        }
+
         /// <summary>후보 번호 candidate에 등록된 실제 설비를 반환한다.</summary>
         internal FacilityEquipment EquipmentAt(int candidate) => _candidates[candidate].Equipment;
 

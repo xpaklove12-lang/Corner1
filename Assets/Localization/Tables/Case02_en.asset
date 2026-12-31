@@ -652,7 +652,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002012
-    m_Localized: "Underground wing · East\nRed hatching marks gates locked at night. Inspectors need a clear route across the bridge and straight down the steps.\n\nThe Power duty engineer checks drainage pumps at night."
+    m_Localized: "Night tank inspection\nRed hatching marks gates locked at night. Inspectors need a clear route across the bridge and straight down the steps.\n\nThe Power duty engineer checks drainage pumps at night."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002013
@@ -672,15 +672,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002017
-    m_Localized: "Across the tank"
+    m_Localized: "A singing mouth"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002018
-    m_Localized: "A yellow-railed bridge bisects a rectangular tank.\nThe way is clear to the far end."
+    m_Localized: "A yellow-railed bridge bisects a rectangular tank.\nRipples spread from a mouth above the water."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002019
-    m_Localized: "A straight bridge runs down the center of the tank. I follow the yellow rail all the way across. Singing below my feet."
+    m_Localized: "Webbed fingers below the surface, a singing mouth above. I walk the straight bridge down the center of the tank in time with the song, clear to the end."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002020

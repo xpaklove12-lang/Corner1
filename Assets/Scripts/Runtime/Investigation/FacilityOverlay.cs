@@ -30,6 +30,23 @@ namespace EyeMaze
         private int _found;
         private int _excluded;
 
+        /// <summary>구역 plan을 전체도 atlas의 area에 같은 배율로 옮기고 경계를 통과하는 복도를 연다.</summary>
+        internal void Stamp(Color32[] atlas, IdentityCase plan, RectInt area)
+        {
+            Draw(null, plan, -1, -1, -1, 0);
+            _local = new PlanSpace(Sheet, DoorSide.North);
+            foreach (RectInt hall in plan.Halls)
+            {
+                if (hall.xMin <= 16) Fill(0, hall.y + 3, hall.x + 5, hall.height - 6, Hall);
+                if (hall.xMax >= WIDTH - 16) Fill(hall.xMax - 5, hall.y + 3, WIDTH - hall.xMax + 5, hall.height - 6, Hall);
+                if (hall.yMin <= 20) Fill(hall.x + 3, 0, hall.width - 6, hall.y + 5, Hall);
+                if (hall.yMax >= HEIGHT - 20) Fill(hall.x + 3, hall.yMax - 5, hall.width - 6, HEIGHT - hall.yMax + 5, Hall);
+            }
+            int bottom = FacilityCampusPlan.HEIGHT - area.yMax;
+            for (int y = 0; y < HEIGHT; y++)
+                System.Array.Copy(_pixels, y * WIDTH, atlas, (bottom + y) * FacilityCampusPlan.WIDTH + area.x, WIDTH);
+        }
+
         /// <summary>평면도 plan, 선택 selected, 커서 hover, 수색 결과 found와 제외 표시 excluded가 달라졌을 때 texture를 갱신한다.</summary>
         internal void Draw(Texture2D texture, IdentityCase plan, int selected, int hover, int found, int excluded)
         {
@@ -55,8 +72,11 @@ namespace EyeMaze
                 if (crossed) Strike();
             }
             if (found < 0 && hover >= 0) ShowSight(plan.SpaceAt(hover), plan.Halls);
-            texture.SetPixels32(_pixels);
-            texture.Apply(false);
+            if (texture != null)
+            {
+                texture.SetPixels32(_pixels);
+                texture.Apply(false);
+            }
         }
 
         /// <summary>통로 halls의 외벽을 먼저 놓고 겹친 구간을 열어 하나의 복도로 연결한다.</summary>

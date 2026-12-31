@@ -569,6 +569,118 @@ MonoBehaviour:
     m_Localized: "{0}   /   Right-click to cross off or restore"
     m_Metadata:
       m_Items: []
+  - m_Id: 719890090000101
+    m_Localized: "Underground wing   /   Overview"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000102
+    m_Localized: "Overview"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000103
+    m_Localized: "West · Transfer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000104
+    m_Localized: "East · Waterworks"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000105
+    m_Localized: "Central · Control"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000106
+    m_Localized: "South · Archives"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000107
+    m_Localized: "Reading Room 2"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000108
+    m_Localized: "You are here"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000109
+    m_Localized: "Hover for details. Click a wing to zoom in."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000110
+    m_Localized: "Observation and exams. No sample deliveries at night."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000111
+    m_Localized: "Filters clean the water. Tanks hold a reserve supply."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000112
+    m_Localized: "Control and guard rooms receive feeds during lockdown."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000113
+    m_Localized: "Sorted originals and copies go to separate archives."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000114
+    m_Localized: "Zoom in"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000115
+    m_Localized: "Select a room to set the search location."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000116
+    m_Localized: "Select a wing on the map."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000117
+    m_Localized: "Selected room  {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000118
+    m_Localized: "6 rooms"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000119
+    m_Localized: "Previous wing"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000120
+    m_Localized: "Next wing"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000121
+    m_Localized: "Click to zoom   /   Scroll to move"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000122
+    m_Localized: "Full map"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000123
+    m_Localized: "Isolation hall"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000124
+    m_Localized: "Loading bay"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000125
+    m_Localized: "Power plant"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000126
+    m_Localized: "Surface access"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000127
+    m_Localized: "Cooling plant"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000128
+    m_Localized: "Search candidate"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -82,7 +82,10 @@ namespace EyeMaze
             if (_map.IsFloorPlan)
             {
                 float natural = inner * FacilityOverlay.HEIGHT / FacilityOverlay.WIDTH;
-                mapShare = Mathf.Min(natural + (CandidatesShown ? MapCandidates.PLAN_STRIP : 0f), body * _planShare);
+                mapShare = _map.Overview
+                    ? Mathf.Min(natural + FacilityAtlas.NAV_HEIGHT + FacilityAtlas.INFO_HEIGHT, body)
+                    : Mathf.Min(natural + FacilityAtlas.NAV_HEIGHT + (CandidatesShown ? MapCandidates.PLAN_STRIP : 0f),
+                        body * _planShare + FacilityAtlas.NAV_HEIGHT);
             }
             float closed = TOP + mapShare + EDGE;
             float desired = closed;

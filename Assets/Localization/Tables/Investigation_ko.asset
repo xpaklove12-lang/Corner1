@@ -584,6 +584,118 @@ MonoBehaviour:
     m_Localized: "{0}     /     우클릭으로 제외·복원"
     m_Metadata:
       m_Items: []
+  - m_Id: 719890090000101
+    m_Localized: "재단 지하동   /   전체 배치도"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000102
+    m_Localized: "전체도"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000103
+    m_Localized: "서쪽 · 이송동"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000104
+    m_Localized: "동쪽 · 수처리동"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000105
+    m_Localized: "중앙 · 관제동"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000106
+    m_Localized: "남쪽 · 기록동"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000107
+    m_Localized: "제2판독실"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000108
+    m_Localized: "현재 위치"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000109
+    m_Localized: "구역을 가리켜 용도를 확인하고 클릭해 확대하세요."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000110
+    m_Localized: "관찰실과 검진실이 있다. 야간에는 검체 반입을 막는다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000111
+    m_Localized: "여과실에서 물을 거르고 저수조에 비상용수를 비축한다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000112
+    m_Localized: "관제실과 경비실은 격리 중에도 감시 영상을 수신한다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000113
+    m_Localized: "분류실을 거친 원본과 사본을 별도 서고에 보관한다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000114
+    m_Localized: "구역 확대"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000115
+    m_Localized: "방을 선택하면 수색 위치가 지정됩니다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000116
+    m_Localized: "지도에서 구역을 선택하세요."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000117
+    m_Localized: "선택한 방  {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000118
+    m_Localized: "방 6곳"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000119
+    m_Localized: "이전 구역"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000120
+    m_Localized: "다음 구역"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000121
+    m_Localized: "클릭으로 확대   /   휠로 이동"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000122
+    m_Localized: "전체 지도"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000123
+    m_Localized: "격리 회랑"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000124
+    m_Localized: "화물 반입구"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000125
+    m_Localized: "동력 설비"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000126
+    m_Localized: "지상 연결로"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000127
+    m_Localized: "냉각 설비"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000128
+    m_Localized: "수색 후보"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

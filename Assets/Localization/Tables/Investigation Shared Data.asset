@@ -560,6 +560,118 @@ MonoBehaviour:
     m_Key: foundation.plan.roomHint
     m_Metadata:
       m_Items: []
+  - m_Id: 719890090000101
+    m_Key: foundation.campus.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000102
+    m_Key: foundation.campus.overview
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000103
+    m_Key: foundation.campus.west
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000104
+    m_Key: foundation.campus.east
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000105
+    m_Key: foundation.campus.central
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000106
+    m_Key: foundation.campus.south
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000107
+    m_Key: foundation.campus.home
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000108
+    m_Key: foundation.campus.here
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000109
+    m_Key: foundation.campus.browse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000110
+    m_Key: foundation.campus.westInfo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000111
+    m_Key: foundation.campus.eastInfo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000112
+    m_Key: foundation.campus.centralInfo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000113
+    m_Key: foundation.campus.southInfo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000114
+    m_Key: foundation.campus.focus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000115
+    m_Key: foundation.campus.inspect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000116
+    m_Key: foundation.campus.pickWing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000117
+    m_Key: foundation.campus.selected
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000118
+    m_Key: foundation.campus.rooms
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000119
+    m_Key: foundation.campus.previous
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000120
+    m_Key: foundation.campus.next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000121
+    m_Key: foundation.campus.overviewHelp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000122
+    m_Key: foundation.campus.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000123
+    m_Key: foundation.campus.transit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000124
+    m_Key: foundation.campus.loading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000125
+    m_Key: foundation.campus.plant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000126
+    m_Key: foundation.campus.shaft
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000127
+    m_Key: foundation.campus.cooling
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000128
+    m_Key: foundation.campus.overviewMark
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

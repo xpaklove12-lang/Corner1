@@ -104,7 +104,8 @@ namespace EyeMaze
         internal CaseDay Day => _reader.Day;
         internal bool AtDesk => !_station.DesktopReady && _closedFrame != Time.frameCount;
         internal bool AwaitingHandover => _handover.Pending;
-        internal string MapTitle => _reader.MapCase.Identity.IsFacility ? _reader.MapCase.Identity.PlanTitle : _textMap.GetLocalizedString();
+        internal string MapTitle => _reader.MapCase.Identity.IsFacility
+            ? new LocalizedString("Investigation", "foundation.campus.title").GetLocalizedString() : _textMap.GetLocalizedString();
         internal bool CandidatesVisible => MapVisible && _mapLayout.CandidatesShown;
         internal bool MapVisible => _mapWindow.IsShown;
 

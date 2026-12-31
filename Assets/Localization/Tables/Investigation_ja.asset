@@ -558,6 +558,118 @@ MonoBehaviour:
     m_Localized: "{0}　/　右クリックで除外・復元"
     m_Metadata:
       m_Items: []
+  - m_Id: 719890090000101
+    m_Localized: "財団地下棟   /   全体配置図"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000102
+    m_Localized: "全体図"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000103
+    m_Localized: "西 · 移送棟"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000104
+    m_Localized: "東 · 水処理棟"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000105
+    m_Localized: "中央 · 管制棟"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000106
+    m_Localized: "南 · 記録棟"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000107
+    m_Localized: "第２判読室"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000108
+    m_Localized: "現在地"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000109
+    m_Localized: "区画にカーソルを合わせて用途を確認し、クリックで拡大。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000110
+    m_Localized: "観察室と健診室がある。夜間は検体の搬入禁止。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000111
+    m_Localized: "ろ過室で水を浄化し、貯水槽に非常用水を蓄える。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000112
+    m_Localized: "管制室と警備室は隔離中も監視映像を受信する。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000113
+    m_Localized: "分類室を通った原本と写しを別々の書庫に保管する。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000114
+    m_Localized: "区画を拡大"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000115
+    m_Localized: "部屋を選ぶと捜索地点が決まります。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000116
+    m_Localized: "地図で区画を選んでください。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000117
+    m_Localized: "選択した部屋  {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000118
+    m_Localized: "6室"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000119
+    m_Localized: "前の区画"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000120
+    m_Localized: "次の区画"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000121
+    m_Localized: "クリックで拡大   /   ホイールで移動"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000122
+    m_Localized: "全体地図"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000123
+    m_Localized: "隔離回廊"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000124
+    m_Localized: "貨物搬入口"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000125
+    m_Localized: "動力設備"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000126
+    m_Localized: "地上連絡路"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000127
+    m_Localized: "冷却設備"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000128
+    m_Localized: "捜索候補"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -54,7 +54,7 @@ flowchart TD
 
 재단에 살아 있는 사람은 기억을 잃은 주인공 한 명이다. 직원 네 명이 남긴 마지막 기억과 사인을 밝혀 자기 이름을 찾아야 한다.
 
-- 사고 당일 저녁부터 다음 날 새벽까지 기록 렌즈 네 개를 판독한다. 렌즈마다 고리 세 판을 풀어 사진 세 장을 복원한다. 사진과 평면도를 대조해 여섯 방 중 한 곳에 회수기를 보낸다. 회수기 화면에는 선택한 방의 설비가 보인다.
+- 사고 당일 저녁부터 다음 날 새벽까지 기록 렌즈 네 개를 판독한다. 렌즈마다 고리 세 판을 풀어 사진 세 장을 복원한다. 사진과 전체 배치도를 대조해 네 구역 24개 방 중 한 곳에 회수기를 보낸다. 회수기 화면에는 선택한 방의 설비가 보인다.
 - 검안 정보와 회수물 두 점, 근무 기록을 받은 뒤 신원을 확정할 수 있다. 수신을 기다리는 동안에는 사람을 골라 두어도 확정 기회를 쓰지 않는다.
 - 신원을 맞히면 마지막 장면과 검안 기록을 대조해 사인을 고른다. 이도윤은 관찰창 너머 외눈과 시선이 닿는 순간 심장이 멎었다. 서유진은 수중 괴물이 부르는 노래를 듣고 스스로 계단을 내려가 익사했다. 강태오는 실시간 카메라에 찍히자 검은 두 손에 눌려 두께 1mm의 필름처럼 화면에 붙었다. 이수현은 보존 서고의 비상구 화살표가 위를 향한 순간 중력이 뒤집혀 천장에 추락했다. 틀리면 어긋나는 증거를 확인하고 다시 고른다.
 - 남의 이름을 확정하면 관찰창이 열려 외눈과 눈을 마주치고 죽는다. 본인 이름을 찾으면 발신함의 촬영 금지 공지와 마지막 퇴실 인증이 열린다. 실시간 얼굴 촬영은 사망으로, 사번 기록 대조는 생환으로 이어진다. 사망 시 직전 렌즈의 시작 지점에서 이어 할 수 있고, 탈출하면 재단 진행만 지운다.
@@ -140,7 +140,7 @@ PC의 “조직도”에는 본부장, 부서장 4명과 8개 팀 직원 24명�
 
 사진이 없을 때는 안내 글을 창 너비에 맞춰 줄바꿈한다. 인계 전에도 닫기 단추와 Enter로 빈 창을 닫을 수 있다. 기록이 한 개면 피해자 탭을 숨긴다. 수사사진의 진행 단추와 수색 후보의 파견 단추는 공용 `수사 단말 버튼.prefab`을 사용한다. 수사사진 창 아래의 다음 사진 가져오기 버튼은 가운데 정렬한 글자와 돌출된 테두리로 표시한다. 누르면 테두리가 안으로 들어가고 판독기가 열린다. 지도 창은 처음 열릴 때 사진 창 옆에서 윗선을 맞춘다.
 
-한 피해자에게서 받은 사진을 하나의 기록으로 본다. 창 너비에 따라 사진 오른쪽이나 아래에 제목과 조사 글을 놓는다. 아래쪽에 사진 넘김 단추와 지도 링크를 둔다. 사진 옆에서 수사 지도를 보고, 검색이 끝나면 같은 지도 아래에서 수색 후보를 고른다.
+한 피해자에게서 받은 사진을 하나의 기록으로 본다. 창 너비에 따라 사진 오른쪽이나 아래에 제목과 조사 글을 놓는다. 아래쪽에 사진 넘김 단추와 지도 링크를 둔다. 재단에서는 첫 사진부터 옆에 전체 배치도가 열린다. 구역을 확대하면 아래에 방 목록이 나온다. 판독 중에도 방을 살펴볼 수 있고, 세 장을 모은 뒤에 파견한다.
 
 - 사진 창 아래에 기록 탭을 둔다. 크림색 용지에 현장 기록 제목과 본문을 적고, 본문은 명조체로 쓴다.
 - 사진 넘김 화살표 사이에 현재 사진 번호와 받은 장수를 표시한다. 화살표를 누르면 사진과 제목, 조사 글이 함께 바뀐다. 사진을 누르면 커지고 다시 누르면 원래 크기로 돌아온다.
@@ -149,15 +149,22 @@ PC의 “조직도”에는 본부장, 부서장 4명과 8개 팀 직원 24명�
 - 1일차 사진은 탈의실, 선박 인양 설비, 가스통이다. 드러난 일터는 신원 확인의 눈 단서로 다시 쓴다.
 - 지도와 구역은 가상 사건의 설정이다.
 
+#### 렌즈마다 처음 보이는 괴물
+
+- 인계실에서 벽을 보는 외눈이 문손잡이 위 금속판에 비치고, 마지막에 눈이 마주친다.
+- 비상 저수조의 첫 장에 보행교 옆 수면의 입과 물속 손가락이 보인다. 둘째는 사고 전 출입띠 기억이다. 마지막에는 노래를 따라 계단을 내려간다.
+- 보안 관제실의 여러 화면에 걸친 검은 손이 둘째 사진의 휴대용 화면에서 철망을 통과한 뒤 촬영 대상자의 등 뒤에 나타난다.
+- 보존 서고의 검은 제복이 천장을 걷다 녹색 유도등을 돌린다. 화살표가 위를 향하면 의자와 사람이 천장으로 떨어진다.
+
 ### 기억 사진과 건물 평면도 대조 (CASE-06)
 
-사진 옆에 구역별 평면도가 열린다. 방이나 목록에 마우스를 올리면 문에서 정면으로 뻗은 점선이 복도 끝에서 멈춘다. 사진을 바꿔도 선택과 제외 표시가 유지된다.
+처음에는 제2판독실과 이송동·수처리동·관제동·기록동이 회랑으로 연결된 지하동 전체가 보인다. 구역이나 방을 가리키면 하단에서 용도와 기록을 확인한다. 구역을 누르거나 그 위에서 휠을 위로 굴리면 해당 평면도로 확대된다. 상단 탭으로 다른 구역으로 이동하고 전체도 단추나 휠을 아래로 굴려 돌아온다. 확대된 방의 문에서 맞은편 벽까지 점선으로 시야를 확인한다.
 
 - 서쪽 구역은 관찰창 너머 의자 세 개와 열린 문 바로 건너편 붉은 난간 계단을 찾는다.
 - 동쪽 구역은 중앙 보행교에서 수중 계단까지 막힘없이 걸을 수 있는 방을 찾는다. 야간에 닫힌 철문은 빨간 빗금으로 표시한다. 사고 전 출입띠 기억은 위치 없이 신원 단서로만 쓴다.
 - 중앙 구역은 모니터를 바라본 사람의 왼쪽 창으로 보인 탱크와 차단문 앞 철망을 확인한 뒤 격리 후 실시간 수신과 전날 녹화 재생을 구분한다.
 - 남쪽 구역은 서가 세 줄과 문 맞은편의 X자 승강기를 찾고, 방 안에서 출구를 바라볼 때 어느 쪽에 유도등이 붙었는지 대조한다. 도면에는 유도등의 위치만 표시한다.
-- 제목에는 건물과 구역 이름이 나온다. 단말은 사진과 일치하는 방의 수나 정답을 알려 주지 않는다.
+- 구역을 고르기 전에는 제목이나 안내에서 정답 구역을 지정하지 않는다. 구역을 바꾸거나 사진을 넘겨도 선택과 제외 표시는 남는다.
 
 #### 이전 경찰 사건의 지리 지도
 
@@ -170,7 +177,7 @@ PC의 “조직도”에는 본부장, 부서장 4명과 8개 팀 직원 24명�
 
 ### 후보 고르기 (CASE-21)
 
-세 장이 복원되면 “도면 대조”로 방 여섯 곳을 살펴본다. 평면도 아래에는 방 이름과 운영 기록이 나온다. 방이나 목록을 우클릭해 스스로 후보를 제외하고, 다시 우클릭해 복원한다. 좌클릭하면 제외 표시를 풀고 수색할 방을 선택한다. 선택한 방을 제외하면 선택도 풀린다. 표시만으로는 파견하지 않으며 실제로 헛걸음한 곳은 다시 고를 수 없다.
+확대한 구역마다 방 여섯 곳의 이름과 운영 기록이 나온다. 현재 사건과 다른 구역의 방도 골라 수색할 수 있다. 다른 구역으로 옮기면 이전 방으로 바로 출발할 수 없고, 전체도에 남은 선택을 확인한 뒤 해당 구역으로 돌아가면 다시 파견할 수 있다. 방이나 목록을 우클릭해 스스로 후보를 제외하고, 다시 우클릭해 복원한다. 좌클릭하면 제외 표시를 풀고 수색할 방을 선택한다. 선택한 방을 제외하면 선택도 풀린다. 표시만으로는 파견하지 않으며 실제로 헛걸음한 곳은 다시 고를 수 없다.
 
 #### 이전 경찰 사건의 지리 지도
 
@@ -192,7 +199,7 @@ PC의 “조직도”에는 본부장, 부서장 4명과 8개 팀 직원 24명�
 
 ### 무인 회수기 파견과 수색 결과 (CASE-07)
 
-평면도에서 방을 고르고 단말의 확인 요청에 응답해 무인 회수기를 보낸다. 보존 서고에서는 바닥 수색이 끝난 뒤 천장에서 시신이 발견된다.
+선택한 방이 속한 구역의 시설명으로 단말이 파견을 확인하고 그 방의 설비를 회수기 화면에 표시한다. 어느 구역에 보내도 남은 횟수는 해당 사건 안에서 공유한다. 보존 서고에서는 바닥 수색이 끝난 뒤 천장에서 시신이 발견된다.
 
 - 출발 전에 위치를 바꿀 수 있다. 회수기 영상이 끝나면 수색 결과가 도착한다.
 - 시신을 찾으면 선택이 잠긴다. 메신저에서 검안 정보를 요청하고 회수물 파일을 열어 인사 기록과 대조한다.
@@ -562,7 +569,7 @@ PC의 “조직도”에는 본부장, 부서장 4명과 8개 팀 직원 24명�
 | CASE-03 | `GameInputManager.PreviousRecordPressed`, `GameInputManager.NextRecordPressed`, `EvidenceReader.Receive`, `EvidenceReader.Confirm`, `CaseDesktop.Close`, `CaseDesktop.OpenScope`, `OptographerStation.Resume` |
 | CASE-04 | `CaseDay.Shot.ReportTitle`, `CaseDay.Shot.ReportBody`, `PhotoInvestigation.ShowSurvey`, `PhotoInvestigation.Turn`, `PhotoInvestigation.Enlarge`, `EvidenceRoute.SelectPhoto`, `EvidenceRoute.ShowPhoto`, `PhotoInvestigation.ToggleMap` |
 | CASE-05 | `GameInputManager.PreviousChatPressed`, `CaseHandover.ReceivePage`, `CaseHandover.Advance` |
-| CASE-06 | `FacilityOverlay.ShowSight`, `PlanSpace.Point`, `MapWindowLayout` |
+| CASE-06 | `FacilityAtlas.Navigate`, `FacilityCampusPlan.Draw`, `FacilityOverlay.ShowSight`, `PlanSpace.Point` |
 | CASE-07 | `SkipIndicator.ReadHold`, `DispatchReport.Advance`, `DispatchReport.Depart`, `EvidenceReader.Search`, `EvidenceReader.FinishTrip`, `CaseDesktop.CloseEvidence`, `FoundCutscene.Play` |
 | CASE-08 | `IrisBeamStage.TraceBranch`, `IrisBeamStage.TraceExit`, `EvidencePuzzle.GuideRefraction` |
 | CASE-09 | `DispatchReport.Conclude`, `DispatchReport.RetryFromMap`, `EvidenceReader.PrepareRetry`, `EvidenceReader.Reopen` |
@@ -574,7 +581,7 @@ PC의 “조직도”에는 본부장, 부서장 4명과 8개 팀 직원 24명�
 | CASE-14 | `CaseNotepad.Read`, `CrtDocumentField.ShowText`, `CrtDocumentField.CopySelection`, `Scrollbar.prefab` |
 | CASE-18 | `DispatchReport.Reconsider`, `EvidenceReader.Resume` |
 | CASE-19 | `MemoryGlimpse.Play`, `MemoryGlimpse.Land`, `EvidencePuzzle.Glimpse`, `EvidencePuzzle.PassToComputer` |
-| CASE-21 | `MapCandidates.MarkRoom`, `MapPin.FitRoom`, `CandidateWindowLayout.ArrangeRow` |
+| CASE-21 | `MapCandidates.ChangeWing`, `MapCandidates.MarkRoom`, `MapPin.FitRoom` |
 | CASE-22 | `CaseDesktop.ToggleDesktop`, `DesktopTaskbar.RefreshLabels`, `TaskbarHint.SetAction`, `작업 표시줄.prefab`, `CaseDesktop.OpenSearchWindows`, `DesktopComparison.PlaceInitialMap`, `DesktopComparison.Arrange`, `DesktopWindow.Bind`, `DesktopWindow.SetFront`, `DesktopTitleBar.Bind` |
 | CASE-23 | `DesktopIcon.OnEndDrag`, `DesktopIcon.BringInside` |
 | CASE-39 | `DesktopTitleBar.ToggleMaximize`, `DesktopResizer.SetMaximized`, `MapWindowLayout.Arrange`, `DesktopComparison.Bind`, `DesktopResizer.FitContentHeight`, `DesktopFrames.Store`, `DesktopComparison.Allocate`, `PhotoWindowLayout.Arrange`, `DesktopResizer.OnDrag`, `DesktopResizer.CursorAt`, `CaseChatLog.Refit`, `CompactWindowLayout.SetCompact`, `BelongingsWindow.Show`, `DesktopResizer.FitCell`, `DesktopTitleBar.KeepVisible` |

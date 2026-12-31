@@ -87,6 +87,9 @@ namespace EyeMaze
         internal bool SharedMap => _calendar.SharedMap;
         internal int CaseCount => _calendar.CaseCount;
         internal string Site => MapCase.Identity.Site;
+
+        /// <summary>파견 지점 block에 대응하는 구역의 이름과 시설 자료를 반환한다.</summary>
+        internal IdentityCase PlanFor(string block) => _search.PlanFor(block);
         internal int AttemptsLeft => MapCase.Identity.Attempts - Trip.Misses;
         internal bool Browsing => _browser.IsOpen;
         internal bool ShowingGlimpse => _glimpse.IsPlaying;

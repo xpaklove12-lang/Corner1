@@ -85,13 +85,16 @@ namespace EyeMaze
         internal int MapPhotoCount => SumMap(day => day.PhotoTotal);
         // 받은 사진 수를 사건 시계에서도 읽게 공개
         internal int MapReceived => SumMap(day => Mathf.Min(_reader.PhotosOf(day), day.PhotoTotal));
-        private bool CanShowCandidates => _candidates.HasResult && !Searching && MapReady && !_reader.SiteFound;
-        private bool CanSearch => MapReady && !_candidates.HasResult && !Searching && !_reader.SiteFound && (Mapping || _reader.Reading);
+        private bool CanShowCandidates => !_reader.SiteFound && (_reader.MapCase.Identity.IsFacility
+            ? !_candidates.Overview : _candidates.HasResult && !Searching && MapReady);
+        private bool CanSearch => !_reader.MapCase.Identity.IsFacility && MapReady && !_candidates.HasResult &&
+            !Searching && !_reader.SiteFound && (Mapping || _reader.Reading);
         /// <summary>이 눈의 사진은 모두 대조했지만 함께 쓰는 지도에 다른 눈의 사진이 더 필요한지</summary>
         internal bool NeedsOther => _reader.Reading && AllReceived && !MapReady && !_candidates.Searching;
         internal int Received => Mathf.Min(_reader.PhotoCount, PhotoCount);
         internal string District => _candidates.Block;
-        private string Facility => _reader.MapCase.Identity.FacilityAt(_reader.SiteFound ? _reader.Site : District).GetLocalizedString();
+        private string Facility => _reader.SiteFound ? _reader.MapCase.Identity.FacilityAt(_reader.Site).GetLocalizedString()
+            : _candidates.PlanFor(District).FacilityAt(District).GetLocalizedString();
         internal bool Searching => _candidates.Searching;
         internal bool Mapping => _workspace.activeSelf;
         internal int Slot => _route.CurrentSlot;
@@ -104,6 +107,7 @@ namespace EyeMaze
             _zoom.onClick.AddListener(Enlarge);
             _zoomClose.onClick.AddListener(() => _enlarged.gameObject.SetActive(false));
             _candidates.Changed += CandidateChanged;
+            _candidates.ViewChanged += Refresh;
             Loc.LanguageChanged += Refresh;
         }
 
@@ -145,6 +149,7 @@ namespace EyeMaze
         void OnDestroy()
         {
             _candidates.Changed -= CandidateChanged;
+            _candidates.ViewChanged -= Refresh;
             Loc.LanguageChanged -= Refresh;
         }
 
@@ -313,6 +318,9 @@ namespace EyeMaze
             return _candidates.Picked;
         }
 
+        /// <summary>선택한 방 block의 시설명과 회수기 자료가 있는 구역을 반환한다.</summary>
+        internal IdentityCase PlanFor(string block) => _candidates.PlanFor(block);
+
         /// <summary>고른 후보의 구역이 block이면 참을 반환한다.</summary>
         internal bool Covers(string block) => District == block;
 
@@ -339,7 +347,7 @@ namespace EyeMaze
         internal void Refresh()
         {
             RefreshSearch();
-            _reader.ShowMapHint(Searching ? _mapHint.text : null);
+            _reader.ShowMapHint(_candidates.IsFloorPlan ? _candidates.AtlasTitle : Searching ? _mapHint.text : null);
             _confirm.targetGraphic.enabled = !_choosing;
             _reader.RefreshPhotoActions();
         }
@@ -350,7 +358,7 @@ namespace EyeMaze
             _mapLink.gameObject.SetActive(!mapVisible && !CanSearch);
             if (_mapLink.gameObject.activeSelf) ((TMP_Text)_mapLink.targetGraphic).text = _reader.MapTitle;
 
-            _advance.gameObject.SetActive(!_choosing && !(candidatesVisible && _candidates.Picked && _reader.Reading));
+            _advance.gameObject.SetActive(!_choosing && !(candidatesVisible && _candidates.Picked && _reader.Reading && AllReceived));
             if (!_advance.gameObject.activeSelf) return;
             _advance.interactable = _confirm.interactable;
             _advanceLabel.text = _reader.ActionText;

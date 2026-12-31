@@ -120,7 +120,7 @@ namespace EyeMaze
         internal void Begin(string district)
         {
             _district = district;
-            _facility = _reader.MapCase.Identity.FacilityAt(district);
+            _facility = _reader.PlanFor(district).FacilityAt(district);
             _step = Step.Deploy;
             gameObject.SetActive(true);
             _reader.KeepReportTime();
@@ -232,7 +232,7 @@ namespace EyeMaze
             if (_found) _district = _reader.Site;
             _messenger.BringToFront();
             // 화면이 다 가려진 뒤에 시계를 옮기고 창을 닫아 바뀌는 모습이 보이지 않게 한다.
-            FacilityEquipment equipment = _reader.MapCase.Identity.EquipmentIn(_district);
+            FacilityEquipment equipment = _reader.PlanFor(_district).EquipmentIn(_district);
             (_found ? _foundScene : _emptyScene).PlayRoom(_district, equipment, _reader.FinishTrip);
             _step = Step.Search;
         }

@@ -575,6 +575,46 @@ MonoBehaviour:
   _frames:
   - _flag: case_lock
     _photos:
+    - _photo: {fileID: 2800000, guid: 5a710000000000000000000000000021, type: 3}
+      _survey:
+        m_TableReference:
+          m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
+        m_TableEntryReference:
+          m_KeyId: 719890000002018
+          m_Key:
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      _reportTitle:
+        m_TableReference:
+          m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
+        m_TableEntryReference:
+          m_KeyId: 719890000002017
+          m_Key:
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      _reportBody:
+        m_TableReference:
+          m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
+        m_TableEntryReference:
+          m_KeyId: 719890000002019
+          m_Key:
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      _range:
+        m_TableReference:
+          m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
+        m_TableEntryReference:
+          m_KeyId: 719890000002020
+          m_Key:
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      _center: {x: 0.5, y: 0.5}
+      _zoom: 1
+      _looks: []
     - _photo: {fileID: 2800000, guid: 9c426edb6add4190ac5c18192728532a, type: 3}
       _survey:
         m_TableReference:
@@ -613,46 +653,6 @@ MonoBehaviour:
         m_WaitForCompletion: 0
         m_LocalVariables: []
       _center: {x: 0.6, y: 0.5}
-      _zoom: 1
-      _looks: []
-    - _photo: {fileID: 2800000, guid: 943034df04164c1aab315346c058a386, type: 3}
-      _survey:
-        m_TableReference:
-          m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
-        m_TableEntryReference:
-          m_KeyId: 719890000002018
-          m_Key:
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      _reportTitle:
-        m_TableReference:
-          m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
-        m_TableEntryReference:
-          m_KeyId: 719890000002017
-          m_Key:
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      _reportBody:
-        m_TableReference:
-          m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
-        m_TableEntryReference:
-          m_KeyId: 719890000002019
-          m_Key:
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      _range:
-        m_TableReference:
-          m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
-        m_TableEntryReference:
-          m_KeyId: 719890000002020
-          m_Key:
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      _center: {x: 0.5, y: 0.5}
       _zoom: 1
       _looks: []
     - _photo: {fileID: 2800000, guid: 930ab5827c5843cd86e6bbc504219e9f, type: 3}
