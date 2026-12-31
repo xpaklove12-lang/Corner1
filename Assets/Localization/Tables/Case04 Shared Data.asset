@@ -699,6 +699,26 @@ MonoBehaviour:
     m_Key: day4.case.identity.owner
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000001716
+    m_Key: day4.case.belonging0.write.front
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001717
+    m_Key: day4.case.belonging0.write.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001718
+    m_Key: day4.case.belonging2.write.item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001719
+    m_Key: day4.case.belonging2.write.count
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001720
+    m_Key: day4.case.belonging2.write.back
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

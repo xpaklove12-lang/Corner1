@@ -799,10 +799,26 @@ MonoBehaviour:
     m_Localized: 'Owner of eye No. 5: {0}'
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000001716
+    m_Localized: 36
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001717
+    m_Localized: 'Jan 30
 
       Headquarters window'
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000001718
+    m_Localized: ID photos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001719
+    m_Localized: Four
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001720
+    m_Localized: 'Customer picks up
 
       Feb 3'
     m_Metadata:

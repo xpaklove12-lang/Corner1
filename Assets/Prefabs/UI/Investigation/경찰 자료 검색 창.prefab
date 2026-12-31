@@ -1239,6 +1239,7 @@ GameObject:
   - component: {fileID: 6848451968444144390}
   - component: {fileID: 982959242213271150}
   - component: {fileID: 538239109794674268}
+  - component: {fileID: 9144709806398577387}
   m_Layer: 5
   m_Name: "\uB2E8\uCCB4 \uC0AC\uC9C4"
   m_TagString: Untagged
@@ -1303,6 +1304,18 @@ MonoBehaviour:
     y: 0
     width: 1
     height: 1
+--- !u!114 &9144709806398577387
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1975335432575414658}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0ce68d1f5551c040917a5c5d2d4919c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.PrintedPicture
 --- !u!1 &1990093050946689013
 GameObject:
   m_ObjectHideFlags: 0

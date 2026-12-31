@@ -422,8 +422,14 @@ MonoBehaviour:
       in front of a cloth, and the man sitting in that chair. And she survived.
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000001801
+    m_Localized: 'Saebit
 
       Photo Studio'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001802
+    m_Localized: Back door
     m_Metadata:
       m_Items: []
   references:

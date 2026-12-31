@@ -411,6 +411,14 @@ MonoBehaviour:
       \uADF8\uB9AC\uACE0 \uC0B4\uC544\uB0A8\uC558\uB2E4."
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000001801
+    m_Localized: "\uC0C8\uBE5B \uC0AC\uC9C4\uAD00"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001802
+    m_Localized: "\uB4B7\uBB38"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

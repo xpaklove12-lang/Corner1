@@ -335,6 +335,14 @@ MonoBehaviour:
     m_Key: day5.case.record.report7
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000001801
+    m_Key: day5.case.belonging0.write.front
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001802
+    m_Key: day5.case.belonging0.write.back
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
