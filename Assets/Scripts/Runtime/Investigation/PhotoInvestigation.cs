@@ -36,9 +36,6 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _textNeedOther;
         [Tooltip("위와 같은 때에 다른 눈의 옵토그래퍼로 가는 단추")]
         [SerializeField] private LocalizedString _textNeedOtherAction;
-        private readonly LocalizedString _pinLayer = new("Investigation", "foundation.plan.pin");
-        private readonly LocalizedString _unpinLayer = new("Investigation", "foundation.plan.unpin");
-        private readonly LocalizedString _layerSummary = new("Investigation", "foundation.plan.rooms");
 
         [Header("지도 대조")]
         [SerializeField] private EvidenceReader _reader;
@@ -77,7 +74,6 @@ namespace EyeMaze
         private System.Action _onRetryPick;
 
         private int PerGroup => _reader.Day.PhotosPerGroup;
-        private bool ShowingLayer => _reader.MapCase.Identity.IsFacility && _index >= 0 && _selectedPhoto >= 0 && !Searching && !_reader.SiteFound;
         private int PhotoCount => _reader.Day.PhotoTotal;
         // 사진을 다 받고 판독을 끝냈으면 수사팀이 출동한 뒤라 고른 후보를 바꾸지 못한다.
         private bool Locked => _reader.SiteFound || (AllReceived && !_reader.Reading);
@@ -104,7 +100,7 @@ namespace EyeMaze
         {
             _previous.onClick.AddListener(() => Turn(-1));
             _next.onClick.AddListener(() => Turn(1));
-            _mapLink.onClick.AddListener(UseMapLink);
+            _mapLink.onClick.AddListener(ToggleMap);
             _zoom.onClick.AddListener(Enlarge);
             _zoomClose.onClick.AddListener(() => _enlarged.gameObject.SetActive(false));
             _candidates.Changed += CandidateChanged;
@@ -211,18 +207,6 @@ namespace EyeMaze
         /// <summary>사진 묶음 group에서 지금까지 받은 사진 수를 반환한다.</summary>
         internal int ReceivedIn(int group) => Mathf.Clamp(_reader.PhotoCount - group * PerGroup, 0, PerGroup);
 
-        /// <summary>도면을 다시 열거나, 이미 열린 도면에 보던 설비를 고정해 다른 사진과 직접 겹쳐 볼 수 있게 한다.</summary>
-        private void UseMapLink()
-        {
-            if (!ShowingLayer || !_reader.MapVisible)
-            {
-                ToggleMap();
-                return;
-            }
-            _candidates.ToggleLayer(_selectedPhoto);
-            Refresh();
-        }
-
         /// <summary>사진의 지도 링크나 미리보기를 누르면 선택을 보존한 채 지도와 후보 목록을 연다.</summary>
         public void ToggleMap()
         {
@@ -279,14 +263,9 @@ namespace EyeMaze
         /// <summary>검색 중이면 지금 칠하는 범위의 근거를, 아니면 검색 단계와 지도 보기에 맞는 안내를 반환한다.</summary>
         private string MapHint()
         {
+            if (_reader.MapCase.Identity.IsFacility) return _reader.MapTitle;
             if (_candidates.Searching)
                 return _candidates.Photo >= 0 ? ShotAt(MapDayOf(_candidates.Photo, out int photo), photo).Range.GetLocalizedString() : _textMatchRunning.GetLocalizedString();
-            if (ShowingLayer)
-            {
-                string label = ShotAt(MapDayOf(_selectedPhoto, out int local), local).Range.GetLocalizedString();
-                if (_reader.MapCase.Identity.LayerAt(_selectedPhoto) == FacilityEquipment.None) return label;
-                return string.Format(_layerSummary.GetLocalizedString(), label, _candidates.MatchingRooms, _candidates.PinnedCount);
-            }
             if (CanSearch) return string.Format(_textMatchReady.GetLocalizedString(), MapPhotoCount);
             if (AllReceived && !MapReady) return _textNeedOther.GetLocalizedString();
             if (_candidates.HasResult && MapReady && !_reader.SiteFound) return _textCandidates.GetLocalizedString();
@@ -360,7 +339,7 @@ namespace EyeMaze
         internal void Refresh()
         {
             RefreshSearch();
-            _reader.ShowMapHint(Searching || ShowingLayer ? _mapHint.text : null);
+            _reader.ShowMapHint(Searching ? _mapHint.text : null);
             _confirm.targetGraphic.enabled = !_choosing;
             _reader.RefreshPhotoActions();
         }
@@ -368,12 +347,8 @@ namespace EyeMaze
         /// <summary>지도 창이 숨겨지면 사진 아래에 복원 링크를 보이고, 후보 목록에서 파견할 때는 중복 단추를 숨긴다.</summary>
         internal void ShowActions(bool mapVisible, bool candidatesVisible)
         {
-            bool layer = ShowingLayer && mapVisible && _reader.MapCase.Identity.LayerAt(_selectedPhoto) != FacilityEquipment.None;
-            _mapLink.gameObject.SetActive(layer || !mapVisible && !CanSearch);
-            if (_mapLink.gameObject.activeSelf)
-                ((TMP_Text)_mapLink.targetGraphic).text = layer
-                    ? (_candidates.Pinned(_selectedPhoto) ? _unpinLayer : _pinLayer).GetLocalizedString()
-                    : _reader.MapTitle;
+            _mapLink.gameObject.SetActive(!mapVisible && !CanSearch);
+            if (_mapLink.gameObject.activeSelf) ((TMP_Text)_mapLink.targetGraphic).text = _reader.MapTitle;
 
             _advance.gameObject.SetActive(!_choosing && !(candidatesVisible && _candidates.Picked && _reader.Reading));
             if (!_advance.gameObject.activeSelf) return;
@@ -418,7 +393,7 @@ namespace EyeMaze
                 _confirm.interactable = false;
                 _reader.ShowSearch(_candidates.Progress);
             }
-            else if (CanSearch) _reader.ShowAction(_reader.MapVisible ? _textSearch : _textMapCompare);
+            else if (CanSearch) _reader.ShowAction(_reader.MapVisible && !_reader.MapCase.Identity.IsFacility ? _textSearch : _textMapCompare);
             else if (_reader.HasPlates || (_reader.Reading && !AllReceived)) _reader.ShowAction(_textNextGroup);
             else if (!_reader.Reading) _reader.RestoreAction();
             else if (NeedsOther) _reader.ShowAction(_textNeedOtherAction);

@@ -667,31 +667,31 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003000
-    m_Localized: "Hold up your wrist. Ends in seventeen.\nYu-jin was going to replace that band tomorrow, wasn’t she?"
+    m_Localized: "One wristband replacement canceled.\nApplicant Seo Yu-jin deceased."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003001
-    m_Localized: "Yu-jin died too. In the power room."
+    m_Localized: "Was Yu-jin going to replace my band?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003002
-    m_Localized: "I told you I’d replace it tomorrow.\nTomorrow’s not even here and my heart’s nearly a hundred."
+    m_Localized: "Issued to the night worker in Reading Room 2.\nMatching final digits 17. Remaining digits unreadable."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003003
-    m_Localized: "First you copied Do-yun."
+    m_Localized: "Can’t you match my face on camera?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003004
-    m_Localized: "Your turn. I’ll type your line first.\n“Who locked this room?”"
+    m_Localized: "Live capture suspended by one notice.\nLast subject faced the lens. Frontal images saved: 0."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003005
-    m_Localized: "…I was about to ask that. I haven’t typed a single letter."
+    m_Localized: "Facing the lens and no face? Who ordered the shutdown?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003006
-    m_Localized: "The last eye is still watching your door.\nWhen I knock twice, you’ll answer this time, won’t you?"
+    m_Localized: "Order issued from this terminal.\nEye record restored from one recipient of the original notice."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003007
@@ -711,59 +711,59 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003011
-    m_Localized: "One person on the night shift in Reading Room 2. Chief Lee Do-yun brought dinner.\nTwo knocks, one back. They did that even when the bell worked.\n\nLong scratch on the wristband of the person taking the lunchbox. Last digits 17. Must replace it tomorrow."
+    m_Localized: "One night worker in Reading Room 2. Chief Lee Do-yun brought dinner.\n\nLong scratch on the wristband of the person taking the meal. Last digits 17. Must replace it tomorrow."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003012
-    m_Localized: "Central wing · Video routing\nSeveral monitors receive the corridor feed from Reading Room 2. Posts overlooking the barrier are protected by mesh.\n\nCheck whether live video continues after isolation.\nOnly the night controller or acting deputy can seal and issue night notices."
+    m_Localized: "Underground wing · Central\nSome control room windows face a cylindrical tank. Barrier partitions are mesh or glass.\n\nNight notices require the seal of the night controller or acting controller."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003013
-    m_Localized: "Screens still on"
+    m_Localized: "Left window"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003014
-    m_Localized: "Several surveillance monitors are on at once."
+    m_Localized: "Several monitors are on.\nA huge cylindrical tank fills the window on the left."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003015
-    m_Localized: "The monitors show corridors, stairs and an equipment room. One by one, the screens begin to turn white."
+    m_Localized: "Several monitors line the desk. Through the window to their left, I can see a huge cylindrical tank almost touching the glass."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003016
-    m_Localized: "Monitor banks"
+    m_Localized: "Tank outside"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003017
-    m_Localized: "Beyond the mesh"
+    m_Localized: "At the mesh"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003018
-    m_Localized: "Beyond the wire mesh, the two halves of a barrier swing shut."
+    m_Localized: "Just beyond the mesh, two halves\nof a barrier close from either side."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003019
-    m_Localized: "Beyond the mesh, the two halves of the steel gate meet. The bolt slides home. Footsteps in the hall stop."
+    m_Localized: "The two halves of the barrier meet just beyond the mesh. The lock indicator comes on. I’m alone in here now."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003020
-    m_Localized: "Mesh barriers"
+    m_Localized: "Barrier"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003021
-    m_Localized: "The silent bell"
+    m_Localized: "My back"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003022
-    m_Localized: "Live outside Reading Room 2. In the white hall,\na figure with a bell for a head."
+    m_Localized: "The live indicator glows red. I see my back on the screen.\nTwo black hands reach around me from behind."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003023
-    m_Localized: "Live outside Reading Room 2. A bell for a head. I see the white hall between its ribs. Two knocks. I tap my radio once. A bell rings. The clapper on the screen never moves."
+    m_Localized: "Red live indicator. The camera catches me from behind. A flat black thing clings to my back. Its hands reach around from both sides and press me flat against the screen."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003024
-    m_Localized: "Room 2 video circuit"
+    m_Localized: "Live feed"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003025
@@ -771,7 +771,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003026
-    m_Localized: "Night, 2 / Gate behind mesh. Multiple screens with live view outside Room 2."
+    m_Localized: "Live hall feed remains on during isolation."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003027
@@ -779,7 +779,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003028
-    m_Localized: "All hours, 1 / Gate behind mesh. One screen only, live view outside Room 2."
+    m_Localized: "Single line for badge checks."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003029
@@ -787,7 +787,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003030
-    m_Localized: "Night, 2 / Reinforced glass at gate. Multiple live screens including Room 2."
+    m_Localized: "Live hall feed. Night patrol logs on file."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003031
@@ -795,7 +795,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003032
-    m_Localized: "All hours, 1 / Gate behind mesh. Multiple screens replay yesterday’s Room 2 video only."
+    m_Localized: "Playback limited to the previous day."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003033
@@ -803,7 +803,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003034
-    m_Localized: "Night, 1 / Gate behind mesh. All monitors cover surface exits only."
+    m_Localized: "Surface exit feed only."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003035
@@ -811,15 +811,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003036
-    m_Localized: "All hours, 2 / Solid fire wall. Multiple live screens including Room 2."
+    m_Localized: "Live hall feed and fire alarms."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003037
-    m_Localized: "{0} is locked from inside. Every pane of glass is intact.\nPut your ear to his chest. You can still hear the bell."
+    m_Localized: "{0} searched. No body on the floor.\nOne body removed from the screen. Thickness 1 mm."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003038
-    m_Localized: "Nothing crossed the barrier. One tap answered two knocks. The third toll rang inside the man who answered."
+    m_Localized: "As the live camera caught him from behind, two black hands pressed him against the screen. His body remained as a sheet of film 1 mm thick."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003044
@@ -827,7 +827,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003045
-    m_Localized: "A red light glows on the radio. Two knocks on the recording, then one tap on the casing. A low toll drowns out the rest."
+    m_Localized: "The recording cuts off mid-transmission. Last words heard, “Kill the camera. I can see my back.”"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003046
@@ -839,7 +839,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003048
-    m_Localized: "“Staff in Reading Room 2, if you hear two knocks outside, do not knock once in reply.”"
+    m_Localized: "“Live capture prohibited. Verify identity using employee ID records only.”"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003049
@@ -847,7 +847,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003050
-    m_Localized: "Access log · Reading Room 2\nThe person who took the meal was alone until the notice went out. No one entered or left.\nSeal used at the room terminal. Only the night controller or acting controller has clearance.<page>Last transmission · After notice receipt\n“Gate locked. Its chest is hollow. I can see right through it.”\nTwo knocks from the speaker. One tap on the radio.\n“Wait. Why is it inside me…” A low toll."
+    m_Localized: "Access log · Reading Room 2\nThe person who took the meal was alone until the notice went out. No one entered or left.\nSeal used at the room terminal. Only the night controller or acting controller has clearance.<page>Last transmission · After notice receipt\n“Gate locked. I’m alone in here. Whose hands are… Kill the camera. I can see my back.”\nJust before the live feed cut out, subject depth locked at 1 mm."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003051

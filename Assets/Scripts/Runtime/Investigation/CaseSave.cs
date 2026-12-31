@@ -6,7 +6,7 @@ using UnityEngine;
 namespace EyeMaze
 {
     /// <summary>
-    /// 이어 할 날의 번호를 저장 폴더의 파일 하나에 적고 읽는다. 하루를 마칠 때만 적으며 하루 도중의 진행은 담지 않는다.
+    /// 이어 할 날짜와 조사한 직원 순번을 파일 하나에 적고 읽는다. 하루를 마칠 때만 저장한다.
     /// </summary>
     internal static class CaseSave
     {
@@ -18,23 +18,26 @@ namespace EyeMaze
         private sealed class Data
         {
             public int day;
+            public int[] inspectedStaff;
         }
 
         private static string FilePath => Path.Combine(Application.persistentDataPath, FILE_NAME);
 
-        /// <summary>
-        /// 저장된 날의 번호를 읽는다. 파일이 없거나 읽을 수 없으면 저장이 없는 것으로 본다.
-        /// 저장 파일을 사용하며, day에 0부터 세는 날의 번호를 넣고 읽었으면 true를 반환한다.
-        /// </summary>
-        internal static bool TryLoad(out int day)
+        /// <summary>제목 화면에서 이어 할 날짜를 day에 읽고 저장이 있으면 참을 반환한다.</summary>
+        internal static bool TryLoad(out int day) => TryLoad(out day, out _);
+
+        /// <summary>저장한 날짜와 직원 순번을 day와 inspectedStaff에 읽으면 참을 반환한다. 날짜만 저장한 파일은 빈 명단으로 읽는다.</summary>
+        internal static bool TryLoad(out int day, out int[] inspectedStaff)
         {
             day = 0;
+            inspectedStaff = Array.Empty<int>();
             try
             {
                 if (!File.Exists(FilePath)) return false;
                 Data data = JsonUtility.FromJson<Data>(File.ReadAllText(FilePath));
                 if (data == null || data.day <= 0) return false;
                 day = data.day;
+                if (data.inspectedStaff != null) inspectedStaff = data.inspectedStaff;
                 return true;
             }
             catch (Exception error)
@@ -45,16 +48,16 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 이어 할 날의 번호 day를 파일에 적는다. 적지 못해도 게임은 계속 진행한다.
-        /// day를 사용하며, 저장 파일을 바꾼다.
+        /// 이어 할 날짜 day와 조사한 직원 순번 inspectedStaff를 저장 파일에 적는다.
+        /// 저장하지 못해도 게임은 계속 진행한다.
         /// </summary>
-        internal static void Store(int day)
+        internal static void Store(int day, int[] inspectedStaff)
         {
             try
             {
                 // 임시 파일에 다 적은 뒤 바꿔 넣어, 적는 도중에 꺼져도 앞의 저장이 남게 한다.
                 string temp = Path.Combine(Application.persistentDataPath, TEMP_NAME);
-                File.WriteAllText(temp, JsonUtility.ToJson(new Data { day = day }));
+                File.WriteAllText(temp, JsonUtility.ToJson(new Data { day = day, inspectedStaff = inspectedStaff }));
                 if (File.Exists(FilePath)) File.Replace(temp, FilePath, null);
                 else File.Move(temp, FilePath);
             }

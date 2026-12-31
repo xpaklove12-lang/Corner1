@@ -9,7 +9,7 @@ using TMPro;
 
 namespace EyeMaze
 {
-    /// <summary>기록 열람 창에서 사고 경위를 추리하고 본인 확인과 마지막 노크에 대한 선택을 진행한다.</summary>
+    /// <summary>기록 열람 창에서 사고 경위를 추리하고 본인 확인과 마지막 인증 방식 선택을 진행한다.</summary>
     internal sealed class FoundationExit
     {
         private const int NO_CHOICE = -1;
@@ -56,22 +56,22 @@ namespace EyeMaze
             switch (number)
             {
                 case "F-01":
-                    yield return Solve("restraint", "restraintClues", "restraintQuestion",
-                        ("seat", "noSeat"), ("crush", "noCrush"), ("transfer", null));
+                    yield return Solve("gaze", "gazeClues", "gazeQuestion",
+                        ("trapped", "noTrap"), ("attack", "noAttack"), ("eyeContact", null));
                     break;
                 case "F-02":
-                    yield return Solve("moth", "mothClues", "mothQuestion",
-                        ("fuse", "wrongFuse"), ("aging", null), ("dust", "wrongDust"));
+                    yield return Solve("song", "songClues", "songQuestion",
+                        ("shock", "noShock"), ("lure", null), ("dragged", "noDrag"));
                     break;
                 case "F-03":
-                    yield return Solve("bell", "bellClues", "bellQuestion",
-                        ("resonance", null), ("intruder", "noEntry"), ("blast", "noBlast"));
+                    yield return Solve("film", "filmClues", "filmQuestion",
+                        ("liveFeed", null), ("intruder", "noEntry"), ("press", "noPress"));
                     break;
             }
         }
 
-        /// <summary>조직도 chart에서 확정한 이름이 틀리면 사망 기록을 연다. 맞으면 발신함과 knockInterval 간격의 노크 뒤 응답에 따른 결말을 표시한다.</summary>
-        internal IEnumerator Run(FoundationChart chart, float knockInterval)
+        /// <summary>조직도 chart에서 확정한 이름이 틀리면 사망 기록을 연다. 맞으면 발신함을 열고 인증 방식에 따른 결말을 표시한다.</summary>
+        internal IEnumerator Run(FoundationChart chart)
         {
             if (chart.Mismatch != null)
             {
@@ -84,29 +84,13 @@ namespace EyeMaze
             yield return Ask("incident", Text("rescue"), "next");
             yield return Ask("incident", Text("survivor"), "unlock");
 
-            _title.text = Text("door");
-            _body.text = Text("unlocked");
-            GameSound.Play(SoundCue.ScopeReset);
-            GameSound.HushLoops(0f, knockInterval);
-            for (int i = 0; i < 2; i++)
-            {
-                yield return Wait(knockInterval);
-                GameSound.Play(SoundCue.ScopeRingStep);
-                _body.text += (i == 0 ? "\n\n" : "  ") + Text("knock");
-            }
-            yield return Wait(knockInterval);
-            yield return Ask("door", _body.text + "\n\n" + Text("listen"), "reply", "silence");
+            string prompt = Text("identified") + "\n\n" + Text("standby") + "\n\n" + Text("method");
+            yield return Ask("verification", prompt, "liveCamera", "idRecord");
 
-            bool replied = _choice == 0;
-            if (replied) GameSound.Play(SoundCue.ScopeRingStep);
-            if (!replied) CaseSave.Delete();
-            yield return Ask(replied ? "echo" : "shelter", Text(replied ? "echoEnd" : "shelterEnd"), "title");
-        }
-
-        /// <summary>연출 시계로 seconds만큼 기다리는 동안 선택 단추를 열지 않는다.</summary>
-        private static IEnumerator Wait(float seconds)
-        {
-            for (float elapsed = 0f; elapsed < seconds; elapsed += PauseClock.DeltaTime) yield return null;
+            bool filmed = _choice == 0;
+            if (filmed) GameSound.Play(SoundCue.LookupFail);
+            else CaseSave.Delete();
+            yield return Ask(filmed ? "exposure" : "shelter", Text(filmed ? "exposureEnd" : "shelterEnd"), "title");
         }
 
         /// <summary>파일 단추 slot을 현재 문항의 번호로 바꾼다. 키보드나 클릭으로 이미 고른 값은 덮어쓰지 않는다.</summary>

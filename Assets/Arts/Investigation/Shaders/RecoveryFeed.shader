@@ -7,10 +7,10 @@ Shader "Investigation/RecoveryFeed"
         _Contact ("Body present", Float) = 0
         _Column ("Column", Float) = 0
         _Row ("Row", Float) = 0
-        _Observation ("Window, seats, rails, water", Vector) = (0,0,0,0)
-        _Power ("Battery, lever, red lamp, emergency light", Vector) = (0,0,0,0)
+        _Observation ("Window, seats, opposite stairs, water supply", Vector) = (0,0,0,0)
+        _Reservoir ("Pool, bridge, submerged steps, emergency light", Vector) = (0,0,0,0)
         _Security ("Monitor bank, single monitor, reading room, live", Vector) = (0,0,0,0)
-        _Barrier ("Mesh, glass, cold storage, generator", Vector) = (0,0,0,0)
+        _Barrier ("Mesh, glass, cold storage, tanks", Vector) = (0,0,0,0)
     }
     SubShader
     {
@@ -28,7 +28,7 @@ Shader "Investigation/RecoveryFeed"
             #include "UnityCG.cginc"
 
             float _Progress, _Contact, _Column, _Row;
-            float4 _Observation, _Power, _Security, _Barrier;
+            float4 _Observation, _Reservoir, _Security, _Barrier;
             struct Capture { float4 position:SV_POSITION; float2 uv:TEXCOORD0; float alpha:COLOR; };
             Capture vert(appdata_full vertex)
             {
@@ -77,31 +77,108 @@ Shader "Investigation/RecoveryFeed"
                 return light + .13*step(.94,frac(p.x*.57-p.y*.41));
             }
 
-            // 당김식 레버에는 손잡이와 세로 홈이 있다. 충전 단추와 자동 전환반에는 홈이 없다.
-            float switchboard(float2 p)
+            // 원통의 둥근 어깨와 이음매, 수위계가 보이는 탱크실이다.
+            float tanks(float2 p)
             {
-                float2 q = p - float2(0,1.42);
-                float light = .25 - .18*panel(q,float2(1.14,1.24)) + .32*panel(q,float2(1.04,1.14));
-                if (_Power.y > .5)
+                float2 q = float2(frac(p.x/1.65+.5)-.5,p.y-1.46);
+                float light = .13 + .47*panel(q-float2(0,1.28),float2(.055,.46));
+                float curve = sqrt(saturate(1-q.x*q.x*6.4));
+                float rim = q.y+.095*curve;
+                float metal = .24 + .30*curve + .26*exp(-170*(q.x+.19)*(q.x+.19));
+                metal -= .21*step(.94,frac(rim*1.14));
+                metal += .39*panel(q-float2(.22,-.05),float2(.025,.5));
+                return lerp(light,metal,step(.001,curve)*step(abs(rim),.94+.22*curve));
+            }
+
+            // 몸의 평면 윤곽을 수면과 얇은 필름에 투영한다.
+            float stroke(float2 p, float2 a, float2 b, float radius)
+            {
+                float2 axis = b-a;
+                float2 delta = p-a-axis*saturate(dot(p-a,axis)/dot(axis,axis));
+                return 1-smoothstep(radius-.009,radius+.009,length(delta));
+            }
+
+            float silhouette(float2 p)
+            {
+                float body = stroke(p,float2(0,.70),float2(.01,.78),.116);
+                body += stroke(p,float2(0,.47),float2(0,.65),.074);
+                body += stroke(p,float2(0,.41),float2(0,.02),.166);
+                body += stroke(p,float2(-.14,.45),float2(-.36,.23),.072);
+                body += stroke(p,float2(-.36,.23),float2(-.5,.39),.054);
+                body += stroke(p,float2(.14,.45),float2(.32,.16),.072);
+                body += stroke(p,float2(.32,.16),float2(.40,-.10),.054);
+                body += stroke(p,float2(-.08,0),float2(-.24,-.40),.093);
+                body += stroke(p,float2(-.24,-.40),float2(-.20,-.81),.068);
+                body += stroke(p,float2(.08,0),float2(.12,-.38),.093);
+                body += stroke(p,float2(.12,-.38),float2(.24,-.84),.068);
+                return saturate(body);
+            }
+
+            // 물결과 반사광 아래로 계단이 점차 사라진다. 계단이 없는 방에는 사다리만 남긴다.
+            float reservoirFloor(float2 p, float t, inout float3 emission, inout float target)
+            {
+                float wave = sin(34*p.y + 3*sin(4*p.x+5*t) + 13*t) + .6*sin(51*p.y - 9*p.x - t*24);
+                float glint = exp(-3*abs(p.x+.33*wave));
+                float water = .16 + .042*wave + glint*(.2 + .5*step(.54,wave));
+                emission.b += .13+.065*wave;
+                if (_Contact > .5)
                 {
-                    float handleY = .45 - .90*_Contact;
-                    light -= .31*panel(q,float2(.28,.56));
-                    light += .42*panel(q-float2(.08,handleY*.4),float2(.055,.31));
-                    light -= .32*panel(q-float2(.08,handleY),float2(.46,.115));
-                    light += .55*panel(q-float2(.08,handleY+.07),float2(.4,.025));
+                    float2 body = p-float2(.67,5.35);
+                    body.y += .032*wave;
+                    target = silhouette(float2(body.y,-body.x))*smoothstep(.28,.77,t)*(.84+.10*wave);
                 }
-                else if (_Power.z > .5)
+                if (_Reservoir.y > .5 && abs(p.y-6.44)<.54)
                 {
-                    float button = length(q);
-                    light -= .34*step(button,.25);
-                    light += .52*step(button,.17);
+                    float2 tread = abs(frac(p*float2(7,11))-.5);
+                    return .1+.26*step(.26,max(tread.x,tread.y))+.29*step(.45,abs(p.y-6.44));
                 }
-                else
+                if (_Reservoir.z > .5 && abs(p.x+.92)<.65)
                 {
-                    light -= .28*panel(q,float2(.84,.57));
-                    light += .43*panel(q,float2(.83,.55))*step(.25,frac(q.x*3))*step(.24,frac(q.y*3));
+                    float depth = saturate((p.y-3.71)*.56);
+                    float edge = frac((p.y+.025*depth*wave)*4.6);
+                    water = lerp(.46+.28*step(.79,edge)-.21*step(edge,.23),water,depth);
                 }
-                return light;
+                else if (_Reservoir.z < .5 && abs(p.x+.92)<.35)
+                {
+                    float ladder = max(step(.30,abs(p.x+.92)),step(.81,frac(4*p.y)));
+                    water += .58*ladder*saturate(5.0-p.y);
+                }
+                if (abs(p.x)>2.23 || p.y<3.71 || p.y>8.02)
+                {
+                    emission.b = 0;
+                    return .39+.06*noiseAt(floor(p*18))-.22*step(.95,frac(p.x*2));
+                }
+                return water;
+            }
+
+            // 보행교 양옆과 계단의 경사진 난간은 광선이 각 난간 면을 지나는 자리에서 그린다.
+            float handrails(float3 eye, float3 ray, float wall)
+            {
+                float mask = 0;
+                if (_Reservoir.y > .5)
+                {
+                    [unroll] for (int k=0;k<2;k++)
+                    {
+                        float z = 5.93+k*1.02;
+                        float2 q = eye.xy+ray.xy*((z-eye.z)/ray.z);
+                        float bar = min(abs(q.y-.81),abs(q.y-.42));
+                        float post = abs(frac(q.x*1.2+.5)-.5);
+                        if (z<wall && q.y>0 && q.y<.845) mask = max(mask,step(min(bar,post),.026));
+                    }
+                }
+                if (_Reservoir.z > .5 && abs(ray.x)>.001)
+                {
+                    [unroll] for (int j=0;j<2;j++)
+                    {
+                        float hit = (-1.57+j*1.3-eye.x)/ray.x;
+                        float2 q = eye.zy+hit*ray.zy;
+                        float bar = abs(q.y-.78+.53*max(0,q.x-3.71));
+                        float post = min(abs(q.x-3.46),abs(q.x-4.44));
+                        if (hit>0 && q.x<wall && q.x>3.43 && q.y>0 && q.y<.815)
+                            mask = max(mask,step(bar,.032)+step(post,.026)*step(q.y,.78-.53*max(0,q.x-3.71)));
+                    }
+                }
+                return saturate(mask);
             }
 
             // 제2판독실 복도는 화면 중심이 희게 번진다. 녹화분에는 정지 표식을 남기고 영상의 움직임을 멈춘다.
@@ -156,7 +233,7 @@ Shader "Investigation/RecoveryFeed"
                 return length(delta-ray*dot(delta,ray))-radius;
             }
 
-            // 마지막 동작에 맞춰 벽의 손잡이나 스위치에 한 손을 남긴다.
+            // 인계실 손잡이를 쥔 채 쓰러진 사람의 윤곽을 구한다.
             float heat(float3 eye, float3 ray, float2 grip, float facing)
             {
                 float3 hand = float3(grip,8.39);
@@ -187,12 +264,18 @@ Shader "Investigation/RecoveryFeed"
                 float frame = floor(t*70);
                 float flicker = noiseAt(float2(frame, pixel.y));
                 float seed = _Row*12 + _Column;
-                bool power = _Power.x + _Power.y + _Power.z > .5;
+                bool pool = _Reservoir.x > .5;
                 bool control = _Security.x + _Security.y > .5;
-                float2 grip = power ? float2(.08,.97) : (control ? float2(1.4,.93) : float2(-.71,.64));
+                float2 grip = control ? float2(1.4,.93) : float2(-.71,.64);
                 float travel = smoothstep(0, .85, t);
                 float3 eye = float3(.38*sin(t*4 + seed)*(1-travel), 1.1 + .014*sin(t*35), 2.65*travel);
                 float3 ray = float3(v.x + .13*sin(seed)*(1-travel), v.y-.28-.27*travel, 1.58);
+                if (pool)
+                {
+                    eye.y += .38;
+                    eye.z *= .80;
+                    ray.y -= .15;
+                }
                 float side = (2.75 - sign(ray.x)*eye.x) / max(abs(ray.x), .001);
                 float level = (ray.y > 0 ? 3.2-eye.y : eye.y) / max(abs(ray.y), .001);
                 float end = (8.5-eye.z)/ray.z;
@@ -207,10 +290,8 @@ Shader "Investigation/RecoveryFeed"
                     light = .24 + .04*noiseAt(floor(p.xz)) - .13*step(.487,max(tiles.x, tiles.y));
                     if (ray.y < 0)
                     {
-                        float track = abs(abs(p.x) - 1.14);
-                        if (_Observation.z > .5) light += .52*step(track,.04) - .18*step(track,.115);
-                        if (power) light += .32*step(abs(abs(p.x)-2.22),.13)*step(.49,frac(p.z*2+p.x*2));
-                        light += .17*step(abs(p.x),.02)*step(.5,frac(p.z));
+                        if (pool) light = reservoirFloor(p.xz,t,emission,target);
+                        else light += .17*step(abs(p.x),.02)*step(.5,frac(p.z));
                     }
                     else light += 1.45 * panel(float2(p.x,frac(p.z*.4)-.5),float2(.7,.037));
                 }
@@ -219,26 +300,21 @@ Shader "Investigation/RecoveryFeed"
                     float2 bay = float2(frac(p.z*.54 + seed*.13)-.5, p.y-1.47);
                     light = .22 + .045*noiseAt(floor(float2(p.z*2,p.y*4)));
                     light -= .17*panel(bay,float2(.42,.93));
-                    if (_Power.x > .5)
+                    if (_Observation.z > .5 && p.x<0)
                     {
-                        float2 battery = frac(float2(bay.x*3,bay.y*2))-.5;
-                        float cells = panel(bay,float2(.36,.99));
-                        float posts = panel(float2(abs(battery.x)-.26,battery.y-.33),float2(.07,.09));
-                        light += cells * (.31*panel(battery,float2(.43,.35)) + .59*posts);
-                        light += .52*cells*panel(float2(battery.x,battery.y-.295),float2(.14,.055));
+                        float2 opening = p.zy-float2(5.84,1.25);
+                        float doorFrame = panel(opening,float2(1.21,1.25));
+                        float stair = abs(opening.x)-(.88-.25*opening.y);
+                        float steps = .22+.40*step(.63,frac(p.y*5.5));
+                        light = lerp(light,.10+steps*step(stair,0)*step(p.y,1.7),doorFrame);
+                        emission.r += .95*step(abs(stair-.035),.065)*doorFrame;
                     }
-                    else if (_Barrier.w > .5 && p.x > 0)
+                    else if (_Barrier.w > .5 && p.x<0)
                     {
-                        // 발전기 몸체의 검은 통풍구와 천장으로 이어지는 배기관.
-                        float2 engine = p.zy - float2(6.63,.98);
-                        light += .34*panel(engine-float2(.87,1.35),float2(.11,.84));
-                        light = lerp(light,.095,panel(engine,float2(1.49,.85)));
-                        light += .29*panel(engine,float2(1.42,.77));
-                        float2 vent = engine+float2(.46,0);
-                        light -= panel(vent,float2(.78,.56))*(.12+.25*step(.29,frac(vent.y*7)));
-                        light -= .26*panel(engine-float2(.89,0),float2(.34,.61));
-                        light += .58*step(length(engine-float2(.89,.21)),.17);
-                        light += .29*panel(engine+float2(0,.89),float2(1.61,.08));
+                        float2 port = p.zy-float2(5.9,1.52);
+                        light = lerp(light,.04,panel(port,float2(1.91,1.31)));
+                        light = lerp(light,tanks(p.zy)+.17*step(.93,frac(port.x-port.y*.4)),
+                            panel(port,float2(1.81,1.21)));
                     }
                     else if (_Security.x > .5)
                     {
@@ -271,7 +347,7 @@ Shader "Investigation/RecoveryFeed"
                         light -= .48*panel(latch,float2(.36,.12));
                         light += .76*panel(latch,float2(.28,.04));
                     }
-                    if (power) light = switchboard(p.xy);
+                    if (!control && _Barrier.w>.5) light = tanks(p.xy);
                     if (control)
                     {
                         if (_Barrier.x + _Barrier.y < .5) light = .3;
@@ -295,19 +371,32 @@ Shader "Investigation/RecoveryFeed"
                             light += .68*step(length(p.xy-grip),.1);
                         }
                     }
-                    if (_Power.w > .5 || _Power.y + _Power.z > .5)
+                    if (_Reservoir.w > .5)
                     {
-                        bool red = _Power.z + _Power.w > .5;
-                        float lampY = _Power.w > .5 ? 2.65 : (red ? 2.29 : .57);
-                        float2 lamp = p.xy - float2(0,lampY);
+                        float2 lamp = p.xy - float2(0,2.65);
                         light *= 1-.91*panel(lamp,float2(.30,.22));
                         float glow = .45*exp(-6*dot(lamp,lamp)) + panel(lamp,float2(.21,.14));
-                        emission = (red ? float3(1,.08,.02) : float3(.06,1,.17))*glow;
+                        emission = float3(1,.08,.02)*glow;
+                    }
+                    if (control && _Contact > .5)
+                    {
+                        float2 film = p.xy-float2(1.96,1.38);
+                        float strip = panel(film,float2(.68,1.09));
+                        float holes = step(.56,abs(film.x))*step(.37,frac(6*film.y));
+                        target = silhouette(film)*smoothstep(.28,.77,t);
+                        light = lerp(light,.58-.44*holes-.46*silhouette(film),strip);
                     }
                 }
-                if (_Contact > .5)
+                if (pool)
                 {
-                    float d = heat(eye,normalize(ray),grip,control ? -1 : 1);
+                    float bars = handrails(eye,ray,p.z);
+                    light *= 1-bars;
+                    emission = lerp(emission,float3(.98,.72,.10),bars);
+                    target *= 1-bars;
+                }
+                else if (_Contact > .5 && !control)
+                {
+                    float d = heat(eye,normalize(ray),grip,1);
                     light *= 1 - .92*(1-smoothstep(0,.12,d));
                     target = (1-smoothstep(-.015,.015,d))*smoothstep(.28,.77,t);
                 }

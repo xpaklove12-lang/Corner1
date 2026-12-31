@@ -533,15 +533,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000001
-    m_Key: foundation.plan.pin
+    m_Key: foundation.plan.west
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000002
-    m_Key: foundation.plan.unpin
+    m_Key: foundation.plan.east
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000003
-    m_Key: foundation.plan.rooms
+    m_Key: foundation.plan.central
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000004

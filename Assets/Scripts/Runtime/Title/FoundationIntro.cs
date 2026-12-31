@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace EyeMaze
 {
-    /// <summary>새 게임에서 제목 화면의 전환 그림에 추격 장면을 비추고, 발소리부터 노크까지 한 녹음에 맞춰 재생한다.</summary>
+    /// <summary>새 게임에서 제목 화면의 전환 그림에 추격 장면을 비추고 발소리와 문 닫는 소리에 맞춰 재생한다.</summary>
     [Serializable]
     internal sealed class FoundationIntro
     {

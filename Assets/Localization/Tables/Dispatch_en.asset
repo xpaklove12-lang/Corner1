@@ -19,19 +19,19 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 4095049847
-    m_Localized: "Found the body in {0}. It stopped breathing a long time ago."
+    m_Localized: "One body located in {0}. No vital signs."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049860
-    m_Localized: "I checked {1} photos. Try {0}."
+    m_Localized: "I have {1} restored photos. The last one looks like {0}."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049863
-    m_Localized: "Send the unit to {0}?\nEven if what’s in there is still moving?"
+    m_Localized: "Search target set to {0}.\nDeploy recovery unit?"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049864
-    m_Localized: "Send it. I want to see inside {0}."
+    m_Localized: "Send it. Is there a body in {0}?"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049874
@@ -47,19 +47,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049889
-    m_Localized: "Found the body in {0}.\nThose eyes only stay shut while you’re watching."
+    m_Localized: "One body located in {0}.\nReceiving examination data."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049890
-    m_Localized: "Show me how they died."
+    m_Localized: "What happened at the end? Open the examination report."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049891
-    m_Localized: "No body in {0}.\nThen what just followed the unit out?"
+    m_Localized: "{0} searched. No bodies found.\nRecovery unit returning."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049892
-    m_Localized: "Shut the door. Let me check the photos again."
+    m_Localized: "Wrong room. Let me check the photos against the plan again."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049893
@@ -67,7 +67,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049894
-    m_Localized: "The unit’s out of power.\nWhy can I still hear footsteps?"
+    m_Localized: "Recovery unit offline.\nLast motion recorded away from the return route."
     m_Metadata:
       m_Items: []
   - m_Id: 4095050000
@@ -87,7 +87,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 403502126231552
-    m_Localized: "Waiting for video…"
+    m_Localized: "Waiting for unit response…"
     m_Metadata:
       m_Items: []
   - m_Id: 403503439048704

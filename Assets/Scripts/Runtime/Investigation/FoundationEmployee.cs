@@ -13,6 +13,7 @@ namespace EyeMaze
 
         [Header("소속과 인사 조회 원본")]
         [SerializeField] private int _unit;
+        [SerializeField] private Rect _portrait;
         [SerializeField] private CaseDay _source;
         [SerializeField] private int _personIndex;
 
@@ -27,11 +28,15 @@ namespace EyeMaze
         [SerializeField] private Authority _authority;
 
         internal int Unit => _unit;
+        internal Rect Portrait => _portrait;
         internal string Name => _source ? _source.Identity.NameOf(_personIndex) : _name.GetLocalizedString();
         internal string Role => _source ? _source.Identity.WorkplaceOf(_personIndex) : _role.GetLocalizedString();
         internal string Note => _source ? _source.Identity.NoteOf(_personIndex) : _note.GetLocalizedString();
         internal int Room => _room;
         internal string Digits => _digits.ToString("00");
+
+        /// <summary>인사 조회에서 열람한 사건 day와 원본 인물 번호 index가 이 직원과 일치하면 참을 반환한다.</summary>
+        internal bool Matches(CaseDay day, int index) => _source == day && _personIndex == index;
 
         /// <summary>선택한 사건 day의 시신이 이 직원으로 확인되는지 원본의 인물 번호로 판정한다.</summary>
         internal bool IsVictim(CaseDay day) => _source == day && day.Identity.IsOwner(_personIndex);

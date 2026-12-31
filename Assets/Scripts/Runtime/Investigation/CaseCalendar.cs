@@ -12,6 +12,7 @@ namespace EyeMaze
     {
         private const int NOT_STARTED = -1;
 
+        private static readonly HashSet<int> _inspectedStaff = new HashSet<int>();
         // 씬을 다시 불러도 남는 오늘의 번호. 제목 화면을 거치지 않았으면 정해지지 않은 상태다.
         private static int _today = NOT_STARTED;
         // 오늘 맡은 눈 가운데 지금 보는 눈의 번호.
@@ -41,35 +42,51 @@ namespace EyeMaze
         /// <summary>지금 보는 사건이 바뀌면 알린다.</summary>
         internal event Action CaseChanged;
 
-        /// <summary>에디터에서 재생할 때마다 오늘의 번호를 정해지지 않은 상태로 되돌린다.</summary>
+        /// <summary>재생을 시작할 때마다 날짜와 사건 번호, 조직도 조사 기록을 초기화한다.</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
         {
             _today = NOT_STARTED;
             _case = 0;
+            _inspectedStaff.Clear();
         }
 
-        /// <summary>새 게임을 시작할 때 오늘을 1일차로 되돌린다.</summary>
-        internal static void ResetForNewGame() => _today = _case = 0;
+        /// <summary>새 게임을 시작할 때 1일차 첫 사건으로 돌아가고 조직도 조사 기록을 비운다.</summary>
+        internal static void ResetForNewGame()
+        {
+            _today = _case = 0;
+            _inspectedStaff.Clear();
+        }
+
+        /// <summary>조직도 직원 배열의 0부터 시작하는 순번 index를 조사 기록에 한 번만 추가한다.</summary>
+        internal static void InspectStaff(int index)
+        {
+            if (index >= 0) _inspectedStaff.Add(index);
+        }
+
+        /// <summary>조직도 직원 배열의 순번 index에 해당하는 사람을 조사했는지 반환한다.</summary>
+        internal static bool HasInspectedStaff(int index) => _inspectedStaff.Contains(index);
 
         /// <summary>
-        /// 저장된 날을 오늘로 삼고 첫 사건부터 보게 한다. 저장이 없으면 아무것도 바꾸지 않는다.
-        /// 저장 파일을 사용하며, _today와 _case를 바꾼다.
+        /// 저장 파일에서 해당 날짜의 첫 사건과 그날 시작 시점의 조직도 조사 기록을 복원한다.
+        /// 저장이 없으면 아무것도 바꾸지 않는다.
         /// </summary>
         internal static void ContinueSaved()
         {
-            if (!CaseSave.TryLoad(out int day)) return;
+            if (!CaseSave.TryLoad(out int day, out int[] inspectedStaff)) return;
             _today = day;
             _case = 0;
+            _inspectedStaff.Clear();
+            foreach (int index in inspectedStaff) InspectStaff(index);
         }
 
-        /// <summary>오늘을 다음 날로 넘기고 첫 사건부터 보게 한다. 넘어간 날을 저장하되, 시험 삼아 연 날에서 넘어가면 저장하지 않는다.</summary>
+        /// <summary>다음 날 첫 사건으로 넘어가며 날짜와 조사한 직원 순번을 저장한다. 시험 삼아 연 날은 저장하지 않는다.</summary>
         internal void Advance()
         {
             bool trial = OnTrial;
             _today = trial ? 0 : Index + 1;
             _case = 0;
-            if (!trial) CaseSave.Store(_today);
+            if (!trial) CaseSave.Store(_today, _inspectedStaff.ToArray());
         }
 
         /// <summary>오늘 맡은 순서 index의 사건을 반환한다.</summary>

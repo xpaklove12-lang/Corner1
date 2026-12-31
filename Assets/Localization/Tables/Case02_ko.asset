@@ -567,31 +567,31 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002000
-    m_Localized: "도시락 식겠다.\n두 번 두드렸는데 왜 대답을 안 해?"
+    m_Localized: "F-01 판독 종료.\n관찰창 양쪽에서 시선 접촉. 같은 시각 심정지."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002001
-    m_Localized: "이도윤 씨…?"
+    m_Localized: "잠깐, 나도 방금 그 눈을 봤는데?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002002
-    m_Localized: "네가 다 지나갈 때까지 문 잡고 있었잖아.\n마흔여섯 초. 마지막에 딸깍, 너도 들었어?"
+    m_Localized: "복원 사진은 정지 화면. 피해 사례 없음.\n관찰창을 통해 직접 눈이 마주친 생존자 0명."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002003
-    m_Localized: "도윤 씨는 죽었어. 방금 내가 확인했어."
+    m_Localized: "도윤 씨가 마지막까지 문을 잡고 있었어. 누가 지나갔지?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002004
-    m_Localized: "그럼 네 방 앞에서 도시락 들고 웃는 저 사람은 누군데?"
+    m_Localized: "제2판독실 야간 근무자 1명.\nF-02에서 같은 출입띠 확인. 현장 음성 격리."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002005
-    m_Localized: "지금 누구 눈으로 날 보고 있는 거야?"
+    m_Localized: "왜 소리만 따로 막은 거야?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002006
-    m_Localized: "두 번째 눈. 도시락은 사고 전이야.\n네 방에 불이 들어올 때 이 사람은 몇 살이었을까?"
+    m_Localized: "수면 아래에서 노래 감지.\n마지막 청취자가 물에 잠긴 뒤에도 노래는 계속됨."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002007
@@ -611,115 +611,115 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002011
-    m_Localized: "야간조 도시락 하나 더. 제2판독실에 가져다줄 것.\n벨 고장. 평소처럼 두 번 두드리기.\n\n빈 통은 내일 내가 가지러 갈 테니까 복도에 나오지 말라고 할 것."
+    m_Localized: "야간조 도시락 하나 더. 제2판독실에 가져다줄 것.\n\n빈 통은 내일 내가 가지러 갈 테니까 복도에 나오지 말라고 할 것."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002012
-    m_Localized: "동쪽 구역 · 정전 기록\n제2판독실 앞을 지나면 동쪽 전력 구역이다.\n벽에 고정한 축전지로 전원을 넘기는 동안에는 전환기에 붉은 등이 켜진다.\n\n스위치가 고장 나면 레버를 직접 당겨야 한다."
+    m_Localized: "재단 지하동 · 동쪽 구역\n수조 중앙의 보행교와 벽을 따라 난 점검 통로를 구분해 표기했다. 수조 안쪽에는 계단 또는 사다리가 있다.\n\n야간 배수 펌프 점검은 전력반 당직 기사 소관."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002013
-    m_Localized: "한 번의 답"
+    m_Localized: "도시락 한 개"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002014
-    m_Localized: "이도윤이 도시락을 들고 문을 두 번 두드린다.\n안에서 한 번, 똑."
+    m_Localized: "이도윤이 도시락을 건넨다.\n받는 손목의 출입띠에 긴 흠집이 보인다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002015
-    m_Localized: "제2판독실 앞이다. 안에서 한 번 답하자 이도윤이 웃는다. 도시락을 받는 손목의 출입띠에 길게 팬 흠집이 있다."
+    m_Localized: "이도윤이 내민 도시락을 한 손이 받아 든다. 손목의 출입띠에 긴 흠집이 났다. 지워지지 않은 마지막 두 자리, 17."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002016
-    m_Localized: "사고 전 기억 · 위치 대조 제외"
+    m_Localized: "사고 전 기억"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002017
-    m_Localized: "벽을 채운 축전지"
+    m_Localized: "수조 한가운데"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002018
-    m_Localized: "축전지가 벽을 따라 끝까지 이어져 있다."
+    m_Localized: "직사각형 수조 한가운데를\n노란 난간의 보행교가 길게 가른다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002019
-    m_Localized: "벽을 따라 축전지가 줄지어 고정돼 있다. 꺼진 전지 위에 반짝이는 가루가 쌓인다. 머리 위에서 종이 찢는 소리가 난다."
+    m_Localized: "직사각형 수조 중앙을 따라 난 긴 보행교. 양옆의 노란 난간을 쥔 채 아래를 본다. 물속에서 누가 노래한다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002020
-    m_Localized: "벽면 축전지"
+    m_Localized: "중앙 보행교"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002021
-    m_Localized: "붉은 등 아래"
+    m_Localized: "잠긴 계단"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002022
-    m_Localized: "수동 레버 위 붉은 비상등에 흰 나방이 앉았다.\n장갑에 빛나는 가루가 떨어진다."
+    m_Localized: "넓은 콘크리트 계단과 노란 난간이 물에 잠긴다.\n수면 위로 입 하나가 떠오른다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002023
-    m_Localized: "수동 레버 위 붉은 비상등에 거대한 흰 나방이 매달렸다. 낡고 갈라진 날개에서 빛나는 가루가 쏟아진다. 빛이 닿은 장갑 겉면이 바스러진다."
+    m_Localized: "넓은 콘크리트 계단이 물속까지 이어진다. 노란 난간 끝에 입만 내민 것이 노래한다. 한 소절 더 들으려고 한 계단, 또 한 계단 내려간다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002024
-    m_Localized: "수동 전환기"
+    m_Localized: "수면 아래"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002025
-    m_Localized: "주 전원실"
+    m_Localized: "여과실"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002026
-    m_Localized: "상시, 2명 / 벽면 축전지. 전환은 자동식으로 손잡이 없음."
+    m_Localized: "정수 전 이물질을 제거한다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002027
-    m_Localized: "충전실"
+    m_Localized: "정수조"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002028
-    m_Localized: "야간, 1명 / 벽면 축전지 충전대. 붉은 충전등 아래 누름단추만 설치."
+    m_Localized: "정수 후 수질을 정기 채취한다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002029
-    m_Localized: "배전실"
+    m_Localized: "순환 펌프실"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002030
-    m_Localized: "상시, 1명 / 붉은 경고등과 수동 전환기. 축전지는 옆방에 보관."
+    m_Localized: "순환 압력이 낮아지면 자동 정지."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002031
-    m_Localized: "예비 전지실"
+    m_Localized: "예비 저수조"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002032
-    m_Localized: "야간, 1명 / 벽면 축전지와 수동 전환기. 녹색 등은 레버 아래에 있다."
+    m_Localized: "만수 상태 유지. 야간 수위 기록 필수."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002033
-    m_Localized: "비상 전원실"
+    m_Localized: "비상 저수조"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002034
-    m_Localized: "야간, 1명 / 벽면 축전지와 수동 전환기. 붉은 등은 레버 위에 있다."
+    m_Localized: "단수 시 우선 개방. 야간 수위 기록 필수."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002035
-    m_Localized: "발전기실"
+    m_Localized: "침전조"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002036
-    m_Localized: "상시, 2명 / 붉은 표시등과 당김식 전환기. 전원은 디젤 발전기뿐."
+    m_Localized: "침전물 제거 중 급수 금지."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002037
-    m_Localized: "{0} 레버에서 장갑을 벗겼어.\n손은 네 또래야. 가슴은 네가 태어나기 전부터 늙었나 봐."
+    m_Localized: "{0}에서 시신 1구 인양.\n계단에 한 사람의 발자국. 물에서 나온 흔적 없음."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002038
-    m_Localized: "비상등이 켜진 12초 동안, 나방의 가루를 뒤집어쓴 가슴과 그 안의 심장만 70년 늙었다."
+    m_Localized: "수면 위로 입만 내민 것이 노래하기 시작하자, 혼자 계단을 내려가 물에 잠겼다. 발이 닿지 않을 때까지 물러서지 않았다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002044
@@ -727,7 +727,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002045
-    m_Localized: "손바닥 쪽에 검게 삭은 자국이 있다. 반짝이는 가루를 털자 고무까지 부스러진다."
+    m_Localized: "장갑 안쪽까지 젖어 있다. 구멍이나 탄 자국은 없다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002046
@@ -739,7 +739,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002048
-    m_Localized: "금속 마개에 반짝이는 가루가 내려앉았다. 안쪽 선은 끊어지지 않았다."
+    m_Localized: "금속 마개에 물방울이 맺혀 있다. 안쪽 선은 끊어지지 않았다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002049
@@ -747,7 +747,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002050
-    m_Localized: "당직 일지 · 정전 직전\n제2판독실 야간 근무자 한 명. 도시락을 받던 손목의 출입띠에 긴 흠집. 끝자리 17. 내일 새것으로 바꿔 줘야지.<page>마지막 음성 · 비상등 점등 12초\n“손을 떼면 저 방 불이 꺼져. 나방이… 장갑이 왜 이렇게 삭았지? 아침에 뜯은 건데. 가슴에 묻은 건 안 털려. 이건… 내 살이야.”"
+    m_Localized: "당직 일지 · 배수 펌프 점검 전\n제2판독실 야간 근무자 한 명. 도시락을 받던 손목의 출입띠에 긴 흠집. 끝자리 17. 내일 새것으로 바꿔 줘야지.<page>점검 녹취 · 노래 구간 삭제\n“펌프 전원 차단. …여기 누가 있어요? 물속에서 어떻게 저렇게 오래 노래를 하지? 조금만 더 가까이 가면 가사가 들릴 텐데.”\n일정한 간격으로 발을 내딛는 소리."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002051
@@ -779,7 +779,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002058
-    m_Localized: "정전 시 야간 전원 전환 담당. 예비 부품 인수."
+    m_Localized: "야간 배수 펌프 전원 점검 담당. 교체용 퓨즈 수령."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002059

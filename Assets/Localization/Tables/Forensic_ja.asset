@@ -87,7 +87,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001039
-    m_Localized: "F-01・[date]発見\n発見場所   [facility]\n身体   男性・30代と推定\n右手に取っ手の痕。胸にＸ字に交差した二本の圧迫痕。\n遺体にベルトはない。幅と角度は空席の革ベルトと一致。\n死亡時点   空席のバックルが留まった瞬間"
+    m_Localized: "F-01・[date]発見\n発見場所   [facility]\n身体   男性・30代と推定\n外傷なし。両目の瞳孔が白く硬化。\n両網膜に刻まれた一つ目は本人のどちらの目とも一致しない。\n心停止   観察窓越しに一つ目と目が合った瞬間"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001040
@@ -95,19 +95,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001041
-    m_Localized: "右手に圧迫痕"
+    m_Localized: "外傷なし"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001042
-    m_Localized: "遺体にベルトなし"
+    m_Localized: "白く硬化した瞳孔"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001043
-    m_Localized: "胸にＸ字の圧迫痕"
+    m_Localized: "両網膜に刻まれた一つ目"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002039
-    m_Localized: "F-02・[date]発見\n発見場所   [facility]\n身体   女性・30代と推定\n電撃による熱傷なし。ヒューズ正常。手袋の下の皮膚は30代。\n光る粉を浴びた胸とその下の心臓だけが100歳に近い。\n非常灯点灯   12秒間で70年老化"
+    m_Localized: "F-02・[date]発見\n発見場所   [facility]\n身体   女性・30代と推定\n気道と両肺に水槽の水。抵抗や感電の痕跡なし。\n歌声が始まった後、一人分の足跡だけが水中へと続く。\n死因   溺死"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002040
@@ -115,19 +115,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002041
-    m_Localized: "電撃による熱傷なし"
+    m_Localized: "抵抗・感電の痕跡なし"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002042
-    m_Localized: "光が当たった部分だけ朽ちた手袋"
+    m_Localized: "水中へ向かう一人分の足跡"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002043
-    m_Localized: "心臓も70年老化"
+    m_Localized: "両肺から水槽の水を検出"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003039
-    m_Localized: "F-03・[date]発見\n発見場所   [facility]\n身体   男性・40代と推定\n片手は隔離スイッチの上。両耳の鼓膜も管制室のガラスも無傷。\n肋骨の内側の臓器だけが激しい振動で裂けている。\n最終録音   二度のノックに一度応答。胸郭内で鐘の音"
+    m_Localized: "F-03・[date]発見\n発見場所   [facility]\n身体   男性・40代と推定\n全身が厚さ1 mmのフィルム状に平たくなり画面に付着。\n血痕なし。機械の破損なし。室内に圧縮機器なし。\n死亡時点   ライブカメラが背後の黒い両手を捉えた瞬間"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003040
@@ -135,15 +135,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003041
-    m_Localized: "鼓膜もガラスも無傷"
+    m_Localized: "血痕・機械の破損なし"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003042
-    m_Localized: "隔離スイッチに置かれた手"
+    m_Localized: "画面に付着した遺体"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003043
-    m_Localized: "振動で裂けた胸部の臓器"
+    m_Localized: "全身の厚さ1 mm"
     m_Metadata:
       m_Items: []
   references:

@@ -19,19 +19,19 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 4095049847
-    m_Localized: "{0}에서 찾았어. 숨이 멎은 지 한참 됐어."
+    m_Localized: "{0}에서 시신 1구 확인. 생체 신호 없음."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049860
-    m_Localized: "사진 {1}장을 맞춰 봤어. {0} 쪽이야."
+    m_Localized: "복원한 사진 {1}장이야. 마지막 장면은 {0} 같아."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049863
-    m_Localized: "{0}에 회수기 보낼까?\n거기 있는 게 아직 움직여도?"
+    m_Localized: "수색 대상 {0}.\n회수기를 투입합니까?"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049864
-    m_Localized: "보내. {0} 안을 내 눈으로 볼게."
+    m_Localized: "보내 줘. {0} 안에 시신이 있어?"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049874
@@ -47,19 +47,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049889
-    m_Localized: "{0}에서 찾았어.\n네가 보고 있는 동안만 눈을 감고 있네."
+    m_Localized: "{0}에서 시신 1구 확인.\n검안 기록 수신 중."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049890
-    m_Localized: "어떻게 죽었는지 보여 줘."
+    m_Localized: "마지막 순간에 무슨 일이 있었지? 검안 기록 열어 줘."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049891
-    m_Localized: "{0}엔 시신이 없어.\n그럼 방금 회수기를 따라 나온 건 뭐지?"
+    m_Localized: "{0} 수색 완료. 시신 0구.\n회수기 복귀 중."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049892
-    m_Localized: "문 닫아. 사진부터 다시 볼게."
+    m_Localized: "다른 방이었나 봐. 사진이랑 평면도를 다시 볼게."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049893
@@ -67,7 +67,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049894
-    m_Localized: "회수기 전원이 끊겼어.\n왜 발소리는 안 끊기지?"
+    m_Localized: "회수기 연결 끊김.\n이동 센서에 남은 마지막 기록은 복귀 경로 반대 방향."
     m_Metadata:
       m_Items: []
   - m_Id: 10220874870784
@@ -87,7 +87,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 403502126231552
-    m_Localized: "회수기 영상 대기 중…"
+    m_Localized: "회수기 응답 대기 중…"
     m_Metadata:
       m_Items: []
   - m_Id: 403503439048704

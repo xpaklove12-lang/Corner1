@@ -225,10 +225,10 @@ namespace EyeMaze
             {
                 _feed.SetFloat("_Column", block[0] - 'A');
                 _feed.SetFloat("_Row", block[1] - '1');
-                _feed.SetVector("_Observation", Channels(equipment, Window, ThreeSeats, Rails, WaterSupply));
-                _feed.SetVector("_Power", Channels(equipment, Battery, Lever, RedLamp, EmergencyLight));
+                _feed.SetVector("_Observation", Channels(equipment, Window, ThreeSeats, AcrossStairs, WaterSupply));
+                _feed.SetVector("_Reservoir", Channels(equipment, Pool, Bridge, SubmergedSteps, EmergencyLight));
                 _feed.SetVector("_Security", Channels(equipment, MultipleScreens, SingleScreen, ReadingFeed, Live));
-                _feed.SetVector("_Barrier", Channels(equipment, MeshDoor, GlassDoor, ColdStorage, Generator));
+                _feed.SetVector("_Barrier", Channels(equipment, MeshDoor, GlassDoor, ColdStorage, Tanks));
                 _feed.SetFloat("_Progress", 0f);
                 _hint.Show();
             }

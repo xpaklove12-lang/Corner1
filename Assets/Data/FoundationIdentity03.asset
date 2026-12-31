@@ -22,6 +22,20 @@ MonoBehaviour:
     m_WaitForCompletion: 0
     m_LocalVariables: []
   _isFacility: 1
+  _planTitle:
+    m_TableReference:
+      m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
+    m_TableEntryReference:
+      m_KeyId: 719890090000003
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _stairs:
+  - x: 393
+    y: 160
+    width: 69
+    height: 84
   _site: F5
   _attempts: 2
   _candidates:
@@ -44,7 +58,12 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _block: F5
-    _equipment: 960
+    _room:
+      x: 87
+      y: 15
+      width: 191
+      height: 97
+    _equipment: 66496
   - _key:
       m_TableReference:
         m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
@@ -64,6 +83,11 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _block: H4
+    _room:
+      x: 278
+      y: 29
+      width: 135
+      height: 83
     _equipment: 9088
   - _key:
       m_TableReference:
@@ -84,7 +108,12 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _block: F9
-    _equipment: 4928
+    _room:
+      x: 481
+      y: 15
+      width: 221
+      height: 97
+    _equipment: 70464
   - _key:
       m_TableReference:
         m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
@@ -104,6 +133,11 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _block: G6
+    _room:
+      x: 18
+      y: 160
+      width: 202
+      height: 94
     _equipment: 448
   - _key:
       m_TableReference:
@@ -124,6 +158,11 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _block: E7
+    _room:
+      x: 220
+      y: 160
+      width: 173
+      height: 84
     _equipment: 704
   - _key:
       m_TableReference:
@@ -144,13 +183,18 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _block: H8
-    _equipment: 832
+    _room:
+      x: 529
+      y: 160
+      width: 173
+      height: 100
+    _equipment: 66368
   _ranges:
-  - _equipment: 64
+  - _memoryOnly: 0
     _areas: []
-  - _equipment: 128
+  - _memoryOnly: 0
     _areas: []
-  - _equipment: 256
+  - _memoryOnly: 0
     _areas: []
   _ages:
   - m_TableReference:
@@ -509,3 +553,6 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []

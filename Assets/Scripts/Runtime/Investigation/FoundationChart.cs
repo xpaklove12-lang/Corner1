@@ -72,6 +72,12 @@ namespace EyeMaze
         [SerializeField] private FoundationEmployee[] _staff;
         [SerializeField] private Entry[] _nodes;
         [SerializeField] private Entry[] _rows;
+        [SerializeField] private FoundationNetwork _network;
+        [SerializeField] private TMP_Text _reportKey;
+        [SerializeField] private TMP_Text _handoverKey;
+        [SerializeField] private Rect _unidentified;
+        [SerializeField] private RawImage[] _faces;
+        [SerializeField] private RawImage[] _listFaces;
         private string[] _names;
         private int[] _order;
         private bool _listing;
@@ -80,6 +86,7 @@ namespace EyeMaze
 
         [Header("인사 기록")]
         [SerializeField] private TMP_Text _profile;
+        [SerializeField] private RawImage _filePhoto;
         [SerializeField] private TMP_Text _person;
         [SerializeField] private TMP_Text _assignment;
         [SerializeField] private TMP_Text _details;
@@ -132,6 +139,13 @@ namespace EyeMaze
                 _nodes[i].Button.onClick.AddListener(() => Select(slot));
                 _rows[i].Button.onClick.AddListener(() => Select(_order[slot]));
             }
+        }
+
+        /// <summary>인사 조회에서 사건 day의 원본 인물 index를 열면 해당 직원도 조사한 것으로 기록한다.</summary>
+        internal void Inspect(CaseDay day, int index)
+        {
+            int slot = Array.FindIndex(_staff, person => person.Matches(day, index));
+            if (slot >= 0) CaseCalendar.InspectStaff(slot);
         }
 
         /// <summary>신원이 확인된 렌즈 day의 단서를 공개하고, 다음 렌즈로 진행하거나 퇴실 이름을 확정할 때까지 기다린다.</summary>
@@ -187,6 +201,7 @@ namespace EyeMaze
         private void Select(int index)
         {
             if (_mode == Mode.Confirm) return;
+            CaseCalendar.InspectStaff(index);
             _selected = index;
             _hover = NO_SELECTION;
             ShowEntries();
@@ -202,19 +217,27 @@ namespace EyeMaze
             return null;
         }
 
-        /// <summary>가리킨 직원이 없으면 고정한 직원으로 돌아가고, 복원된 항목과 해당 시신의 사인만 표시한다.</summary>
+        /// <summary>직원 index를 직접 조사했거나 지난 사건에서 신원이 확인됐다면 참을 반환한다.</summary>
+        private bool Identified(int index) => CaseCalendar.HasInspectedStaff(index) || DeathOf(index) != null;
+
+        /// <summary>가리킨 직원의 연결선을 강조하고 조사한 항목과 사인을 표시한다. 커서가 비면 고정한 직원으로 돌아간다.</summary>
         private void ShowProfile()
         {
             int index = _hover >= 0 ? _hover : _selected;
+            _network.Focus(index < 0 ? null : (RectTransform)_nodes[index].Button.transform);
             _profile.text = Text(index >= 0 && index == _selected ? "pinned" : "profile");
-            if (index < 0)
+            if (index < 0 || !Identified(index))
             {
+                _filePhoto.uvRect = _unidentified;
                 _person.text = Text("unknown");
-                _assignment.text = _details.text = _cause.text = "";
+                _assignment.text = index < 0 ? "" : _units[_staff[index].Unit].text;
+                _details.text = index < 0 ? "" : Text("inspect");
+                _cause.text = "";
                 _note.text = Text("root");
                 return;
             }
             FoundationEmployee person = _staff[index];
+            _filePhoto.uvRect = person.Portrait;
             Branch death = DeathOf(index);
             _person.text = _names[index];
             _assignment.text = _units[person.Unit].text;
@@ -230,14 +253,23 @@ namespace EyeMaze
         private void ShowEntries()
         {
             Entry[] entries = _listing ? _rows : _nodes;
+            RawImage[] faces = _listing ? _listFaces : _faces;
+            int inspected = 0;
             for (int slot = 0; slot < entries.Length; slot++)
             {
                 int index = _listing ? _order[slot] : slot;
                 bool dead = DeathOf(index) != null;
-                string label = dead ? "<s>" + _names[index] + "</s>" : _names[index];
+                bool known = dead || CaseCalendar.HasInspectedStaff(index);
+                if (known) inspected++;
+                faces[slot].uvRect = known ? _staff[index].Portrait : _unidentified;
+                faces[slot].color = dead ? new Color32(255, 172, 165, 255) : Color.white;
+                string label = known ? _names[index] : $"#{index + 1:00}";
+                if (!_listing && known) label = label.Replace(' ', '\n').Replace('・', '\n');
+                if (dead) label = "<s>" + label + "</s>";
                 if (_listing) label += "     " + _units[_staff[index].Unit].text;
                 entries[slot].Show(label, _selected == index, dead);
             }
+            _listTab.Show(Text("list") + $"  {inspected}/{_staff.Length}", _listing);
         }
 
         /// <summary>열람 중에는 인사 조회를 열고, 이름 선택과 다른 위치의 단추로 최종 확정을 받는다.</summary>
@@ -324,19 +356,29 @@ namespace EyeMaze
             _signal.text = new LocalizedString("Game", "foundation.exit.clues").GetLocalizedString();
             _hint.text = Text("hint");
             _chartTab.Show(Text("icon"), !_listing);
-            _listTab.Show(Text("list") + $"  ({_staff.Length})", _listing);
+            _reportKey.text = Text("reportKey");
+            _handoverKey.text = Text("handoverKey");
             for (int i = 0; i < _units.Length; i++) _units[i].text = Text("unit" + i);
             for (int i = 0; i < _staff.Length; i++)
             {
                 _names[i] = _staff[i].Name;
                 _order[i] = i;
             }
-            Array.Sort(_order, (a, b) => string.CompareOrdinal(_names[a], _names[b]));
+            Array.Sort(_order, CompareStaff);
             for (int i = 0; i < _branches.Length; i++) _branches[i].Show(i < _known);
             _roster.text = Text("roster") + $"    {_known} / {_branches.Length}";
             ShowEntries();
             ShowProfile();
             ShowActions();
+        }
+
+        /// <summary>두 직원 a, b 중 조사한 직원을 먼저 놓고, 확인한 이름 또는 미조사 번호의 정렬 순서를 반환한다.</summary>
+        private int CompareStaff(int a, int b)
+        {
+            bool first = Identified(a);
+            bool second = Identified(b);
+            if (first != second) return first ? -1 : 1;
+            return first ? string.CompareOrdinal(_names[a], _names[b]) : a.CompareTo(b);
         }
 
         /// <summary>열람과 선택 단계에 맞게 진행 단추를 표시하고 고정한 이름만 퇴실 신청에 사용한다.</summary>

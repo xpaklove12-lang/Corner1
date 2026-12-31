@@ -557,15 +557,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000001
-    m_Localized: "도면에 고정"
+    m_Localized: "재단 지하동   /   서쪽 구역 평면도"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000002
-    m_Localized: "고정 해제"
+    m_Localized: "재단 지하동   /   동쪽 구역 평면도"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000003
-    m_Localized: "{0}  ·  일치 {1}곳  /  고정 {2}"
+    m_Localized: "재단 지하동   /   중앙 구역 평면도"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000004

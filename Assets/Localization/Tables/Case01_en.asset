@@ -659,7 +659,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000000
-    m_Localized: "Unknown"
+    m_Localized: "Automated Recovery Terminal"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000001
@@ -675,15 +675,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000004
-    m_Localized: "Record lenses\nTurn the Optographer rings to align the light. Each eye yields three photos. Some memories predate the incident.\nPin a layer and turn the page. Check the room records, then send the recovery unit to the last room the person saw.<page>Identification\nTurn both items over and check the issue log. Find the staff member whose unit and post match.\nEstablish their identity and cause of death to uncover a clue about yourself on the org chart."
+    m_Localized: "Record lenses\nTurn the Optographer rings to align the light. Each eye yields three stills.\nMatch doors, stairs and room layouts to the floor plan. Send the recovery unit to that room. Earlier memories carry no location data.<page>Identification\nTurn both items over and check the issue log. Find the staff member whose unit and post match.\nIdentify the deceased and the cause of death to uncover a clue about yourself on the org chart."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000005
-    m_Localized: "Facility log.txt"
+    m_Localized: "Underground floor plan.txt"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000006
-    m_Localized: "Equipment log restored.\nLast reader deceased."
+    m_Localized: "Underground floor plan restored.\nLast reader shows no vital signs."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000007
@@ -695,7 +695,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000009
-    m_Localized: "Two items and a duty log.\nTurn them over. If you can see it, I can read it."
+    m_Localized: "Recovery complete. Two personal items.\nDuty log restored."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000010
@@ -707,31 +707,31 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001000
-    m_Localized: "One vital sign left in the whole Foundation.\nYou. The one who just shut the door."
+    m_Localized: "Recovery terminal online.\nOne vital signal on site. Unit unknown."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001001
-    m_Localized: "Then who knocked twice outside?"
+    m_Localized: "I’m the only one in here… What about everyone else?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001002
-    m_Localized: "Me.\nYou can leave it shut. Just tell me your name."
+    m_Localized: "No other vital signals.\nThe last person to request rescue is dead."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001003
-    m_Localized: "My name… Why can’t I remember it?"
+    m_Localized: "I can’t remember my name. Can I still get out?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001004
-    m_Localized: "Stop rubbing your wrist. That long scratch won’t come off.\nFind your name to get out alive. Give someone else’s and you die too."
+    m_Localized: "Wristband damaged. Exit locked pending identification.\nNo recorded survivors after an ID mismatch."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001005
-    m_Localized: "You can see my wrist from out there?"
+    m_Localized: "Everyone who knew my ID is dead. Anything left on file?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001006
-    m_Localized: "Yes. I’ve still got three eyes.\nCan you hear the leather tightening in the first one?"
+    m_Localized: "Three eyes readable.\nTwo distinct gazes in the first eye."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001007
@@ -751,11 +751,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001011
-    m_Localized: "Night lockdown log\nStaff who crossed the white corridor forgot their own names first. If your wristband is damaged, restore the death records and find yourself on the org chart.\n\nOne attempt at identification. The wrong name opens a door that does not lead to the surface.\n\nThis notice will repeat after the last person on duty dies."
+    m_Localized: "Night lockdown log\nStaff who crossed the white corridor forgot their own names first. If your wristband is damaged, restore the death records and find yourself on the org chart.\n\nOne identification attempt permitted at the exit.\n\nThe terminal will remain online after the last staff member dies."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001012
-    m_Localized: "West wing · Transport\nCheck what lies beyond the glass. A seat may be for a patient or a driver. Beds and freight both use twin rails.\n\nDuring a blackout, keep pulling the handle to hold the passage open."
+    m_Localized: "Underground wing · West\nThree rooms have identical chairs behind observation windows. Each doorway looks across the hall. All stair rails are red.\n\nIn an emergency, the handle must be held to keep the passage open."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001013
@@ -767,43 +767,43 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001015
-    m_Localized: "Three empty chairs bolted to the floor behind glass. Leather creaks on the middle seat."
+    m_Localized: "Three empty chairs face me through the observation window. The glass reflects only me, one hand on the door handle."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001016
-    m_Localized: "Observation glass"
+    m_Localized: "Behind the glass"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001017
-    m_Localized: "Twin tracks"
+    m_Localized: "Open door"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001018
-    m_Localized: "Two parallel rails run along the floor."
+    m_Localized: "Straight ahead through the door, stairs with a red railing\nstand across the corridor."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001019
-    m_Localized: "Two steel rails run under my feet. Wheel marks end in the dry dust. All I hear now is something scratching the glass."
+    m_Localized: "I hold the door open. Across the hall, stairs with a red railing face the doorway. One person slips past me."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001020
-    m_Localized: "Transport rails"
+    m_Localized: "Opposite stairs"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001021
-    m_Localized: "Buckle on an empty seat"
+    m_Localized: "Middle seat"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001022
-    m_Localized: "Under a red emergency lamp, long fingers behind glass\nfasten two crossed straps over an empty seat."
+    m_Localized: "Behind the glass, a long figure rises over the middle seat\nand opens its one eye."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001023
-    m_Localized: "The red emergency lamp comes on. Long pale fingers behind the glass pull two straps tight in an X over the empty middle seat. The buckle clicks. My chest caves in."
+    m_Localized: "A long body bends from the empty middle seat to the glass. One eye in the center of its face. I try to turn away. Our eyes have already met."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001024
-    m_Localized: "Emergency lights"
+    m_Localized: "One eye"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001025
@@ -811,7 +811,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001026
-    m_Localized: "Night, 2 / Three fixed seats behind glass. Emergency light. Wheelchairs only."
+    m_Localized: "Observer and subject arrivals logged separately."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001027
@@ -819,7 +819,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001028
-    m_Localized: "Night, 1 / Water pipe, bed rails and emergency light. No windows."
+    m_Localized: "Wash tools before return. Water off at night."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001029
@@ -827,7 +827,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001030
-    m_Localized: "All hours, 1 / Twin rails. Refrigerators behind glass. Normal lights only."
+    m_Localized: "Cold storage only. No deliveries at night."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001031
@@ -835,7 +835,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001032
-    m_Localized: "Night, 2 / Three fixed seats behind glass. Bed rails and emergency light."
+    m_Localized: "Both shifts must sign the handover log."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001033
@@ -843,7 +843,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001034
-    m_Localized: "All hours, 2 / Three seats behind glass. Wheeled beds. Normal lights only."
+    m_Localized: "Remain seated until called for examination."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001035
@@ -851,15 +851,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001036
-    m_Localized: "Night, 1 / Freight rails and emergency light. One driver’s seat behind glass."
+    m_Localized: "Keep the loading bay clear while the lift moves."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001037
-    m_Localized: "Found him in {0}. Still holding the handle.\nTwo strap marks across his chest. Who’s wearing the straps?"
+    m_Localized: "One body found in {0}.\nPupils fixed and white. Same single eye on both retinas."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001038
-    m_Localized: "The buckle clicked on an empty chair in the Transfer Room. At that instant, the chest of the man across the glass buckled in an X."
+    m_Localized: "Cardiac arrest at the instant of eye contact through the observation window. Restored stills have no such effect."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001044
@@ -887,7 +887,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001050
-    m_Localized: "Handover notebook · Folded corner\nOne extra meal for Reading Room 2. Bell broken. Knock twice as usual.<page>Passage sensor · Restored video\nHandle held for 46 seconds. Only the night worker from Reading Room 2 crosses.\nAt 46 seconds the buckle clicks on the empty middle seat. The man at the handle collapses."
+    m_Localized: "Handover notebook · Folded corner\nOne extra meal for Reading Room 2. Collect the empty box tomorrow.<page>Passage sensor · Door open 46 seconds\nOne night worker from Reading Room 2 passed while the handle was held.\nAt 46 seconds the man turns to the observation window. The two gazes meet across the glass. His heart stops."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001051

@@ -1,145 +1,233 @@
-using System;
-using System.Collections.Generic;
-
 using UnityEngine;
+
+using static EyeMaze.FacilityEquipment;
 
 namespace EyeMaze
 {
-    /// <summary>시설 도면의 방과 복도에 현재 사진과 고정한 사진의 설비를 그린다.</summary>
+    /// <summary>재단 평면도 좌표로 벽체, 복도와 방 안의 구조를 지도와 미리보기의 공용 원판에 그린다.</summary>
     internal sealed class FacilityOverlay
     {
-        private readonly Color32[] _pixels;
-        private readonly int _width;
-        private readonly int _height;
-        private readonly int _scale;
-        private readonly Color32[] _colors;
-        private readonly Color32 _match;
-        private readonly Color32 _edge;
+        internal const int WIDTH = 720;
+        internal const int HEIGHT = 276;
+        private const int WALL = 4;
+        private static readonly Color32 Ink = new Color32(45, 66, 78, 255);
+        private static readonly Color32 Detail = new Color32(97, 123, 132, 255);
+        private static readonly Color32 Paper = new Color32(253, 251, 239, 255);
+        private static readonly Color32 Hall = new Color32(249, 226, 171, 255);
+        private static readonly Color32 Glass = new Color32(74, 156, 179, 255);
+        private static readonly Color32 Rail = new Color32(182, 55, 37, 255);
+        private static readonly Color32 Yellow = new Color32(255, 191, 43, 255);
 
-        /// <summary>도면의 pixels와 한 줄의 폭 width, 방 한 칸의 점 수 scale 및 설비별 색을 저장한다.</summary>
-        internal FacilityOverlay(Color32[] pixels, int width, int scale, Color32[] colors, Color32 match, Color32 edge)
+        private readonly Color32[] _pixels = new Color32[WIDTH * HEIGHT];
+        private IdentityCase _plan;
+        private int _selected;
+        private int _hover;
+        private int _found;
+
+        /// <summary>화면에 적용할 원판 texture를 방 배치 plan과 선택 selected, 가리킨 방 hover, 발견 지점 found가 바뀔 때만 갱신한다.</summary>
+        internal void Draw(Texture2D texture, IdentityCase plan, int selected, int hover, int found)
         {
-            _pixels = pixels;
-            _width = width;
-            _height = pixels.Length / width;
-            _scale = scale;
-            _colors = colors;
-            _match = match;
-            _edge = edge;
-        }
-
-        /// <summary>사건 plan의 받은 사진 photos 중 선택한 설비 active를 방 단위로 겹치고, 모든 조건을 갖춘 방 수를 반환한다.</summary>
-        internal int Draw(IdentityCase plan, IReadOnlyList<int> photos, FacilityEquipment active)
-        {
-            Array.Clear(_pixels, 0, _pixels.Length);
-            if (active == FacilityEquipment.None) return 0;
-
-            int matches = 0;
+            if (_plan == plan && _selected == selected && _hover == hover && _found == found) return;
+            _plan = plan;
+            _selected = selected;
+            _hover = hover;
+            _found = found;
+            Fill(0, 0, WIDTH, HEIGHT, new Color32(231, 230, 213, 255));
+            Color32 grid = new Color32(212, 215, 201, 255);
+            for (int x = 0; x < WIDTH; x += 16) Fill(x, 0, 1, HEIGHT, grid);
+            for (int y = 0; y < HEIGHT; y += 16) Fill(0, y, WIDTH, 1, grid);
+            Frame(10, 108, WIDTH - 20, 56, WALL, Ink, Hall);
+            for (int x = 21; x < WIDTH - 22; x += 18) Fill(x, 135, 10, 2, Detail);
+            foreach (RectInt stair in plan.Stairs) Stairwell(stair);
             for (int i = 0; i < plan.CandidateCount; i++)
             {
-                FacilityEquipment present = plan.EquipmentAt(i) & active;
-                if (present == FacilityEquipment.None) continue;
-                string room = plan.BlockOf(i);
-                int x = (room[0] - 'A') * _scale;
-                int y = (room[1] - '1') * _scale;
-                bool complete = present == active;
-                if (complete) matches++;
-                Color32 color = _edge;
-                foreach (int photo in photos)
-                    if ((plan.LayerAt(photo) & present) != 0) color = _colors[photo % _colors.Length];
-
-                bool overlap = complete && (((int)active & ((int)active - 1)) != 0);
-                Color32 fill = overlap ? _match : color;
-                if (!overlap) fill.a = complete ? (byte)106 : (byte)42;
-                Color32 border = overlap ? _edge : color;
-                if (!complete) border.a = 140;
-                Box(x + 2, y + 2, x + _scale - 3, y + _scale - 3, border);
-                Box(x + 3, y + 3, x + _scale - 4, y + _scale - 4, fill);
+                RectInt room = plan.RoomAt(i);
+                Color32 floor = i == found ? new Color32(255, 194, 164, 255) :
+                    i == selected ? new Color32(145, 204, 250, 255) :
+                    i == hover ? new Color32(199, 228, 247, 255) : Paper;
+                Frame(room.x, room.y, room.width, room.height, WALL, Ink, floor);
+                Entrance(room);
+                Fixtures(room, plan.EquipmentAt(i));
             }
-
-            foreach (int photo in photos)
-            {
-                FacilityEquipment layer = plan.LayerAt(photo);
-                if ((active & layer) == 0) continue;
-                DrawNetwork(plan, photo, layer, _colors[photo % _colors.Length]);
-            }
-            return matches;
+            texture.SetPixels32(_pixels);
+            texture.Apply(false);
         }
 
-        /// <summary>사건 plan에서 사진 photo와 일치하는 방만 모아 layer에 맞는 복도 분기와 기호를 color로 표시한다.</summary>
-        private void DrawNetwork(IdentityCase plan, int photo, FacilityEquipment layer, Color32 color)
+        /// <summary>계단실 room에 복도 쪽 입구, 디딤판과 양옆의 붉은 난간을 표시한다.</summary>
+        private void Stairwell(RectInt room)
         {
-            // 관찰창과 철망은 방 안의 구조다. 레일과 배선만 복도를 따라 연결한다.
-            bool connected = layer != FacilityEquipment.Window && layer != FacilityEquipment.MeshDoor;
-            bool track = layer == FacilityEquipment.Rails;
-            int bus = (layer == FacilityEquipment.Lever || layer == FacilityEquipment.ReadingFeed || track ? 6 : 3) * _scale;
-            int left = _width;
-            int right = 0;
-            for (int i = 0; i < plan.CandidateCount; i++)
-            {
-                if (!plan.InRange(photo, i)) continue;
-                string block = plan.BlockOf(i);
-                int column = block[0] - 'A';
-                int direction = column % 2 == 0 ? 1 : -1;
-                int x = column * _scale + _scale / 2;
-                int y = (block[1] - '1') * _scale + _scale / 2;
-                int lane = x + direction * (_scale / 2);
-                int terminal = x + direction * (_scale / 4);
-                if (connected)
-                {
-                    left = Mathf.Min(left, lane);
-                    right = Mathf.Max(right, lane);
-                    Line(lane, bus, lane, y, track, color);
-                    Line(lane, y, terminal, y, track, color);
-                }
-                if (layer == FacilityEquipment.Window)
-                {
-                    Box(x - 5, y - 5, x + 5, y - 4, color);
-                    Box(x - 5, y - 2, x + 5, y - 2, color);
-                }
-                else if (layer == FacilityEquipment.MeshDoor)
-                {
-                    for (int dy = -6; dy <= 6; dy += 3) Box(terminal - 2, y + dy, terminal + 2, y + dy, color);
-                    for (int dx = -2; dx <= 2; dx += 2) Box(terminal + dx, y - 6, terminal + dx, y + 6, color);
-                }
-                else if (layer == FacilityEquipment.Battery || layer == FacilityEquipment.MultipleScreens)
-                {
-                    for (int k = -1; k <= 1; k++) Box(x + k * 4 - 1, y - 6, x + k * 4 + 1, y - 3, color);
-                }
-                else if (!track)
-                {
-                    Box(terminal - 2, y - 2, terminal + 2, y + 2, color);
-                    Box(terminal - 1, y - 1, terminal + 1, y + 1, Color.white);
-                }
-            }
-            if (right > left) Line(left, bus, right, bus, track, color);
+            int x = room.x;
+            int y = room.y;
+            int w = room.width;
+            int h = room.height;
+            Frame(x, y, w, h, WALL, Ink, Hall);
+            bool north = y < HEIGHT / 2;
+            Fill(x + 5, north ? room.yMax - 5 : y, w - 10, 6, Hall);
+            for (int k = 11; k < h - 6; k += 9) Fill(x + 10, y + k, w - 20, 2, Detail);
+            Fill(x + 6, y + 7, 5, h - 14, Rail);
+            Fill(room.xMax - 11, y + 7, 5, h - 14, Rail);
+            int cx = (int)room.center.x;
+            Fill(cx - 2, y + 21, 4, h - 40, Ink);
+            for (int i = 0; i < 9; i++)
+                Fill(cx - i, north ? y + 18 + i : room.yMax - 18 - i, 2 * i + 1, 1, Ink);
         }
 
-        /// <summary>두 점 사이의 수평·수직 경로를 color로 긋고 track이면 두 줄의 이송 레일로 나눈다.</summary>
-        private void Line(int x, int y, int endX, int endY, bool track, Color32 color)
+        /// <summary>방 room의 복도 쪽 벽을 열고 안쪽으로 여는 출입문의 회전 반경을 그린다.</summary>
+        private void Entrance(RectInt room)
         {
-            int dx = y == endY ? 0 : 1;
-            int dy = 1 - dx;
-            if (track)
+            const int RADIUS = 22;
+            int x = (int)room.center.x - RADIUS / 2;
+            bool north = room.y < HEIGHT / 2;
+            int y = north ? room.yMax - WALL : room.y;
+            int direction = north ? -1 : 1;
+            Fill(x, y, RADIUS, WALL, Hall);
+            Fill(x, north ? y - RADIUS : y, 3, RADIUS, Ink);
+            for (int k = 0; k <= 32; k++)
             {
-                Box(x - dx, y - dy, endX - dx, endY - dy, color);
-                Box(x + dx, y + dy, endX + dx, endY + dy, color);
+                float a = k * Mathf.PI / 64f;
+                Fill(x + Mathf.RoundToInt(RADIUS * Mathf.Cos(a)), y + direction * Mathf.RoundToInt(RADIUS * Mathf.Sin(a)), 2, 2, Detail);
             }
-            else Box(x, y, endX + dx, endY + dy, color);
         }
 
-        /// <summary>왼쪽 위 원점의 두 모서리를 도면 안으로 잘라 해당 사각형의 점을 color로 바꾼다.</summary>
-        private void Box(int x, int y, int endX, int endY, Color32 color)
+        /// <summary>방 room의 설비 equipment를 읽어 관찰창, 수조, 감시석 등 사진과 대조할 형상을 그린다.</summary>
+        private void Fixtures(RectInt room, FacilityEquipment equipment)
         {
-            int left = Mathf.Max(0, Mathf.Min(x, endX));
-            int right = Mathf.Min(_width - 1, Mathf.Max(x, endX));
-            int top = Mathf.Max(0, Mathf.Min(y, endY));
-            int bottom = Mathf.Min(_height - 1, Mathf.Max(y, endY));
-            for (int row = top; row <= bottom; row++)
+            int x = room.x + 10;
+            int w = room.width - 20;
+            int y = room.y < HEIGHT / 2 ? room.y + 9 : room.yMax - 36;
+            int center = (int)room.center.x;
+            if ((equipment & Pool) != 0)
             {
-                int start = (_height - 1 - row) * _width;
-                for (int col = left; col <= right; col++) _pixels[start + col] = color;
+                Reservoir(room, equipment);
+                return;
             }
+            if ((equipment & (SingleScreen | MultipleScreens)) != 0)
+            {
+                Surveillance(room, equipment, y);
+                return;
+            }
+            if ((equipment & Tanks) != 0)
+            {
+                for (int n = -1; n <= 1; n++) Tank(center + 40 * n, y + 12);
+                Fill(x, y + 30, w, 3, Glass);
+            }
+            else if ((equipment & ThreeSeats) != 0)
+            {
+                for (int n = -1; n <= 1; n++)
+                {
+                    int seat = center + n * 24;
+                    Frame(seat - 8, y, 16, 15, 2, Ink, new Color32(188, 207, 206, 255));
+                    Fill(seat - 9, y + 13, 18, 4, Ink);
+                }
+                int glass = room.y < HEIGHT / 2 ? y + 23 : y - 7;
+                Fill(x, glass, w, 4, Glass);
+                Fill(x, glass + 6, w, 1, Detail);
+            }
+            else if ((equipment & ColdStorage) != 0)
+            {
+                for (int n = 0; n < 5; n++) Frame(x + n * 34, y, 31, 23, 2, Detail, Paper);
+                Fill(x, y + 26, w, 4, Glass);
+            }
+            else if ((equipment & WaterSupply) != 0)
+            {
+                for (int n = 0; n < 3; n++) Frame(x + n * 39, y, 33, 20, 3, Detail, new Color32(159, 207, 218, 255));
+                Frame(x + w - 25, y, 22, 42, 3, Detail, Paper);
+            }
+            else
+            {
+                Frame(x + 7, y, w - 14, 26, 3, Ink, Paper);
+                for (int i = 0; i < 20; i++)
+                {
+                    Fill(x + 10 + i * (w - 20) / 20, y + 3 + i, 3, 2, Detail);
+                    Fill(x + 10 + i * (w - 20) / 20, y + 22 - i, 3, 2, Detail);
+                }
+            }
+        }
+
+        /// <summary>수조실 room의 통로와 계단을 equipment에 맞춰 서로 다른 위치에 놓는다.</summary>
+        private void Reservoir(RectInt room, FacilityEquipment equipment)
+        {
+            int x = room.x + 12;
+            int w = room.width - 24;
+            int y = room.y < HEIGHT / 2 ? room.y + 9 : room.yMax - 64;
+            Frame(x, y, w, 54, 3, Ink, new Color32(111, 183, 209, 255));
+            for (int dx = 9; dx < w - 25; dx += 32)
+            {
+                Fill(x + dx, y + 13, 11, 2, Paper);
+                Fill(x + dx + 8, y + 40, 11, 2, Paper);
+            }
+            int deck = (equipment & Bridge) != 0 ? y + 19 : y + 2;
+            Fill(x, deck, w, 15, Ink);
+            Fill(x, deck + 2, w, 11, Yellow);
+            Fill(x, deck + 5, w, 5, Detail);
+            if ((equipment & SubmergedSteps) != 0)
+            {
+                int steps = x + w - 52;
+                Fill(steps, deck, 34, y + 51 - deck, Yellow);
+                for (int sy = deck + 4; sy < y + 49; sy += 5) Fill(steps + 4, sy, 26, 3, Ink);
+            }
+            else
+            {
+                Fill(x + w - 18, deck, 3, 26, Ink);
+                Fill(x + w - 10, deck, 3, 26, Ink);
+                for (int k = 0; k < 4; k++) Fill(x + w - 18, deck + 5 * k, 10, 2, Ink);
+            }
+        }
+
+        /// <summary>감시실 room의 화면 수, 차단문과 창밖 원통 탱크를 equipment와 기준선 y에 맞춰 그린다.</summary>
+        private void Surveillance(RectInt room, FacilityEquipment equipment, int y)
+        {
+            int x = room.x + 9;
+            if ((equipment & Tanks) != 0)
+            {
+                Frame(room.x - 68, room.y + 1, 68, room.height - 2, WALL, Ink, new Color32(207, 219, 212, 255));
+                Tank(room.x - 34, room.y + 26);
+                Tank(room.x - 34, room.yMax - 26);
+                Fill(room.x, room.y + 14, 4, room.height - 28, Glass);
+            }
+            int count = (equipment & MultipleScreens) != 0 ? 5 : 1;
+            for (int i = 0; i < count; i++)
+                Frame((int)room.center.x - count * 10 + 20 * i, y, 17, 14, 3, Ink, Glass);
+            Fill(x, y + 16, room.width - 18, 3, Detail);
+            int gate = room.y < HEIGHT / 2 ? room.yMax - 36 : room.y + 11;
+            if ((equipment & MeshDoor) != 0)
+            {
+                Fill(x, gate, 30, 22, Ink);
+                for (int u = 0; u < 4; u++)
+                    for (int v = 0; v < 3; v++) Fill(x + 2 + 7 * u, gate + 2 + 7 * v, 5, 5, Paper);
+            }
+            else if ((equipment & GlassDoor) != 0) Frame(x, gate, 30, 21, 3, Glass, Paper);
+        }
+
+        /// <summary>원통형 탱크의 중심 x, y에서 원형 벽과 중심축을 그린다.</summary>
+        private void Tank(int x, int y)
+        {
+            for (int dy = -15; dy <= 15; dy++)
+            {
+                int r = Mathf.FloorToInt(Mathf.Sqrt(225 - dy * dy));
+                Fill(x - r, y + dy, 2 * r + 1, 1, Ink);
+                if (Mathf.Abs(dy) > 11) continue;
+                r = Mathf.FloorToInt(Mathf.Sqrt(121 - dy * dy));
+                Fill(x - r, y + dy, 2 * r + 1, 1, new Color32(184, 208, 208, 255));
+            }
+            Fill(x - 3, y - 3, 7, 7, Detail);
+        }
+
+        /// <summary>원점 x, y에서 너비 w, 높이 h의 사각형에 두께 stroke의 벽 edge와 바탕 fill을 그린다.</summary>
+        private void Frame(int x, int y, int w, int h, int stroke, Color32 edge, Color32 fill)
+        {
+            Fill(x, y, w, h, edge);
+            Fill(x + stroke, y + stroke, w - 2 * stroke, h - 2 * stroke, fill);
+        }
+
+        /// <summary>왼쪽 위 x, y부터 너비 w, 높이 h의 영역을 도면 범위 안에서 color로 채운다.</summary>
+        private void Fill(int x, int y, int w, int h, Color32 color)
+        {
+            int left = Mathf.Clamp(x, 0, WIDTH);
+            int right = Mathf.Min(x + w, WIDTH);
+            if (left >= right) return;
+            for (int row = Mathf.Max(0, y); row < Mathf.Min(y + h, HEIGHT); row++)
+                System.Array.Fill(_pixels, color, (HEIGHT - 1 - row) * WIDTH + left, right - left);
         }
     }
 }

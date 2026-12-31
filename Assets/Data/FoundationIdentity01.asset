@@ -22,6 +22,24 @@ MonoBehaviour:
     m_WaitForCompletion: 0
     m_LocalVariables: []
   _isFacility: 1
+  _planTitle:
+    m_TableReference:
+      m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
+    m_TableEntryReference:
+      m_KeyId: 719890090000001
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _stairs:
+  - x: 140
+    y: 18
+    width: 78
+    height: 94
+  - x: 532
+    y: 160
+    width: 60
+    height: 98
   _site: B5
   _attempts: 2
   _candidates:
@@ -44,6 +62,11 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _block: A2
+    _room:
+      x: 18
+      y: 18
+      width: 122
+      height: 94
     _equipment: 1029
   - _key:
       m_TableReference:
@@ -64,7 +87,12 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _block: A6
-    _equipment: 2054
+    _room:
+      x: 218
+      y: 18
+      width: 205
+      height: 94
+    _equipment: 2052
   - _key:
       m_TableReference:
         m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
@@ -84,6 +112,11 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _block: C3
+    _room:
+      x: 423
+      y: 18
+      width: 279
+      height: 94
     _equipment: 16387
   - _key:
       m_TableReference:
@@ -104,6 +137,11 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _block: B5
+    _room:
+      x: 34
+      y: 160
+      width: 290
+      height: 98
     _equipment: 1031
   - _key:
       m_TableReference:
@@ -124,6 +162,11 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _block: B7
+    _room:
+      x: 324
+      y: 160
+      width: 208
+      height: 87
     _equipment: 1025
   - _key:
       m_TableReference:
@@ -144,13 +187,18 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _block: D7
-    _equipment: 7
+    _room:
+      x: 592
+      y: 160
+      width: 110
+      height: 98
+    _equipment: 4
   _ranges:
-  - _equipment: 1
+  - _memoryOnly: 0
     _areas: []
-  - _equipment: 2
+  - _memoryOnly: 0
     _areas: []
-  - _equipment: 4
+  - _memoryOnly: 0
     _areas: []
   _ages:
   - m_TableReference:
@@ -509,3 +557,6 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []

@@ -373,6 +373,7 @@ namespace EyeMaze
             int offset = Now.FirstRow + index;
             if (!Usable || offset < 0 || offset >= Now.Found.Count || IsClosed(Now.Found[offset])) return;
             Now.Person = Now.Found[offset];
+            _desktop.InspectStaff(_calendar.Current, Now.Person);
             Now.Message = _messenger.AutopsyReceived ? null : _textIdentityWait;
             _messenger.NoteSearched(_calendar.Current);
             Refresh();

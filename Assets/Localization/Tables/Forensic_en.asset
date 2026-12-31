@@ -105,7 +105,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001039
-    m_Localized: "F-01 · Found [date]\nLocation   [facility]\nBody   Male, estimated 30s\nHandle mark on right palm. Two pressure marks form an X across chest.\nNo straps on body. Width and angle match those on the empty chair.\nTime of death   The instant the buckle clicked shut"
+    m_Localized: "F-01 · Found [date]\nLocation   [facility]\nBody   Male, estimated 30s\nNo external injuries. Both pupils fixed and white.\nOne eye imprinted on both retinas. It matches neither of his own.\nCardiac arrest   At eye contact through the glass"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001040
@@ -113,19 +113,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001041
-    m_Localized: "Pressure marks on right hand"
+    m_Localized: "No external injuries"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001042
-    m_Localized: "No straps on body"
+    m_Localized: "Fixed white pupils"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001043
-    m_Localized: "X-shaped marks on chest"
+    m_Localized: "One eye on both retinas"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002039
-    m_Localized: "F-02 · Found [date]\nLocation   [facility]\nBody   Female, estimated 30s\nNo electrical burns. Fuse intact. Skin under glove consistent with 30s.\nOnly the dusted patch of chest and the heart beneath appear nearly 100.\nLamp exposure   70 years of aging in 12 seconds"
+    m_Localized: "F-02 · Found [date]\nLocation   [facility]\nBody   Female, estimated 30s\nTank water in airway and both lungs. No struggle or electrical injury.\nOne set of footprints enters the water after the singing begins.\nCause   Drowning"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002040
@@ -133,19 +133,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002041
-    m_Localized: "No electrical burns"
+    m_Localized: "No struggle or electrical injury"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002042
-    m_Localized: "Glove brittle only in light"
+    m_Localized: "One set of tracks into water"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002043
-    m_Localized: "Heart aged 70 years"
+    m_Localized: "Tank water in both lungs"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003039
-    m_Localized: "F-03 · Found [date]\nLocation   [facility]\nBody   Male, estimated 40s\nHand on isolation switch. Both eardrums and all windowpanes intact.\nViolent vibration tore only the organs inside the rib cage.\nLast audio   Two knocks, one reply. A toll inside the chest"
+    m_Localized: "F-03 · Found [date]\nLocation   [facility]\nBody   Male, estimated 40s\nBody flattened against screen like film, 1 mm thick.\nNo bloodstains, damaged machinery or press in the room.\nDeath   As the live camera captured two black hands behind him"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003040
@@ -153,15 +153,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003041
-    m_Localized: "Eardrums and glass intact"
+    m_Localized: "No blood or machine damage"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003042
-    m_Localized: "Hand on isolation switch"
+    m_Localized: "Body stuck to screen"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003043
-    m_Localized: "Organs torn by vibration"
+    m_Localized: "Body thickness 1 mm"
     m_Metadata:
       m_Items: []
   references:

@@ -489,31 +489,31 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002000
-    m_Localized: "お弁当、冷めちゃうよ。\n二回ノックしたのに、どうして返事しないの？"
+    m_Localized: "F-01判読終了。\n観察窓越しに視線が一致。同時刻に心停止。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002001
-    m_Localized: "イ・ドユンさん……？"
+    m_Localized: "待って。私も今、あの目を見た。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002002
-    m_Localized: "君が通り切るまで扉を押さえてたよね。\n46秒。最後にカチッて、君にも聞こえた？"
+    m_Localized: "復元静止画による被害なし。\n観察窓越しに直接目が合った生存者0名。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002003
-    m_Localized: "ドユンさんは死んだ。さっき確認した。"
+    m_Localized: "ドユンさんは最後まで扉を押さえてた。誰が通ったの？"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002004
-    m_Localized: "じゃあ君の部屋の前でお弁当を持って笑ってるのは誰？"
+    m_Localized: "第２判読室の夜勤者1名。\nF-02に同じ入館バンドを確認。現場音声を隔離。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002005
-    m_Localized: "今度は誰の目でこっちを見てるの？"
+    m_Localized: "どうして音だけ遮断したの？"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002006
-    m_Localized: "二つ目の目。お弁当は事故の前だよ。\n君の部屋に明かりがついた時、この人は何歳だったと思う？"
+    m_Localized: "水面下から歌声を検出。\n最後の聴取者が水に沈んだ後も歌声が継続。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002007
@@ -533,115 +533,115 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002011
-    m_Localized: "夜勤の弁当を一つ余分に。第２判読室に届けること。\n呼び鈴故障。いつも通り二度ノック。\n\n空き箱は明日取りに行くから廊下には出ないように伝えること。"
+    m_Localized: "夜勤の弁当を一つ余分に。第２判読室に届けること。\n\n空き箱は明日取りに行くから廊下には出ないように伝えること。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002012
-    m_Localized: "東区画・停電記録\n第２判読室の先は東の電力区画。\n壁に固定された蓄電池に切り替える間、切替器の赤いランプが点灯する。\n\nスイッチ故障時はレバーを手で引く。"
+    m_Localized: "財団地下棟・東区画\n水槽中央の歩道橋と壁沿いの点検通路は区別して記載。槽内への出入りは階段またははしごを使う。\n\n夜間の排水ポンプ点検は電力班の当直技師が担当。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002013
-    m_Localized: "一度の返事"
+    m_Localized: "弁当一つ"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002014
-    m_Localized: "弁当を持ったイ・ドユンが二度ノックする。\n中から一度、コン。"
+    m_Localized: "イ・ドユンが弁当を手渡す。\n受け取る手首の入館バンドに長い傷。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002015
-    m_Localized: "第２判読室の前。中から一度返事が来るとイ・ドユンが笑う。弁当を受け取る手首の入館バンドに長い傷がある。"
+    m_Localized: "イ・ドユンの差し出した弁当を片手が受け取る。入館バンドに長い傷。消えずに残った下二桁は17。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002016
-    m_Localized: "事故前の記憶・位置照合の対象外"
+    m_Localized: "事故前の記憶"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002017
-    m_Localized: "壁一面の蓄電池"
+    m_Localized: "水槽の中央"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002018
-    m_Localized: "壁の端まで蓄電池が並んでいる。"
+    m_Localized: "長方形の水槽の中央を、黄色い手すりの\n歩道橋がまっすぐ縦に貫く。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002019
-    m_Localized: "壁に蓄電池がずらりと固定されている。消灯した列に光る粉が積もる。頭上で紙を裂くような音がする。"
+    m_Localized: "長方形の水槽の中央を縦に渡る一本道の歩道橋。左右の黄色い手すりをつかんで見下ろす。水の中で誰かが歌っている。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002020
-    m_Localized: "壁面蓄電池"
+    m_Localized: "中央の歩道橋"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002021
-    m_Localized: "赤いランプの下"
+    m_Localized: "水没した階段"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002022
-    m_Localized: "手動レバーの上の赤い非常灯に白い蛾がいる。\n手袋に光る粉が落ちる。"
+    m_Localized: "幅広いコンクリートの階段と黄色い手すりが水に沈む。\n水面に口だけが浮かび上がる。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002023
-    m_Localized: "手動レバーの上、赤い非常灯に巨大な白い蛾がいる。古びてひび割れた羽から光る粉が降る。光の当たった手袋の表面が崩れる。"
+    m_Localized: "幅広いコンクリートの階段が水中まで続く。黄色い手すりの先で、口だけを出したものが歌う。続きを聴きたくて一段、また一段と降りていく。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002024
-    m_Localized: "手動切替器"
+    m_Localized: "水面の下"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002025
-    m_Localized: "主電源室"
+    m_Localized: "ろ過室"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002026
-    m_Localized: "常時、2名／壁面に蓄電池。自動切替で取っ手なし。"
+    m_Localized: "浄水前に異物を除去。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002027
-    m_Localized: "充電室"
+    m_Localized: "浄水槽"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002028
-    m_Localized: "夜間、1名／壁面蓄電池の充電台。赤い充電灯の下には押しボタンのみ。"
+    m_Localized: "浄水後に定期採水。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002029
-    m_Localized: "配電室"
+    m_Localized: "循環ポンプ室"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002030
-    m_Localized: "常時、1名／赤い警告灯と手動切替器。蓄電池は隣室に保管。"
+    m_Localized: "循環圧が下がると自動停止。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002031
-    m_Localized: "予備電池室"
+    m_Localized: "予備貯水槽"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002032
-    m_Localized: "夜間、1名／壁面蓄電池と手動切替器。レバーの下に緑の表示灯。"
+    m_Localized: "満水を維持。夜間の水位を記録。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002033
-    m_Localized: "非常電源室"
+    m_Localized: "非常用貯水槽"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002034
-    m_Localized: "夜間、1名／壁面蓄電池と手動切替器。レバーの上に赤い表示灯。"
+    m_Localized: "断水時に優先開放。夜間の水位を記録。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002035
-    m_Localized: "発電機室"
+    m_Localized: "沈殿槽"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002036
-    m_Localized: "常時、2名／赤い表示灯と引き式切替器。電源は発電機のみ。"
+    m_Localized: "沈殿物の除去中は給水禁止。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002037
-    m_Localized: "{0}のレバーから手袋を外したよ。\n手は君と同じ年頃。胸だけは君が生まれる前から年寄りみたいだ。"
+    m_Localized: "{0}で遺体1体を引き揚げ。\n階段に一人分の足跡。水から出た痕跡なし。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002038
-    m_Localized: "非常灯がついた12秒間で、蛾の粉を浴びた胸とその下の心臓だけが70年老いた。"
+    m_Localized: "水面に口だけを出したものが歌い始めると、一人で階段を降りた。足が底につかなくなるまで歩き続けた。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002044
@@ -649,7 +649,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002045
-    m_Localized: "手のひら側が一部黒く朽ちている。光る粉を払うとゴムまで崩れる。"
+    m_Localized: "裏地まで濡れている。穴も焦げ跡もない。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002046
@@ -661,7 +661,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002048
-    m_Localized: "金属のキャップに光る粉が積もっている。中の線は切れていない。"
+    m_Localized: "金属の口金に水滴がついている。中の線は切れていない。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002049
@@ -669,7 +669,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002050
-    m_Localized: "当直日誌・停電直前\n第２判読室の夜勤者は一名。弁当を受け取った手首の入館バンドに長い傷。末尾は17。明日交換してあげよう。<page>最後の音声・非常灯点灯12秒\n「離したらあの部屋が暗くなる。蛾が……手袋がぼろぼろ。今朝おろしたのに。胸についたのが取れない。これ……私の皮膚だ」"
+    m_Localized: "当直日誌・排水ポンプ点検前\n第２判読室の夜勤者は一名。弁当を受け取った手首の入館バンドに長い傷。末尾は17。明日交換してあげよう。<page>点検記録・歌声を削除\n「ポンプ電源遮断。……誰かいるんですか？　水の中でどうしてあんなに長く歌えるの？　もう少し近づけば歌詞が聞こえそう」\n一定の間隔で足音が続く。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002051
@@ -701,7 +701,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002058
-    m_Localized: "停電時の夜間電源切替担当。予備部品を受領。"
+    m_Localized: "夜間の排水ポンプ電源点検を担当。交換用ヒューズを受領。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002059

@@ -212,7 +212,7 @@ Shader "EyeMaze/Title/Threshold"
                 float grain = Hash(floor(uv * 839) + floor(t * 24)) - .5;
                 float turn = smoothstep(3.86, 4.32, t);
                 float run = 1 - smoothstep(6.15, 6.74, t);
-                float shake = .066 * Impact(t - 8.5) + .023 * (Impact(t - 9.48) + Impact(t - 10.06));
+                float shake = .066 * Impact(t - 8.5);
                 float roll = .024 * sin(t * 10.67) * run - .139 * sin(3.14159 * turn) + shake;
                 float2 ray = uv * 1.12;
                 ray += float2(-ray.y, ray.x) * roll;
@@ -233,7 +233,7 @@ Shader "EyeMaze/Title/Threshold"
                 float vignette = dot(uv, uv);
                 light *= 1 - .28 * vignette * vignette;
                 light += (.043 + .036 * light) * grain;
-                light *= smoothstep(.08, .71, t) * (1 - smoothstep(10.42, 11.46, t));
+                light *= smoothstep(.08, .71, t) * (1 - smoothstep(8.56, 9.28, t));
                 light *= smoothstep(0, .165, abs(t - 7.83));
                 if (_Hold > 0 || (t > .68 && t < 3.15))
                     light = Skip((uv - float2(.814, .425)) * 22, light);

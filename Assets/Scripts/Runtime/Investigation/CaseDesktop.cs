@@ -96,8 +96,6 @@ namespace EyeMaze
         private MapWindowLayout _mapLayout;
 
         [Header("사고 기록과 퇴실 신청서")]
-        [Tooltip("잠금이 풀리고 문밖에서 두 번 노크하는 간격(초)")]
-        [SerializeField, Min(.1f)] private float _knockInterval = .6f;
         private FoundationExit _exit;
         private FoundationChart _chart;
 
@@ -106,7 +104,7 @@ namespace EyeMaze
         internal CaseDay Day => _reader.Day;
         internal bool AtDesk => !_station.DesktopReady && _closedFrame != Time.frameCount;
         internal bool AwaitingHandover => _handover.Pending;
-        internal string MapTitle => _textMap.GetLocalizedString();
+        internal string MapTitle => _reader.MapCase.Identity.IsFacility ? _reader.MapCase.Identity.PlanTitle : _textMap.GetLocalizedString();
         internal bool CandidatesVisible => MapVisible && _mapLayout.CandidatesShown;
         internal bool MapVisible => _mapWindow.IsShown;
 
@@ -503,6 +501,9 @@ namespace EyeMaze
         /// <summary>사진과 후보의 선택을 유지한 채 수사 지도 창을 열고 맨 앞으로 가져온다.</summary>
         internal void OpenSearchWindows() => ShowWindow(_mapWindow, MapTitle);
 
+        /// <summary>인사 조회에서 확인한 사건 day의 인물 번호 index를 조직도에 전달한다.</summary>
+        internal void InspectStaff(CaseDay day, int index) => _chart.Inspect(day, index);
+
         /// <summary>신원 확인 아이콘을 누르면 현재 사건에서 수신한 검안서와 소지품을 함께 열고 명단을 맨 앞에 둔다.</summary>
         public void OpenIdentity()
         {
@@ -757,7 +758,7 @@ namespace EyeMaze
                 yield return _chart.Reveal(day);
                 if (day.Number == "F-03")
                 {
-                    yield return _exit.Run(_chart, _knockInterval);
+                    yield return _exit.Run(_chart);
                     transition.Begin(returnToTitle: true);
                     yield break;
                 }

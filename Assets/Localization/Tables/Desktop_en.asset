@@ -87,7 +87,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4090855482
-    m_Localized: "Foundation emergency network\n\nVital signs in the Foundation    1\nReading Room 2    1\nAll other sectors    0\n\nExternal line severed. Incoming messages still accumulating."
+    m_Localized: "Foundation emergency network\n\nVital signals    1\nNear this terminal    1\nOther areas    0\n\nExternal lines down. Automated recovery running."
     m_Metadata:
       m_Items: []
   - m_Id: 4090855483
@@ -119,7 +119,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000014
-    m_Localized: "Room 2  /  Emergency"
+    m_Localized: "Local network  /  Automated"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000015

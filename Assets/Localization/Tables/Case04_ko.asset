@@ -653,31 +653,31 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003000
-    m_Localized: "손목 좀 들어 봐. 끝번호 십칠.\n서유진이 내일 새 걸로 바꿔 준댔지?"
+    m_Localized: "출입띠 교체 예약 1건 취소.\n신청자 서유진 사망."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003001
-    m_Localized: "유진 씨도 죽었어. 전원실에서."
+    m_Localized: "유진 씨가 바꿔 주려던 게 내 출입띠야?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003002
-    m_Localized: "내가 내일 갈아 준다고 했잖아.\n그런데 내일이 오기도 전에 가슴만 백 살이 다 됐네."
+    m_Localized: "제2판독실 야간 근무자용.\n끝자리 17 일치. 나머지 사번 판독 불가."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003003
-    m_Localized: "아까는 도윤 씨 흉내를 내더니."
+    m_Localized: "카메라로 내 얼굴을 대조하면 안 돼?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003004
-    m_Localized: "이번엔 네 차례야. 내가 먼저 쓸게.\n“누가 이 방을 잠갔지?”"
+    m_Localized: "실시간 촬영 중단 공지 1건.\n마지막 촬영 대상은 렌즈를 정면으로 응시. 저장된 정면 사진 0장."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003005
-    m_Localized: "…지금 그 말 쓰려고 했는데. 아직 한 글자도 안 쳤어."
+    m_Localized: "앞을 봤는데 얼굴이 안 찍혔다고? 누가 촬영을 막았어?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003006
-    m_Localized: "마지막 눈은 아직도 네 문을 보고 있어.\n내가 두 번 두드리면, 이번엔 대답해 줄 거지?"
+    m_Localized: "발신지 일치. 현재 접속 중인 이 단말에서 발령.\n공지 원본 수신자 1명의 안구 기록 복원 완료."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003007
@@ -697,59 +697,59 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003011
-    m_Localized: "제2판독실 야간 근무 한 명. 이도윤 반장이 도시락을 건넸다.\n두 번 두드리고 한 번 답하기. 둘은 벨이 멀쩡했을 때도 그랬다.\n\n도시락을 받던 손목의 출입띠에 긴 흠집. 끝자리 17. 내일 새것으로 바꿔 줘야지."
+    m_Localized: "제2판독실 야간 근무 한 명. 이도윤 반장이 도시락을 건넸다.\n\n도시락을 받던 손목의 출입띠에 긴 흠집. 끝자리 17. 내일 새것으로 바꿔 줘야지."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003012
-    m_Localized: "중앙 구역 · 영상 배선\n제2판독실 앞 복도 영상은 여러 감시 화면에 동시 송출된다.\n차단문을 직접 볼 수 있는 초소는 철망 안에 있다.\n\n격리 뒤에도 실시간 영상이 들어오는지 확인할 것.\n야간 공지는 야간 통제관과 직무 대행자만 직인을 찍어 발령할 수 있다."
+    m_Localized: "재단 지하동 · 중앙 구역\n관제 구역 일부 창문은 원통형 탱크와 마주 본다. 차단문 앞 칸막이는 철망 또는 유리다.\n\n야간 공지 발령에는 야간 통제관 또는 직무 대행자의 직인이 필요하다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003013
-    m_Localized: "꺼지지 않는 화면"
+    m_Localized: "왼쪽 창"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003014
-    m_Localized: "감시 화면 여러 대가 한꺼번에 켜져 있다."
+    m_Localized: "감시 화면 여러 대가 켜져 있다.\n왼쪽 창밖으로 커다란 원통형 탱크가 보인다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003015
-    m_Localized: "여러 화면에 복도와 계단, 설비실이 보인다. 화면이 하나씩 희어지기 시작한다."
+    m_Localized: "감시 화면 여러 대가 책상을 따라 늘어서 있다. 모니터 왼쪽 창에 커다란 원통형 탱크가 바짝 붙어 보인다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003016
-    m_Localized: "다중 감시 단말"
+    m_Localized: "창밖의 탱크"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003017
-    m_Localized: "철망 건너편"
+    m_Localized: "철망 앞"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003018
-    m_Localized: "촘촘한 철망 너머로 차단문이 닫힌다."
+    m_Localized: "철망 바로 앞에서 차단문이\n양쪽에서 닫힌다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003019
-    m_Localized: "철망 너머로 두꺼운 철문이 양쪽에서 맞물린다. 잠금쇠가 걸리고 복도의 발소리가 끊긴다."
+    m_Localized: "철망 바로 앞에서 차단문 두 짝이 맞물린다. 잠금 표시가 켜졌다. 이제 이 안에는 나밖에 없다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003020
-    m_Localized: "철망 차단문"
+    m_Localized: "차단문"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003021
-    m_Localized: "울리지 않는 종"
+    m_Localized: "내 뒷모습"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003022
-    m_Localized: "제2판독실 앞 생중계. 흰 복도에 선 것의\n머리 자리에 커다란 종이 달려 있다."
+    m_Localized: "실시간 표시가 붉게 켜진 화면에 내 등이 보인다.\n뒤에서 검은 손 두 개가 양옆으로 뻗어 온다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003023
-    m_Localized: "제2판독실 앞 생중계. 머리 대신 종이 달렸다. 갈비뼈 사이로 흰 복도가 보인다. 똑, 똑. 무전기를 한 번 두드렸다. 종소리가 나는데 화면 속 추는 꼼짝도 안 한다."
+    m_Localized: "빨간 실시간 표시. 화면에 내 뒷모습이 잡혔다. 등 뒤에 납작하고 검은 것이 붙어 있다. 양옆에서 뻗은 두 손이 나를 화면에 눌러 붙인다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003024
-    m_Localized: "제2판독실 영상 배선"
+    m_Localized: "실시간 화면"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003025
@@ -757,7 +757,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003026
-    m_Localized: "야간, 2명 / 철망 너머 차단문. 여러 화면에 판독실 앞 실시간 영상."
+    m_Localized: "격리 후에도 복도 생중계 수신."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003027
@@ -765,7 +765,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003028
-    m_Localized: "상시, 1명 / 철망 너머 차단문. 판독실 앞 실시간 화면 한 대뿐."
+    m_Localized: "신분증 대조용 단일 회선."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003029
@@ -773,7 +773,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003030
-    m_Localized: "야간, 2명 / 차단문 앞 강화유리. 여러 화면에 판독실 실시간 영상."
+    m_Localized: "복도 생중계 수신. 야간 순찰 기록 보관."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003031
@@ -781,7 +781,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003032
-    m_Localized: "상시, 1명 / 철망 너머 차단문. 여러 화면에 판독실 전날 녹화분만 재생."
+    m_Localized: "전날 녹화분만 재생 가능."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003033
@@ -789,7 +789,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003034
-    m_Localized: "야간, 1명 / 철망 너머 차단문. 여러 화면 모두 지상 출구 전용."
+    m_Localized: "지상 출구 감시 전용 회선."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003035
@@ -797,15 +797,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003036
-    m_Localized: "상시, 2명 / 창 없는 내화벽. 여러 화면에 판독실 실시간 영상."
+    m_Localized: "복도 생중계와 화재 경보 수신."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003037
-    m_Localized: "{0} 문은 안에서 잠겼어. 유리 한 장 안 깨졌어.\n그런데 저 사람 가슴에 귀를 대면 아직도 종이 울려."
+    m_Localized: "{0} 수색 완료. 바닥에 시신 없음.\n모니터 표면에서 시신 1구 분리. 두께 1 mm."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003038
-    m_Localized: "차단문 너머로 들어온 것은 없다. 노크 두 번에 한 번으로 답하자, 세 번째 종이 답한 사람의 몸속에서 울렸다."
+    m_Localized: "실시간 카메라에 뒷모습이 잡히자 검은 양손이 그를 화면에 눌러 붙였다. 몸은 두께 1 mm의 필름처럼 남았다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003044
@@ -813,7 +813,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003045
-    m_Localized: "무전기에 붉은 등이 켜져 있다. 마지막 녹음에 노크 두 번, 몸체를 친 소리 한 번. 낮은 종소리가 나머지를 덮었다."
+    m_Localized: "무전기 녹음은 송신 도중 끝난다. 마지막으로 남은 말은 “카메라 꺼. 내 등이 보여.”"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003046
@@ -825,7 +825,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003048
-    m_Localized: "“제2판독실 근무자는 문밖에서 두 번 노크가 들리더라도 한 번으로 답하지 마십시오.”"
+    m_Localized: "“실시간 촬영 금지. 사번 기록으로만 본인 확인.”"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003049
@@ -833,7 +833,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003050
-    m_Localized: "출입 기록 · 제2판독실\n도시락을 받은 사람 한 명이 공지 발령까지 실내에 있었다. 출입 없음.\n실내 단말에서 직인 사용. 권한은 야간 통제관과 직무 대행자에게만 있다.<page>공지 수신 직후 · 마지막 무전\n“차단문 잠갔다. 저거, 가슴이 비었어. 뒤가 다 보여.”\n스피커에서 똑, 똑. 무전기를 한 번 두드린다.\n“잠깐. 왜 내 안에서…” 낮은 종소리."
+    m_Localized: "출입 기록 · 제2판독실\n도시락을 받은 사람 한 명이 공지 발령까지 실내에 있었다. 출입 없음.\n실내 단말에서 직인 사용. 권한은 야간 통제관과 직무 대행자에게만 있다.<page>공지 수신 직후 · 마지막 무전\n“차단문 잠갔다. 분명히 나 혼자인데 저 손은 누구… 카메라 꺼. 내 등이 보여.”\n실시간 영상이 끊기기 직전, 피사체의 두께가 1 mm로 고정됐다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003051

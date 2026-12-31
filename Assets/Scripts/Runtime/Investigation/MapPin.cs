@@ -33,6 +33,7 @@ namespace EyeMaze
         private Vector2 _home;
         private float _time;
         private bool _moving;
+        private bool _room;
 
         internal bool Visible => _state != State.Hidden;
 
@@ -58,10 +59,39 @@ namespace EyeMaze
             _button.targetGraphic.raycastPadding = new Vector4(dx, dy, dx, dy);
         }
 
+        /// <summary>방 영역 room과 도면 배율 scale을 사용해 방 전체를 누를 수 있게 하고 복도 쪽 모서리에 번호를 둔다.</summary>
+        internal void FitRoom(RectInt room, Vector2 scale)
+        {
+            RectTransform target = (RectTransform)transform;
+            float width = room.width * scale.x / target.localScale.x;
+            float height = room.height * scale.y / target.localScale.y;
+            target.sizeDelta = new Vector2(width, height);
+            target.anchoredPosition = new Vector2(room.center.x * scale.x, -room.yMax * scale.y);
+            RectTransform label = _number.rectTransform;
+            float inset = Mathf.Min(height * .5f, label.rect.height * .7f);
+            float y = room.y < FacilityOverlay.HEIGHT / 2 ? inset : height - inset;
+            float x = Mathf.Max(0f, width * .5f - label.rect.width);
+            _image.rectTransform.anchoredPosition = new Vector2(x, y - _image.rectTransform.rect.height - label.anchoredPosition.y);
+        }
+
+        /// <summary>평면도 상태 state와 번호 number를 방에 표시하고 usable인 미수색 방만 선택할 수 있게 한다.</summary>
+        internal void ShowRoom(State state, string number, bool usable)
+        {
+            _room = true;
+            _state = state;
+            _moving = false;
+            _image.enabled = false;
+            _button.interactable = usable && (state == State.Found || state == State.Picked);
+            _button.targetGraphic.raycastTarget = _button.interactable;
+            string color = state == State.Searched ? "636B74" : "10397E";
+            _number.text = state == State.Hidden ? "" : $"<color=#{color}>{number}</color>";
+            _number.alpha = state == State.Faded ? _fadedAlpha : 1f;
+        }
+
         /// <summary>연결된 목록 행을 가리키는 동안 active에 맞춰 보통 핀을 살짝 올리거나 원위치로 돌린다.</summary>
         internal void Hover(bool active)
         {
-            if (_state != State.Found || _moving) return;
+            if (_room || _state != State.Found || _moving) return;
             Place(active ? _height * .5f : 0f, 1f);
         }
 
@@ -105,6 +135,7 @@ namespace EyeMaze
         /// <summary>움직임을 끝내고 지금 상태의 그림을 제자리에 둔다.</summary>
         private void Settle()
         {
+            if (_room) return;
             _moving = false;
             _image.enabled = _state != State.Hidden;
             Draw(_state == State.Picked ? _picked : _state == State.Searched ? _searched : _found);

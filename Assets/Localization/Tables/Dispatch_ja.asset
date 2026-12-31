@@ -19,19 +19,19 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 4095049847
-    m_Localized: "{0}で見つけた。ずっと前から息をしてないよ。"
+    m_Localized: "{0}で遺体1体を確認。生体反応なし。"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049860
-    m_Localized: "写真を{1}枚照らし合わせた。{0}だと思う。"
+    m_Localized: "復元した写真は{1}枚。最後の一枚は{0}だと思う。"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049863
-    m_Localized: "{0}に回収機を送る？\n中にいるものがまだ動いてても？"
+    m_Localized: "捜索対象は{0}。\n回収機を投入しますか？"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049864
-    m_Localized: "送って。{0}の中を自分の目で見る。"
+    m_Localized: "送って。{0}に遺体はある？"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049874
@@ -47,19 +47,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049889
-    m_Localized: "{0}で見つけたよ。\n君が見ている間だけ目を閉じてるね。"
+    m_Localized: "{0}で遺体1体を確認。\n検案記録を受信中。"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049890
-    m_Localized: "どうやって死んだのか見せて。"
+    m_Localized: "最後に何が起きたの？　検案記録を開いて。"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049891
-    m_Localized: "{0}に遺体はないよ。\nじゃあ今、回収機の後ろから出てきたのは何？"
+    m_Localized: "{0}の捜索完了。遺体0体。\n回収機が帰還中。"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049892
-    m_Localized: "扉を閉めて。もう一度写真を見る。"
+    m_Localized: "別の部屋だったみたい。写真と平面図をもう一度見る。"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049893
@@ -67,7 +67,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049894
-    m_Localized: "回収機の電池が切れた。\n足音だけは止まらないね。"
+    m_Localized: "回収機との接続が切断。\n最後の移動記録は帰還経路と逆方向。"
     m_Metadata:
       m_Items: []
   - m_Id: 4095050000
@@ -87,7 +87,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 403502126231552
-    m_Localized: "回収機の映像を待機中…"
+    m_Localized: "回収機の応答待ち…"
     m_Metadata:
       m_Items: []
   - m_Id: 403503439048704

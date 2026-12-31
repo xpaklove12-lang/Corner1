@@ -604,31 +604,31 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002000
-    m_Localized: "Your dinner’s getting cold.\nI knocked twice. Why won’t you answer?"
+    m_Localized: "F-01 closed.\nEye contact through the glass. Cardiac arrest at the same instant."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002001
-    m_Localized: "Do-yun…?"
+    m_Localized: "Wait. I just looked into that eye too."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002002
-    m_Localized: "I held the door until you were through.\nForty-six seconds. Did you hear that click at the end?"
+    m_Localized: "Restored stills have caused no injuries.\nNo survivors of direct eye contact through the window."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002003
-    m_Localized: "Do-yun is dead. I just identified him."
+    m_Localized: "Do-yun held that door to the end. Who went through?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002004
-    m_Localized: "Then who’s that smiling outside your room, holding your dinner?"
+    m_Localized: "One night worker from Reading Room 2.\nSame wristband in F-02. Scene audio quarantined."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002005
-    m_Localized: "Whose eyes are you watching me through now?"
+    m_Localized: "Why block just the sound?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002006
-    m_Localized: "The second eye. Dinner was before the incident.\nHow old do you think she was when your lights came on?"
+    m_Localized: "Singing detected below the surface.\nVoice still audible after the last listener went under."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002007
@@ -648,115 +648,115 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002011
-    m_Localized: "One extra meal for the night shift. Take it to Reading Room 2.\nBell broken. Knock twice as usual.\n\nTell them not to come out into the hall. I'll pick up the empty box tomorrow."
+    m_Localized: "One extra meal for the night shift. Take it to Reading Room 2.\n\nTell them to stay out of the corridor. I’ll pick up the empty box tomorrow."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002012
-    m_Localized: "East wing · Outage log\nThe east power wing lies beyond Reading Room 2.\nA red lamp lights up during transfer to wall-mounted batteries.\n\nIf the switch fails, the operator must pull a lever."
+    m_Localized: "Underground wing · East\nThe plan distinguishes central footbridges from walkways along the wall. Tank access is by stairs or ladder.\n\nThe Power duty engineer checks drainage pumps at night."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002013
-    m_Localized: "One knock back"
+    m_Localized: "One packed meal"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002014
-    m_Localized: "Lee Do-yun knocks twice, meal in hand.\nOne knock comes back."
+    m_Localized: "Lee Do-yun holds out a meal.\nA long scratch marks the recipient’s wristband."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002015
-    m_Localized: "Outside Reading Room 2, Lee smiles at the single knock in reply. The wristband on the hand taking the meal has a long scratch."
+    m_Localized: "A hand takes the meal from Lee Do-yun. A long scratch runs down the wristband. The last two digits are still legible. 17."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002016
-    m_Localized: "Earlier memory · No location data"
+    m_Localized: "Earlier memory"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002017
-    m_Localized: "A wall of batteries"
+    m_Localized: "Across the tank"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002018
-    m_Localized: "Batteries line the entire wall."
+    m_Localized: "A straight footbridge with yellow rails\nruns down the center of a rectangular tank."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002019
-    m_Localized: "Batteries are bolted along the wall. Glowing dust settles on the dark casings. Above me, a sound like tearing paper."
+    m_Localized: "A long, straight bridge divides the rectangular tank lengthwise. I grip the yellow rails and look down. Someone is singing under the water."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002020
-    m_Localized: "Battery banks"
+    m_Localized: "Central bridge"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002021
-    m_Localized: "Under the red lamp"
+    m_Localized: "Submerged steps"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002022
-    m_Localized: "A pale moth clings to the red emergency lamp above\nthe manual lever. Glowing dust falls on my glove."
+    m_Localized: "Wide concrete steps and a yellow rail sink below the water.\nOnly a mouth rises above it."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002023
-    m_Localized: "A huge pale moth clings to the red emergency lamp above the manual lever. Glowing dust spills from its cracked, brittle wings. The lit patch of my glove crumbles."
+    m_Localized: "Wide concrete steps lead into the water. At the end of the yellow rail, a mouth breaks the surface and sings. I take a step down to hear the next line. Then another."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002024
-    m_Localized: "Manual switches"
+    m_Localized: "Below the surface"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002025
-    m_Localized: "Main Power Room"
+    m_Localized: "Filter Room"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002026
-    m_Localized: "24 h, 2 staff / Wall batteries. Automatic transfer, no handle."
+    m_Localized: "Removes debris before purification."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002027
-    m_Localized: "Charging Room"
+    m_Localized: "Clean Water Tank"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002028
-    m_Localized: "Night, 1 / Wall battery rack. Push button below red charging light. No lever."
+    m_Localized: "Water sampled after purification."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002029
-    m_Localized: "Switch Room"
+    m_Localized: "Circulation Pumps"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002030
-    m_Localized: "24 h, 1 staff / Red alarm and hand lever. Batteries kept next door."
+    m_Localized: "Automatic stop on low pressure."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002031
-    m_Localized: "Cell Reserve"
+    m_Localized: "Reserve Reservoir"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002032
-    m_Localized: "Night, 1 / Wall batteries. A green lamp below the manual lever."
+    m_Localized: "Keep full. Record water level at night."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002033
-    m_Localized: "Emergency Power Room"
+    m_Localized: "Emergency Reservoir"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002034
-    m_Localized: "Night, 1 / Wall batteries. A red lamp above the manual lever."
+    m_Localized: "First supply on outage. Log levels at night."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002035
-    m_Localized: "Generator Room"
+    m_Localized: "Settling Tank"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002036
-    m_Localized: "24 h, 2 staff / Red lamp and pull lever. Diesel supply only."
+    m_Localized: "No inflow during sediment removal."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002037
-    m_Localized: "I peeled a glove off the lever in {0}.\nHer hand looks about your age. Her chest was old before you were born."
+    m_Localized: "One body retrieved from {0}.\nOne set of footprints on the steps. None leading out."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002038
-    m_Localized: "In the 12 seconds the lamp was on, only the dusted patch of chest and the heart beneath it aged 70 years."
+    m_Localized: "A mouth rose above the surface and began to sing. She walked down the steps alone, continuing until her feet no longer touched bottom."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002044
@@ -764,7 +764,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002045
-    m_Localized: "A patch on the palm has gone black with age. Brush off the glowing dust and the rubber crumbles with it."
+    m_Localized: "Soaked through to the lining. No holes or burn marks."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002046
@@ -776,7 +776,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002048
-    m_Localized: "Glowing dust coats the metal cap. The fuse wire is intact."
+    m_Localized: "Water beads on the metal cap. The fuse wire is intact."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002049
@@ -784,7 +784,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002050
-    m_Localized: "Duty log · Before the blackout\nOne night worker in Reading Room 2. Long scratch on the wristband I saw when they took the meal. Ends in 17. Get them a new one tomorrow.<page>Last recording · Lamp on for 12 seconds\n“If I let go, that room goes dark. A moth… Why’s my glove so brittle? It was new this morning. This stuff on my chest won’t brush off. That’s… my skin.”"
+    m_Localized: "Duty log · Before drainage pump check\nOne night worker in Reading Room 2. Long scratch on the wristband I saw when they took the meal. Ends in 17. Get them a new one tomorrow.<page>Inspection transcript · Singing removed\n“Pump power off. …Is someone there? How can they sing that long underwater? A little closer and I could make out the words.”\nFootsteps at even intervals."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002051
@@ -816,7 +816,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002058
-    m_Localized: "Handles power transfer at night. Spare parts issued."
+    m_Localized: "Night duty for drainage pump power checks. Issued a spare fuse."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002059

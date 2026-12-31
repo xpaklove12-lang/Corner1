@@ -9,17 +9,17 @@ using UnityEngine.Localization.Tables;
 
 namespace EyeMaze
 {
-    /// <summary>설비 대장, 도면과 회수기 화면에서 공통으로 참조하는 방의 특징.</summary>
+    /// <summary>건물 평면도와 회수기 화면에서 함께 쓰는 방의 특징.</summary>
     [Flags]
     internal enum FacilityEquipment
     {
         None = 0,
         Window = 1,
-        Rails = 2,
+        AcrossStairs = 2,
         EmergencyLight = 4,
-        Battery = 8,
-        Lever = 16,
-        RedLamp = 32,
+        Pool = 8,
+        Bridge = 16,
+        SubmergedSteps = 32,
         MultipleScreens = 64,
         MeshDoor = 128,
         ReadingFeed = 256,
@@ -29,7 +29,8 @@ namespace EyeMaze
         GlassDoor = 4096,
         SingleScreen = 8192,
         ColdStorage = 16384,
-        Generator = 32768
+        Generator = 32768,
+        Tanks = 65536
     }
 
     /// <summary>눈 하나로 시작하는 사건의 정답 장소와 출동 횟수, 실종자 명단과 검색 항목.</summary>
@@ -93,12 +94,15 @@ namespace EyeMaze
             [SerializeField] private LocalizedString _note;
             [Tooltip("관할도 구역. 예: B7")]
             [SerializeField] private string _block;
+            [Tooltip("평면도 왼쪽 위를 기준으로 한 방의 위치와 크기 (720 × 276)")]
+            [SerializeField] private RectInt _room;
             [Tooltip("도면과 회수기 화면에 함께 표시할 설비")]
             [SerializeField] private FacilityEquipment _equipment;
 
             internal LocalizedString Key => _key;
             internal LocalizedString Note => _note;
             internal string Block => _block;
+            internal RectInt Room => _room;
             internal FacilityEquipment Equipment => _equipment;
         }
 
@@ -148,12 +152,12 @@ namespace EyeMaze
             // 조각이 여럿일 때 하나가 다 칠해지는 데 드는 시간의 비율. 앞 조각이 끝나기 전에 다음 조각이 시작된다.
             private const float AREA_SPAN = 0.3f;
 
-            [Tooltip("시설 도면에서 이 사진으로 찾을 설비. 이전 기억처럼 위치를 알 수 없는 사진에는 지정하지 않는다.")]
-            [SerializeField] private FacilityEquipment _equipment;
+            [Tooltip("사고 전의 기억처럼 장소를 추리할 때 제외할 사진")]
+            [SerializeField] private bool _memoryOnly;
             [Tooltip("지리 지도에서 위에서부터 차례로 칠하는 조각")]
             [SerializeField] private Area[] _areas = new Area[0];
 
-            internal FacilityEquipment Equipment => _equipment;
+            internal bool MemoryOnly => _memoryOnly;
 
             /// <summary>점 point가 조각 가운데 하나에 들어온 깊이를 반환한다. 모두 밖이면 음수다. 칠하는 차례는 order에, 지우는 차례는 erase에 0에서 1로 담는다.</summary>
             internal float Depth(Vector2 point, out float order, out float erase)
@@ -179,13 +183,16 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _personFormat = new LocalizedString();
 
         [Header("장소")]
-        [Tooltip("방별 설비 대장으로 사진을 대조한다. 끄면 지리 지도의 범위 조각을 쓴다.")]
+        [Tooltip("건물 평면도에서 방을 직접 고른다. 끄면 지리 지도의 범위 조각을 쓴다.")]
         [SerializeField] private bool _isFacility;
+        [SerializeField] private LocalizedString _planTitle;
+        [Tooltip("계단실의 위치와 크기. 평면도 왼쪽 위가 원점이다.")]
+        [SerializeField] private RectInt[] _stairs = Array.Empty<RectInt>();
         [Tooltip("시신이 있는 관할도 구역. 예: H6")]
         [SerializeField] private string _site;
         [Tooltip("시신이 없는 곳에 수사팀을 보낼 수 있는 횟수. 이만큼 틀리면 게임오버다")]
         [SerializeField, Min(1)] private int _attempts = 2;
-        [Tooltip("시설 도면에서는 사진 속 설비가 하나라도 있는 방, 지리 지도에서는 모든 범위에 드는 곳이 후보다.")]
+        [Tooltip("건물 평면도에서는 해당 구역의 모든 방, 지리 지도에서는 모든 범위에 드는 곳이 후보다.")]
         [SerializeField] private Candidate[] _candidates = new Candidate[0];
         [Tooltip("받는 순서대로 사진마다 하나씩 두는 범위. 구역의 가운데가 범위를 벗어난 시설은 후보에서 빠진다")]
         [SerializeField] private SearchRange[] _ranges = new SearchRange[0];
@@ -217,7 +224,9 @@ namespace EyeMaze
         internal LocalizedString[] BodyFacts => _bodyFacts;
         internal string Site => _site;
         internal bool IsFacility => _isFacility;
-        internal int SpatialPhotoCount => _isFacility ? _ranges.Count(range => range.Equipment != FacilityEquipment.None) : RangeCount;
+        internal string PlanTitle => _planTitle.GetLocalizedString();
+        internal IReadOnlyList<RectInt> Stairs => _stairs;
+        internal int SpatialPhotoCount => _isFacility ? _ranges.Count(range => !range.MemoryOnly) : RangeCount;
         internal int RangeCount => _ranges.Length;
         internal int CandidateCount => _candidates.Length;
 
@@ -247,8 +256,11 @@ namespace EyeMaze
         internal FacilityEquipment EquipmentIn(string block) =>
             _isFacility ? Array.Find(_candidates, candidate => candidate.Block == block).Equipment : FacilityEquipment.None;
 
-        /// <summary>사진 번호 photo로 도면에서 찾을 설비를 반환한다. 사진을 고르지 않으면 도면을 비운다.</summary>
-        internal FacilityEquipment LayerAt(int photo) => photo < 0 ? FacilityEquipment.None : _ranges[photo].Equipment;
+        /// <summary>후보 번호 candidate의 평면도 영역을 왼쪽 위 기준으로 반환한다.</summary>
+        internal RectInt RoomAt(int candidate) => _candidates[candidate].Room;
+
+        /// <summary>사진 번호 photo가 수색 시점 이전에 기록된 기억이면 참을 반환한다.</summary>
+        internal bool MemoryOnly(int photo) => _ranges[photo].MemoryOnly;
 
         /// <summary>사진 번호 photo의 범위에서 관할도의 점 point가 안쪽으로 들어온 깊이를 반환한다. 밖이면 음수다. 칠하는 차례는 order에, 지우는 차례는 erase에 담는다.</summary>
         internal float RangeDepth(int photo, Vector2 point, out float order, out float erase) => _ranges[photo].Depth(point, out order, out erase);
@@ -256,11 +268,6 @@ namespace EyeMaze
         /// <summary>후보 번호 candidate의 구역 가운데가 사진 번호 photo의 범위에 들면 참을 반환한다.</summary>
         internal bool InRange(int photo, int candidate)
         {
-            if (_isFacility)
-            {
-                FacilityEquipment layer = LayerAt(photo);
-                return layer != FacilityEquipment.None && (EquipmentAt(candidate) & layer) == layer;
-            }
             string block = BlockOf(candidate);
             return RangeDepth(photo, new Vector2(block[0] - 'A' + 0.5f, block[1] - '1' + 0.5f), out _, out _) >= 0f;
         }

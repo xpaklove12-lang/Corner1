@@ -651,7 +651,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000000
-    m_Localized: "발신자 불명"
+    m_Localized: "무인 복구 단말"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000001
@@ -667,15 +667,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000004
-    m_Localized: "기록 렌즈\n옵토그래퍼의 고리를 돌려 빛을 맞춘다. 한 눈에서 복원되는 사진은 세 장. 사고 전 기억이 섞일 수 있다.\n설비를 도면에 고정하고 사진을 넘긴다. 후보별 기록을 대조한 뒤 마지막 시선이 멈춘 방에 회수기를 보낸다.<page>신원 확인\n회수물 두 점을 뒤집어 지급 대장과 대조한다. 소속과 직책이 모두 맞는 직원을 당직표에서 찾는다.\n사망자의 신원과 사인이 확인되면 조직도에서 내 단서를 확인할 수 있다."
+    m_Localized: "기록 렌즈\n옵토그래퍼의 고리를 돌려 빛을 맞춘다. 눈 하나에서 복원되는 사진은 세 장이다.\n사진에 보이는 문과 계단, 방 안의 배치를 평면도와 대조해 회수기를 보낸다. 사고 전 기억에는 위치 정보가 없다.<page>신원 확인\n회수물 두 점을 뒤집어 지급 대장과 대조한다. 소속과 직책이 모두 맞는 직원을 당직표에서 찾는다.\n사망자의 신원과 사인을 확인하면 조직도에서 내 단서를 읽을 수 있다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000005
-    m_Localized: "설비 대장.txt"
+    m_Localized: "지하동 평면도.txt"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000006
-    m_Localized: "설비 대장 복구.\n마지막 열람자 사망."
+    m_Localized: "지하동 평면도 복구 완료.\n마지막 열람자 생체 신호 없음."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000007
@@ -687,7 +687,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000009
-    m_Localized: "회수물 두 점과 근무 기록이야.\n뒤집어 봐. 네 눈에 보이면 나도 읽을 수 있어."
+    m_Localized: "회수 완료. 소지품 2점.\n근무 기록 복원 완료."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000010
@@ -699,31 +699,31 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001000
-    m_Localized: "재단 전체에 생체 신호가 하나 남았어.\n방금 문 닫은 너."
+    m_Localized: "무인 복구 단말 연결.\n재단 내 생체 신호 1건. 소속 미확인."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001001
-    m_Localized: "그럼 밖에서 두 번 두드린 건 누구야?"
+    m_Localized: "여기 나밖에 없는데… 다른 사람들은?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001002
-    m_Localized: "나야.\n문 안 열어 줘도 돼. 네 이름만 알려 주면."
+    m_Localized: "접속자 외 생체 신호 0건.\n마지막 구조 요청 발신자 사망."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001003
-    m_Localized: "내 이름이… 왜 생각이 안 나지?"
+    m_Localized: "내 이름이 기억 안 나. 이대로 나갈 수 있어?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001004
-    m_Localized: "손목 그만 문질러. 그 긴 흠집, 안 지워져.\n살아서 나가려면 네 이름을 찾아. 남의 이름을 대면 너도 죽어."
+    m_Localized: "출입띠 손상. 본인 확인 전까지 출구 잠금.\n사번 불일치 시 생존 기록 없음."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001005
-    m_Localized: "거기서 내 손목이 보여?"
+    m_Localized: "내 사번을 아는 사람도 다 죽었잖아. 기록은 남아 있어?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001006
-    m_Localized: "응. 눈이 셋이나 남았거든.\n첫 번째 눈에서 가죽 조이는 소리, 너도 들려?"
+    m_Localized: "판독 가능 안구 3점.\n첫 번째 눈에 남은 시선 2개."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001007
@@ -743,11 +743,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001011
-    m_Localized: "야간 봉쇄 기록\n흰 복도를 지난 직원들은 자기 이름부터 잊었다. 출입띠가 훼손됐다면 사망자 기록을 복원해 조직도에서 본인을 찾을 것.\n\n본인 확인은 한 번뿐이다. 이름이 틀리면 문이 지상으로 열리지 않는다.\n\n이 공지는 마지막 당직자가 사망한 뒤에도 반복 발송된다."
+    m_Localized: "야간 봉쇄 기록\n흰 복도를 지난 직원들은 자기 이름부터 잊었다. 출입띠가 훼손됐다면 사망자 기록을 복원해 조직도에서 본인을 찾을 것.\n\n퇴실 시 본인 확인은 한 번만 허용한다.\n\n무인 복구 단말은 최종 근무자 사망 후에도 가동한다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001012
-    m_Localized: "서쪽 구역 · 이송 설비\n유리 너머로 보이는 것이 사람을 앉히는 자리인지 운전석인지 확인할 것. 침대와 화물은 모두 바닥의 두 줄 레일을 쓴다.\n\n정전 때 통로를 열어 두려면 손잡이를 계속 당겨야 한다."
+    m_Localized: "재단 지하동 · 서쪽 구역\n관찰창이 있는 세 방에 같은 의자를 놓았다. 문을 열면 복도 건너편이 보인다. 계단 난간은 모두 붉은색이다.\n\n비상시 손잡이를 당기고 있어야 통로가 열린다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001013
@@ -759,43 +759,43 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001015
-    m_Localized: "유리 너머로 바닥에 고정된 빈 의자 셋이 보인다. 가운데 의자에서 가죽이 삐걱댄다."
+    m_Localized: "관찰창 너머, 빈 의자 셋이 나란히 나를 향해 있다. 유리에 비치는 건 손잡이를 잡은 나뿐이다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001016
-    m_Localized: "관찰창·유리 칸막이"
+    m_Localized: "관찰창 너머"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001017
-    m_Localized: "발밑의 두 줄"
+    m_Localized: "열린 문"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001018
-    m_Localized: "바닥에 박힌 레일 두 줄이 나란히 뻗는다."
+    m_Localized: "열린 문 정면, 복도 건너편에\n붉은 난간의 계단이 보인다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001019
-    m_Localized: "발밑으로 철제 레일 두 줄이 뻗어 있다. 마른 먼지 위로 쇠바퀴 자국이 끊긴다. 유리 긁는 소리만 남는다."
+    m_Localized: "문손잡이를 당긴 채 복도 건너편을 본다. 문과 마주 보는 계단에 붉은 난간이 있다. 한 사람이 내 옆을 지나간다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001020
-    m_Localized: "이송 레일"
+    m_Localized: "맞은편 계단"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001021
-    m_Localized: "빈자리의 버클"
+    m_Localized: "가운데 자리"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001022
-    m_Localized: "붉은 비상등 아래, 유리 안쪽에서 긴 손가락이\n빈 의자에 가죽띠 두 줄을 엇갈려 채운다."
+    m_Localized: "관찰창 너머, 가운데 빈자리에\n긴 몸을 세운 것이 외눈을 뜬다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001023
-    m_Localized: "붉은 비상등이 켜진다. 유리 안쪽의 희고 긴 손가락이 가운데 빈 의자에 가죽띠를 X자로 조인다. 버클이 딸깍. 내 가슴이 꺾인다."
+    m_Localized: "가운데 빈 의자에서 길게 뻗은 몸이 유리까지 휘어 온다. 얼굴 한가운데 눈 하나. 고개를 돌리려는데, 벌써 눈이 마주쳤다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001024
-    m_Localized: "비상등 회로"
+    m_Localized: "외눈"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001025
@@ -803,7 +803,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001026
-    m_Localized: "야간, 2명 / 관찰창 안쪽 고정석 3개. 비상등. 휠체어 전용."
+    m_Localized: "관찰자와 피관찰자의 출입 시각을 따로 기록한다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001027
@@ -811,7 +811,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001028
-    m_Localized: "야간, 1명 / 급수관과 침대용 복선, 비상등. 창 없는 타일 벽."
+    m_Localized: "기구 반납 전 세척. 야간 급수 중단."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001029
@@ -819,7 +819,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001030
-    m_Localized: "상시, 1명 / 복선 운반대. 유리 너머 냉장고. 일반등만 설치."
+    m_Localized: "냉장 보관 전용. 야간 반입 중지."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001031
@@ -827,7 +827,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001032
-    m_Localized: "야간, 2명 / 관찰창 안쪽 고정석 3개. 침대용 복선과 비상등."
+    m_Localized: "교대 시 양쪽 근무자의 서명이 필요하다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001033
@@ -835,7 +835,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001034
-    m_Localized: "상시, 2명 / 유리 너머 대기석 3개. 바퀴식 침대. 일반등만 설치."
+    m_Localized: "검진 대기자는 호명 전까지 착석."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001035
@@ -843,15 +843,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001036
-    m_Localized: "야간, 1명 / 화물용 복선과 비상등. 유리 부스 안 운전석 하나."
+    m_Localized: "승강기 운행 중에는 하역장 출입 금지."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001037
-    m_Localized: "{0}에서 찾았어. 아직 손잡이를 쥐고 있어.\n가슴에 띠 자국이 두 줄인데, 띠는 누가 차고 있지?"
+    m_Localized: "{0}에서 시신 1구 발견.\n동공이 하얗게 굳어 있음. 양쪽 망막에서 같은 외눈 검출."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001038
-    m_Localized: "인계실의 빈 의자에 버클이 채워진 순간, 유리 밖에 서 있던 남자의 가슴이 X자로 꺼졌다."
+    m_Localized: "관찰창 너머의 외눈과 눈이 마주친 순간 심정지. 복원한 정지 사진에서는 같은 현상이 발생하지 않았다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001044
@@ -879,7 +879,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001050
-    m_Localized: "인계 수첩 · 접힌 모서리\n제2판독실에 도시락 하나 더. 벨 고장. 평소처럼 두 번 두드리기.<page>통로 센서 · 영상 복원\n손잡이를 46초간 당긴 채 유지. 통과자는 제2판독실 야간 근무자 한 명.\n46초째, 가운데 빈 의자에서 버클이 잠긴다. 손잡이를 쥔 남자가 그 자리에서 쓰러진다."
+    m_Localized: "인계 수첩 · 접힌 모서리\n제2판독실에 도시락 하나 더. 빈 통은 내일 내가 가지러 갈 것.<page>통로 센서 · 문 개방 46초\n손잡이를 당긴 동안 제2판독실 야간 근무자 한 명 통과.\n46초째, 손잡이를 쥔 남자가 관찰창 쪽으로 고개를 돌린다. 유리 양쪽의 시선이 일치하는 순간 심박이 끊긴다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001051

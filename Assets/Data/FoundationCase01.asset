@@ -595,7 +595,7 @@ MonoBehaviour:
       _center: {x: 0.5, y: 0.5}
       _zoom: 1
       _looks: []
-    - _photo: {fileID: 2800000, guid: f0a11200000000000000000000000000, type: 3}
+    - _photo: {fileID: 2800000, guid: 2c3a1cefad2f4a56a8f128aad9165c14, type: 3}
       _survey:
         m_TableReference:
           m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
@@ -635,7 +635,7 @@ MonoBehaviour:
       _center: {x: 0.5, y: 0.5}
       _zoom: 1
       _looks: []
-    - _photo: {fileID: 2800000, guid: cb0242b349f94f84bd101e01b332f778, type: 3}
+    - _photo: {fileID: 2800000, guid: 912fac3f953f4449b9b9539232267e2d, type: 3}
       _survey:
         m_TableReference:
           m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb

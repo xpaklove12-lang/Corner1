@@ -87,7 +87,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4090855482
-    m_Localized: "財団緊急網\n\n財団全体の生体反応    1\n第2判読室    1\nその他の区画    0\n\n外線は切れた。受信記録だけが増え続けている。"
+    m_Localized: "財団非常回線\n\n全域の生体反応    1\n端末付近    1\nその他    0\n\n外線切断。無人復旧処理を実行中。"
     m_Metadata:
       m_Items: []
   - m_Id: 4090855483
@@ -119,7 +119,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000014
-    m_Localized: "\u7B2C2\u5224\u8AAD\u5BA4  /  \u7DCA\u6025\u9023\u7D61"
+    m_Localized: "財団内線  /  自動応答"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000015

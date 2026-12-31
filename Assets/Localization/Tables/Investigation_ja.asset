@@ -531,15 +531,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000001
-    m_Localized: "図面に固定"
+    m_Localized: "財団地下棟   /   西区画平面図"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000002
-    m_Localized: "固定を解除"
+    m_Localized: "財団地下棟   /   東区画平面図"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000003
-    m_Localized: "{0}  ·  一致 {1}室  /  固定 {2}"
+    m_Localized: "財団地下棟   /   中央区画平面図"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000004
