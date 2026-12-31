@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f43a15809d047ec8ffe4842def3b141, type: 3}
   m_Name: WantedList
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.WantedList
-  _photo: {fileID: 2800000, guid: db0e5dee707e45d696d5902e7fabbbae, type: 3}
-  _scannedPhoto: {fileID: 2800000, guid: 7be14c90a2d34f6f9c51e08d3b7a6f12, type: 3}
-  _center: {x: 0.532, y: 0.415}
-  _zoom: 5.2
+  _photo: {fileID: 2800000, guid: 47f5701212f04aa4d91e8b47dc182499, type: 3}
+  _scannedPhoto: {fileID: 2800000, guid: dcc9c0a35c914a65b19b4d653099cf1c, type: 3}
+  _center: {x: 0.5215, y: 0.735}
+  _zoom: 5.9
   _partSheet: {fileID: 2800000, guid: 3fa2c81d5e7b4906a1d4b7c0e86f9235, type: 3}
   _features:
   - _answer: 2
@@ -271,7 +271,35 @@ MonoBehaviour:
       m_LocalVariables: []
     _age: 42
     _parts: 020000000300000005000000
-  _archive: {fileID: 11400000, guid: 9a6f9eef6eedeed40ac1d74c70603791, type: 2}
+  _noMatch: 1
+  _missingTalk:
+  - _message:
+      m_TableReference:
+        m_TableCollectionName: GUID:2741d4e53447a6640958270bdcd7c9e8
+      m_TableEntryReference:
+        m_KeyId: 613300000002205
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _answer:
+      m_TableReference:
+        m_TableCollectionName: GUID:2741d4e53447a6640958270bdcd7c9e8
+      m_TableEntryReference:
+        m_KeyId: 613300000002206
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  _missingLine:
+    m_TableReference:
+      m_TableCollectionName: GUID:2741d4e53447a6640958270bdcd7c9e8
+    m_TableEntryReference:
+      m_KeyId: 613300000002207
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _chances: 2
   _solved:
     m_TableReference:

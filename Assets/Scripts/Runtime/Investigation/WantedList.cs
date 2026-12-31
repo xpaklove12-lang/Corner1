@@ -64,8 +64,12 @@ namespace EyeMaze
         [SerializeField] private Suspect[] _suspects = new Suspect[0];
 
         [Header("맞는 수배자가 없는 날")]
-        [Tooltip("넣으면 몽타주를 바르게 맞췄을 때 맞는 수배자가 없다고 나오고, 오세림의 연락을 거쳐 경찰 자료 검색으로 이어진다. 부위가 모두 맞는 사람은 찾지 않는다. 비우면 맞는 사람을 보고한다")]
-        [SerializeField] private ArchiveCase _archive;
+        [Tooltip("켜면 몽타주를 바르게 맞췄을 때 맞는 수배자가 없다고 나오고, 강연수와의 대화로 하루를 마친다. 부위가 모두 맞는 사람은 찾지 않는다. 끄면 맞는 사람을 보고한다")]
+        [SerializeField] private bool _noMatch;
+        [Tooltip("맞는 수배자가 없다고 나온 뒤 강연수와 주고받는 말")]
+        [SerializeField] private CaseDay.Exchange[] _missingTalk = new CaseDay.Exchange[0];
+        [Tooltip("답장을 모두 보낸 뒤 오는 강연수의 마지막 말. 다 읽으면 하루를 마친다")]
+        [SerializeField] private LocalizedString _missingLine;
 
         [Header("보고에 대한 답")]
         [Tooltip("틀린 사람을 이만큼 보고하면 수사에서 제외된다")]
@@ -84,8 +88,12 @@ namespace EyeMaze
         internal Texture2D PartSheet => _partSheet;
         internal Feature[] Features => _features;
         internal Suspect[] Suspects => _suspects;
-        /// <summary>맞는 수배자가 없는 날에 이어지는 경찰 자료 검색. 맞는 수배자가 있으면 없다</summary>
-        internal ArchiveCase Archive => _archive;
+        /// <summary>몽타주를 바르게 맞춰도 맞는 수배자가 없는지</summary>
+        internal bool NoMatch => _noMatch;
+        internal CaseDay.Exchange[] MissingTalk => _missingTalk;
+        internal LocalizedString MissingLine => _missingLine;
+        /// <summary>사진 속 용의자와 모두 같은 몽타주의 부위 번호</summary>
+        internal int[] Answer => Features.Select(feature => feature.Answer).ToArray();
         internal int Chances => _chances;
         internal LocalizedString SolvedReply => _solved;
         internal LocalizedString WrongReply => _wrong;
@@ -107,7 +115,7 @@ namespace EyeMaze
 
         /// <summary>몽타주 parts와 다른 부위가 가장 적은 수배자의 번호를 반환한다. 맞는 수배자가 없는 날에는 부위가 모두 맞는 사람을 빼고 찾는다.</summary>
         internal int Closest(int[] parts) => Enumerable.Range(0, Suspects.Length)
-            .Where(suspect => _archive == null || !Matches(suspect))
+            .Where(suspect => !_noMatch || !Matches(suspect))
             .OrderBy(suspect => parts.Where((part, feature) => Suspects[suspect].Parts[feature] != part).Count()).First();
 
         /// <summary>번호 suspect의 부위가 사진 속 용의자와 모두 같으면 참을 반환한다.</summary>

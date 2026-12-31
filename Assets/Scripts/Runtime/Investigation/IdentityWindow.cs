@@ -491,17 +491,17 @@ namespace EyeMaze
             Refresh();
         }
 
-        /// <summary>오늘의 모든 신원과 필요한 수배 전단 보고나 경찰 자료 검색, 마지막 대화가 끝났고 다음 날이 있으면 자동으로 하루를 넘긴다. 종결 기록을 고치는 날은 마지막 대화만 끝나면 넘긴다.</summary>
+        /// <summary>오늘의 모든 신원과 필요한 수배 전단 보고가 끝났고 다음 날이 있으면 자동으로 하루를 넘긴다. 마지막 대화로 마치는 날은 그 대화만 끝나면 넘긴다.</summary>
         internal void TryFinishDay()
         {
             CaseDay today = _calendar.Today;
-            if (today.Closing)
+            if (today.EndsWithTalk)
             {
                 if (_messenger.ClosingDone) _dayTransition.Begin();
                 return;
             }
             if (!_calendar.HasNext || !AllConfirmed()) return;
-            if ((today.Apps & DesktopApps.WantedList) != 0 && !(today.WantedList.Archive != null ? _messenger.ClosingDone : _wanted.Solved)) return;
+            if (today.UsesWanted && !_wanted.Solved) return;
             _dayTransition.Begin();
         }
 

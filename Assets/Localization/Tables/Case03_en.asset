@@ -694,22 +694,22 @@ MonoBehaviour:
   - m_Id: 613000000000303
     m_Localized: 'You can see Namsan from your window.
 
-      I was there behind
-      those two as well.'
+      What you see in that
+      room stays in that room.'
     m_Metadata:
       m_Items: []
   - m_Id: 613000000000304
     m_Localized: 'Yesterday you found it on the first try.
 
-      I was watching
-      it all from the bridge.'
+      Tell Kang Yeonsu
+      the place, and nothing else.'
     m_Metadata:
       m_Items: []
   - m_Id: 613000000000305
-    m_Localized: 'Your wasted trips yesterday: {0}.
+    m_Localized: 'Wasted trips yesterday: {0}.
 
-      I was watching it all
-      from the bridge.'
+      Tell Kang Yeonsu the place,
+      and nothing else.'
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001017

@@ -15,66 +15,6 @@ MonoBehaviour:
   m_TableCollectionName: Case05
   m_TableCollectionNameGuidString: c6ef18652fcf021e6ec53aa6627746e6
   m_Entries:
-  - m_Id: 613300000000001
-    m_Key: day5.case.candidate0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000002
-    m_Key: day5.case.candidate0.record
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000003
-    m_Key: day5.case.candidate1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000004
-    m_Key: day5.case.candidate1.record
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000005
-    m_Key: day5.case.candidate2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000006
-    m_Key: day5.case.candidate2.record
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000007
-    m_Key: day5.case.candidate3
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000008
-    m_Key: day5.case.candidate3.record
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000009
-    m_Key: day5.case.candidate4
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000010
-    m_Key: day5.case.candidate4.record
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000011
-    m_Key: day5.case.candidate5
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000012
-    m_Key: day5.case.candidate5.record
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000013
-    m_Key: day5.case.range0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000014
-    m_Key: day5.case.range1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000015
-    m_Key: day5.case.range2
-    m_Metadata:
-      m_Items: []
   - m_Id: 613300000000200
     m_Key: day5.caseclue.case_lock.title
     m_Metadata:
@@ -83,12 +23,8 @@ MonoBehaviour:
     m_Key: day5.case.brief.file
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000000207
-    m_Key: day5.case.operation.before
-    m_Metadata:
-      m_Items: []
   - m_Id: 613300000000208
-    m_Key: day5.case.operation.found
+    m_Key: day6.case.meet.line0
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000209
@@ -171,28 +107,8 @@ MonoBehaviour:
     m_Key: day5.case.red
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000000407
-    m_Key: day5.case.operation.standby
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000408
-    m_Key: day5.case.operation.order
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000409
-    m_Key: day5.case.operation.empty
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000410
-    m_Key: day5.case.operation.removed
-    m_Metadata:
-      m_Items: []
   - m_Id: 613300000000411
-    m_Key: day5.case.operation.who
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000412
-    m_Key: day5.case.operation.note
+    m_Key: day6.case.meet.reply0
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000413
@@ -341,6 +257,74 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613300000001802
     m_Key: day5.case.belonging0.write.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001831
+    m_Key: day5.case.arrest.line0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001832
+    m_Key: day5.case.arrest.reply0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001833
+    m_Key: day5.case.arrest.line1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001834
+    m_Key: day6.case.archive.call
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001835
+    m_Key: day6.case.archive.date
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001836
+    m_Key: day6.case.archive.headline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001837
+    m_Key: day6.case.archive.lead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001838
+    m_Key: day6.case.archive.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001839
+    m_Key: day6.case.archive.write.sign
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002300
+    m_Key: day6.case.archive.first.date
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002301
+    m_Key: day6.case.archive.first.headline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002302
+    m_Key: day6.case.archive.first.lead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002303
+    m_Key: day6.case.archive.first.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002310
+    m_Key: day6.case.archive.last.date
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002311
+    m_Key: day6.case.archive.last.headline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002312
+    m_Key: day6.case.archive.last.lead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002313
+    m_Key: day6.case.archive.last.body
     m_Metadata:
       m_Items: []
   m_Metadata:

@@ -10,62 +10,27 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0e52c672895dac74bb59e1bf028d9ad0, type: 3}
-  m_Name: ClosingCase05
+  m_Name: ClosingCase06
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.ClosingCase
-  _standby:
-    m_TableReference:
-      m_TableCollectionName: GUID:c6ef18652fcf021e6ec53aa6627746e6
-    m_TableEntryReference:
-      m_KeyId: 613300000000407
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  _order:
-    m_TableReference:
-      m_TableCollectionName: GUID:c6ef18652fcf021e6ec53aa6627746e6
-    m_TableEntryReference:
-      m_KeyId: 613300000000408
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  _foundReply:
-    m_TableReference:
-      m_TableCollectionName: GUID:c6ef18652fcf021e6ec53aa6627746e6
-    m_TableEntryReference:
-      m_KeyId: 613300000000411
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  _foundNote:
-    m_TableReference:
-      m_TableCollectionName: GUID:c6ef18652fcf021e6ec53aa6627746e6
-    m_TableEntryReference:
-      m_KeyId: 613300000000412
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  _empty:
-    m_TableReference:
-      m_TableCollectionName: GUID:c6ef18652fcf021e6ec53aa6627746e6
-    m_TableEntryReference:
-      m_KeyId: 613300000000409
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  _removed:
-    m_TableReference:
-      m_TableCollectionName: GUID:c6ef18652fcf021e6ec53aa6627746e6
-    m_TableEntryReference:
-      m_KeyId: 613300000000410
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
+  _meetTalk:
+  - _message:
+      m_TableReference:
+        m_TableCollectionName: GUID:c6ef18652fcf021e6ec53aa6627746e6
+      m_TableEntryReference:
+        m_KeyId: 613300000000208
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _answer:
+      m_TableReference:
+        m_TableCollectionName: GUID:c6ef18652fcf021e6ec53aa6627746e6
+      m_TableEntryReference:
+        m_KeyId: 613300000000411
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
   _ownerTalk:
   - _message:
       m_TableReference:

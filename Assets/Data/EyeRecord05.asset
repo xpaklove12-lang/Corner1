@@ -14,18 +14,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.EyeRecord
   _heading:
     m_TableReference:
-      m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
+      m_TableCollectionName: GUID:2741d4e53447a6640958270bdcd7c9e8
     m_TableEntryReference:
-      m_KeyId: 613300000001032
+      m_KeyId: 613300000002060
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
   _received:
     m_TableReference:
-      m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
+      m_TableCollectionName: GUID:2741d4e53447a6640958270bdcd7c9e8
     m_TableEntryReference:
-      m_KeyId: 613300000001034
+      m_KeyId: 613300000002062
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -50,57 +50,57 @@ MonoBehaviour:
     m_LocalVariables: []
   _reports:
   - m_TableReference:
-      m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
+      m_TableCollectionName: GUID:2741d4e53447a6640958270bdcd7c9e8
     m_TableEntryReference:
-      m_KeyId: 613300000001121
+      m_KeyId: 613300000002063
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
   - m_TableReference:
-      m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
+      m_TableCollectionName: GUID:2741d4e53447a6640958270bdcd7c9e8
     m_TableEntryReference:
-      m_KeyId: 613300000001122
+      m_KeyId: 613300000002066
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
   - m_TableReference:
-      m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
+      m_TableCollectionName: GUID:2741d4e53447a6640958270bdcd7c9e8
     m_TableEntryReference:
-      m_KeyId: 613300000001123
+      m_KeyId: 613300000002067
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
   - m_TableReference:
-      m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
+      m_TableCollectionName: GUID:2741d4e53447a6640958270bdcd7c9e8
     m_TableEntryReference:
-      m_KeyId: 613300000001124
+      m_KeyId: 613300000002064
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
   - m_TableReference:
-      m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
+      m_TableCollectionName: GUID:2741d4e53447a6640958270bdcd7c9e8
     m_TableEntryReference:
-      m_KeyId: 613300000001125
+      m_KeyId: 613300000002065
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
   - m_TableReference:
-      m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
+      m_TableCollectionName: GUID:2741d4e53447a6640958270bdcd7c9e8
     m_TableEntryReference:
-      m_KeyId: 613300000001126
+      m_KeyId: 613300000002068
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
   - m_TableReference:
-      m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
+      m_TableCollectionName: GUID:2741d4e53447a6640958270bdcd7c9e8
     m_TableEntryReference:
-      m_KeyId: 613300000001127
+      m_KeyId: 613300000002069
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0

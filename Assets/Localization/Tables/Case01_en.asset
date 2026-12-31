@@ -136,8 +136,11 @@ MonoBehaviour:
   - m_Id: 4095049762
     m_Localized: 'That''s how it was closed. It was my case.
 
-      We never found
-      a single body.'
+      Boxes like the
+      ones used to send the eyes were found at his home.
+
+      We never found a
+      single body.'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049763
@@ -701,8 +704,8 @@ MonoBehaviour:
   - m_Id: 613000000000107
     m_Localized: 'Your first day, I see.
 
-      Does the light in that room still
-      flicker?'
+      Do not tell Kang Yeonsu about the
+      Crow you see here.'
     m_Metadata:
       m_Items: []
   - m_Id: 613000000000120

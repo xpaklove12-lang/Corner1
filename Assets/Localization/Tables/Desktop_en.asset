@@ -1149,7 +1149,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001062
-    m_Localized: Fill in No. 6 first.
+    m_Localized: Fill in No. 7 first.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001150
@@ -1210,6 +1210,20 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613300000001820
     m_Localized: POLICE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001840
+    m_Localized: Drag the photo that shows a face into the slot.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001841
+    m_Localized: No matching records.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001842
+    m_Localized: 'Articles showing the same face.
+
+      {0} / {1}'
     m_Metadata:
       m_Items: []
   references:

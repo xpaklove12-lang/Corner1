@@ -106,6 +106,7 @@ namespace EyeMaze
         internal CaseDay Day => _reader.Day;
         internal bool AtDesk => !_station.DesktopReady && _closedFrame != Time.frameCount;
         internal bool AwaitingHandover => _handover.Pending;
+        /// <summary>경찰 자료 검색에서 기사를 찾았는지</summary>
         internal string MapTitle => _textMap.GetLocalizedString();
         internal bool CandidatesVisible => MapVisible && _mapLayout.CandidatesShown;
         internal bool MapVisible => _mapWindow.IsShown;
@@ -169,12 +170,13 @@ namespace EyeMaze
             _terminal.SetActive(true);
         }
 
-        /// <summary>오늘 켜는 추가 기능 가운데 전화번호부는 소지품을, 수배 전단은 전단을 받은 뒤에만 아이콘을 보이고, 신원을 확정하지 않는 날에는 신원 확인 아이콘을 숨긴다. 오늘의 사건과 받은 파일을 읽어 아이콘을 켜거나 끈다.</summary>
+        /// <summary>오늘 켜는 추가 기능 가운데 전화번호부는 소지품을, 수배 전단은 전단을, 경찰 자료 검색은 오세림의 연락을 받은 뒤에만 아이콘을 보인다. 신원을 확정하지 않는 날에는 신원 확인을, 읽을 눈이 없는 날에는 수사 사진도 숨긴다. 오늘의 사건과 받은 파일을 읽어 아이콘을 켜거나 끈다.</summary>
         internal void RefreshApps()
         {
             DesktopApps ready = DesktopApps.None;
             if (_messenger.BelongingsReceived) ready |= DesktopApps.PhoneBook;
             if (_messenger.WantedReceived) ready |= DesktopApps.WantedList;
+            if (_messenger.ArchiveReady) ready |= DesktopApps.Archive;
             foreach (AppIcon icon in _appIcons) icon.Show(_reader.Today.Apps & ready);
             _identityIcon.SetActive(!_reader.Today.Closing);
         }
@@ -474,7 +476,7 @@ namespace EyeMaze
                 return;
             }
             CloseMessengerForInvestigation();
-            if (_reader.PhotoCount > 0 && !_mapWindow.IsShown) ShowWindow(_mapWindow, MapTitle);
+            if (_reader.Today.UsesMap && _reader.PhotoCount > 0 && !_mapWindow.IsShown) ShowWindow(_mapWindow, MapTitle);
             OpenPhotoRecord();
             _reader.ShowFiles();
         }
@@ -532,8 +534,8 @@ namespace EyeMaze
             ShowWindow(_wanted.Window, _textWanted.GetLocalizedString());
         }
 
-        /// <summary>경찰 자료 검색 창을 넣은 사진과 고른 사람, 결과를 그대로 둔 채 맨 앞에 연다.</summary>
-        internal void OpenArchive()
+        /// <summary>아이콘이나 수배 전단 창의 단추를 누르면 경찰 자료 검색 창을 넣은 사진과 고른 사람, 결과를 그대로 둔 채 맨 앞에 연다.</summary>
+        public void OpenArchive()
         {
             ShowWindow(_archive.Window, _textArchive.GetLocalizedString());
         }
@@ -617,10 +619,10 @@ namespace EyeMaze
             if (_record.Window.IsOpen) Hide(_record.Window, true);
         }
 
-        /// <summary>신원을 모두 확정하고 안구 기록도 채운 뒤, 수배 전단을 쓰는 날이면 기록 창을 닫고 강연수의 연락으로 잇는다. 남은 업무가 없으면 하루를 마친다.</summary>
+        /// <summary>신원을 모두 확정하고 안구 기록도 채운 뒤, 수배 전단이나 까마귀를 찾는 검색이 남은 날이면 기록 창을 닫고 강연수의 연락으로 잇는다. 남은 업무가 없으면 하루를 마친다.</summary>
         private void LeaveRecords()
         {
-            if ((_reader.Today.Apps & DesktopApps.WantedList) != 0) CloseRecord();
+            if (_reader.Today.UsesWanted || _reader.Today.FindsCrow) CloseRecord();
             _messenger.ContinueAfterIdentity();
             _identity.TryFinishDay();
         }

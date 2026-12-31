@@ -24752,6 +24752,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 788863979}
   m_Mesh: {fileID: 4300000, guid: 90ba441ed2510a74bba89d05c9b28f71, type: 2}
+--- !u!1 &791720819 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5027059421627982699, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+  m_PrefabInstance: {fileID: 6814652162629258360}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &791927620
 GameObject:
   m_ObjectHideFlags: 0
@@ -26283,6 +26288,8 @@ MonoBehaviour:
     _icon: {fileID: 1179508148}
   - _app: 2
     _icon: {fileID: 767567370}
+  - _app: 4
+    _icon: {fileID: 791720819}
   _identityIcon: {fileID: 663529556}
   _title: {fileID: 238899419}
   _body: {fileID: 1865561406}
@@ -35318,6 +35325,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1073718665}
     m_Modifications:
+    - target: {fileID: 5453401345364981783, guid: 957753e91c964bc1a12a1e8b50f24ac3, type: 3}
+      propertyPath: m_fontSize
+      value: 28
+      objectReference: {fileID: 0}
+    - target: {fileID: 5453401345364982011, guid: 957753e91c964bc1a12a1e8b50f24ac3, type: 3}
+      propertyPath: m_fontSize
+      value: 28
+      objectReference: {fileID: 0}
+    - target: {fileID: 5453401345364983307, guid: 957753e91c964bc1a12a1e8b50f24ac3, type: 3}
+      propertyPath: m_fontSize
+      value: 28
+      objectReference: {fileID: 0}
+    - target: {fileID: 5453401345364983647, guid: 957753e91c964bc1a12a1e8b50f24ac3, type: 3}
+      propertyPath: m_fontSize
+      value: 28
+      objectReference: {fileID: 0}
+    - target: {fileID: 5453401345364983719, guid: 957753e91c964bc1a12a1e8b50f24ac3, type: 3}
+      propertyPath: m_fontSize
+      value: 28
+      objectReference: {fileID: 0}
+    - target: {fileID: 5453401345364983747, guid: 957753e91c964bc1a12a1e8b50f24ac3, type: 3}
+      propertyPath: m_fontSize
+      value: 28
+      objectReference: {fileID: 0}
     - target: {fileID: 5913051331147221836, guid: 957753e91c964bc1a12a1e8b50f24ac3, type: 3}
       propertyPath: '_lamps.Array.data[0]'
       value: 
@@ -35332,11 +35363,11 @@ PrefabInstance:
       objectReference: {fileID: 1001921364}
     - target: {fileID: 6974451391129904838, guid: 957753e91c964bc1a12a1e8b50f24ac3, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.65
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6974451391129904838, guid: 957753e91c964bc1a12a1e8b50f24ac3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 4.79
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6974451391129904838, guid: 957753e91c964bc1a12a1e8b50f24ac3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -87628,6 +87659,30 @@ PrefabInstance:
     - target: {fileID: 7884848029377045720, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8224352496209321636, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8224352496209321636, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8224352496209321636, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 817630170}
+    - target: {fileID: 8224352496209321636, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8224352496209321636, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OpenArchive
+      objectReference: {fileID: 0}
+    - target: {fileID: 8224352496209321636, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: EyeMaze.CaseDesktop, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 8245936700972681351, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target

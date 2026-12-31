@@ -1,0 +1,556 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: CasePiano Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: CasePiano
+  m_TableCollectionNameGuidString: 2741d4e53447a6640958270bdcd7c9e8
+  m_Entries:
+  - m_Id: 613300000002000
+    m_Key: day4.piano.date
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002001
+    m_Key: day4.piano.brief.line0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002002
+    m_Key: day4.piano.brief.reply0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002003
+    m_Key: day4.piano.brief.line1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002004
+    m_Key: day4.piano.brief.reply1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002005
+    m_Key: day4.piano.brief.line2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002006
+    m_Key: day4.piano.brief.file
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002007
+    m_Key: day4.piano.reading.line0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002008
+    m_Key: day4.piano.reading.reply0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002009
+    m_Key: day4.piano.reading.line1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002010
+    m_Key: day4.piano.operation.before
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002011
+    m_Key: day4.piano.operation.found
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002012
+    m_Key: day4.piano.victim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002013
+    m_Key: day4.piano.range0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002014
+    m_Key: day4.piano.range1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002015
+    m_Key: day4.piano.range2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002016
+    m_Key: day4.piano.survey0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002017
+    m_Key: day4.piano.survey1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002018
+    m_Key: day4.piano.survey2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002019
+    m_Key: day4.piano.report0.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002020
+    m_Key: day4.piano.report0.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002021
+    m_Key: day4.piano.report1.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002022
+    m_Key: day4.piano.report1.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002023
+    m_Key: day4.piano.report2.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002024
+    m_Key: day4.piano.report2.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002025
+    m_Key: day4.piano.candidate0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002026
+    m_Key: day4.piano.candidate0.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002027
+    m_Key: day4.piano.candidate1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002028
+    m_Key: day4.piano.candidate1.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002029
+    m_Key: day4.piano.candidate2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002030
+    m_Key: day4.piano.candidate2.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002031
+    m_Key: day4.piano.candidate3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002032
+    m_Key: day4.piano.candidate3.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002033
+    m_Key: day4.piano.candidate4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002034
+    m_Key: day4.piano.candidate4.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002035
+    m_Key: day4.piano.candidate5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002036
+    m_Key: day4.piano.candidate5.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002037
+    m_Key: day4.piano.autopsy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002038
+    m_Key: day4.piano.body0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002039
+    m_Key: day4.piano.body1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002040
+    m_Key: day4.piano.belongings.hello
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002041
+    m_Key: day4.piano.belonging0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002042
+    m_Key: day4.piano.belonging0.front
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002043
+    m_Key: day4.piano.belonging0.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002044
+    m_Key: day4.piano.belonging1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002045
+    m_Key: day4.piano.belonging1.front
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002046
+    m_Key: day4.piano.belonging1.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002047
+    m_Key: day4.piano.belonging2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002048
+    m_Key: day4.piano.belonging2.front
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002049
+    m_Key: day4.piano.belonging2.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002050
+    m_Key: day4.piano.belonging3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002051
+    m_Key: day4.piano.belonging3.front
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002052
+    m_Key: day4.piano.belonging3.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002053
+    m_Key: day4.piano.write.score
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002054
+    m_Key: day4.piano.write.date
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002055
+    m_Key: day4.piano.write.plan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002056
+    m_Key: day4.piano.write.receipt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002057
+    m_Key: day4.piano.write.letter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002058
+    m_Key: day4.piano.write.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002059
+    m_Key: day4.piano.red
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002060
+    m_Key: day4.piano.record.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002061
+    m_Key: day4.piano.record.file
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002062
+    m_Key: day4.piano.record.received
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002063
+    m_Key: day4.piano.record.report1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002064
+    m_Key: day4.piano.record.report2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002065
+    m_Key: day4.piano.record.report3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002066
+    m_Key: day4.piano.record.report4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002067
+    m_Key: day4.piano.record.report5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002068
+    m_Key: day4.piano.record.report6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002069
+    m_Key: day4.piano.record.report7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002070
+    m_Key: day4.piano.job.piano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002071
+    m_Key: day4.piano.job.kindergarten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002072
+    m_Key: day4.piano.job.shop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002073
+    m_Key: day4.piano.job.keeper
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002074
+    m_Key: day4.piano.job.carpenter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002075
+    m_Key: day4.piano.work.academy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002076
+    m_Key: day4.piano.work.kindergarten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002077
+    m_Key: day4.piano.work.shop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002078
+    m_Key: day4.piano.work.moving
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002079
+    m_Key: day4.piano.work.visit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002080
+    m_Key: day4.piano.trait.rburn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002081
+    m_Key: day4.piano.trait.lburn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002082
+    m_Key: day4.piano.trait.rscar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002083
+    m_Key: day4.piano.person0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002084
+    m_Key: day4.piano.person0.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002085
+    m_Key: day4.piano.person1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002086
+    m_Key: day4.piano.person1.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002087
+    m_Key: day4.piano.person2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002088
+    m_Key: day4.piano.person2.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002089
+    m_Key: day4.piano.person3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002090
+    m_Key: day4.piano.person3.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002091
+    m_Key: day4.piano.person4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002092
+    m_Key: day4.piano.person4.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002093
+    m_Key: day4.piano.person5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002094
+    m_Key: day4.piano.person5.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002095
+    m_Key: day4.piano.person6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002096
+    m_Key: day4.piano.person6.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002097
+    m_Key: day4.piano.person7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002098
+    m_Key: day4.piano.person7.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002099
+    m_Key: day4.piano.person8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002100
+    m_Key: day4.piano.person8.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002101
+    m_Key: day4.piano.person9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002102
+    m_Key: day4.piano.person9.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002103
+    m_Key: day4.piano.person10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002104
+    m_Key: day4.piano.person10.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002105
+    m_Key: day4.piano.person11
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002106
+    m_Key: day4.piano.person11.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002107
+    m_Key: day4.piano.person12
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002108
+    m_Key: day4.piano.person12.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002109
+    m_Key: day4.piano.person13
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002110
+    m_Key: day4.piano.person13.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002111
+    m_Key: day4.piano.person14
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002112
+    m_Key: day4.piano.person14.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002113
+    m_Key: day4.piano.person15
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002114
+    m_Key: day4.piano.person15.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002115
+    m_Key: day4.piano.person16
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002116
+    m_Key: day4.piano.person16.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002117
+    m_Key: day4.piano.person17
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002118
+    m_Key: day4.piano.person17.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002119
+    m_Key: day4.piano.person18
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002120
+    m_Key: day4.piano.person18.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002121
+    m_Key: day4.piano.person19
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002122
+    m_Key: day4.piano.person19.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002190
+    m_Key: day4.piano.write.scoreback
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002200
+    m_Key: day4.piano.wanted.talk0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002201
+    m_Key: day4.piano.wanted.reply0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002202
+    m_Key: day4.piano.wanted.talk1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002203
+    m_Key: day4.piano.wanted.reply1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002204
+    m_Key: day4.piano.wanted.offer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002205
+    m_Key: day4.piano.wanted.missing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002206
+    m_Key: day4.piano.wanted.missingReply
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002207
+    m_Key: day4.piano.wanted.last
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 90704915646120071
+  references:
+    version: 2
+    RefIds:
+    - rid: 90704915646120071
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1798696429261

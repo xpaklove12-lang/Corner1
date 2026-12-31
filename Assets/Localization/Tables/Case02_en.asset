@@ -430,19 +430,20 @@ MonoBehaviour:
   - m_Id: 197007433904129
     m_Localized: 'Yes. I was surprised too.
 
-      Last year we found nothing at
-      all.'
+      Was the Crow in any of the photos?'
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904130
-    m_Localized: Is the next eye from last year too?
+    m_Localized: I only saw places.
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904131
-    m_Localized: 'It was sent to City Hall last year.
+    m_Localized: 'If you see him, tell me first.
 
-      We don''t know whose
-      it is.'
+      This eye was sent to City
+      Hall last year.
+
+      We don''t know whose it is.'
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904132
@@ -622,8 +623,8 @@ MonoBehaviour:
   - m_Id: 613000000000205
     m_Localized: 'You put a name up on your board yesterday.
 
-      Go ahead and
-      tell HQ. I''ll be listening too.'
+      You said nothing
+      about the Crow. Keep it that way.'
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001009

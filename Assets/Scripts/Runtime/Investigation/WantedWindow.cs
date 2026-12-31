@@ -69,8 +69,6 @@ namespace EyeMaze
         [Header("보고")]
         [SerializeField] private TMP_Text _status;
         [SerializeField] private Button _report;
-        [Tooltip("경찰 자료 검색을 여는 단추. 맞는 수배자가 없을 때 보고 단추 자리에 나오고, 오세림의 연락을 받은 뒤에 눌린다")]
-        [SerializeField] private Button _archive;
 
         // 보고했다가 무관한 것으로 밝혀진 수배자들의 번호
         private readonly HashSet<int> _cleared = new HashSet<int>();
@@ -81,15 +79,13 @@ namespace EyeMaze
         private bool _waiting;
         // 몽타주가 맞는데 맞는 수배자가 없는지. 더는 고칠 것이 없어 창을 잠근다
         private bool _missing;
-        private bool _archiveCalled;
-        private bool _archiveReady;
+        // 맞는 수배자가 없다고 나와 강연수의 연락을 예약했는지
+        private bool _missingCalled;
 
         private WantedList List => _calendar.Today.WantedList;
         internal DesktopWindow Window => GetComponent<DesktopWindow>();
         /// <summary>맞는 사람을 보고했는지</summary>
         internal bool Solved { get; private set; }
-        /// <summary>부위 순서대로 고른 부위 번호</summary>
-        internal IReadOnlyList<int> Parts => _parts;
 
         void Awake()
         {
@@ -122,16 +118,13 @@ namespace EyeMaze
         /// <summary>완성한 몽타주와 가장 닮은 수배자를 찾고, 사진을 치운 뒤 대조 과정을 거쳐 몽타주와 나란히 보인다.</summary>
         public void Search()
         {
-            _missing = List.Archive != null && List.IsAnswer(_parts);
+            _missing = List.NoMatch && List.IsAnswer(_parts);
             _found = List.Closest(_parts);
             _slide.Show(true);
             _lookup.Begin(_parts, _found);
             GameSound.Play(SoundCue.LookupStart);
             Refresh();
         }
-
-        /// <summary>경찰 자료 검색 창을 연다.</summary>
-        public void OpenArchive() => _messenger.OpenArchive();
 
         /// <summary>조회 결과를 지우고 사진을 다시 가져와, 맞춰 둔 몽타주를 그대로 이어서 고치게 한다.</summary>
         public void Revise()
@@ -155,17 +148,13 @@ namespace EyeMaze
                 answer, () => NameOf(suspect), () => ReceiveAnswer(suspect));
         }
 
-        /// <summary>대조가 끝나면 결과를 보이고, 맞는 수배자가 없으면 오세림과의 대화를 한 번만 예약한다. 그 대화가 끝나면 경찰 자료 검색을 쓸 수 있게 한다.</summary>
+        /// <summary>대조가 끝나면 결과를 보이고, 맞는 수배자가 없으면 하루를 마치는 강연수와의 대화를 한 번만 예약한다.</summary>
         private void FinishLookup()
         {
             Refresh();
-            if (!_missing || _archiveCalled) return;
-            _archiveCalled = true;
-            _messenger.CallArchive(List.Archive, () =>
-            {
-                _archiveReady = true;
-                if (isActiveAndEnabled) Refresh();
-            });
+            if (!_missing || _missingCalled) return;
+            _missingCalled = true;
+            _messenger.FinishWithoutMatch(List);
         }
 
         /// <summary>부위 순서 feature의 번호를 step만큼 넘기고 이전 조회 결과를 지운다. 끝을 넘으면 반대쪽 끝으로 이어지고 빈 칸으로는 돌아가지 않는다.</summary>
@@ -232,8 +221,6 @@ namespace EyeMaze
                 : (complete ? _textReady : _textGuide).GetLocalizedString();
             _report.interactable = usable && shown && !cleared;
             _report.gameObject.SetActive(!missing);
-            _archive.gameObject.SetActive(missing);
-            _archive.interactable = _archiveReady;
         }
 
         /// <summary>shown이 참이면 조회한 사람의 얼굴과 신상, 부위마다의 일치 표시를 보이고, 이미 무관한 것으로 밝혀졌는지 cleared에 따라 흐리게 하고 도장을 찍는다.</summary>

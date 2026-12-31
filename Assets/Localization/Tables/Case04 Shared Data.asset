@@ -456,7 +456,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000121
-    m_Key: day4.case.wanted.offer
+    m_Key: day4.case.wanted.tell
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000144
@@ -529,10 +529,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613100000000163
     m_Key: day4.case.wanted.reply1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000164
-    m_Key: day4.case.wanted.talk2
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000165
@@ -717,6 +713,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613300000001720
     m_Key: day4.case.belonging2.write.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000164
+    m_Key: day4.case.wanted.talk2
     m_Metadata:
       m_Items: []
   m_Metadata:

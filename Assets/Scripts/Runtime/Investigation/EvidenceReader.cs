@@ -199,7 +199,7 @@ namespace EyeMaze
         /// <summary>현재 기록의 확인 단계에 따라 계속, 조합 또는 닫기 단추를 복원한다.</summary>
         internal void RestoreAction()
         {
-            ShowAction(Reading ? _textSave : _textCloseResult);
+            ShowAction(Reading && Today.UsesMap ? _textSave : _textCloseResult);
         }
 
         /// <summary>key에 해당하는 문구를 사진 창의 진행 단추에 표시한다.</summary>
@@ -269,7 +269,7 @@ namespace EyeMaze
         // 시계가 스스로 흐를 수 있는 끝을 정하는 프로퍼티 추가
         /// <summary>
         /// 시계가 스스로 흐를 수 있는 가장 늦은 시각. 하루의 가장 늦은 끝에서 남은 판독과 출동에 걸릴 시간, 뒤에 남은 일마다 플레이할 시간을 뺀다.
-        /// 시신을 찾았거나 기회를 모두 써서 제외된 뒤에는 더해질 시간이 없어 하루의 가장 늦은 끝까지 흐른다.
+        /// 지도를 쓰지 않는 날에는 출동을 세지 않는다. 시신을 찾았거나 기회를 모두 써서 제외된 뒤에는 더해질 시간이 없어 하루의 가장 늦은 끝까지 흐른다.
         /// </summary>
         private System.DateTime ClockLimit
         {
@@ -278,8 +278,8 @@ namespace EyeMaze
                 if (Trip.Found || AttemptsLeft <= 0) return MapCase.LatestEnd;
                 int photos = MapPhotoCount - _search.MapReceived;
                 // 마지막 기회까지 헛걸음하면 수사에서 제외되므로 그 앞의 헛걸음만 남은 일로 센다.
-                int misses = System.Math.Max(0, AttemptsLeft - 1);
-                System.TimeSpan work = MapCase.StageTime(CaseStage.Dispatch) - MapCase.PhotoTime(_search.MapReceived, MapPhotoCount) + TripTime(false) * misses + TripTime(true);
+                int misses = Today.UsesMap ? System.Math.Max(0, AttemptsLeft - 1) : 0;
+                System.TimeSpan work = MapCase.StageTime(CaseStage.Dispatch) - MapCase.PhotoTime(_search.MapReceived, MapPhotoCount) + (Today.UsesMap ? TripTime(false) * misses + TripTime(true) : System.TimeSpan.Zero);
                 return MapCase.LatestEnd - work - System.TimeSpan.FromMinutes(_reserveMinutes * (photos + misses + 1));
             }
         }
@@ -417,7 +417,7 @@ namespace EyeMaze
             _search.ToggleMap();
         }
 
-        /// <summary>풀 판이 남은 눈이면 옵토그래퍼로 돌아간다. 사진을 다 받았으면 다른 눈의 판독으로 넘어가거나 고른 후보를 수사팀에 전달하고, 더 할 일이 없으면 맨 앞 수사 창을 닫는다.</summary>
+        /// <summary>풀 판이 남은 눈이면 옵토그래퍼로 돌아간다. 사진을 다 받았으면 다른 눈의 판독으로 넘어가거나 고른 후보를 수사팀에 전달하고, 지도를 쓰지 않는 날이거나 더 할 일이 없으면 맨 앞 수사 창을 닫는다.</summary>
         public void Confirm()
         {
             if (!_desktop.ViewingPhotos || ShowingGlimpse || _changedFrame == Time.frameCount) return;
@@ -434,7 +434,7 @@ namespace EyeMaze
             }
             if (!_search.CanContinue()) return;
             bool dispatch = Reading && !SiteFound && _search.MapReady;
-            bool lens = Reading || HasPlates;
+            bool lens = HasPlates || (Reading && Today.UsesMap);
             Now.View = View.Closed;
             if (dispatch)
             {

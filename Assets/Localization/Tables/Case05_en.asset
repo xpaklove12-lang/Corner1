@@ -18,85 +18,19 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
-  - m_Id: 613300000000001
-    m_Localized: Hwabong Photo Lab
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000002
-    m_Localized: Days, 3 staff / Film developing, photo prints
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000003
-    m_Localized: Hwabong ID Photo Studio
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000004
-    m_Localized: Closed 2001, 0 staff / ID photos, picture frames
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000005
-    m_Localized: Hwabong Print Shop
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000006
-    m_Localized: 2 shifts, 7 staff / Film platemaking, flyers
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000007
-    m_Localized: Saebit Photo Studio
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000008
-    m_Localized: Closed 2001, 0 staff / ID photos, film developing
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000009
-    m_Localized: Hwabong Little Theater
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000010
-    m_Localized: Closed for winter, 0 staff / Plays, stage makeup
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000011
-    m_Localized: Hwabong News Archive
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000012
-    m_Localized: Days, 2 staff / Photo prints, newspaper storage
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000013
-    m_Localized: Photo 01 / Photos are developed here
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000014
-    m_Localized: Photo 02 / People sit here
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000015
-    m_Localized: Photo 03 / No location clue
-    m_Metadata:
-      m_Items: []
   - m_Id: 613300000000200
-    m_Localized: Victim 06
+    m_Localized: Victim 07
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000206
-    m_Localized: Retina 0115.opt
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000207
-    m_Localized: 02-0115 / Dispatch
+    m_Localized: Retina 0116.opt
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000208
-    m_Localized: 'I''m at {0}.
+    m_Localized: 'The mother from that article is outside headquarters.
 
-      It''s not a body. Someone is alive here.
-
-      One
-      of her eyes is missing.'
+      She''s
+      wearing an eyepatch over one eye.'
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000209
@@ -107,17 +41,17 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000210
-    m_Localized: 'There is a chair in front of a hanging cloth.
+    m_Localized: 'A woman looks this way from the mirror.
 
-      No one is
-      sitting in it.'
+      Behind her are a
+      hanging cloth and an empty chair.'
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000211
-    m_Localized: 'A man is sitting in the chair that was empty.
+    m_Localized: 'Lying down, looking up at a round light.
 
-      He is looking
-      this way. His face is too dark to see.'
+      Someone in a mask
+      stands close by. There is a box by the feet.'
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000212
@@ -130,27 +64,28 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000214
-    m_Localized: Chair before the cloth
+    m_Localized: The woman in the mirror
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000215
-    m_Localized: A single chair stands in front of a hanging cloth. It is empty.
+    m_Localized: A woman looks this way from the mirror. Behind her are a hanging
+      cloth and an empty chair.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000216
-    m_Localized: The man in the chair
+    m_Localized: The round light
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000217
-    m_Localized: A man sits in the chair before the cloth, looking this way. His
-      face is too dark to see.
+    m_Localized: Lying down, looking up at a round light. Someone in a mask stands
+      close by. There is a box by the feet.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000218
-    m_Localized: 'Her name is Chae Sundeok. She''s 63 and in good health.
+    m_Localized: 'Yes. Chae Sundeok, 63, in good health.
 
-      She
-      was holding a key.
+      She''s holding a
+      key.
 
       She says it''s to her son''s photo studio.'
     m_Metadata:
@@ -185,65 +120,36 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000401
-    m_Localized: 'Kang Yeonsu was arrested last night.
-
-      He hasn''t said a word.'
+    m_Localized: Investigator Kang still hasn't said a word.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000402
-    m_Localized: Why did Ju Hamin die?
+    m_Localized: 'An eye arrived before I was assigned here.
+
+      Whose is it?'
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000403
-    m_Localized: 'The answer is in the new eye.
+    m_Localized: 'The retinal data has been extracted.
 
-      It''s ready.'
+      It''ll be quicker to
+      see for yourself.'
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000404
-    m_Localized: Did Kang Yeonsu send this one too?
+    m_Localized: Please send it.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000405
-    m_Localized: 'You''ll know once you scan it.
-
-      Sending the retina file and
-      eye record.'
+    m_Localized: Sending the retina file and eye record.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000406
     m_Localized: Please look at my son.
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000000407
-    m_Localized: 'I''m out in the field.
-
-      Should I start with {0}?'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000408
-    m_Localized: Yes, please start with {0}.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000409
-    m_Localized: 'There''s no one at {0}.
-
-      Please check the photos again.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000410
-    m_Localized: 'Both trips turned up nothing.
-
-      Operations wants you to hand
-      over the case file.'
-    m_Metadata:
-      m_Items: []
   - m_Id: 613300000000411
-    m_Localized: Please ask who she is.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000412
-    m_Localized: Eye's owner found at {0}.
+    m_Localized: Is she Ju Hamin's mother?
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000413
@@ -260,19 +166,22 @@ MonoBehaviour:
   - m_Id: 613300000000415
     m_Localized: '"Oh Serim, from the Reading Room."
 
-      "People had to know why
-      my Hamin died."'
+      "I asked her to make
+      it look like the Crow was back."
+
+      "It was the only way they would look
+      at Hamin''s case again."'
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000416
-    m_Localized: Who is the man in the chair?
+    m_Localized: Why was your son accused of being the Crow?
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000417
-    m_Localized: '"The detective who took Hamin away."
+    m_Localized: '"Hamin went out to photograph a detective and never came back."
 
-      "The next day, they
-      told me Hamin had died as the Crow."'
+      "The
+      next day the police went to arrest him, and he was already dead."'
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000418
@@ -296,38 +205,45 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000421
-    m_Localized: Why didn't you tell me from the start?
+    m_Localized: Why did you do that?
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000422
-    m_Localized: 'No one listened to his mother last year either.
+    m_Localized: 'Kang Yeonsu buried last year''s case in a single day.
 
-      I thought
-      people would trust the eyes only once we found the bodies.'
+      I
+      suspected him from then on. I built the Optographer to find the real killer.
+
+      But
+      the case could only be reopened if the Crow came back.'
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000423
-    m_Localized: Were the red messages from the Crow yours too?
+    m_Localized: Were the red messages yours too?
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000424
-    m_Localized: 'Yes. I needed you to suspect the Crow was inside HQ.
+    m_Localized: 'Yes. I had to know whether you were on Kang Yeonsu''s side.
 
-      Otherwise
-      you would have told Kang Yeonsu.'
+      If
+      you had given him the clues, he would have hidden them and buried the case
+      again.
+
+      I''m sorry I frightened you.'
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000425
-    m_Localized: Was it also a lie that the eye took days to process?
+    m_Localized: Couldn't you have told me from the start?
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000426
-    m_Localized: 'Yes. I''ll take responsibility.
+    m_Localized: 'I didn''t know who I could trust. I''ll take responsibility.
 
-      Please fill in No. 6 first.
+      Please
+      fill in No. 7 first.
 
-      I''m
-      sending last year''s closing record too. Please correct it.'
+      I''m also sending last year''s closing record.
+      Please correct it.'
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000427
@@ -374,11 +290,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001040
-    m_Localized: Eye Record No. 6
+    m_Localized: Eye Record No. 7
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001041
-    m_Localized: Eye Record No. 6.rpt
+    m_Localized: Eye Record No. 7.rpt
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001042
@@ -394,32 +310,31 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001129
-    m_Localized: Chae Sundeok saw an empty chair in front of a cloth. And she survived.
+    m_Localized: Chae Sundeok saw her own face in a mirror. And she survived.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001130
-    m_Localized: Chae Sundeok saw the photos hanging in a red room and an empty chair
-      in front of a cloth. And she survived.
+    m_Localized: Chae Sundeok saw the photos hanging in a red room and saw her own
+      face in a mirror. And she survived.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001131
-    m_Localized: Chae Sundeok saw the man sitting in a chair in front of a cloth.
-      And she survived.
+    m_Localized: Chae Sundeok lay looking up at a round light. And she survived.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001132
-    m_Localized: Chae Sundeok saw the photos hanging in a red room and the man sitting
-      in a chair in front of a cloth. And she survived.
+    m_Localized: Chae Sundeok saw the photos hanging in a red room and lay looking
+      up at a round light. And she survived.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001133
-    m_Localized: Chae Sundeok saw an empty chair in front of a cloth and the man
-      sitting in that chair. And she survived.
+    m_Localized: Chae Sundeok saw her own face in a mirror and lay looking up at
+      a round light. And she survived.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001134
-    m_Localized: Chae Sundeok saw the photos hanging in a red room, an empty chair
-      in front of a cloth, and the man sitting in that chair. And she survived.
+    m_Localized: Chae Sundeok saw the photos hanging in a red room, saw her own face
+      in a mirror, and lay looking up at a round light. And she survived.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001801
@@ -430,6 +345,86 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613300000001802
     m_Localized: Back door
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001831
+    m_Localized: Investigator Kang was just arrested here at HQ.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001832
+    m_Localized: What did he say?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001833
+    m_Localized: He didn't say a word.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001834
+    m_Localized: 'I''ve opened the police archive search for you.
+
+      Try the
+      photo that shows a face.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001835
+    m_Localized: Thursday, April 12, 2001
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001836
+    m_Localized: '"MY SON IS NOT THE CROW"'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001837
+    m_Localized: Two months alone outside headquarters; police say no plans to reopen
+      case
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001838
+    m_Localized: For two months, the mother of Ju Hamin, who died as the Crow, has
+      stood outside the special investigation headquarters, asking police to reopen
+      her son's case. Police say the case is closed. No one stopped to listen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001839
+    m_Localized: 'REOPEN
+
+      THE CASE'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002300
+    m_Localized: Tuesday, February 20, 2001
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002301
+    m_Localized: '"PLEASE LOOK ONCE MORE"'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002302
+    m_Localized: Crow's mother begins lone protest outside headquarters
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002303
+    m_Localized: The mother of Ju Hamin, who died as the Crow, has begun a lone protest
+      outside the special investigation headquarters. She said her son would never
+      hurt anyone.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002310
+    m_Localized: Wednesday, January 9, 2002
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002311
+    m_Localized: '"NOW THEY WILL LOOK"'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002312
+    m_Localized: Eleven months alone; a patch over one eye
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002313
+    m_Localized: The mother of Ju Hamin, outside headquarters for an eleventh month,
+      came with a patch over one eye. She did not answer when asked how she hurt
+      it.
     m_Metadata:
       m_Items: []
   references:

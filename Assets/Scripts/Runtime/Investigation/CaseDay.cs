@@ -235,6 +235,10 @@ namespace EyeMaze
         [Tooltip("수배 전단 창에서 쓰는 사진과 수배자. 추가 기능에서 수배 전단을 켠 날에만 쓴다")]
         [SerializeField] private WantedList _wantedList;
 
+        [Header("경찰 자료 검색")]
+        [Tooltip("오늘의 눈 한 장으로 기사를 찾는 자료를 넣으면 사진을 다 받은 뒤 오세림이 검색을 열어 주고, 기사를 마지막까지 보면 한서진이 연락한다. 이제까지의 눈으로 까마귀를 찾는 자료를 넣으면 안구 기록을 모두 쓴 뒤 열어 주고, 까마귀를 찾아야 하루를 마친다")]
+        [SerializeField] private ArchiveCase _archive;
+
         [Header("안구 기록")]
         [Tooltip("망막 파일과 함께 받고, 눈 주인을 찾은 뒤 채우는 기록. 비우면 이 눈에는 기록이 없다")]
         [SerializeField] private EyeRecord _eyeRecord;
@@ -290,8 +294,20 @@ namespace EyeMaze
         internal DesktopApps Apps => _apps;
         internal Exchange[] WantedTalk => _wantedTalk;
         internal WantedList WantedList => _wantedList;
+        /// <summary>신원을 확정한 뒤 수배 전단을 쓰는 날인지</summary>
+        internal bool UsesWanted => (_apps & DesktopApps.WantedList) != 0;
+        /// <summary>오늘 쓰는 경찰 자료 검색. 쓰지 않는 날이면 없다</summary>
+        internal ArchiveCase Archive => _archive;
+        /// <summary>오늘 받은 눈 사진 한 장으로 기사를 찾는 날인지</summary>
+        internal bool FindsArticle => _archive && _archive.OnePhoto;
+        /// <summary>안구 기록을 모두 쓴 뒤 이제까지의 눈 사진으로 까마귀를 찾는 날인지</summary>
+        internal bool FindsCrow => _archive && !_archive.OnePhoto;
         internal EyeRecord EyeRecord => _eyeRecord;
         internal ClosingCase Closing => _closing;
+        /// <summary>사진을 지도에 대조해 수사팀을 보내는 날인지. 산 사람을 찾는 날에는 지도를 쓰지 않는다</summary>
+        internal bool UsesMap => !_closing;
+        /// <summary>신원 확정이나 수배자 보고가 아니라 마지막 대화로 하루를 마치는 날인지</summary>
+        internal bool EndsWithTalk => _closing || FindsCrow || (UsesWanted && _wantedList.NoMatch);
         /// <summary>강연수의 인계 없이 판독실의 연락으로 시작하는 날인지. 이날은 강연수와 대화할 수 없다</summary>
         internal bool PartnerAbsent => _messages.Length == 0;
 

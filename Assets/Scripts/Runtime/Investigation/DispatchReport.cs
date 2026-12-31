@@ -129,8 +129,8 @@ namespace EyeMaze
         }
 
         /// <summary>상대가 현재 시설로 출동시킬지 묻고, 메시지가 끝나면 출동 지시를 고를 수 있게 한다.</summary>
-        private void AskDeploy() => Analyst(Closing ? Closing.Standby : _textOperationStandby, ClockCue.STANDBY,
-            () => Prompt(Step.Deploy, Closing ? Closing.Order : _textOperationOrder, _textOperationDeploy));
+        private void AskDeploy() => Analyst(_textOperationStandby, ClockCue.STANDBY,
+            () => Prompt(Step.Deploy, _textOperationOrder, _textOperationDeploy));
 
         /// <summary>출동을 지시하기 전에 번복하는 답장을 남기고, 고른 후보가 보이는 지도로 돌아간다. 출동 횟수는 줄지 않는다.</summary>
         public void Reconsider()
@@ -152,9 +152,6 @@ namespace EyeMaze
             if (key == _replyKey) time = day.ClockAt(ReplyCue, time);
             return string.Format(day.Text(key, time), _facility.GetLocalizedString());
         }
-
-        // 살아 있는 눈 주인을 찾는 날에만 있는 자료. 있으면 그날의 글을 쓴다.
-        private ClosingCase Closing => _reader.Today.Closing;
 
         private string ReplyCue => _step switch
         {
@@ -203,8 +200,7 @@ namespace EyeMaze
                     break;
                 case Step.Found:
                     _messenger.EndReport();
-                    if (Closing) _messenger.MeetOwner();
-                    else _messenger.OfferAutopsy();
+                    _messenger.OfferAutopsy();
                     break;
                 case Step.Empty:
                     ReturnToPhotos();
@@ -246,13 +242,13 @@ namespace EyeMaze
             _step = _found ? Step.Found : Step.Empty;
             LocalizedString found = _reader.MapCase.FoundReport;
             if (_found) Analyst(found.IsEmpty ? _textOperationFound : found, ClockCue.FOUND,
-                () => Prompt(Step.Found, Closing ? Closing.FoundReply : _reader.MapCase.KnownSite ? _reader.MapCase.KnownSiteReply : _textOperationAutopsy, _textOperationSend));
+                () => Prompt(Step.Found, _reader.MapCase.KnownSite ? _reader.MapCase.KnownSiteReply : _textOperationAutopsy, _textOperationSend));
             else if (_reader.AttemptsLeft > 0)
             {
-                Analyst(Closing ? Closing.Empty : _textOperationEmpty, ClockCue.EMPTY, () => Prompt(Step.Empty, _textOperationRetry, _textOperationPhotos));
+                Analyst(_textOperationEmpty, ClockCue.EMPTY, () => Prompt(Step.Empty, _textOperationRetry, _textOperationPhotos));
                 _reader.PrepareRetry(RetryFromMap);
             }
-            else Analyst(Closing ? Closing.Removed : _textOperationRemoved, ClockCue.REMOVED, () => Dismiss(_caseNumber, ReturnToPhotos));
+            else Analyst(_textOperationRemoved, ClockCue.REMOVED, () => Dismiss(_caseNumber, ReturnToPhotos));
         }
 
         /// <summary>사건 번호 number의 수사기록철을 빼앗기는 장면을 재생한 뒤 게임오버 창을 연다. 다시 하기를 누르면 retry를 실행한다.</summary>

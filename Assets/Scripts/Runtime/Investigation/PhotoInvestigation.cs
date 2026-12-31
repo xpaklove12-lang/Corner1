@@ -77,10 +77,11 @@ namespace EyeMaze
         private int PhotoCount => _reader.Day.PhotoTotal;
         // 사진을 다 받고 판독을 끝냈으면 수사팀이 출동한 뒤라 고른 후보를 바꾸지 못한다.
         private bool Locked => _reader.SiteFound || (AllReceived && !_reader.Reading);
+        private bool UsesMap => _reader.Today.UsesMap;
         internal Button Advance => _advance;
         internal bool AllReceived => _reader.PhotoCount >= PhotoCount;
-        /// <summary>지도에 필요한 사진을 모두 받았는지. 지도를 함께 쓰는 날에는 모든 눈의 사진이 있어야 한다</summary>
-        internal bool MapReady => MapReceived >= MapPhotoCount;
+        /// <summary>지도에 필요한 사진을 모두 받았는지. 지도를 함께 쓰는 날에는 모든 눈의 사진이 있어야 하고, 지도를 쓰지 않는 날에는 늘 거짓이다</summary>
+        internal bool MapReady => UsesMap && MapReceived >= MapPhotoCount;
         /// <summary>한 지도에 겹치는 사진 수</summary>
         internal int MapPhotoCount => SumMap(day => day.PhotoTotal);
         // 받은 사진 수를 사건 시계에서도 읽게 공개
@@ -88,7 +89,7 @@ namespace EyeMaze
         private bool CanShowCandidates => _candidates.HasResult && !Searching && MapReady && !_reader.SiteFound;
         private bool CanSearch => MapReady && !_candidates.HasResult && !Searching && !_reader.SiteFound && (Mapping || _reader.Reading);
         /// <summary>이 눈의 사진은 모두 대조했지만 함께 쓰는 지도에 다른 눈의 사진이 더 필요한지</summary>
-        internal bool NeedsOther => _reader.Reading && AllReceived && !MapReady && !_candidates.Searching;
+        internal bool NeedsOther => UsesMap && _reader.Reading && AllReceived && !MapReady && !_candidates.Searching;
         internal int Received => Mathf.Min(_reader.PhotoCount, PhotoCount);
         internal string District => _candidates.Block;
         private string Facility => _reader.MapCase.Identity.FacilityAt(_reader.SiteFound ? _reader.Site : District).GetLocalizedString();
@@ -220,11 +221,11 @@ namespace EyeMaze
             SetMap(true);
         }
 
-        /// <summary>open에 따라 지도 창에 후보 대조 지도 또는 미리보기 지도를 표시한다.</summary>
+        /// <summary>open에 따라 지도 창에 후보 대조 지도 또는 미리보기 지도를 표시한다. 지도를 쓰지 않는 날에는 둘 다 숨긴다.</summary>
         internal void SetMap(bool open)
         {
-            _workspace.SetActive(open && _reader.FileCount > 0);
-            _preview.SetActive(!open && _reader.FileCount > 0);
+            _workspace.SetActive(UsesMap && open && _reader.FileCount > 0);
+            _preview.SetActive(UsesMap && !open && _reader.FileCount > 0);
             Refresh();
         }
 
@@ -263,6 +264,7 @@ namespace EyeMaze
         /// <summary>검색 중이면 지금 칠하는 범위의 근거를, 아니면 검색 단계와 지도 보기에 맞는 안내를 반환한다.</summary>
         private string MapHint()
         {
+            if (!UsesMap) return "";
             if (_candidates.Searching)
                 return _candidates.Photo >= 0 ? ShotAt(MapDayOf(_candidates.Photo, out int photo), photo).Range.GetLocalizedString() : _textMatchRunning.GetLocalizedString();
             if (CanSearch) return string.Format(_textMatchReady.GetLocalizedString(), MapPhotoCount);
@@ -295,7 +297,7 @@ namespace EyeMaze
             _route.OpenPhoto(index / PerGroup, index % PerGroup);
         }
 
-        /// <summary>대조하지 않은 사진이 있으면 큰 지도에서 후보 검색을 시작한다. 사진을 다 받기 전에는 다음 판으로 진행하고, 지도에 필요한 사진을 모두 대조한 뒤 후보를 골라야 파견을 허용한다.</summary>
+        /// <summary>대조하지 않은 사진이 있으면 큰 지도에서 후보 검색을 시작한다. 사진을 다 받기 전에는 다음 판으로 진행하고, 지도에 필요한 사진을 모두 대조한 뒤 후보를 골라야 파견을 허용한다. 지도를 쓰지 않는 날에는 사진을 다 받으면 창을 닫게 한다.</summary>
         internal bool CanContinue()
         {
             if (_candidates.Searching) return false;
@@ -306,7 +308,7 @@ namespace EyeMaze
                 ToggleMap();
                 return false;
             }
-            if (!_reader.Reading || !AllReceived) return true;
+            if (!UsesMap || !_reader.Reading || !AllReceived) return true;
             if (!Mapping)
             {
                 ToggleMap();
@@ -349,7 +351,7 @@ namespace EyeMaze
         /// <summary>지도 창이 숨겨지면 사진 아래에 복원 링크를 보이고, 후보 목록에서 파견할 때는 중복 단추를 숨긴다.</summary>
         internal void ShowActions(bool mapVisible, bool candidatesVisible)
         {
-            _mapLink.gameObject.SetActive(!mapVisible && !CanSearch);
+            _mapLink.gameObject.SetActive(UsesMap && !mapVisible && !CanSearch);
             if (_mapLink.gameObject.activeSelf) ((TMP_Text)_mapLink.targetGraphic).text = _reader.MapTitle;
 
             _advance.gameObject.SetActive(!_choosing && !(candidatesVisible && _candidates.Picked && _reader.Reading));
@@ -364,8 +366,8 @@ namespace EyeMaze
             bool listed = !string.IsNullOrEmpty(_shown) && _index >= 0 && CanShowCandidates;
             if (!Searching) CollectReceived();
             _reader.ShowCandidates(listed);
-            _candidates.Show(listed, !Locked, _reader.SiteFound ? _reader.Site : null, _received, _selectedPhoto);
-            _siteLegend.SetActive(_reader.SiteFound && !_reader.Today.Closing && !_reader.MapCase.KnownSite);
+            if (UsesMap) _candidates.Show(listed, !Locked, _reader.SiteFound ? _reader.Site : null, _received, _selectedPhoto);
+            _siteLegend.SetActive(_reader.SiteFound && !_reader.MapCase.KnownSite);
             _choosing = false;
             _confirm.interactable = true;
             if (string.IsNullOrEmpty(_shown))
@@ -381,13 +383,13 @@ namespace EyeMaze
             ShowSurvey();
             string remaining = _candidates.HasResult ? string.Format(_textRemaining.GetLocalizedString(), _candidates.Count) : _textNotSearched.GetLocalizedString();
             LocalizedString status = _reader.SiteFound ? _textTeamCounts : _textCounts;
-            _summary.text = string.Format(status.GetLocalizedString(), MapReceived, MapPhotoCount,
+            _summary.text = !UsesMap ? "" : string.Format(status.GetLocalizedString(), MapReceived, MapPhotoCount,
                 remaining, _candidates.Picked ? Facility : "", _reader.AttemptsLeft);
             _notes.text = listed || Searching ? "" : Flags.TextOf(_shown);
-            _area.text = remaining;
+            _area.text = UsesMap ? remaining : "";
             if (_reader.SiteFound)
             {
-                _notes.text = string.Format((_reader.Today.Closing ? _reader.Today.Closing.FoundNote : _reader.MapCase.KnownSite ? _reader.MapCase.KnownSiteNote : _textDispatched).GetLocalizedString(), Facility);
+                _notes.text = string.Format((_reader.MapCase.KnownSite ? _reader.MapCase.KnownSiteNote : _textDispatched).GetLocalizedString(), Facility);
                 _reader.RestoreAction();
             }
             else if (_candidates.Searching)
@@ -397,7 +399,7 @@ namespace EyeMaze
             }
             else if (CanSearch) _reader.ShowAction(_reader.MapVisible ? _textSearch : _textMapCompare);
             else if (_reader.HasPlates || (_reader.Reading && !AllReceived)) _reader.ShowAction(_textNextGroup);
-            else if (!_reader.Reading) _reader.RestoreAction();
+            else if (!UsesMap || !_reader.Reading) _reader.RestoreAction();
             else if (NeedsOther) _reader.ShowAction(_textNeedOtherAction);
             else if (!Mapping) _reader.ShowAction(_textMapCompare);
             else

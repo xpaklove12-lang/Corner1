@@ -1,0 +1,630 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: CasePiano_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 2741d4e53447a6640958270bdcd7c9e8, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 613300000002000
+    m_Localized: MMMM d, yyyy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002001
+    m_Localized: 'I contacted the families of Cho Hyeonsik and Park Eunju yesterday.
+
+      Still
+      no sign of the Crow?'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002002
+    m_Localized: No. Where was this one sent?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002003
+    m_Localized: 'Hwabong Fire Station.
+
+      Counting this one, two of last year''s
+      eyes are left.
+
+      No more came after that day, so everyone thought it was
+      over.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002004
+    m_Localized: It wasn't over?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002005
+    m_Localized: 'Three weeks later, one more arrived.
+
+      You can look at that
+      one tomorrow.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002006
+    m_Localized: Retina 0114.opt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002007
+    m_Localized: 'This eye was in the fourth parcel.
+
+      It''s in good condition.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002008
+    m_Localized: What have you found in the new eye?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002009
+    m_Localized: 'It looks like a red room. It''s still blurry.
+
+      Sending the
+      retina file and eye record.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002010
+    m_Localized: 02-0114 / Dispatch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002011
+    m_Localized: 'We found a body at {0}.
+
+      It was wrapped in plastic and hidden
+      inside a closed piano.
+
+      Both eyes are missing.
+
+      Forensics will
+      send their findings soon.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002012
+    m_Localized: Victim 05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002013
+    m_Localized: Photo 01 / No location clue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002014
+    m_Localized: Photo 03 / Pianos are kept here
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002015
+    m_Localized: Photo 02 / Wood is dried here
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002016
+    m_Localized: 'Pressing a single piano key on an auditorium stage.
+
+      Every
+      seat is empty.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002017
+    m_Localized: 'Someone stands among pianos stripped to their strings.
+
+      The
+      face is too dark to make out.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002018
+    m_Localized: 'Boards are stacked to the ceiling.
+
+      Thin sticks are set between
+      them.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002019
+    m_Localized: The piano in the auditorium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002020
+    m_Localized: A school auditorium stage. A finger presses one key of an open piano.
+      Every seat is empty.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002021
+    m_Localized: Pianos with only strings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002022
+    m_Localized: Pianos stripped to frames and strings fill a wide room. Not one
+      has keys. Someone in a hood stands among them.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002023
+    m_Localized: Boards stacked to the ceiling
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002024
+    m_Localized: Boards are stacked to the ceiling with thin sticks between them.
+      Snow falls beyond a high window.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002025
+    m_Localized: Hwabong Piano Factory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002026
+    m_Localized: Closed 2000, 0 staff  /  Piano assembly, wood drying
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002027
+    m_Localized: Hwabong Instrument Depot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002028
+    m_Localized: Days, 3 staff  /  Piano storage, moving
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002029
+    m_Localized: Old Hwabong Arts Hall
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002030
+    m_Localized: Closed 2000, 0 staff  /  Shows, piano storage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002031
+    m_Localized: Hwabong Lumberyard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002032
+    m_Localized: Days, 6 staff  /  Wood drying, board cutting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002033
+    m_Localized: Hwabong Furniture Factory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002034
+    m_Localized: 2 shifts, 11 staff  /  Wood drying, furniture assembly
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002035
+    m_Localized: Old Hwabong Sawmill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002036
+    m_Localized: Closed 1999, 0 staff  /  Log storage, wood drying
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002037
+    m_Localized: "02-0114 \xB7 Found [date]\nLocation   [facility]\nSex & age   Male,
+      est. 52\u201360 (tooth wear)\nEst. death   Night of Jan 13, 2001\nCause   Ligature
+      strangulation (homicide)\nFindings   Old burn scar on back of right hand"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002038
+    m_Localized: "Body<indent=2.6em>Male, teeth 52\u201360</indent>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002039
+    m_Localized: Mark<indent=2.6em>Burn scar, back of right hand</indent>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002040
+    m_Localized: 'We finished examining his belongings.
+
+      There were four items
+      in the inner pocket.
+
+      I''m sending the photos and forensic notes.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002041
+    m_Localized: Sheet music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002042
+    m_Localized: 'A page of piano music.
+
+      "Slowly" is written in pencil.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002043
+    m_Localized: '"For Minji to practice"'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002044
+    m_Localized: Planner page
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002045
+    m_Localized: '"Sat, Jan 13
+
+      2:00 Hwabong Elementary hall / 5:00 Minji''s"'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002046
+    m_Localized: Blank.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002047
+    m_Localized: Hearing aid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002048
+    m_Localized: 'One small hearing aid.
+
+      It is still in its box.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002049
+    m_Localized: 'A receipt is stuck to the box.
+
+      "January 12"'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002050
+    m_Localized: Letter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002051
+    m_Localized: '"Teacher, I can play with both hands now."'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002052
+    m_Localized: 'A piano drawn in crayon.
+
+      It is signed "Minji".'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002053
+    m_Localized: Slowly
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002054
+    m_Localized: Sat, Jan 13
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002055
+    m_Localized: '2:00 Hwabong Elem. hall
+
+      5:00 Minji''s'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002056
+    m_Localized: Jan 12
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002057
+    m_Localized: 'Teacher,
+
+      I can play with
+
+      both hands now.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002058
+    m_Localized: Minji
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002059
+    m_Localized: 'Did you see the face?
+
+      If Kang Yeonsu finds out, this photo
+      will disappear too.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002060
+    m_Localized: Eye Record No. 5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002061
+    m_Localized: Eye Record No. 5.rpt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002062
+    m_Localized: Jan 14, 2001   Hwabong Fire Station
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002063
+    m_Localized: Shin Jaehong was murdered while playing a piano in a school auditorium.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002064
+    m_Localized: Shin Jaehong was murdered in a room of pianos with only strings.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002065
+    m_Localized: After playing a piano in a school auditorium, Shin Jaehong was murdered
+      in a room of pianos with only strings.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002066
+    m_Localized: Shin Jaehong was murdered while looking at boards stacked to the
+      ceiling.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002067
+    m_Localized: After playing a piano in a school auditorium, Shin Jaehong was murdered
+      while looking at boards stacked to the ceiling.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002068
+    m_Localized: After looking at boards stacked to the ceiling, Shin Jaehong was
+      murdered in a room of pianos with only strings.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002069
+    m_Localized: After playing a piano in a school auditorium and looking at boards
+      stacked to the ceiling, Shin Jaehong was murdered in a room of pianos with
+      only strings.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002070
+    m_Localized: Piano teacher
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002071
+    m_Localized: Kindergarten teacher
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002072
+    m_Localized: Music shop owner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002073
+    m_Localized: School caretaker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002074
+    m_Localized: Carpenter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002075
+    m_Localized: Piano academy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002076
+    m_Localized: Kindergarten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002077
+    m_Localized: Music shop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002078
+    m_Localized: Moving company
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002079
+    m_Localized: Home lessons
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002080
+    m_Localized: Has a burn scar on the back of the right hand.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002081
+    m_Localized: Has a burn scar on the back of the left hand.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002082
+    m_Localized: Has a scar on the back of the right hand.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002083
+    m_Localized: Shin Jaehong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002084
+    m_Localized: Went out to work on January 13 and never came back. Lately he was
+      slow to answer when called.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002085
+    m_Localized: Kwon Osik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002086
+    m_Localized: Went fishing on January 12 and never came back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002087
+    m_Localized: Ma Jincheol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002088
+    m_Localized: Lost contact after he went out to work on January 13.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002089
+    m_Localized: Guk Seungmo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002090
+    m_Localized: Lost contact after a phone call from home on the evening of January
+      13. His hearing was so sharp that small sounds woke him.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002091
+    m_Localized: Byeon Changu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002092
+    m_Localized: He drove off, and only his car was found in a parking lot.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002093
+    m_Localized: Bong Taesu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002094
+    m_Localized: He stepped out while unpacking in his new home and never returned.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002095
+    m_Localized: Eo Yunja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002096
+    m_Localized: Said she was going to the market and has not been in touch since.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002097
+    m_Localized: Gal Myeongsun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002098
+    m_Localized: She called to say she was on the bus, but nobody saw her get off.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002099
+    m_Localized: Maeng Dosik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002100
+    m_Localized: He did not show up on the day of his hospital visit.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002101
+    m_Localized: Ye Byeonghun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002102
+    m_Localized: He has not returned for three days, leaving his things in his room.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002103
+    m_Localized: So Yeonggil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002104
+    m_Localized: Went to lock up the school and never came home.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002105
+    m_Localized: Bang Inseok
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002106
+    m_Localized: Unloaded his cargo and never returned to the company.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002107
+    m_Localized: Pi Sanggeun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002108
+    m_Localized: Went out after lunch and never returned to the workshop.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002109
+    m_Localized: Seonu Gyeong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002110
+    m_Localized: Lost contact after her Saturday lessons.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002111
+    m_Localized: Pyeon Jisu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002112
+    m_Localized: We were going to see a movie, but she never came.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002113
+    m_Localized: Yong Hanbyeol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002114
+    m_Localized: Said she was taking the last bus but never came home.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002115
+    m_Localized: Bin Jaegu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002116
+    m_Localized: He vanished, leaving the shop open.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002117
+    m_Localized: Gyeon Mira
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002118
+    m_Localized: Went to pick up stock and never came back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002119
+    m_Localized: Ra Jongpil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002120
+    m_Localized: Went out for early exercise and never came back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002121
+    m_Localized: Mo Sanggil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002122
+    m_Localized: Has not answered the phone for three days.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002190
+    m_Localized: 'For Minji
+
+      to practice'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002200
+    m_Localized: 'You wrote Shin Jaehong on No. 5.
+
+      Still no sign of the Crow?'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002201
+    m_Localized: Please send me the wanted list.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002202
+    m_Localized: ...Was someone in the photo?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002203
+    m_Localized: It's too dark to tell.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002204
+    m_Localized: 'Here is the list.
+
+      If you find him, tell me first.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002205
+    m_Localized: Did anyone on the wanted list match?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002206
+    m_Localized: No one.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002207
+    m_Localized: 'Then you were mistaken.
+
+      That''s enough for today.'
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []
