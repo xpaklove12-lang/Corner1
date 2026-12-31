@@ -56,7 +56,7 @@ flowchart TD
 
 - 사고 당일 저녁부터 다음 날 새벽까지 기록 렌즈 네 개를 판독한다. 렌즈마다 고리 세 판을 풀어 사진 세 장을 복원한다. 사진과 전체 배치도를 대조해 네 구역 24개 방 중 한 곳에 회수기를 보낸다. 회수기 화면에는 선택한 방의 설비가 보인다.
 - 검안 정보와 회수물 두 점, 근무 기록을 받은 뒤 신원을 확정할 수 있다. 수신을 기다리는 동안에는 사람을 골라 두어도 확정 기회를 쓰지 않는다.
-- 신원을 맞히면 마지막 장면과 검안 기록을 대조해 사인을 고른다. 이도윤은 관찰창 너머 외눈과 시선이 닿는 순간 심장이 멎었다. 서유진은 수중 괴물이 부르는 노래를 듣고 스스로 계단을 내려가 익사했다. 강태오는 실시간 카메라에 찍히자 검은 두 손에 눌려 두께 1mm의 필름처럼 화면에 붙었다. 이수현은 보존 서고의 비상구 화살표가 위를 향한 순간 중력이 뒤집혀 천장에 추락했다. 틀리면 어긋나는 증거를 확인하고 다시 고른다.
+- 신원을 맞히면 마지막 장면과 검안 기록을 대조해 사인을 고른다. 이도윤은 계단을 내려온 괴물을 올려다보다 외눈과 시선이 닿는 순간 심장이 멎었다. 서유진은 수중 괴물이 부르는 노래를 듣고 스스로 계단을 내려가 익사했다. 강태오는 실시간 카메라에 찍히자 검은 두 손에 눌려 두께 1mm의 필름처럼 화면에 붙었다. 이수현은 보존 서고의 비상구 화살표가 위를 향한 순간 중력이 뒤집혀 천장에 추락했다. 틀리면 어긋나는 증거를 확인하고 다시 고른다.
 - 남의 이름을 확정하면 관찰창이 열려 외눈과 눈을 마주치고 죽는다. 본인 이름을 찾으면 발신함의 촬영 금지 공지와 마지막 퇴실 인증이 열린다. 실시간 얼굴 촬영은 사망으로, 사번 기록 대조는 생환으로 이어진다. 사망 시 직전 렌즈의 시작 지점에서 이어 할 수 있고, 탈출하면 재단 진행만 지운다.
 
 ### 재단 조직도와 퇴실자 확인 (CASE-67)
@@ -151,17 +151,19 @@ PC의 “조직도”에는 본부장, 부서장 4명과 8개 팀 직원 24명�
 
 #### 도망치며 본 장소와 마지막 시야
 
-- 인계실의 빈 의자 셋이 관찰창 옆으로 스친다. 붉은 난간의 계단이 보이는 문을 붙잡고 뒤돌아본 순간 차광막 틈에 눈 하나가 보인다.
-- 비상 저수조의 첫 장은 사고 전 출입띠 기억이다. 둘째 장에서 노래를 피해 보행교를 달린다. 다리 끝 계단을 내려가 물이 눈에 찰 때 수면 아래 입술이 스친다.
-- 보안 관제실에서 왼쪽 탱크 창을 지나 달려가지만 철망 앞에서 차단문이 닫힌다. 마지막에 생중계 화면 속 등 뒤에 검은 손끝만 보인다.
-- 보존 서고에서는 서가 세 줄 사이를 지나 X자 승강기가 마주 보이는 문으로 도망친다. 오른쪽 유도등의 화살표가 위로 돌아가고 검은 구두 한 짝이 천장을 딛는다.
+첫 장에서는 도망치다 먼저 당한 동료들을 본다. 둘째 장에서는 괴물의 발이 보인다. 마지막 장에서 시선을 옮겨 괴물과 마주친다.
+
+- 인계실 관찰창 너머 의자 셋 옆에 직원들이 쓰러져 있다. 문을 열자 맞은편 붉은 난간 사이에서 발톱이 계단을 움켜쥔다. 고개를 들면 난간을 잡은 괴물의 외눈과 눈이 마주친다.
+- 비상 저수조에서 물에 뜬 직원들을 지나 중앙 보행교를 달린다. 다리 끝 물속 계단을 거슬러 올라오는 물갈퀴를 본 뒤 노래가 흘러나오는 커다란 입과 마주친다.
+- 보안 관제실 왼쪽 창에는 원통형 탱크가, 모니터에는 화면에 눌린 동료들의 얼굴이 보인다. 철망 앞에서 차단문이 닫히자 휴대 화면에만 검은 발이 찍힌다. 생중계 속 자기 등 뒤에서 괴물이 양손을 펼친다.
+- 보존 서고의 서가 세 줄 위로 천장에 붙은 직원들이 보인다. X자 승강기 맞은편 문 위에는 검은 구두가 거꾸로 서 있다. 오른쪽 유도등의 화살표가 위를 향하고 거꾸로 매달린 괴물의 하얀 얼굴이 다가온다.
 
 ### 기억 사진과 건물 평면도 대조 (CASE-06)
 
 처음에는 제2판독실과 이송동·수처리동·관제동·기록동이 회랑으로 연결된 지하동 전체가 보인다. 구역이나 방을 가리키면 하단에서 용도와 기록을 확인한다. 구역을 누르거나 그 위에서 휠을 위로 굴리면 해당 평면도로 확대된다. 상단 탭으로 다른 구역으로 이동하고 전체도 단추나 휠을 아래로 굴려 돌아온다. 확대된 방의 문에서 맞은편 벽까지 점선으로 시야를 확인한다.
 
 - 서쪽 구역은 관찰창 너머 의자 세 개와 열린 문 바로 건너편 붉은 난간 계단을 찾는다.
-- 동쪽 구역은 중앙 보행교에서 수중 계단까지 막힘없이 걸을 수 있는 방을 찾는다. 야간에 닫힌 철문은 빨간 빗금으로 표시한다. 사고 전 출입띠 기억은 위치 없이 신원 단서로만 쓴다.
+- 동쪽 구역은 중앙 보행교에서 수중 계단까지 막힘없이 걸을 수 있는 방을 찾는다. 야간에 닫힌 철문은 빨간 빗금으로 표시한다. 세 장을 복원하고 지도가 열린 상태에서 사진 창의 ‘사고 전 기억’을 누르면 출입띠를 따로 본다. 이 사진은 위치와 판독 순번이 없다. ‘기억 사진’이나 사진 넘김으로 원래 사진에 돌아오며 수색 후보와 남은 파견 횟수는 유지된다.
 - 중앙 구역은 모니터를 바라본 사람의 왼쪽 창으로 보인 탱크와 차단문 앞 철망을 확인한 뒤 격리 후 실시간 수신과 전날 녹화 재생을 구분한다.
 - 남쪽 구역은 서가 세 줄과 문 맞은편의 X자 승강기를 찾고, 방 안에서 출구를 바라볼 때 어느 쪽에 유도등이 붙었는지 대조한다. 도면에는 유도등의 위치만 표시한다.
 - 구역을 고르기 전에는 제목이나 안내에서 정답 구역을 지정하지 않는다. 구역을 바꾸거나 사진을 넘겨도 선택과 제외 표시는 남는다.
@@ -417,7 +419,7 @@ PC의 “조직도”에는 본부장, 부서장 4명과 8개 팀 직원 24명�
 판을 풀면 렌즈가 어두워지고 받은 사진의 광경이 둥근 렌즈 안에 떠오른다. 눈을 깜빡이며 볼 곳을 차례로 본 뒤 광경 아래에 조사 글이 적힌다.
 
 - 사진 위에는 글이 뜨지 않는다. 광경은 흔들리지 않는다.
-- 볼 곳은 사진마다 정한다. 정하지 않은 사진은 눈을 한 번 떠 전체를 보여 준다. 재단 사건의 마지막 장에서는 괴물의 일부에 시선이 약 0.2초 머물고 눈이 완전히 감긴 뒤 조사 글이 나타난다.
+- 볼 곳은 사진마다 정한다. 정하지 않은 사진은 눈을 한 번 떠 전체를 보여 준다. 재단 사건의 마지막 장에서는 괴물의 얼굴에 시선이 0.52~0.58초 머문다. 눈이 완전히 감긴 뒤 조사 글이 나타나고 PC에서 같은 장면을 정지 사진으로 다시 볼 수 있다.
 - 첫 사진은 조사 글이 완성된 뒤 1.5초가 지나면 자동으로 단말에 열린다. 다음 사진은 입력을 기다린다. Enter나 클릭 한 번에 남은 조사 글이 모두 보이고, 다시 누르면 넘어간다. Esc와 Tab은 바로 넘어간다. 글이 다 나오면 아래 안내의 "모두 보기"가 "사진 열기"로 바뀐다.
 - 일반 사진은 넘어갈 때 본 곳에서 0과 1이 번져 광경을 덮는다. 마지막에 눈을 감은 사진은 어둠을 유지한다. 이어서 단말에서 정지 사진이 복구되며 놓친 부분을 확대해 확인할 수 있다.
 - 사진을 받고 기억을 다 보기 전에 컴퓨터로 가면 남은 기억을 건너뛰고 사진 창에서 이어서 읽는다.
@@ -567,7 +569,7 @@ PC의 “조직도”에는 본부장, 부서장 4명과 8개 팀 직원 24명�
 | CASE-01 | `OptographerStation.MonitorHit`, `OptographerStation.UpdateHints`, `DeskSilhouette.Project`, `DeskHighlightSettings.ApplyStyle`, `DeskHint.SetStyle`, `DeskHint.Show`, `DeskHint.DrawParts`, `DeskProjection.SourcePixel`, `DeskHint.shader`, `GameInputManager.TryEnterScope`, `GameInputManager.TurnLeft`, `GameInputManager.TurnRight`, `GameInputManager.TryConsumeConfirm`, `OptographerStation.Update`, `OptographerStation.MoveView`, `OptographerAperture.Open`, `OptographerFans.Advance`, `EvidencePuzzle.PrepareReading`, `OptographerStation.LensFraming`, `IrisScope.FollowApproach`, `CaseDesktop.AttachScreen`, `DesktopWorkspace.FitWorkspace`, `CrtSurface.ModifyMesh`, `CrtDisplay.Awake`, `CrtDisplay.TryPixel`, `CrtDisplay.ScreenPoint`, `CrtRaycaster.Raycast`, `CrtScrollRect.OnDrag`, `CrtScrollbar.OnDrag`, `MemoryGlimpse.PhotoPoint`, `EvidencePuzzle.EnterScope`, `IrisScope.Open`, `IrisScope.Advance`, `OptographerStation.ZoomLens`, `IrisOverlay.Radius`, `IrisOverlay.Beam`, `IrisDial.Advance`, `EvidencePuzzle.BoardPoint`, `IrisScan.shader` |
 | CASE-02 | `메신저창.prefab`의 ContactViewport와 ContactList, `CrtScrollRect`, `CaseDesktop.RefreshReceived`, `CaseDesktop.OpenMonitor`, `DesktopWorkspace.FitWorkspace`, `DesktopTitleBar.KeepVisible`, `CaseMessageFeed.Enqueue`, `CaseMessageFeed.Reveal`, `EvidenceReader.Receive`, `CaseMessenger.ReceiveFirstContact`, `CaseMessenger.HasContact`, `DialogueFlow.Attachments`, `CaseMessenger.ReceiveLines`, `CaseMessenger.RefreshContacts`, `CaseMessenger.CompleteTransfer`, `CaseMessenger.OpenLinked`, `CaseChatLog.Incoming`, `CaseChatLog.Outgoing`, `CaseChatLog.FileCard`, `ChatCardLayer.ModifyMesh`, `CaseMessenger.EnsureConversations`, `CaseMessenger.BlinkFirstContacts`, `CaseChatLog.Show`, `CaseMessenger.ShowReplyBox`, `MessengerLayout.Arrange`, `Scrollbar.prefab` |
 | CASE-03 | `GameInputManager.PreviousRecordPressed`, `GameInputManager.NextRecordPressed`, `EvidenceReader.Receive`, `EvidenceReader.Confirm`, `CaseDesktop.Close`, `CaseDesktop.OpenScope`, `OptographerStation.Resume` |
-| CASE-04 | `CaseDay.Shot.ReportTitle`, `CaseDay.Shot.ReportBody`, `PhotoInvestigation.ShowSurvey`, `PhotoInvestigation.Turn`, `PhotoInvestigation.Enlarge`, `EvidenceRoute.SelectPhoto`, `EvidenceRoute.ShowPhoto`, `PhotoInvestigation.ToggleMap` |
+| CASE-04 | `CaseDay.Shot.ReportTitle`, `CaseDay.Shot.ReportBody`, `PhotoInvestigation.ShowSurvey`, `PhotoInvestigation.Turn`, `PhotoInvestigation.Enlarge`, `EvidenceRoute.SelectPhoto`, `EvidenceRoute.ShowPhoto`, `PhotoInvestigation.ToggleMap`, `CaseDay.EarlierPhoto`, `PhotoInvestigation.OpenReference`, `EvidenceRoute.ShowReference` |
 | CASE-05 | `GameInputManager.PreviousChatPressed`, `CaseHandover.ReceivePage`, `CaseHandover.Advance` |
 | CASE-06 | `FacilityAtlas.Navigate`, `FacilityCampusPlan.Draw`, `FacilityOverlay.ShowSight`, `PlanSpace.Point` |
 | CASE-07 | `SkipIndicator.ReadHold`, `DispatchReport.Advance`, `DispatchReport.Depart`, `EvidenceReader.Search`, `EvidenceReader.FinishTrip`, `CaseDesktop.CloseEvidence`, `FoundCutscene.Play` |

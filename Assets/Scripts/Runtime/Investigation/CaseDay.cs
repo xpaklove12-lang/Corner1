@@ -201,6 +201,8 @@ namespace EyeMaze
         [Tooltip("이 날 대조하는 사진 묶음 수. 묶음 하나에 든 사진 수만큼 판을 푼다")]
         [SerializeField, Min(1)] private int _groups = 1;
         [SerializeField] private Frame[] _frames;
+        [Tooltip("판독을 마친 뒤 PC에서 따로 읽는 사고 전 사진. 렌즈 판수와 수색 위치에는 포함하지 않는다.")]
+        [SerializeField] private Shot _earlierPhoto;
 
         [Header("소지품")]
         [Tooltip("검안 정보를 읽은 뒤에 받는 물건. 비우면 소지품이 없는 날이다")]
@@ -245,6 +247,7 @@ namespace EyeMaze
         /// <summary>이 눈에서 받는 사진 수</summary>
         internal int PhotoTotal => _groups * PhotosPerGroup;
         internal Frame[] Frames => _frames;
+        internal Shot EarlierPhoto => _earlierPhoto;
         internal Belonging[] Belongings => _belongings;
         internal float BelongingsDelay => _belongingsDelay;
         internal DesktopApps Apps => _apps;

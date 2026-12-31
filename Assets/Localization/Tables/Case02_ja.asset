@@ -489,7 +489,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002000
-    m_Localized: "F-01判読終了。\n観察窓越しに視線が一致。同時刻に心停止。"
+    m_Localized: "F-01判読終了。\n通過者1名。扉を押さえた職員は一つ目と目が合った瞬間に心停止。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002001
@@ -497,7 +497,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002002
-    m_Localized: "復元静止画による被害なし。\n観察窓越しに直接目が合った生存者0名。"
+    m_Localized: "復元静止画による被害なし。\n現場で一つ目と直接目が合った生存者0名。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002003
@@ -505,7 +505,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002004
-    m_Localized: "第２判読室の夜勤者1名。\nF-02に同じ入館バンドを確認。現場音声を隔離。"
+    m_Localized: "第２判読室の夜勤者1名。\nF-02の事故前の記録に同じ入館バンドを確認。現場音声を隔離。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002005
@@ -557,15 +557,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002017
-    m_Localized: "橋の向こうまで"
+    m_Localized: "水に浮かぶ作業着"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002018
-    m_Localized: "長方形の水槽中央に黄色い手すりの橋。\n歌声から逃げ、遮るものもなく端まで走る。"
+    m_Localized: "長方形の水槽の中央に黄色い手すりの橋。\n左の水面に職員二人がうつ伏せで浮かぶ。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002019
-    m_Localized: "歌声から逃げ、水槽中央のまっすぐな橋を遮るものもなく駆け抜ける。濡れた手袋が黄色い手すりから滑る。"
+    m_Localized: "歌声から逃げて水槽中央の橋を遮るものもなく駆け抜ける。黄色い手すりの向こうに作業着の二人が浮かんでいる。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002020
@@ -573,19 +573,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002021
-    m_Localized: "目の高さの水面"
+    m_Localized: "上がってくる足"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002022
-    m_Localized: "橋の先からそのまま水中へ階段を降りる。\n水が目に達した瞬間、歌う口の端が見える。"
+    m_Localized: "橋の先から水中へ続く広い階段。\n水かきのある白い両足が上ってくる。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002023
-    m_Localized: "歌に誘われ、橋の先のコンクリート階段を自分の足で降りる。水が目に達した時、歌う唇の端が一瞬見える。"
+    m_Localized: "橋の先のコンクリート階段で足を止める。長い爪の間に水かきが張る。白い両足が一段ずつ上がってくる。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002024
-    m_Localized: "水面の下"
+    m_Localized: "水中の階段"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002025
@@ -637,11 +637,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002037
-    m_Localized: "{0}で遺体1体を引き揚げ。\n階段に一人分の足跡。水から出た痕跡なし。"
+    m_Localized: "{0}で眼球F-02の持ち主を引き揚げ。\n階段に一人分の靴跡。水から出た痕跡なし。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002038
-    m_Localized: "歌声から逃げていた女性は橋の端で足を緩めた。歌に合わせて一人で階段を降りる。沈む直前に口の一部が映った。"
+    m_Localized: "橋の端で駆け足が止まった。水中から両足が階段を上ってきた。女性は歌に合わせて一人で降りていき、水に沈んだ。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002044
@@ -718,6 +718,22 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 719890000002062
     m_Localized: "通信端末修理。回線復旧には当直技師の立ち会いが必要。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002063
+    m_Localized: "口だけの顔"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002064
+    m_Localized: "歌に誘われ階段を降り、水に沈んでいく。\n目も鼻もない顔に黒い口が開く。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002065
+    m_Localized: "歌を追って水に入る。顔を上げると目も鼻もない顔がある。白い唇の間の真っ黒な口から歌が聞こえる。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002066
+    m_Localized: "歌う口"
     m_Metadata:
       m_Items: []
   references:

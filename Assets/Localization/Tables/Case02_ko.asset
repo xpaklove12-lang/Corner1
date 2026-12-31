@@ -567,7 +567,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002000
-    m_Localized: "F-01 판독 종료.\n관찰창 양쪽에서 시선 접촉. 같은 시각 심정지."
+    m_Localized: "F-01 판독 종료.\n통과자 1명. 문을 잡고 있던 직원은 외눈과 시선이 닿은 순간 심정지."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002001
@@ -575,7 +575,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002002
-    m_Localized: "복원 사진은 정지 화면. 피해 사례 없음.\n관찰창을 통해 직접 눈이 마주친 생존자 0명."
+    m_Localized: "복원 사진은 정지 화면. 피해 사례 없음.\n현장에서 외눈과 직접 눈이 마주친 생존자 0명."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002003
@@ -583,7 +583,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002004
-    m_Localized: "제2판독실 야간 근무자 1명.\nF-02에서 같은 출입띠 확인. 현장 음성 격리."
+    m_Localized: "제2판독실 야간 근무자 1명.\nF-02의 사고 전 기록에 같은 출입띠 확인. 현장 음성 격리."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002005
@@ -635,15 +635,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002017
-    m_Localized: "다리 끝까지"
+    m_Localized: "물에 뜬 작업복"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002018
-    m_Localized: "직사각형 수조 중앙에 노란 난간의 보행교.\n노래를 피해 막힘없이 끝까지 달린다."
+    m_Localized: "직사각형 수조 한가운데 노란 난간의 보행교.\n왼쪽에 직원 둘이 엎어진 채 떠 있다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002019
-    m_Localized: "노래를 피해 수조 중앙의 일자 보행교를 막힘없이 뛰어 건넌다. 젖은 장갑이 노란 난간에서 미끄러진다."
+    m_Localized: "노래를 피해 수조 중앙의 일자 보행교를 막힘없이 달린다. 노란 난간 너머 작업복을 입은 두 사람이 떠 있다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002020
@@ -651,19 +651,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002021
-    m_Localized: "눈높이의 수면"
+    m_Localized: "거슬러 오는 발"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002022
-    m_Localized: "다리 끝에서 곧장 물속 계단을 내려간다.\n눈높이의 물결 아래 노래하는 입술 한쪽이 보인다."
+    m_Localized: "다리 끝에서 물속으로 이어진 넓은 계단.\n물갈퀴 달린 흰 발 두 개가 올라온다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002023
-    m_Localized: "노래에 홀려 다리 끝 콘크리트 계단을 내 발로 내려간다. 물이 눈에 찰 때 노래하는 입술 한 조각이 스친다."
+    m_Localized: "다리 끝의 콘크리트 계단에 멈춰 선다. 긴 발톱 사이에 물갈퀴가 팽팽하다. 흰 두 발이 한 단씩 올라온다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002024
-    m_Localized: "수면 아래"
+    m_Localized: "물속 계단"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002025
@@ -715,11 +715,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002037
-    m_Localized: "{0}에서 시신 1구 인양.\n계단에 한 사람의 발자국. 물에서 나온 흔적 없음."
+    m_Localized: "{0}에서 F-02 안구의 주인 인양.\n계단에 한 사람의 신발 자국. 물에서 나온 흔적 없음."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002038
-    m_Localized: "노래를 피해 보행교를 달리던 여성이 다리 끝에서 걸음을 늦췄다. 노래에 맞춰 혼자 계단을 내려갔다. 물에 잠기기 직전 입의 일부가 보였다."
+    m_Localized: "보행교 끝에서 달리던 발소리가 멎었다. 물속에서 두 발이 계단을 거슬러 올라왔다. 여성은 노래에 맞춰 혼자 계단을 내려가 물에 잠겼다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002044
@@ -796,6 +796,22 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 719890000002062
     m_Localized: "통신 단말 수리. 회선 복구는 당직 기사 입회 필요."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002063
+    m_Localized: "입뿐인 얼굴"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002064
+    m_Localized: "노래에 홀려 계단을 내려가 물에 잠긴다.\n눈도 코도 없는 얼굴에 검은 입이 벌어진다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002065
+    m_Localized: "노래를 따라 물에 들어간다. 고개를 드니 눈도 코도 없는 얼굴. 하얀 입술 사이 검은 입에서 노래가 난다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002066
+    m_Localized: "노래하는 입"
     m_Metadata:
       m_Items: []
   references:

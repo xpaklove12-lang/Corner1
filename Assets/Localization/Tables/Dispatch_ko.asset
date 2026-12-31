@@ -19,7 +19,7 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 4095049847
-    m_Localized: "{0}에서 시신 1구 확인. 생체 신호 없음."
+    m_Localized: "{0}에서 판독 중인 안구와 일치하는 시신 1구 확인. 생체 신호 없음."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049860
@@ -31,7 +31,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049864
-    m_Localized: "보내 줘. {0} 안에 시신이 있어?"
+    m_Localized: "보내 줘. {0}에 이 눈의 주인이 있어?"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049874
@@ -47,7 +47,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049889
-    m_Localized: "{0}에서 시신 1구 확인.\n검안 기록 수신 중."
+    m_Localized: "{0}에서 판독 중인 안구와 일치하는 시신 1구 확인.\n검안 기록 수신 중."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049890
@@ -55,7 +55,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049891
-    m_Localized: "{0} 수색 완료. 시신 0구.\n회수기 복귀 중."
+    m_Localized: "{0} 수색 완료. 판독 중인 안구와 일치하는 시신 없음.\n회수기 복귀 중."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049892

@@ -705,15 +705,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003013
-    m_Localized: "자리를 박차고"
+    m_Localized: "유리에 눌린 얼굴"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003014
-    m_Localized: "감시 화면 여러 대 앞에서 벌떡 일어난다.\n왼쪽 창밖에 원통형 탱크가 보인다."
+    m_Localized: "왼쪽 창밖엔 원통형 탱크.\n화면 두 대에 직원들의 얼굴과 손이 눌려 있다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003015
-    m_Localized: "의자가 덜컹 밀린다. 모니터 여러 대와 그 왼쪽 창밖의 원통형 탱크를 뒤로하고 출구로 뛴다."
+    m_Localized: "모니터 왼쪽 창밖에 은빛 원통형 탱크. 가운데 화면 두 대에 동료들이 한 명씩 눌려 있다. 출구로 뛴다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003016
@@ -721,15 +721,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003017
-    m_Localized: "닫힌 차단문"
+    m_Localized: "화면 속 발끝"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003018
-    m_Localized: "철망에 매달린다. 바로 너머에서\n차단문 두 짝이 닫힌다. 격리 완료."
+    m_Localized: "철망 너머로 차단문 두 짝이 잠겼다.\n손에 든 화면에만 검은 두 발이 보인다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003019
-    m_Localized: "달려가 왼손으로 철망을 움켜쥔다. 바로 앞에서 차단문 두 짝이 맞물린다. 잠금등이 빨갛다. 격리됐다."
+    m_Localized: "철망 바로 앞에서 차단문 두 짝이 맞물렸다. 격리 완료. 손에 든 화면에만 길고 검은 발가락이 보인다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003020
@@ -737,15 +737,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003021
-    m_Localized: "내 뒷모습"
+    m_Localized: "오른쪽 어깨 너머"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003022
-    m_Localized: "빨간 생중계 표시. 촬영 시각은 지금이다.\n내 등 뒤로 검은 손끝만 유리에 눌려 있다."
+    m_Localized: "빨간 생중계 표시. 내 뒷모습 위로\n이목구비 없는 검은 머리가 기울어진다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003023
-    m_Localized: "붉은 생중계 시각이 단말과 같다. 내 등 뒤로 검은 손끝 셋이 스친다. 몸이 납작해지며 화면이 끊긴다."
+    m_Localized: "생중계 시각이 단말과 같다. 내 오른쪽 어깨 위로 검은 얼굴이 기운다. 두 손이 나를 화면에 짓누른다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003024
@@ -801,11 +801,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003037
-    m_Localized: "{0} 수색 완료. 바닥에 시신 없음.\n모니터 표면에서 시신 1구 분리. 두께 1 mm."
+    m_Localized: "{0}에서 F-03 안구의 주인 확인.\n모니터에서 시신 분리. 두께 1 mm."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003038
-    m_Localized: "실시간 영상 속 남자의 등 뒤에서 유리를 누르는 검은 손끝만 보였다. 전송이 끊긴 화면에 두께 1 mm의 시신이 붙어 있었다."
+    m_Localized: "실시간 화면에 남자의 뒷모습이 잡혔다. 등 뒤에서 검은 형체가 양손으로 그를 화면에 눌러 붙였다. 시신의 두께는 1 mm였다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003044
@@ -833,7 +833,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003050
-    m_Localized: "출입 기록 · 제2판독실\n출입띠 인식 실패 후 수동 개방. 1명 입실. 공지 발령까지 추가 출입 없음.\n실내 단말에서 직인 사용. 권한은 야간 통제관과 직무 대행자에게만 있다.<page>공지 수신 직후 · 마지막 무전\n“늦었어. 차단문 닫혔다. 화면 끝에 저 손가락… 카메라 꺼. 내 등이 보여.”\n실시간 영상이 끊기기 직전, 피사체의 두께가 1 mm로 고정됐다."
+    m_Localized: "출입 기록 · 제2판독실\n출입띠 인식 실패 후 수동 개방. 1명 입실. 공지 발령까지 추가 출입 없음.\n실내 단말에서 직인 사용. 권한은 야간 통제관과 직무 대행자에게만 있다.<page>공지 수신 직후 · 마지막 무전\n“문이 닫혔다. 화면에 발이 보여. 내 뒤에… 카메라 꺼. 내 등이 보여.”\n실시간 영상이 끊기기 직전, 피사체의 두께가 1 mm로 고정됐다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003051
@@ -929,7 +929,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004011
-    m_Localized: "수신한 야간 공지\n“실시간 촬영 금지. 사번 기록으로만 본인 확인.”\n\n강태오의 마지막 무전\n“늦었어. 차단문 닫혔다. 화면 끝에 저 손가락… 카메라 꺼. 내 등이 보여.”"
+    m_Localized: "수신한 야간 공지\n“실시간 촬영 금지. 사번 기록으로만 본인 확인.”\n\n강태오의 마지막 무전\n“문이 닫혔다. 화면에 발이 보여. 내 뒤에… 카메라 꺼. 내 등이 보여.”"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004012
@@ -937,15 +937,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004013
-    m_Localized: "서가 사이로"
+    m_Localized: "천장에 누운 사람들"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004014
-    m_Localized: "서가 세 줄 사이로 달아난다.\n발을 멈춰도 한 걸음이 더 들린다."
+    m_Localized: "서가 세 줄 사이로 달아난다.\n천장 형광등 양옆에 직원 둘이 누워 있다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004015
-    m_Localized: "서가 세 줄 사이로 달아난다. 멈췄는데 머리 위에서 한 걸음이 더 들린다. 몸을 낮추고 통로 끝 문까지 뛴다."
+    m_Localized: "나란히 선 서가 세 줄 사이를 뛴다. 천장에 동료 둘이 누워 있다. 한 명은 웅크리고 한 명은 두 팔을 벌렸다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004016
@@ -953,15 +953,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004017
-    m_Localized: "열린 출구"
+    m_Localized: "문 위의 구두"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004018
-    m_Localized: "문 정면에 화물 승강기의 X자 철문.\n오른쪽 벽 유도등은 오른쪽을 가리킨다."
+    m_Localized: "열린 문 정면에 X자 철문의 화물 승강기.\n검은 구두 두 짝이 문 위 천장을 딛고 있다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004019
-    m_Localized: "문틀을 짚는다. 복도 건너 정면에 화물 승강기의 X자 철문. 문 오른쪽 벽 녹색 유도등의 화살표는 수평이다."
+    m_Localized: "문 정면에 화물 승강기의 X자 철문. 문 오른쪽 녹색 유도등과 천장을 딛는 두 구두가 오른쪽을 가리킨다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004020
@@ -969,15 +969,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004021
-    m_Localized: "위로 떨어진다"
+    m_Localized: "거꾸로 내려온 얼굴"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004022
-    m_Localized: "흰 화살표가 위로 돌아간다.\n천장을 딛고 사라지는 검은 구두 한 짝."
+    m_Localized: "흰 화살표가 위로 돈다. 천장을 딛고 선 것이\n눈도 코도 입도 없는 얼굴을 들이민다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004023
-    m_Localized: "화살표가 위로 돈다. 서류와 의자가 천장에 붙는다. 천장을 딛는 검은 구두와 발목. 나도 위로 떨어진다."
+    m_Localized: "고개를 드니 거꾸로 된 흰 얼굴이 코앞이다. 화살표가 위로 돈다. 의자와 서류, 내 몸이 천장으로 떨어진다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004024
@@ -1033,7 +1033,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004037
-    m_Localized: "{0} 바닥 수색 완료. 시신 0구.\n탐색 방향 변경. 천장에서 시신 1구 확인."
+    m_Localized: "{0} 바닥에서 F-04 안구의 주인 미발견.\n탐색 방향 변경. 천장에서 대상 확인."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004038

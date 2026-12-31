@@ -604,7 +604,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002000
-    m_Localized: "F-01 closed.\nEye contact through the glass. Cardiac arrest at the same instant."
+    m_Localized: "F-01 closed.\nOne person passed through. The man holding the door went into cardiac arrest upon eye contact."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002001
@@ -612,7 +612,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002002
-    m_Localized: "Restored stills have caused no injuries.\nNo survivors of direct eye contact through the window."
+    m_Localized: "Restored stills have caused no injuries.\nNo one has survived direct eye contact with the creature."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002003
@@ -620,7 +620,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002004
-    m_Localized: "One night worker from Reading Room 2.\nSame wristband in F-02. Scene audio quarantined."
+    m_Localized: "One night worker from Reading Room 2.\nSame band in a pre-incident record from F-02. Scene audio quarantined."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002005
@@ -672,15 +672,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002017
-    m_Localized: "To the far end"
+    m_Localized: "Floating uniforms"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002018
-    m_Localized: "A yellow-railed bridge bisects the rectangular tank.\nI flee the singing. The path is clear to the end."
+    m_Localized: "A yellow-railed bridge bisects a rectangular tank.\nTwo workers float face down on my left."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002019
-    m_Localized: "I flee the song. The bridge down the center of the tank is clear all the way across. My wet glove slips off the yellow rail."
+    m_Localized: "I run from the singing. The central bridge is clear to the far end. Beyond the yellow rail, two people in work clothes float face down."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002020
@@ -688,19 +688,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002021
-    m_Localized: "Water at eye level"
+    m_Localized: "Climbing out"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002022
-    m_Localized: "I step off the bridge and down the flooded stairs.\nA glimpse of singing lips as the water reaches my eyes."
+    m_Localized: "Wide steps descend into water at the bridge’s end.\nTwo white webbed feet climb toward me."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002023
-    m_Localized: "Drawn by the song, I walk down the concrete steps at the far end of the bridge. As the water reaches my eyes, I glimpse part of a pale lip still singing."
+    m_Localized: "I stop at the concrete steps at the end of the bridge. Webbing stretches taut between long claws. Two white feet climb a step at a time."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002024
-    m_Localized: "Below the surface"
+    m_Localized: "Submerged steps"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002025
@@ -752,11 +752,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002037
-    m_Localized: "One body retrieved from {0}.\nOne set of footprints on the steps. None leading out."
+    m_Localized: "Owner of eye F-02 retrieved from {0}.\nOne set of shoe prints on the steps. None leading out."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002038
-    m_Localized: "She ran from the song, then slowed at the end of the bridge. Alone, she walked down the steps in time with it. Part of a mouth came into view just before she went under."
+    m_Localized: "Running footsteps stopped at the end of the bridge. Two feet climbed the steps from below the surface. The woman walked down alone in time with the song and went under."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002044
@@ -833,6 +833,22 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 719890000002062
     m_Localized: "Repairs terminals. Line resets require a duty engineer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002063
+    m_Localized: "A face with only a mouth"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002064
+    m_Localized: "Drawn by the song, I walk down into the water.\nA black mouth opens on a face with no eyes or nose."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002065
+    m_Localized: "I follow the song into the water. I look up. A face with no eyes or nose. The song comes from a black mouth between white lips."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002066
+    m_Localized: "Singing mouth"
     m_Metadata:
       m_Items: []
   references:

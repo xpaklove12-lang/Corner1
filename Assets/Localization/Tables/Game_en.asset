@@ -263,7 +263,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000013
-    m_Localized: "I sent the notice, then crossed the white hall back to Reading Room 2.\n\n<b>Lee Do-yun</b>    He held the door for 46 seconds. His heart stopped when he met the eye beyond the glass.\n\n<b>Seo Yu-jin</b>    She planned to replace my band in the morning. She followed a song into the water.\n\n<b>Kang Tae-o</b>    He asked us to cut the camera. His body lay 1 mm thick on the screen.\n\n<b>Lee Su-hyeon</b>    He left the seal with me. When the exit arrow turned, he and his papers fell to the ceiling."
+    m_Localized: "I sent the notice, then crossed the white hall back to Reading Room 2.\n\n<b>Lee Do-yun</b>    He held the door for 46 seconds so I could pass. His heart stopped when he met the gaze of the thing coming down the stairs with the red rail.\n\n<b>Seo Yu-jin</b>    She meant to replace my band in the morning. She ran past her floating coworkers, then followed the song down the steps.\n\n<b>Kang Tae-o</b>    The thing on his back reached around him with both hands. His body, pressed into the screen, was 1 mm thick.\n\n<b>Lee Su-hyeon</b>    He left me the seal and went to the archive. A creature stood upside down on the ceiling. The arrow turned up and he fell beside his coworkers."
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000014
@@ -327,7 +327,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000029
-    m_Localized: "<b>SCENE</b>    Drain pump inspection at the Emergency Reservoir. One set of footprints leads down the steps into the water.\n<b>LAST SIGHT</b>    Her running steps slowed to the song’s beat and led down the stairs. Lips flashed just below the surface.\n<b>EXAM</b>    Reservoir water in both lungs. No electrical injury or sign of struggle."
+    m_Localized: "<b>SCENE</b>    Bodies float on both sides of the footbridge. One set of shoe prints leads down the steps into the water.\n<b>LAST SIGHT</b>    Two webbed feet on the submerged steps. She looks up. An eyeless creature opens its black mouth and sings.\n<b>EXAM</b>    Reservoir water in both lungs. No electrical injury or sign of struggle."
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000030
@@ -351,7 +351,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000035
-    m_Localized: "<b>CHECK</b>    No struggle, no second set of prints. What did she hear as she went down?"
+    m_Localized: "<b>CHECK</b>    No struggle. Only one set of shoe prints. What did she hear on the steps?"
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000036
@@ -363,7 +363,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000002
-    m_Localized: "<b>SCENE</b>    Transfer Room glass intact. One person crossed while Do-yun held the door for 46 seconds.\n<b>LAST SIGHT</b>    Still holding the door, he looked back. His heart stopped when he met the eye in the slit.\n<b>EXAM</b>    No injuries. Both pupils hard and white. The same single eye imprinted on both retinas."
+    m_Localized: "<b>SCENE</b>    Three green chairs and fallen coworkers behind the glass. One person passed while Do-yun held the door for 46 seconds.\n<b>LAST SIGHT</b>    Two feet descended the stairs with the red rail. His pulse stopped as he looked up into a single eye.\n<b>EXAM</b>    No injuries. Both pupils hard and white. The same eye imprinted on both retinas."
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000003
@@ -375,11 +375,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000005
-    m_Localized: "The creature broke through the glass and struck him."
+    m_Localized: "The creature came down the stairs and struck him down."
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000006
-    m_Localized: "His heart stopped the instant he met the creature’s gaze."
+    m_Localized: "His heart stopped the instant he looked up and met the creature’s gaze."
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000007
@@ -387,7 +387,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000008
-    m_Localized: "<b>CHECK</b>    The glass is intact. What was looking at him through it?"
+    m_Localized: "<b>CHECK</b>    No sign of a blow. What did he see just before his heart stopped?"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000009
@@ -395,7 +395,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000010
-    m_Localized: "<b>ACCESS LOG</b>    No entry after the Security Control Room was sealed. No press in the room.\n<b>LIVE FEED</b>    The camera showed his back. Three dark fingertips pressed against the edge of the screen. The feed cut out.\n<b>EXAM</b>    His body adheres to the screen like a sheet of film, 1 mm thick. No blood."
+    m_Localized: "<b>SCENE</b>    Coworkers flattened on monitors. No entry after the gate by the mesh locked.\n<b>LIVE FEED</b>    Two black feet on a handheld screen. He looked up. Beneath the red LIVE light he saw his own back and two long hands reaching around him.\n<b>EXAM</b>    Tae-o’s body clings to the screen like 1 mm film. No blood or mechanical press."
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000011
@@ -403,7 +403,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000012
-    m_Localized: "When the camera went live, the flat creature pressed him into the screen."
+    m_Localized: "The flat creature behind him on the live feed pressed him into the screen with both hands."
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000013
@@ -719,7 +719,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 673010000000040
-    m_Localized: "Requested another drill. Keep the observation shutter down when passing the Transfer Room."
+    m_Localized: "Requested another drill. If feet appear on the stairs, keep your head down."
     m_Metadata:
       m_Items: []
   - m_Id: 673010000000041
@@ -735,7 +735,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 673010000000044
-    m_Localized: "Replaced the observation glass. A round mark reappeared at eye level opposite the middle chair."
+    m_Localized: "Checked the three green chairs behind the observation glass. I turned at the sound of footsteps. The hall was empty."
     m_Metadata:
       m_Items: []
   - m_Id: 673010000000045
@@ -819,7 +819,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890100000002
-    m_Localized: "<b>SCENE</b>    Floor intact. Papers and a chair rest on the ceiling.\n<b>LAST SIGHT</b>    The arrow points up. A black shoe steps across the ceiling. The lights rush toward him.\n<b>EXAM</b>    The head injury matches a dent in the ceiling."
+    m_Localized: "<b>SCENE</b>    Coworkers cling to the ceiling above three rows of shelves. X-braced lift doors ahead. The arrow on the right wall pointed sideways.\n<b>LAST SIGHT</b>    Two shoes hung upside down. He looked up at a creature standing on the ceiling. The arrow turned upward.\n<b>EXAM</b>    Head wound matches ceiling dent. No impact on the floor."
     m_Metadata:
       m_Items: []
   - m_Id: 719890100000003
@@ -839,7 +839,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890100000007
-    m_Localized: "<b>CHECK</b>    No impact on the floor. The chair and the papers went the same way."
+    m_Localized: "<b>CHECK</b>    No impact marks on the floor. Where were the others already stuck?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890100000008

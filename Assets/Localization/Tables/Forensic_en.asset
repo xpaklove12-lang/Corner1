@@ -105,7 +105,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001039
-    m_Localized: "F-01 · Found [date]\nLocation   [facility]\nBody   Male, estimated 30s\nNo external injuries. Both pupils fixed and white.\nOne eye imprinted on both retinas. It matches neither of his own.\nCardiac arrest   At eye contact through the glass"
+    m_Localized: "F-01 · Found [date]\nLocation   [facility]\nBody   Male, estimated 30s\nNo external injuries. Both pupils fixed and white.\nOne eye imprinted on both retinas. It matches neither of his own.\nCardiac arrest   As he looked up at the stairs and met the single eye"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001040
@@ -125,7 +125,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002039
-    m_Localized: "F-02 · Found [date]\nLocation   [facility]\nBody   Female, estimated 30s\nTank water in airway and both lungs. No struggle or electrical injury.\nOne set of footprints enters the water after the singing begins.\nCause   Drowning"
+    m_Localized: "F-02 · Found [date]\nLocation   [facility]\nBody   Female, estimated 30s\nReservoir water in airway and both lungs. No struggle or electrical injury.\nOne set of shoe prints leads down the steps into the water after the song begins.\nCause   Drowning"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002040
@@ -137,7 +137,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002042
-    m_Localized: "One set of tracks into water"
+    m_Localized: "One set of shoe prints into the water"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002043
@@ -145,7 +145,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003039
-    m_Localized: "F-03 · Found [date]\nLocation   [facility]\nBody   Male, estimated 40s\nBody flattened against screen like film, 1 mm thick.\nNo bloodstains, damaged machinery or press in the room.\nDeath   The instant three dark fingertips appeared at the edge of the live feed"
+    m_Localized: "F-03 · Found [date]\nLocation   [facility]\nBody   Male, estimated 40s\nBody flattened against the monitor like film, 1 mm thick.\nNo bloodstains, damaged machinery or press in the room.\nDeath   As two black hands pressed him from behind on the live feed"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003040
@@ -165,7 +165,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004039
-    m_Localized: "F-04 · Found [date]\nLocation   [facility]\nBody   Male, estimated 30s\nHead and shoulder trauma. Ceiling material in wounds.\nNo impact marks on floor. Body, chair and papers on ceiling.\nCause   Head injury from impact with ceiling"
+    m_Localized: "F-04 · Found [date]\nLocation   [facility]\nBody   Male, estimated 30s\nHead and shoulder trauma. Ceiling material in wounds.\nNo impact on floor. Found with other bodies on the ceiling above three rows of shelves.\nCause   Head injury from impact with ceiling"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004040

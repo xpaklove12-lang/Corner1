@@ -181,15 +181,21 @@ namespace EyeMaze
         {
             CaseDay.Frame frame = day.Frames[index / day.PhotosPerGroup];
             int slot = index % day.PhotosPerGroup;
-            if (_following == frame.Photos[slot]) return;
-            _following = frame.Photos[slot];
+            ShowReference(frame.Photos[slot]);
+        }
+
+        /// <summary>현재 판독 순번은 보존하고 참고 사진 shot을 복원 연출 없이 원본 칸에 표시한다.</summary>
+        internal void ShowReference(CaseDay.Shot shot)
+        {
+            if (_following == shot) return;
+            _following = shot;
             _elapsed = DecodeSeconds;
             _arrived = -1;
             ShowDecoding(_elapsed);
             FillThumbnail(_lens, _following);
         }
 
-        /// <summary>공유 지도 대조 표시를 끝내고 현재 눈에서 선택했던 원본을 복원한다.</summary>
+        /// <summary>참고 사진 열람을 끝내고 현재 눈에서 선택했던 원본을 복원한다.</summary>
         internal void Unfollow()
         {
             if (_following == null) return;

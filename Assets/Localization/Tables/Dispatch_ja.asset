@@ -19,7 +19,7 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 4095049847
-    m_Localized: "{0}で遺体1体を確認。生体反応なし。"
+    m_Localized: "{0}で判読中の眼球と一致する遺体1体を確認。生体反応なし。"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049860
@@ -31,7 +31,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049864
-    m_Localized: "送って。{0}に遺体はある？"
+    m_Localized: "送って。この目の持ち主は{0}にいる？"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049874
@@ -47,7 +47,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049889
-    m_Localized: "{0}で遺体1体を確認。\n検案記録を受信中。"
+    m_Localized: "{0}で判読中の眼球と一致する遺体1体を確認。\n検案記録を受信中。"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049890
@@ -55,7 +55,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049891
-    m_Localized: "{0}の捜索完了。遺体0体。\n回収機が帰還中。"
+    m_Localized: "{0}の捜索完了。判読中の眼球と一致する遺体なし。\n回収機が帰還中。"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049892

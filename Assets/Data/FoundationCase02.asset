@@ -575,48 +575,7 @@ MonoBehaviour:
   _frames:
   - _flag: case_lock
     _photos:
-    - _photo: {fileID: 2800000, guid: 9c426edb6add4190ac5c18192728532a, type: 3}
-      _survey:
-        m_TableReference:
-          m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
-        m_TableEntryReference:
-          m_KeyId: 719890000002014
-          m_Key:
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      _reportTitle:
-        m_TableReference:
-          m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
-        m_TableEntryReference:
-          m_KeyId: 719890000002013
-          m_Key:
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      _reportBody:
-        m_TableReference:
-          m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
-        m_TableEntryReference:
-          m_KeyId: 719890000002015
-          m_Key:
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      _range:
-        m_TableReference:
-          m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
-        m_TableEntryReference:
-          m_KeyId: 719890000002016
-          m_Key:
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      _center: {x: 0.6, y: 0.5}
-      _zoom: 1
-      _looks: []
-      _finalCloseSeconds: 0
-    - _photo: {fileID: 2800000, guid: 6ae70000000000000000000000000022, type: 3}
+    - _photo: {fileID: 2800000, guid: 6ae80000000000000000000000000021, type: 3}
       _survey:
         m_TableReference:
           m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
@@ -653,38 +612,38 @@ MonoBehaviour:
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
-      _center: {x: 0.5, y: 0.5}
+      _center: {x: 0.42, y: 0.5}
       _zoom: 1
       _looks:
-      - _center: {x: 0.635, y: 0.31}
-        _size: 0.55
+      - _center: {x: 0.22, y: 0.56}
+        _size: 0.54
         _pullSeconds: 0
         _closeSeconds: 0.11
         _shutSeconds: 0.05
-        _openSeconds: 0.205
-        _focusSeconds: 0.22
+        _openSeconds: 0.21
+        _focusSeconds: 0.21
+        _glare: 0.18
+        _holdSeconds: 0.42
+      - _center: {x: 0.49, y: 0.525}
+        _size: 0.84
+        _pullSeconds: 0.27
+        _closeSeconds: 0.11
+        _shutSeconds: 0.05
+        _openSeconds: 0.21
+        _focusSeconds: 0.21
+        _glare: 0.18
+        _holdSeconds: 0.32
+      - _center: {x: 0.69, y: 0.34}
+        _size: 0.5
+        _pullSeconds: 0.16
+        _closeSeconds: 0.11
+        _shutSeconds: 0.05
+        _openSeconds: 0.21
+        _focusSeconds: 0.21
         _glare: 0.18
         _holdSeconds: 0.18
-      - _center: {x: 0.39, y: 0.55}
-        _size: 0.63
-        _pullSeconds: 0.205
-        _closeSeconds: 0.11
-        _shutSeconds: 0.05
-        _openSeconds: 0.205
-        _focusSeconds: 0.22
-        _glare: 0.18
-        _holdSeconds: 0.16
-      - _center: {x: 0.505, y: 0.6}
-        _size: 0.73
-        _pullSeconds: 0.19
-        _closeSeconds: 0.11
-        _shutSeconds: 0.05
-        _openSeconds: 0.205
-        _focusSeconds: 0.22
-        _glare: 0.18
-        _holdSeconds: 0.37
       _finalCloseSeconds: 0
-    - _photo: {fileID: 2800000, guid: 6ae70000000000000000000000000023, type: 3}
+    - _photo: {fileID: 2800000, guid: 6ae80000000000000000000000000022, type: 3}
       _survey:
         m_TableReference:
           m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
@@ -724,25 +683,126 @@ MonoBehaviour:
       _center: {x: 0.5, y: 0.5}
       _zoom: 1
       _looks:
-      - _center: {x: 0.32, y: 0.375}
-        _size: 0.59
+      - _center: {x: 0.46, y: 0.36}
+        _size: 0.69
+        _pullSeconds: 0
+        _closeSeconds: 0.11
+        _shutSeconds: 0.05
+        _openSeconds: 0.21
+        _focusSeconds: 0.21
+        _glare: 0.18
+        _holdSeconds: 0.48
+      - _center: {x: 0.54, y: 0.5}
+        _size: 0.84
+        _pullSeconds: 0.25
+        _closeSeconds: 0.11
+        _shutSeconds: 0.05
+        _openSeconds: 0.21
+        _focusSeconds: 0.21
+        _glare: 0.18
+        _holdSeconds: 0.44
+      _finalCloseSeconds: 0
+    - _photo: {fileID: 2800000, guid: 6ae80000000000000000000000000023, type: 3}
+      _survey:
+        m_TableReference:
+          m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
+        m_TableEntryReference:
+          m_KeyId: 719890000002064
+          m_Key:
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      _reportTitle:
+        m_TableReference:
+          m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
+        m_TableEntryReference:
+          m_KeyId: 719890000002063
+          m_Key:
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      _reportBody:
+        m_TableReference:
+          m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
+        m_TableEntryReference:
+          m_KeyId: 719890000002065
+          m_Key:
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      _range:
+        m_TableReference:
+          m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
+        m_TableEntryReference:
+          m_KeyId: 719890000002066
+          m_Key:
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      _center: {x: 0.5, y: 0.5}
+      _zoom: 1
+      _looks:
+      - _center: {x: 0.38, y: 0.2}
+        _size: 0.39
         _pullSeconds: 0
         _closeSeconds: 0.11
         _shutSeconds: 0.05
         _openSeconds: 0.16
         _focusSeconds: 0.15
         _glare: 0.18
-        _holdSeconds: 0.37
-      - _center: {x: 0.635, y: 0.555}
-        _size: 0.395
-        _pullSeconds: 0.145
+        _holdSeconds: 0.32
+      - _center: {x: 0.51, y: 0.565}
+        _size: 0.85
+        _pullSeconds: 0.25
         _closeSeconds: 0.11
         _shutSeconds: 0.05
         _openSeconds: 0.16
         _focusSeconds: 0.15
         _glare: 0.18
-        _holdSeconds: 0.25
-      _finalCloseSeconds: 0.19
+        _holdSeconds: 0.54
+      _finalCloseSeconds: 0.18
+  _earlierPhoto:
+    _photo: {fileID: 2800000, guid: 9c426edb6add4190ac5c18192728532a, type: 3}
+    _survey:
+      m_TableReference:
+        m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
+      m_TableEntryReference:
+        m_KeyId: 719890000002014
+        m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _reportTitle:
+      m_TableReference:
+        m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
+      m_TableEntryReference:
+        m_KeyId: 719890000002013
+        m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _reportBody:
+      m_TableReference:
+        m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
+      m_TableEntryReference:
+        m_KeyId: 719890000002015
+        m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _range:
+      m_TableReference:
+        m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
+      m_TableEntryReference:
+        m_KeyId: 719890000002016
+        m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _center: {x: 0.6, y: 0.5}
+    _zoom: 1
+    _looks: []
+    _finalCloseSeconds: 0
   _belongings:
   - _name:
       m_TableReference:

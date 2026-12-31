@@ -731,7 +731,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001006
-    m_Localized: "Four eyes readable.\nTwo distinct gazes in the first eye."
+    m_Localized: "Four eyes readable.\nThree memory images detected in the first eye."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001007
@@ -759,15 +759,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001013
-    m_Localized: "Three empty chairs"
+    m_Localized: "Behind the glass"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001014
-    m_Localized: "I run past the observation window.\nThree green chairs behind it, all empty."
+    m_Localized: "Three green chairs behind the observation window.\nTwo people lie still in uniform, eyes open."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001015
-    m_Localized: "Three empty green chairs flash past behind the observation window on my left. I sprint to the steel door and reach for the handle."
+    m_Localized: "Three green chairs behind glass. One colleague slumps on the left seat, another lies on the floor. I run for the steel door and grab the handle."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001016
@@ -775,15 +775,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001017
-    m_Localized: "Holding the door"
+    m_Localized: "Toes on the stairs"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001018
-    m_Localized: "I hold the door open. Straight across the hall,\na staircase with a red railing."
+    m_Localized: "Red-railed stairs face the door across the hall.\nLong toes hook black claws over a step."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001019
-    m_Localized: "Red-railed stairs face the door across the hall. I hold the handle for 46 seconds. One person slips past."
+    m_Localized: "I hold the door. Straight across the hall, long toes curl over the bottom step between two red rails. One person slips past."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001020
@@ -791,15 +791,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001021
-    m_Localized: "One glance back"
+    m_Localized: "Looking up"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001022
-    m_Localized: "I glance over my shoulder. One eye in the slats.\nFor an instant, our eyes meet."
+    m_Localized: "I look up. Two hands grip the red rails.\nBetween them, one huge eye stares straight at me."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001023
-    m_Localized: "Still gripping the handle, I glance back at the observation window. A single brown eye meets mine through the slats. My vision closes in."
+    m_Localized: "Look at me. Let the other one go. I lift my head. A gray face between the red rails. Its single brown eye meets mine."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001024
@@ -855,11 +855,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001037
-    m_Localized: "One body found in {0}.\nPupils fixed and white. Same single eye on both retinas."
+    m_Localized: "Owner of eye F-01 located in {0}.\nPupils fixed and white. Same single eye on both retinas."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001038
-    m_Localized: "Cardiac arrest at the instant of eye contact through the observation window. Restored stills have no such effect."
+    m_Localized: "As the person who got through moved away, the man holding the door looked up. His heart stopped the instant the single eye met his gaze."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001044
@@ -887,7 +887,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001050
-    m_Localized: "Handover notebook · Folded corner\nFaulty band on the night shift in Reading Room 2. Open the door manually.\nIt shuts the instant you let go of the handle.<page>Passage sensor · Door open 46 seconds\nOne night worker from Reading Room 2 passed while the handle was held.\nAt 46 seconds the man turns to the observation window. The two gazes meet across the glass. His heart stops."
+    m_Localized: "Handover notebook · Folded corner\nFaulty band on the night shift in Reading Room 2. Open the door manually.\nIt shuts the instant you let go of the handle.<page>Passage sensor · Door open 46 seconds\nOne night worker from Reading Room 2 passed while the handle was held.\nAt 46 seconds the man holding the door looks up, drawing the single eye to him. As their eyes meet, his heart stops."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001051

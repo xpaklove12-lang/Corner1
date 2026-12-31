@@ -19,7 +19,7 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 4095049847
-    m_Localized: "One body located in {0}. No vital signs."
+    m_Localized: "One body in {0} matches the eye being read. No vital signs."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049860
@@ -31,7 +31,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049864
-    m_Localized: "Send it. Is there a body in {0}?"
+    m_Localized: "Send it. Is the owner of this eye in {0}?"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049874
@@ -47,7 +47,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049889
-    m_Localized: "One body located in {0}.\nReceiving examination data."
+    m_Localized: "One body in {0} matches the eye being read.\nReceiving examination data."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049890
@@ -55,7 +55,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049891
-    m_Localized: "{0} searched. No bodies found.\nRecovery unit returning."
+    m_Localized: "Search of {0} complete. No body matches the eye being read.\nRecovery unit returning."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049892
