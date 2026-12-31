@@ -1116,28 +1116,20 @@ MonoBehaviour:
     m_Localized: Name
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001052
-    m_Localized: Found at
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001053
-    m_Localized: That day
-    m_Metadata:
-      m_Items: []
   - m_Id: 613300000001054
-    m_Localized: Find the eye's owner to fill this in.
+    m_Localized: "Find the eye's owner to write this record."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001055
-    m_Localized: Click a blank to fill it in.
+    m_Localized: "Drag photos from this eye into the empty frames."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001056
-    m_Localized: That doesn't match the evidence.
+    m_Localized: "This photo is not from this eye."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001057
-    m_Localized: All filled in. Save the record.
+    m_Localized: "The record is written. Save it."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001058
@@ -1158,6 +1150,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613300000001062
     m_Localized: Fill in No. 6 first.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001150
+    m_Localized: "Start Writing"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001151
+    m_Localized: "Rewrite"
     m_Metadata:
       m_Items: []
   references:

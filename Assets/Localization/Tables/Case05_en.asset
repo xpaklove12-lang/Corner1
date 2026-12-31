@@ -387,24 +387,32 @@ MonoBehaviour:
     m_Localized: Chae Sundeok
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001044
-    m_Localized: She gave up her eye to say her son was not {0}.
+  - m_Id: 613300000001128
+    m_Localized: "Chae Sundeok saw the photos hanging in a red room. And she survived."
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001045
-    m_Localized: a detective
+  - m_Id: 613300000001129
+    m_Localized: "Chae Sundeok saw an empty chair in front of a cloth. And she survived."
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001046
-    m_Localized: a witness
+  - m_Id: 613300000001130
+    m_Localized: "Chae Sundeok saw the photos hanging in a red room and an empty chair in front of a cloth. And she survived."
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001047
-    m_Localized: a photographer
+  - m_Id: 613300000001131
+    m_Localized: "Chae Sundeok saw the man sitting in a chair in front of a cloth. And she survived."
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001048
-    m_Localized: the Crow
+  - m_Id: 613300000001132
+    m_Localized: "Chae Sundeok saw the photos hanging in a red room and the man sitting in a chair in front of a cloth. And she survived."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001133
+    m_Localized: "Chae Sundeok saw an empty chair in front of a cloth and the man sitting in that chair. And she survived."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001134
+    m_Localized: "Chae Sundeok saw the photos hanging in a red room, an empty chair in front of a cloth, and the man sitting in that chair. And she survived."
     m_Metadata:
       m_Items: []
   references:

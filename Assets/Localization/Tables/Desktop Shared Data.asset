@@ -1035,14 +1035,6 @@ MonoBehaviour:
     m_Key: case.record.label.name
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001052
-    m_Key: case.record.label.place
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001053
-    m_Key: case.record.label.deed
-    m_Metadata:
-      m_Items: []
   - m_Id: 613300000001054
     m_Key: case.record.label.locked
     m_Metadata:
@@ -1077,6 +1069,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613300000001062
     m_Key: case.closing.locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001150
+    m_Key: case.record.label.write
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001151
+    m_Key: case.record.label.rewrite
     m_Metadata:
       m_Items: []
   m_Metadata:

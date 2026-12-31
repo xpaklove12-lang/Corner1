@@ -724,26 +724,6 @@ MonoBehaviour:
     m_Localized: Jan 13, 2001   TV station
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001020
-    m_Localized: He was a little late for his date because of a {0} he had to finish.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001021
-    m_Localized: desk
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001022
-    m_Localized: bed
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001023
-    m_Localized: wardrobe
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001024
-    m_Localized: chair
-    m_Metadata:
-      m_Items: []
   - m_Id: 613300000001025
     m_Localized: Eye Record No. 4
     m_Metadata:
@@ -752,25 +732,28 @@ MonoBehaviour:
     m_Localized: Eye Record No. 4.rpt
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001027
-    m_Localized: After a text told her to come to the greenhouse, she went to find
-      {0}.
+  - m_Id: 613300000001115
+    m_Localized: "The victim, Cho Hyeonsik, was having a hot drink with someone by the carousel when he was killed."
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001028
-    m_Localized: Yun Taeho
+  - m_Id: 613300000001116
+    m_Localized: "The victim, Cho Hyeonsik, was killed in a greenhouse with broken flowerpots."
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001029
-    m_Localized: Cho Hyeonsik
+  - m_Id: 613300000001117
+    m_Localized: "The victim, Cho Hyeonsik, was having a hot drink with someone by the carousel when he was killed in a greenhouse with broken flowerpots."
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001030
-    m_Localized: a customer
+  - m_Id: 613300000001118
+    m_Localized: "The victim, Park Eunju, was having a hot drink with a man by the river when she was killed."
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001031
-    m_Localized: Yang Gihun
+  - m_Id: 613300000001119
+    m_Localized: "The victim, Park Eunju, was killed in a greenhouse with broken glass."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001120
+    m_Localized: "The victim, Park Eunju, was having a hot drink with a man by the river when she was killed in a greenhouse with broken glass."
     m_Metadata:
       m_Items: []
   references:

@@ -603,26 +603,6 @@ MonoBehaviour:
     m_Key: day3.case.record.received
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001020
-    m_Key: day3.case.record.deed
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001021
-    m_Key: day3.case.record.word0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001022
-    m_Key: day3.case.record.word1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001023
-    m_Key: day3.case.record.word2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001024
-    m_Key: day3.case.record.word3
-    m_Metadata:
-      m_Items: []
   - m_Id: 613300000001025
     m_Key: day3.case.partner.record.title
     m_Metadata:
@@ -631,24 +611,28 @@ MonoBehaviour:
     m_Key: day3.case.partner.record.file
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001027
-    m_Key: day3.case.partner.record.deed
+  - m_Id: 613300000001115
+    m_Key: day3.case.record.report1
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001028
-    m_Key: day3.case.partner.record.word0
+  - m_Id: 613300000001116
+    m_Key: day3.case.record.report2
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001029
-    m_Key: day3.case.partner.record.word1
+  - m_Id: 613300000001117
+    m_Key: day3.case.record.report3
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001030
-    m_Key: day3.case.partner.record.word2
+  - m_Id: 613300000001118
+    m_Key: day3.case.partner.record.report1
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001031
-    m_Key: day3.case.partner.record.word3
+  - m_Id: 613300000001119
+    m_Key: day3.case.partner.record.report2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001120
+    m_Key: day3.case.partner.record.report3
     m_Metadata:
       m_Items: []
   m_Metadata:

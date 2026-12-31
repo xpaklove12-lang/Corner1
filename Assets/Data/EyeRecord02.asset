@@ -48,85 +48,63 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
-  _place:
-    _choices:
-    - m_TableReference:
-        m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
-      m_TableEntryReference:
-        m_KeyId: 195770621734913
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    - m_TableReference:
-        m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
-      m_TableEntryReference:
-        m_KeyId: 195770621734915
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    - m_TableReference:
-        m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
-      m_TableEntryReference:
-        m_KeyId: 195770621734919
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    - m_TableReference:
-        m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
-      m_TableEntryReference:
-        m_KeyId: 195770621734917
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _answer: 2
-  _deedLine:
-    m_TableReference:
+  _reports:
+  - m_TableReference:
       m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
     m_TableEntryReference:
-      m_KeyId: 613300000001012
+      m_KeyId: 613300000001108
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
-  _deed:
-    _choices:
-    - m_TableReference:
-        m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
-      m_TableEntryReference:
-        m_KeyId: 613300000001013
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    - m_TableReference:
-        m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
-      m_TableEntryReference:
-        m_KeyId: 613300000001014
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    - m_TableReference:
-        m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
-      m_TableEntryReference:
-        m_KeyId: 613300000001015
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    - m_TableReference:
-        m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
-      m_TableEntryReference:
-        m_KeyId: 613300000001016
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _answer: 0
+  - m_TableReference:
+      m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
+    m_TableEntryReference:
+      m_KeyId: 613300000001109
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  - m_TableReference:
+      m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
+    m_TableEntryReference:
+      m_KeyId: 613300000001110
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  - m_TableReference:
+      m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
+    m_TableEntryReference:
+      m_KeyId: 613300000001111
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  - m_TableReference:
+      m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
+    m_TableEntryReference:
+      m_KeyId: 613300000001112
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  - m_TableReference:
+      m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
+    m_TableEntryReference:
+      m_KeyId: 613300000001113
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  - m_TableReference:
+      m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
+    m_TableEntryReference:
+      m_KeyId: 613300000001114
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _stamp:
     m_TableReference:
       m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1

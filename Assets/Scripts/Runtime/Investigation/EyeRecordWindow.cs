@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 using UnityEngine;
 using UnityEngine.Localization;
@@ -9,31 +10,29 @@ using TMPro;
 
 namespace EyeMaze
 {
-    /// <summary>눈 주인을 찾은 뒤 안구 기록의 빈칸에 맞는 말을 골라 채우고 도장을 찍어 저장하는 컴퓨터 창. 눈마다 채운 정도를 따로 보관한다.</summary>
+    /// <summary>눈 주인을 찾은 뒤 받은 눈 사진을 칸에 넣고 작성을 시작하면, 넣은 사진의 내용만 안구 기록에 적고 도장을 찍어 저장하는 컴퓨터 창. 눈마다 쓴 정도를 따로 보관한다.</summary>
     [RequireComponent(typeof(DesktopWindow))]
     public sealed class EyeRecordWindow : MonoBehaviour
     {
         private const int NONE = -1;
-        private const int PLACE = 0;
-        private const int DEED = 1;
-        private const int BLANK_COUNT = 2;
 
-        /// <summary>눈 하나의 기록을 채운 정도</summary>
+        /// <summary>눈 하나의 기록을 쓴 정도</summary>
         private sealed class Progress
         {
-            internal bool[] Filled { get; } = new bool[BLANK_COUNT];
-            /// <summary>빈칸마다 골랐다가 틀린 말의 번호</summary>
-            internal HashSet<int>[] Rejected { get; } = { new(), new() };
+            /// <summary>칸 번호마다 넣은 사진의 번호</summary>
+            internal Dictionary<int, int> Placed { get; } = new Dictionary<int, int>();
+            internal bool Written { get; set; }
             internal bool Stamped { get; set; }
         }
 
         [Header("현지화 문구")]
         [Tooltip("눈 주인을 찾기 전의 안내")]
         [SerializeField] private LocalizedString _textLocked;
-        [Tooltip("채울 곳이 남았을 때의 안내")]
+        [Tooltip("사진을 넣을 때의 안내")]
         [SerializeField] private LocalizedString _textGuide;
+        [Tooltip("다른 눈의 사진을 넣었을 때의 안내")]
         [SerializeField] private LocalizedString _textWrong;
-        [Tooltip("모두 채웠을 때의 안내")]
+        [Tooltip("글을 다 적었을 때의 안내")]
         [SerializeField] private LocalizedString _textReady;
         [SerializeField] private LocalizedString _textSaved;
 
@@ -44,37 +43,40 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _received;
         [SerializeField] private TMP_Text _culprit;
         [SerializeField] private TMP_Text _owner;
-        [Tooltip("찾은 곳, 그날 순서")]
-        [SerializeField] private Button[] _blanks;
-        [Tooltip("찾은 곳, 그날 순서")]
-        [SerializeField] private TMP_Text[] _lines;
-        [Tooltip("빈칸과 채운 말의 색")]
-        [SerializeField] private Color _written = new Color32(15, 51, 128, 255);
-        [Tooltip("고른 말을 한 글자 적는 데 걸리는 시간(초)")]
-        [SerializeField, Min(0.01f)] private float _letterSeconds = 0.09f;
+        [Tooltip("넣은 사진에 따라 글이 적히는 자리")]
+        [SerializeField] private TMP_Text _report;
+        [Tooltip("한 글자 적는 데 걸리는 시간(초)")]
+        [SerializeField, Min(0.01f)] private float _typeSeconds = 0.05f;
+        [Tooltip("이 글자 수마다 적는 소리를 한 번 낸다")]
+        [SerializeField, Min(1)] private int _lettersPerSound = 2;
         private readonly CaseStates<Progress> _progress = new CaseStates<Progress>();
-        // 아직 채워 저장하지 않은 눈
+        // 아직 써서 저장하지 않은 눈
         private readonly List<CaseDay> _remaining = new List<CaseDay>();
         private Action _complete;
         private CaseDay _day;
-        // 지금 글자가 적히고 있는 칸
-        private int _typing = NONE;
+        private bool _typing;
         private int _shown;
         private float _elapsed;
 
-        [Header("고를 말")]
-        [SerializeField] private Button[] _choices;
-        [SerializeField] private TMP_Text[] _choiceLabels;
+        [Header("눈 사진")]
+        [Tooltip("사진을 넣는 칸")]
+        [SerializeField] private RectTransform[] _slots;
+        [Tooltip("하루에 받는 눈 사진 수만큼 둔다")]
+        [SerializeField] private RecordPhoto[] _photos;
+        [Tooltip("사진을 넣은 뒤 누르는 단추")]
+        [SerializeField] private Button _write;
         [SerializeField] private Color _wrongColor = new Color32(168, 24, 24, 255);
+        // 오늘 받은 사진과 그 사진이 나온 눈, 그 눈에서의 순서
+        private readonly List<(CaseDay day, CaseDay.Shot shot, int order)> _shots = new List<(CaseDay, CaseDay.Shot, int)>();
         private Color _statusColor;
-        // 지금 말을 고르고 있는 칸
-        private int _choosing = NONE;
         private bool _wrong;
 
         [Header("저장")]
         [SerializeField] private TMP_Text _status;
-        [Tooltip("모두 채운 뒤에 나오는 단추")]
+        [Tooltip("글을 다 적은 뒤에 나오는 단추")]
         [SerializeField] private Button _save;
+        [Tooltip("글을 다 적은 뒤 저장하기 전에 나오는, 사진을 다시 고르는 단추")]
+        [SerializeField] private Button _rewrite;
         [SerializeField] private RectTransform _stamp;
         [SerializeField] private Graphic _stampFrame;
         [SerializeField] private TMP_Text _stampLabel;
@@ -86,28 +88,25 @@ namespace EyeMaze
         private bool _stamping;
 
         internal DesktopWindow Window => GetComponent<DesktopWindow>();
-        /// <summary>채워야 할 기록이 남아 있는지</summary>
+        /// <summary>써야 할 기록이 남아 있는지</summary>
         internal bool Filling => _remaining.Count > 0;
         internal CaseDay Case => _day;
         private EyeRecord Record => _day.EyeRecord;
         private Progress Now => _progress.Of(_day);
-        private bool Fillable => _remaining.Contains(_day) && !Now.Stamped;
-        private bool AllFilled => IsFilled(PLACE) && IsFilled(DEED) && _typing == NONE;
+        /// <summary>사진을 넣고 뺄 수 있는지</summary>
+        private bool Choosing => _remaining.Contains(_day) && !Now.Written;
 
         void Awake()
         {
             _statusColor = _status.color;
-            for (int i = 0; i < _blanks.Length; i++)
+            foreach (RecordPhoto photo in _photos)
             {
-                int blank = i;
-                _blanks[i].onClick.AddListener(() => Choose(blank));
+                photo.Clicked += Toggle;
+                photo.Dropped += Drop;
             }
-            for (int i = 0; i < _choices.Length; i++)
-            {
-                int choice = i;
-                _choices[i].onClick.AddListener(() => Pick(choice));
-            }
+            _write.onClick.AddListener(Write);
             _save.onClick.AddListener(Save);
+            _rewrite.onClick.AddListener(Rewrite);
         }
 
         void OnEnable()
@@ -120,14 +119,19 @@ namespace EyeMaze
 
         void Update()
         {
-            if (_typing != NONE) TickLetters();
+            if (_typing) TickLetters();
             else if (_stamping) TickStamp();
         }
 
-        /// <summary>눈 days의 기록을 모두 채워 저장하면 complete를 한 번 실행하게 한다.</summary>
+        /// <summary>눈 days의 사진을 내놓고, 기록을 모두 써서 저장하면 complete를 한 번 실행하게 한다.</summary>
         internal void Begin(IEnumerable<CaseDay> days, Action complete)
         {
             _remaining.AddRange(days);
+            foreach (CaseDay day in _remaining)
+            {
+                CaseDay.Shot[] shots = day.Frames.SelectMany(frame => frame.Photos).Take(day.PhotoTotal).ToArray();
+                for (int i = 0; i < shots.Length; i++) _shots.Add((day, shots[i], i));
+            }
             _complete = complete;
             if (isActiveAndEnabled) Refresh();
         }
@@ -135,130 +139,129 @@ namespace EyeMaze
         /// <summary>눈 day의 기록을 표시한다. 도장을 찍거나 글자를 적는 동안에는 보던 기록을 유지한다.</summary>
         internal void Show(CaseDay day)
         {
-            if (_stamping || _typing != NONE || _day == day) return;
+            if (_stamping || _typing || _day == day) return;
             _day = day;
-            _choosing = NONE;
             _wrong = false;
             if (isActiveAndEnabled) Refresh();
         }
 
-        /// <summary>빈칸 blank의 자료를 반환한다.</summary>
-        private EyeRecord.Blank BlankOf(int blank) => blank == PLACE ? Record.Place : Record.Deed;
-
-        /// <summary>빈칸 blank가 처음부터 적혀 있거나 이미 채워졌는지 반환한다.</summary>
-        private bool IsFilled(int blank) => BlankOf(blank).Given || Now.Filled[blank];
-
-        /// <summary>빈칸 blank를 고르고 그 칸에 넣을 수 있는 말을 보인다.</summary>
-        private void Choose(int blank)
+        /// <summary>누른 사진 photo가 칸에 있으면 빼고, 없으면 앞의 빈 칸에 넣는다. 빈 칸이 없으면 그대로 둔다.</summary>
+        private void Toggle(RecordPhoto photo)
         {
-            if (_typing != NONE) return;
-            _choosing = blank;
+            int index = Array.IndexOf(_photos, photo);
+            Put(index, SlotOf(index) != NONE ? NONE : Array.FindIndex(_slots, slot => slot.gameObject.activeSelf && !Now.Placed.ContainsKey(Array.IndexOf(_slots, slot))));
+        }
+
+        /// <summary>끌던 사진 photo를 놓은 자리의 칸에 넣는다. 칸 밖에 놓으면 처음 자리로 돌려놓는다.</summary>
+        private void Drop(RecordPhoto photo) =>
+            Put(Array.IndexOf(_photos, photo), Array.FindIndex(_slots, slot => slot.gameObject.activeSelf && photo.IsOver(slot)));
+
+        /// <summary>사진 index를 칸 slot으로 옮기고 그 칸에 있던 사진은 뺀다. slot이 NONE이면 빼기만 한다. 다른 눈의 사진이면 넣지 않고 알린다.</summary>
+        private void Put(int index, int slot)
+        {
+            int before = SlotOf(index);
+            _wrong = slot != NONE && _shots[index].day != _day;
+            if (_wrong) GameSound.Play(SoundCue.LookupFail);
+            else if (slot != before)
+            {
+                Now.Placed.Remove(before);
+                if (slot != NONE) Now.Placed[slot] = index;
+                GameSound.Play(SoundCue.PhotoTurn);
+            }
+            Refresh();
+        }
+
+        /// <summary>사진 index가 들어간 칸의 번호를 반환한다. 들어간 칸이 없으면 NONE을 반환한다.</summary>
+        private int SlotOf(int index)
+        {
+            foreach (KeyValuePair<int, int> placed in Now.Placed)
+                if (placed.Value == index) return placed.Key;
+            return NONE;
+        }
+
+        /// <summary>넣은 사진을 확정하고 그 내용을 적기 시작한다.</summary>
+        private void Write()
+        {
+            Now.Written = true;
+            _typing = true;
             _wrong = false;
+            _shown = 0;
+            _elapsed = 0f;
             Refresh();
         }
 
-        /// <summary>고른 칸에 말 choice를 넣는다. 맞으면 적기 시작하고, 틀리면 그 말만 잠근다.</summary>
-        private void Pick(int choice)
+        /// <summary>저장하지 않은 글을 지우고 넣었던 사진을 칸에 그대로 둔 채 다시 고를 수 있게 한다.</summary>
+        private void Rewrite()
         {
-            _wrong = choice != BlankOf(_choosing).Answer;
-            if (_wrong)
-            {
-                Now.Rejected[_choosing].Add(choice);
-                GameSound.Play(SoundCue.LookupFail);
-            }
-            else
-            {
-                Now.Filled[_choosing] = true;
-                _typing = _choosing;
-                _choosing = NONE;
-                _shown = 0;
-                _elapsed = 0f;
-            }
+            Now.Written = false;
+            GameSound.Play(SoundCue.PhotoTurn);
             Refresh();
         }
 
-        /// <summary>고른 말을 시간에 맞춰 한 글자씩 적고, 다 적으면 안내를 갱신한다.</summary>
+        /// <summary>글을 시간에 맞춰 한 글자씩 보이고, 다 적으면 저장할 수 있게 한다.</summary>
         private void TickLetters()
         {
             _elapsed += Time.unscaledDeltaTime;
-            int length = WordOf(_typing).Length;
-            int letters = Mathf.Min(Mathf.FloorToInt(_elapsed / _letterSeconds), length);
+            int length = _report.text.Length;
+            int letters = Mathf.Min(Mathf.FloorToInt(_elapsed / _typeSeconds), length);
             if (letters == _shown) return;
+            if (letters / _lettersPerSound != _shown / _lettersPerSound) GameSound.Play(SoundCue.SurveyWrite);
             _shown = letters;
-            GameSound.Play(SoundCue.SurveyWrite);
-            if (_shown < length)
-            {
-                WriteLine(_typing);
-                return;
-            }
-            _typing = NONE;
+            _report.maxVisibleCharacters = _shown;
+            if (_shown < length) return;
+            _typing = false;
             Refresh();
         }
 
-        /// <summary>빈칸 blank에 맞는 말을 현재 언어로 반환한다.</summary>
-        private string WordOf(int blank) => BlankOf(blank).Choices[BlankOf(blank).Answer].GetLocalizedString();
-
-        /// <summary>빈칸 blank의 줄에 밑줄이나 지금까지 적힌 말을 넣어 표시한다. 아직 적지 않은 글자는 자리만 비워 줄이 흔들리지 않게 한다.</summary>
-        private void WriteLine(int blank)
-        {
-            string color = ColorUtility.ToHtmlStringRGB(_written);
-            string word = "______";
-            if (IsFilled(blank))
-            {
-                word = WordOf(blank);
-                int shown = blank == _typing ? Mathf.Min(_shown, word.Length) : word.Length;
-                if (shown < word.Length) word = word[..shown] + "<alpha=#00>" + word[shown..];
-            }
-            word = $"<b><color=#{color}>{word}</color></b><alpha=#FF>";
-            _lines[blank].text = blank == PLACE ? word : string.Format(Record.DeedLine.GetLocalizedString(), word);
-        }
-
-        /// <summary>보고 있는 눈의 기록을 채운 정도에 맞춰 현재 언어로 표시하고, 할 수 있는 단추만 켠다.</summary>
+        /// <summary>보고 있는 눈의 기록을 쓴 정도에 맞춰 현재 언어로 표시하고, 할 수 있는 단추만 켠다.</summary>
         private void Refresh()
         {
             _heading.text = Record.Heading.GetLocalizedString();
             _received.text = Record.Received.GetLocalizedString();
             _culprit.text = Record.Culprit.GetLocalizedString();
-            bool named = Fillable || Now.Stamped || _identity.IsConfirmed(_day);
+            bool named = _remaining.Contains(_day) || Now.Stamped || _identity.IsConfirmed(_day);
             _owner.text = !named ? "" : Record.Owner.IsEmpty ? _day.Identity.OwnerName : Record.Owner.GetLocalizedString();
-            for (int i = 0; i < _blanks.Length; i++)
-            {
-                WriteLine(i);
-                _blanks[i].interactable = Fillable && !_stamping && !IsFilled(i);
-            }
-            RefreshChoices();
+            _report.text = Now.Written ? Record.ReportOf(Now.Placed.Values.Select(index => _shots[index].order)).GetLocalizedString() : "";
+            _report.maxVisibleCharacters = _typing ? _shown : int.MaxValue;
+            RefreshPhotos();
             RefreshStatus();
-            _save.gameObject.SetActive(Fillable && !_stamping && AllFilled);
+            _write.gameObject.SetActive(Choosing);
+            _write.interactable = Now.Placed.Count > 0;
+            bool ready = _remaining.Contains(_day) && Now.Written && !_typing && !_stamping;
+            _save.gameObject.SetActive(ready);
+            _rewrite.gameObject.SetActive(ready);
             _stamp.gameObject.SetActive(_stamping || Now.Stamped);
             _stampLabel.text = Record.Stamp.GetLocalizedString();
             _stampLabel.color = _stampFrame.color = Record.StampColor;
         }
 
-        /// <summary>말을 고르는 중이면 그 칸의 보기를 켜고, 틀렸던 말은 누르지 못하게 한다.</summary>
-        private void RefreshChoices()
+        /// <summary>사진을 넣는 동안에만 이 눈의 사진 수만큼 칸을 켜고, 오늘 받은 사진을 넣은 칸이나 처음 자리에 놓는다.</summary>
+        private void RefreshPhotos()
         {
-            LocalizedString[] words = _choosing == NONE ? Array.Empty<LocalizedString>() : BlankOf(_choosing).Choices;
-            for (int i = 0; i < _choices.Length; i++)
+            for (int i = 0; i < _slots.Length; i++) _slots[i].gameObject.SetActive(Choosing && i < _day.PhotoTotal);
+            for (int i = 0; i < _photos.Length; i++)
             {
-                _choices[i].gameObject.SetActive(i < words.Length);
-                if (i >= words.Length) continue;
-                _choiceLabels[i].text = words[i].GetLocalizedString();
-                _choices[i].interactable = !Now.Rejected[_choosing].Contains(i);
+                bool shown = Choosing && i < _shots.Count;
+                _photos[i].gameObject.SetActive(shown);
+                if (!shown) continue;
+                _photos[i].Show(_shots[i].shot);
+                int slot = SlotOf(i);
+                _photos[i].Place(slot == NONE ? null : _slots[slot]);
             }
         }
 
-        /// <summary>채운 정도와 방금 고른 말의 판정에 맞는 안내를 적는다.</summary>
+        /// <summary>쓴 정도와 방금 넣은 사진에 맞는 안내를 적는다. 글이 적히는 동안에는 비운다.</summary>
         private void RefreshStatus()
         {
             LocalizedString text = _stamping || Now.Stamped ? _textSaved
-                : !Fillable ? _textLocked
+                : !_remaining.Contains(_day) ? _textLocked
                 : _wrong ? _textWrong
-                : AllFilled ? _textReady : _textGuide;
-            _status.text = text.GetLocalizedString();
+                : Now.Written ? _textReady : _textGuide;
+            _status.text = _typing ? "" : text.GetLocalizedString();
             _status.color = _wrong ? _wrongColor : _statusColor;
         }
 
-        /// <summary>모두 채운 기록을 저장하고 도장을 찍기 시작한다.</summary>
+        /// <summary>다 적은 기록을 저장하고 도장을 찍기 시작한다.</summary>
         private void Save()
         {
             if (_stamping) return;

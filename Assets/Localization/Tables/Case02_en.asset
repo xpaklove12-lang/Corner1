@@ -638,25 +638,32 @@ MonoBehaviour:
     m_Localized: Jan 12, 2001   City Hall
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001012
-    m_Localized: He was going to bring home a birthday cake with lots of {0} for
-      his daughter.
+  - m_Id: 613300000001108
+    m_Localized: "The victim, Yang Gihun, was passing a rusty bus at dawn when he was killed."
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001013
-    m_Localized: strawberries
+  - m_Id: 613300000001109
+    m_Localized: "The victim, Yang Gihun, was killed in a scrapyard with a running press."
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001014
-    m_Localized: chocolate
+  - m_Id: 613300000001110
+    m_Localized: "The victim, Yang Gihun, was passing a rusty bus at dawn when he was killed in a scrapyard with a running press."
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001015
-    m_Localized: chestnuts
+  - m_Id: 613300000001111
+    m_Localized: "The victim, Yang Gihun, was crossing a railway at night when he was killed."
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001016
-    m_Localized: peanuts
+  - m_Id: 613300000001112
+    m_Localized: "The victim, Yang Gihun, passed a rusty bus at dawn and was crossing a railway at night when he was killed."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001113
+    m_Localized: "The victim, Yang Gihun, was crossing a railway at night when he was killed in a scrapyard with a running press."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001114
+    m_Localized: "The victim, Yang Gihun, passed a rusty bus at dawn and was crossing a railway at night when he was killed in a scrapyard with a running press."
     m_Metadata:
       m_Items: []
   references:

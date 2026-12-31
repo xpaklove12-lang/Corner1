@@ -759,24 +759,32 @@ MonoBehaviour:
     m_Localized: Jan 14, 2001   Hwabong Fire Station
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001035
-    m_Localized: She and her sister were going to pick out clothes for a {0}.
+  - m_Id: 613300000001121
+    m_Localized: "The victim, Seo Miran, was checking her watch in a dark corridor when she was killed."
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001036
-    m_Localized: wedding
+  - m_Id: 613300000001122
+    m_Localized: "The victim, Seo Miran, was killed in a room lined with empty bathtubs."
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001037
-    m_Localized: blind date
+  - m_Id: 613300000001123
+    m_Localized: "The victim, Seo Miran, was checking her watch in a dark corridor when she was killed in a room lined with empty bathtubs."
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001038
-    m_Localized: job interview
+  - m_Id: 613300000001124
+    m_Localized: "The victim, Seo Miran, was looking at a hooded figure when she was killed."
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001039
-    m_Localized: graduation
+  - m_Id: 613300000001125
+    m_Localized: "The victim, Seo Miran, checked her watch in a dark corridor and was looking at a hooded figure when she was killed."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001126
+    m_Localized: "The victim, Seo Miran, was looking at a hooded figure when she was killed in a room lined with empty bathtubs."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001127
+    m_Localized: "The victim, Seo Miran, checked her watch in a dark corridor and was looking at a hooded figure when she was killed in a room lined with empty bathtubs."
     m_Metadata:
       m_Items: []
   references:
