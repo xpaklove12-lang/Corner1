@@ -1173,7 +1173,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001701
-    m_Localized: From the Eye Photos folder, drag in one photo per eye that shows the same person.
+    m_Localized: From the Eye Photos folder, drag in one photo per eye that shows
+      the same person.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001705
@@ -1213,7 +1214,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001840
-    m_Localized: From the Eye Photos folder, drag the photo that shows a face into the slot.
+    m_Localized: From the Eye Photos folder, drag the photo that shows a face into
+      the slot.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001841
@@ -1260,6 +1262,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613300000002501
     m_Localized: No photos received.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002510
+    m_Localized: Six similar faces found. Select the same person.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002511
+    m_Localized: Not the same person. Select again.
     m_Metadata:
       m_Items: []
   references:

@@ -246,7 +246,16 @@ flowchart TD
 6일차에는 같은 창에서 어머니의 기사를 찾는다.
 
 - 눈 사진 세 장을 모두 받으면 오세림이 연락하고 바탕 화면에 "경찰 자료 검색" 아이콘이 나온다.
-- 이름이 없는 빈 칸 하나에 폴더의 사진 가운데 한 장을 넣고 검색한다. 지난 날의 사진도 넣을 수 있다. 거울 사진이면 신문이 넘어가다 어머니의 기사에서 멈추고 거울 속 얼굴이 나란히 나온다. 다른 사진이면 "일치하는 자료가 없습니다."가 나오고 벌은 없다. 사람을 고르는 일은 없다.
+- 이름이 없는 빈 칸 하나에 폴더의 사진 가운데 한 장을 넣고 검색한다. 지난 날의 사진도 넣을 수 있다. 거울 사진이면 신문이 넘어가다 멈추고 닮은 얼굴 여섯이 나온다. 같은 사람을 찾으면(CASE-81) 어머니의 기사로 이어진다. 다른 사진이면 "일치하는 자료가 없습니다."가 나오고 벌은 없다.
+
+### 같은 얼굴 고르기 (CASE-81)
+
+6일차에 거울 사진으로 검색하면 어머니의 기사보다 먼저 옛 신문에 실린 닮은 얼굴 여섯이 나온다. 왼쪽에 크게 나온 거울 속 얼굴과 견주어 같은 사람을 누른다.
+
+- 다섯 명은 안경, 머리 모양, 얼굴형 가운데 한 가지가 어머니와 다르다. 이름은 적혀 있지 않다.
+- 틀리면 그 얼굴만 흐려져 다시 누를 수 없고 "다른 사람입니다. 다시 고르십시오."가 나온다. 벌은 없다.
+- 맞으면 그 얼굴이 커졌다가 어머니의 첫 기사로 이어진다(CASE-76). 확정 단추는 없다.
+- 창을 닫았다 열어도 흐려진 얼굴은 그대로다. 고르는 동안에도 눈 사진을 다시 볼 수 있다.
 
 ### 어머니의 기사 세 개 (CASE-76)
 
@@ -679,6 +688,7 @@ flowchart TD
 | CASE-74 | `ArchiveCase`의 Arrest Talk, `CaseMessenger.FinishArchive`, `CaseMessenger.DimPartner`, `CaseDay.EndsWithTalk` |
 | CASE-79 | `SubmissionWindow`, `DoorPressure`, `ArchiveCase`의 Press Lines, Knock Lines, Pound Lines, `CaseDesktop.BeginSubmission`, `CaseMessenger.Press`, `MessageAlert.Piling`, `DayTransition.Shade`, `증거 제출 창.prefab` |
 | CASE-80 | `EyePhotoWindow`, `EyePhotoFile`, `CaseDesktop.OpenEyePhotos`, `눈 사진 창.prefab` |
+| CASE-81 | `FaceLineup`, `ArchiveWindow.Refresh`, `ArchiveFace1.jpg`부터 `ArchiveFace6.jpg` |
 | CASE-77 | `WantedList.NoMatch`, `WantedWindow.FinishLookup`, `CaseMessenger.FinishWithoutMatch`, `CaseDay.FindsCrow`, `ArchiveCase.Montage` |
 | CASE-76 | `ArchiveWindow.TurnArticle`, `ArchiveWindow.ShowPlainArticle` |
 | CASE-75 | `CaseDay04.asset`, `IdentityCase04.asset`, `EyeRecord05.asset`, `CasePiano` 문구 표 |

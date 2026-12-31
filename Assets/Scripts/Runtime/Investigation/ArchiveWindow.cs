@@ -10,7 +10,7 @@ using TMPro;
 
 namespace EyeMaze
 {
-    /// <summary>눈 사진 폴더에서 눈마다 까마귀가 찍힌 사진을 한 장씩 끌어 넣어 경찰 자료를 검색하고, 찾은 기사의 단체 사진에서 한 사람을 골라 확정하는 컴퓨터 창. 틀린 사람을 거듭 확정하면 수사에서 제외된다. 오늘의 눈으로 찾는 날에는 사진을 한 장만 넣고, 사람을 고르지 않는 기사가 나온다.</summary>
+    /// <summary>눈 사진 폴더에서 눈마다 까마귀가 찍힌 사진을 한 장씩 끌어 넣어 경찰 자료를 검색하고, 찾은 기사의 단체 사진에서 한 사람을 골라 확정하는 컴퓨터 창. 틀린 사람을 거듭 확정하면 수사에서 제외된다. 오늘의 눈으로 찾는 날에는 사진을 한 장만 넣고, 닮은 얼굴들 가운데 같은 사람을 찾으면 기사가 나온다.</summary>
     [RequireComponent(typeof(DesktopWindow))]
     public sealed class ArchiveWindow : MonoBehaviour, IDropHandler
     {
@@ -65,6 +65,10 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _textOneNone;
         [Tooltip("기사를 찾은 뒤의 안내. {0}에 보는 기사의 순서가, {1}에 기사의 수가 들어간다")]
         [SerializeField] private LocalizedString _textOneFound;
+        [Tooltip("닮은 얼굴들 가운데 고르기 전의 안내")]
+        [SerializeField] private LocalizedString _textChooseFace;
+        [Tooltip("다른 사람의 얼굴을 고른 뒤의 안내")]
+        [SerializeField] private LocalizedString _textOtherFace;
 
         [Header("사건")]
         [SerializeField] private CaseCalendar _calendar;
@@ -110,6 +114,8 @@ namespace EyeMaze
         [SerializeField] private GameObject _article;
         [Tooltip("오늘의 눈으로 찾는 날에 나오는, 사람을 고르지 않는 기사들. 오래된 것부터 넣는다")]
         [SerializeField] private GameObject[] _plainArticles = new GameObject[0];
+        [Tooltip("오늘의 눈으로 찾는 날에 기사보다 먼저 나오는 닮은 얼굴들")]
+        [SerializeField] private FaceLineup _lineup;
         [SerializeField] private Button _previousArticle;
         [SerializeField] private Button _nextArticle;
         [Tooltip("단체 사진의 왼쪽부터 놓은 사람 단추. 단추 색의 Disabled가 아닌 것으로 밝혀진 사람의 색이다")]
@@ -187,6 +193,7 @@ namespace EyeMaze
             _search.onClick.AddListener(Search);
             _previousArticle.onClick.AddListener(() => TurnArticle(-1));
             _nextArticle.onClick.AddListener(() => TurnArticle(1));
+            _lineup.Changed += Refresh;
         }
 
         void OnEnable()
@@ -369,7 +376,8 @@ namespace EyeMaze
             _page.gameObject.SetActive(_matched && !Stopped);
             if (!Stopped) _page.texture = _pages[_turned % _pages.Length];
             _article.SetActive(Stopped && !Case.OnePhoto);
-            ShowPlainArticle(Stopped && Case.OnePhoto);
+            _lineup.gameObject.SetActive(Stopped && Case.OnePhoto && !_lineup.Done);
+            ShowPlainArticle(Stopped && Case.OnePhoto && _lineup.Done);
 
             _crowd.blocksRaycasts = usable;
             for (int i = 0; i < _people.Length; i++) _people[i].interactable = !_cleared.Contains(i);
@@ -380,6 +388,7 @@ namespace EyeMaze
             _caption.text = (_solved ? _textCaptionFound : _textCaption).GetLocalizedString();
 
             _status.text = !_matched ? string.Format((_message ?? (Case.OnePhoto ? _textOneGuide : _textPhotoGuide)).GetLocalizedString(), _same)
+                : Stopped && Case.OnePhoto && !_lineup.Done ? (_lineup.Missed ? _textOtherFace : _textChooseFace).GetLocalizedString()
                 : Stopped && Case.OnePhoto ? string.Format(_textOneFound.GetLocalizedString(), _reading + 1, _plainArticles.Length)
                 : (!Stopped ? _textSearching : _solved ? _textDone : _cleared.Count > 0 ? _textLastChance : _textGuide).GetLocalizedString();
             _eyes.interactable = Stopped;
