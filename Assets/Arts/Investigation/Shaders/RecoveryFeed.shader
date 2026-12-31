@@ -12,6 +12,7 @@ Shader "Investigation/RecoveryFeed"
         _Security ("Monitor bank, single monitor, reading room, live", Vector) = (0,0,0,0)
         _Barrier ("Mesh, glass, cold storage, tanks", Vector) = (0,0,0,0)
         _Archive ("Archive, three stacks, freight lift, exit sign", Vector) = (0,0,0,0)
+        _Placement ("Blocked bridge, right tanks, left exit", Vector) = (0,0,0,0)
     }
     SubShader
     {
@@ -29,7 +30,7 @@ Shader "Investigation/RecoveryFeed"
             #include "UnityCG.cginc"
 
             float _Progress, _Contact, _Column, _Row;
-            float4 _Observation, _Reservoir, _Security, _Barrier, _Archive;
+            float4 _Observation, _Reservoir, _Security, _Barrier, _Archive, _Placement;
             struct Capture { float4 position:SV_POSITION; float2 uv:TEXCOORD0; float alpha:COLOR; };
             Capture vert(appdata_full vertex)
             {
@@ -150,6 +151,26 @@ Shader "Investigation/RecoveryFeed"
                     return .39+.06*noiseAt(floor(p*18))-.22*step(.95,frac(p.x*2));
                 }
                 return water;
+            }
+
+            // 교량을 비스듬히 가로막는 두 철문을 그린다. 문 뒤쪽 난간은 가리되 앞쪽 난간은 남긴다.
+            void bridgeGate(float3 eye, float3 ray, inout float3 pointOnWall, inout float light, inout float3 emission)
+            {
+                float facing = ray.x-1.1*ray.z;
+                if (abs(facing)<.001) return;
+                float distanceToGate = (1.1*(eye.z-6.44)-eye.x)/facing;
+                float3 hit = eye+ray*distanceToGate;
+                float2 gate = float2(hit.z-6.44,hit.y-1.04);
+                if (distanceToGate<=0 || hit.z>=pointOnWall.z || abs(gate.x)>.51 || abs(gate.y)>1.04) return;
+                pointOnWall = hit;
+                float panelEdge = abs(abs(gate.x)-.24);
+                light = .09+.29*panel(float2(panelEdge,gate.y),float2(.21,.96));
+                light -= .19*step(.87,frac(gate.y*5));
+                light += .35*panel(float2(panelEdge,gate.y-.52),float2(.16,.17))*step(.54,frac(gate.x*21));
+                float stripe = panel(gate,float2(.47,.12));
+                light *= 1-stripe;
+                emission = float3(.99,.56,.03)*stripe*step(.5,frac((gate.x-gate.y*.5)*6));
+                emission.r += panel(gate-float2(0,.86),float2(.09,.06));
             }
 
             // 보행교 양옆과 계단의 경사진 난간은 광선이 각 난간 면을 지나는 자리에서 그린다.
@@ -273,7 +294,7 @@ Shader "Investigation/RecoveryFeed"
             // 열린 문 너머에는 승강기 격자문이 보인다. 중력이 뒤집힌 방에서만 유도등이 위를 향한다.
             float archiveWall(float2 p, inout float3 emission)
             {
-                float2 door = p-float2(1.59,1.2);
+                float2 door = p-float2(1.07,1.2);
                 float light = .37-.28*panel(door,float2(.99,1.24));
                 if ((abs(door.x)<.85) && abs(door.y)<1.16)
                 {
@@ -285,19 +306,19 @@ Shader "Investigation/RecoveryFeed"
                         light += .25*step(abs(door.x),.028);
                     }
                 }
-                float2 shelf = p-float2(-2.55,.15);
+                float2 shelf = (p-float2(-2.55,.15))*float2(1.5,1);
                 if (shelf.x>0 && shelf.x<2+_Archive.y && shelf.y>0 && shelf.y<2.5)
                     light = stacks(shelf);
-                if (_Archive.w>.5)
+                if (_Archive.w>.5 || _Placement.z>.5)
                 {
-                    float2 signPos = p-float2(1.59,2.77);
-                    light *= 1-panel(signPos,float2(.60,.34));
+                    float2 signPos = door-float2(_Placement.z>.5? -1.33:1.33,1.02);
+                    light *= 1-panel(signPos,float2(.33,.34));
                     float angle = _Contact*smoothstep(.15,.32,_Progress)*1.570796;
                     float2 axis = float2(cos(angle),sin(angle));
                     float2 arrow = float2(dot(signPos,axis),dot(signPos,float2(-axis.y,axis.x)));
                     float tip = stroke(float2(arrow.x,abs(arrow.y)),float2(.03,.16),float2(.19,0),.044);
                     float stem = panel(arrow+float2(.03,0),float2(.20,.044));
-                    emission = float3(.01,.85,.30)*(panel(signPos,float2(.55,.285))+.27*exp(-5*dot(signPos,signPos)));
+                    emission = float3(.01,.85,.30)*(panel(signPos,float2(.285,.285))+.27*exp(-5*dot(signPos,signPos)));
                     emission += max(stem,tip);
                 }
                 return light;
@@ -391,7 +412,7 @@ Shader "Investigation/RecoveryFeed"
                         light = lerp(light,.10+steps*step(stair,0)*step(p.y,1.7),doorFrame);
                         emission.r += .95*step(abs(stair-.035),.065)*doorFrame;
                     }
-                    else if (_Barrier.w > .5 && p.x<0)
+                    else if (_Placement.y > .5 ? p.x>0 : _Barrier.w>.5 && p.x<0)
                     {
                         float2 port = p.zy-float2(5.9,1.52);
                         light = lerp(light,.04,panel(port,float2(1.91,1.31)));
@@ -472,6 +493,7 @@ Shader "Investigation/RecoveryFeed"
                 }
                 if (pool)
                 {
+                    if (_Reservoir.y>.5 && _Placement.x>.5) bridgeGate(eye,ray,p,light,emission);
                     float bars = handrails(eye,ray,p.z);
                     light *= 1-bars;
                     emission = lerp(emission,float3(.98,.72,.10),bars);

@@ -22,6 +22,8 @@ namespace EyeMaze
         [SerializeField, Min(1f)] private float _candidateHeightRatio = 2f;
         [Tooltip("작은 비교 칸에서도 핀 번호가 겹치지 않도록 확보할 지도 높이")]
         [SerializeField, Min(0f)] private float _compactMapHeight = 144f;
+        [Tooltip("지하동 평면도가 목록과 파견 영역을 포함한 창에서 차지할 최대 비율")]
+        [SerializeField, Range(.35f, .75f)] private float _planShare = .58f;
         [SerializeField, Min(0f)] private float _openSeconds = .26f;
         private float _openedAt;
         private float _closedHeight;
@@ -77,6 +79,11 @@ namespace EyeMaze
             float expanded = Resizer.ContentHeight(TOP + EDGE * 2f + preferred * parts);
             float body = expanded - TOP - EDGE * 2f;
             float mapShare = Mathf.Floor(body / parts);
+            if (_map.IsFloorPlan)
+            {
+                float natural = inner * FacilityOverlay.HEIGHT / FacilityOverlay.WIDTH;
+                mapShare = Mathf.Min(natural + (CandidatesShown ? MapCandidates.PLAN_STRIP : 0f), body * _planShare);
+            }
             float closed = TOP + mapShare + EDGE;
             float desired = closed;
             float mapHeight = height - TOP - EDGE;

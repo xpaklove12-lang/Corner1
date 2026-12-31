@@ -66,8 +66,21 @@ namespace EyeMaze
 
         /// <summary>width에서 후보의 이름 name과 작업 record 옆에 근무 및 인원 state를 정렬하고 행 높이를 반환한다.</summary>
         internal static float ArrangeRow(RectTransform row, TMP_Text name, TMP_Text record, TMP_Text state,
-            float width, float minimum)
+            float width, float minimum, bool floorPlan)
         {
+            if (floorPlan && width >= TWO_ROW_WIDTH)
+            {
+                float nameWidth = Mathf.Max(186f, Mathf.Min(width * .41f, name.preferredWidth + 8f));
+                float statusWidth = state.text.Length == 0 ? 0f : Mathf.Min(width * .2f, state.preferredWidth + 10f);
+                float recordWidth = width - nameWidth - statusWidth - 32f;
+                float line = Mathf.Max(minimum, Mathf.Max(Measure(name, nameWidth), Measure(record, recordWidth)) + 12f);
+                if (statusWidth > 0) line = Mathf.Max(line, Measure(state, statusWidth) + 12f);
+                SetRect(name.rectTransform, 10f, 6f, nameWidth, line - 12f);
+                SetRect(record.rectTransform, nameWidth + 20f, 6f, recordWidth, line - 12f);
+                SetRect(state.rectTransform, width - statusWidth - 6f, 6f, statusWidth, line - 12f);
+                row.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, line);
+                return line;
+            }
             float right = Mathf.Clamp(width * .27f, 94f, 170f);
             float text = width - right - 30f;
             float first = Measure(name, text);

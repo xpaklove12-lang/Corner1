@@ -634,7 +634,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003012
-    m_Localized: "財団地下棟・中央区画\n管制区画の一部の窓は円筒形タンクに面する。遮断扉の前の仕切りは金網またはガラス。\n\n夜間通達の発令には夜間統制官または職務代行者の公印が必要。"
+    m_Localized: "財団地下棟・中央区画\n隔離後も各室に受信記録が残る。赤いライブ表示が点灯すると撮影時刻と端末時刻が一致する。\n\n夜間通達には夜間統制官または代行者の公印が必要。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003013
@@ -642,7 +642,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003014
-    m_Localized: "複数の監視画面がついている。\n左の窓の外に大きな円筒形タンク。"
+    m_Localized: "複数のモニターに向かう。\n左の窓の外に大きな円筒形タンクがある。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003015
@@ -662,7 +662,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003019
-    m_Localized: "金網のすぐ前で左右の遮断扉がかみ合う。施錠表示がついた。これで中にいるのは私だけだ。"
+    m_Localized: "金網のすぐ前で左右の遮断扉がかみ合う。隔離完了。画面はついたままだ。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003020
@@ -674,11 +674,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003022
-    m_Localized: "赤いライブ表示の画面に私の背中が映る。\n背後から黒い両手が左右に伸びる。"
+    m_Localized: "赤いライブ表示。撮影時刻は今だ。\n画面の中で私の背後から黒い両手が伸びる。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003023
-    m_Localized: "赤いライブ表示。カメラが私の後ろ姿を捉えた。背中に平たい黒いものが張り付いている。左右から伸びた両手が私を画面に押しつける。"
+    m_Localized: "隔離直後。赤いライブ表示の横の時刻が端末と同じだ。私の後ろ姿が映る。背後の平たいものが黒い両手で私を画面に押しつける。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003024
@@ -690,7 +690,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003026
-    m_Localized: "隔離後も廊下の生映像を受信。"
+    m_Localized: "隔離後も生映像を受信。時刻同期正常。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003027
@@ -714,7 +714,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003032
-    m_Localized: "前日の録画のみ再生可能。"
+    m_Localized: "隔離後は前日の録画のみ再生。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003033
@@ -722,7 +722,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003034
-    m_Localized: "地上出口の監視専用回線。"
+    m_Localized: "隔離後も地上出口の生映像を受信。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003035
@@ -866,7 +866,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004012
-    m_Localized: "財団地下棟・南区画\n記録保管区画の書架は部屋ごとに二列または三列。平面図の細長い長方形一つが書架一列を示す。\n\n廊下の向こうにＸ字の補強材がある鉄扉は貨物用昇降機。"
+    m_Localized: "財団地下棟・南区画\n図面の細長い長方形は書架一列。Ｘ字の鉄扉は貨物用昇降機。\n\n緑の誘導灯の左右は、室内から出入口に向いた時の位置で記録する。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004013
@@ -906,11 +906,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004022
-    m_Localized: "緑の非常口誘導灯の白い矢印が上を向く。\n椅子と書類が天井へ落ちていく。"
+    m_Localized: "扉に向かって右の壁に緑の誘導灯。\n白い矢印が天井へ向きを変える。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004023
-    m_Localized: "緑の誘導灯の白い矢印が天井を指す。書類が落ち、続いて椅子が落ちる。私の手も天井へ落ちていく。足元から床が遠ざかる。"
+    m_Localized: "室内から扉を見る。右の壁にある緑の誘導灯の白い矢印が上を向く。書類と椅子、私の手まで天井に向かって落ちていく。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004024

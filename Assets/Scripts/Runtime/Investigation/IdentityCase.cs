@@ -34,7 +34,10 @@ namespace EyeMaze
         Archive = 131072,
         ThreeStacks = 262144,
         FreightLift = 524288,
-        ExitSign = 1048576
+        ExitSign = 1048576,
+        BlockedBridge = 2097152,
+        RightTanks = 4194304,
+        LeftExit = 8388608
     }
 
     /// <summary>눈 하나로 시작하는 사건의 정답 장소와 출동 횟수, 실종자 명단과 검색 항목.</summary>
@@ -98,8 +101,10 @@ namespace EyeMaze
             [SerializeField] private LocalizedString _note;
             [Tooltip("관할도 구역. 예: B7")]
             [SerializeField] private string _block;
-            [Tooltip("평면도 왼쪽 위를 기준으로 한 방의 위치와 크기 (720 × 276)")]
+            [Tooltip("평면도 왼쪽 위를 기준으로 한 방의 위치와 크기 (720 × 432)")]
             [SerializeField] private RectInt _room;
+            [Tooltip("방 안에서 복도로 나가는 방향")]
+            [SerializeField] private DoorSide _door;
             [Tooltip("도면과 회수기 화면에 함께 표시할 설비")]
             [SerializeField] private FacilityEquipment _equipment;
 
@@ -107,6 +112,7 @@ namespace EyeMaze
             internal LocalizedString Note => _note;
             internal string Block => _block;
             internal RectInt Room => _room;
+            internal DoorSide Door => _door;
             internal FacilityEquipment Equipment => _equipment;
         }
 
@@ -190,8 +196,10 @@ namespace EyeMaze
         [Tooltip("건물 평면도에서 방을 직접 고른다. 끄면 지리 지도의 범위 조각을 쓴다.")]
         [SerializeField] private bool _isFacility;
         [SerializeField] private LocalizedString _planTitle;
-        [Tooltip("계단실의 위치와 크기. 평면도 왼쪽 위가 원점이다.")]
-        [SerializeField] private RectInt[] _stairs = Array.Empty<RectInt>();
+        [Tooltip("평면도 왼쪽 위를 원점으로 하는 복도 구간. 겹치는 구간은 이어진다.")]
+        [SerializeField] private RectInt[] _halls = Array.Empty<RectInt>();
+        [Tooltip("계단실과 승강기, 탱크실 등 수색 대상 밖의 공간")]
+        [SerializeField] private PlanStructure[] _structures = Array.Empty<PlanStructure>();
         [Tooltip("시신이 있는 관할도 구역. 예: H6")]
         [SerializeField] private string _site;
         [Tooltip("시신이 없는 곳에 수사팀을 보낼 수 있는 횟수. 이만큼 틀리면 게임오버다")]
@@ -229,7 +237,8 @@ namespace EyeMaze
         internal string Site => _site;
         internal bool IsFacility => _isFacility;
         internal string PlanTitle => _planTitle.GetLocalizedString();
-        internal IReadOnlyList<RectInt> Stairs => _stairs;
+        internal IReadOnlyList<RectInt> Halls => _halls;
+        internal IReadOnlyList<PlanStructure> Structures => _structures;
         internal int SpatialPhotoCount => _isFacility ? _ranges.Count(range => !range.MemoryOnly) : RangeCount;
         internal int RangeCount => _ranges.Length;
         internal int CandidateCount => _candidates.Length;
@@ -260,8 +269,8 @@ namespace EyeMaze
         internal FacilityEquipment EquipmentIn(string block) =>
             _isFacility ? Array.Find(_candidates, candidate => candidate.Block == block).Equipment : FacilityEquipment.None;
 
-        /// <summary>후보 번호 candidate의 평면도 영역을 왼쪽 위 기준으로 반환한다.</summary>
-        internal RectInt RoomAt(int candidate) => _candidates[candidate].Room;
+        /// <summary>후보 번호 candidate의 크기와 문 방향으로 방 안에서 출구를 보는 좌표계를 반환한다.</summary>
+        internal PlanSpace SpaceAt(int candidate) => new PlanSpace(_candidates[candidate].Room, _candidates[candidate].Door);
 
         /// <summary>사진 번호 photo가 수색 시점 이전에 기록된 기억이면 참을 반환한다.</summary>
         internal bool MemoryOnly(int photo) => _ranges[photo].MemoryOnly;

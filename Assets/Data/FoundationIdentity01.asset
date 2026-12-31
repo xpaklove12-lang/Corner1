@@ -31,15 +31,23 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
-  _stairs:
-  - x: 140
-    y: 18
-    width: 78
-    height: 94
-  - x: 532
-    y: 160
-    width: 60
-    height: 98
+  _halls:
+  - {x: 12, y: 166, width: 484, height: 56}
+  - {x: 440, y: 20, width: 56, height: 392}
+  - {x: 440, y: 268, width: 268, height: 52}
+  _structures:
+  - _kind: 0
+    _bounds: {x: 150, y: 30, width: 86, height: 136}
+    _door: 2
+  - _kind: 0
+    _bounds: {x: 350, y: 40, width: 90, height: 108}
+    _door: 1
+  - _kind: 3
+    _bounds: {x: 332, y: 222, width: 108, height: 123}
+    _door: 1
+  - _kind: 3
+    _bounds: {x: 340, y: 345, width: 100, height: 57}
+    _door: 1
   _site: B5
   _attempts: 2
   _candidates:
@@ -62,11 +70,8 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _block: A2
-    _room:
-      x: 18
-      y: 18
-      width: 122
-      height: 94
+    _room: {x: 18, y: 30, width: 132, height: 136}
+    _door: 2
     _equipment: 1029
   - _key:
       m_TableReference:
@@ -87,11 +92,8 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _block: A6
-    _room:
-      x: 218
-      y: 18
-      width: 205
-      height: 94
+    _room: {x: 236, y: 32, width: 114, height: 134}
+    _door: 2
     _equipment: 2052
   - _key:
       m_TableReference:
@@ -112,11 +114,8 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _block: C3
-    _room:
-      x: 423
-      y: 18
-      width: 279
-      height: 94
+    _room: {x: 496, y: 18, width: 208, height: 148}
+    _door: 3
     _equipment: 16387
   - _key:
       m_TableReference:
@@ -137,11 +136,8 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _block: B5
-    _room:
-      x: 34
-      y: 160
-      width: 290
-      height: 98
+    _room: {x: 54, y: 222, width: 278, height: 184}
+    _door: 0
     _equipment: 1031
   - _key:
       m_TableReference:
@@ -162,11 +158,8 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _block: B7
-    _room:
-      x: 324
-      y: 160
-      width: 208
-      height: 87
+    _room: {x: 496, y: 166, width: 208, height: 102}
+    _door: 3
     _equipment: 1025
   - _key:
       m_TableReference:
@@ -187,11 +180,8 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _block: D7
-    _room:
-      x: 592
-      y: 160
-      width: 110
-      height: 98
+    _room: {x: 496, y: 320, width: 194, height: 90}
+    _door: 0
     _equipment: 4
   _ranges:
   - _memoryOnly: 0

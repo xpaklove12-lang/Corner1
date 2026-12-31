@@ -59,19 +59,19 @@ namespace EyeMaze
             _button.targetGraphic.raycastPadding = new Vector4(dx, dy, dx, dy);
         }
 
-        /// <summary>방 영역 room과 도면 배율 scale을 사용해 방 전체를 누를 수 있게 하고 복도 쪽 모서리에 번호를 둔다.</summary>
-        internal void FitRoom(RectInt room, Vector2 scale)
+        /// <summary>space와 도면 배율 scale로 방 전체를 클릭 영역으로 삼고 유도등과 칸막이를 피해 입구 옆에 번호를 놓는다.</summary>
+        internal void FitRoom(PlanSpace space, Vector2 scale, bool numberOnLeft)
         {
             RectTransform target = (RectTransform)transform;
+            RectInt room = space.Bounds;
             float width = room.width * scale.x / target.localScale.x;
             float height = room.height * scale.y / target.localScale.y;
             target.sizeDelta = new Vector2(width, height);
             target.anchoredPosition = new Vector2(room.center.x * scale.x, -room.yMax * scale.y);
-            RectTransform label = _number.rectTransform;
-            float inset = Mathf.Min(height * .5f, label.rect.height * .7f);
-            float y = room.y < FacilityOverlay.HEIGHT / 2 ? inset : height - inset;
-            float x = Mathf.Max(0f, width * .5f - label.rect.width);
-            _image.rectTransform.anchoredPosition = new Vector2(x, y - _image.rectTransform.rect.height - label.anchoredPosition.y);
+            Vector2Int point = space.Point(numberOnLeft ? 25 : space.Width - 25, 21);
+            float x = (point.x - room.center.x) * scale.x / target.localScale.x;
+            float y = (room.yMax - point.y) * scale.y / target.localScale.y;
+            _image.rectTransform.anchoredPosition = new Vector2(x, y - _image.rectTransform.rect.height - _number.rectTransform.anchoredPosition.y);
         }
 
         /// <summary>평면도 상태 state와 번호 number를 방에 표시하고 usable인 미수색 방만 선택할 수 있게 한다.</summary>

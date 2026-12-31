@@ -550,6 +550,14 @@ MonoBehaviour:
     m_Localized: "財団地下棟   /   南区画平面図"
     m_Metadata:
       m_Items: []
+  - m_Id: 719890090000006
+    m_Localized: "点線は扉の正面　/　右クリックで除外・復元"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000007
+    m_Localized: "{0}　/　右クリックで除外・復元"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

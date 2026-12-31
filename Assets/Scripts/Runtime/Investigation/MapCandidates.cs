@@ -16,6 +16,7 @@ namespace EyeMaze
     /// <summary>사진마다 있을 만한 범위를 관할도에 흩어 칠한 뒤 앞 사진과 겹치지 않는 곳을 지워 좁히고, 끝까지 남은 곳에 꽂은 후보 가운데 하나를 고르게 한다.</summary>
     public sealed class MapCandidates : MonoBehaviour
     {
+        internal const float PLAN_STRIP = 30f;
         private const int NONE = -1;
         // 지우는 시간 가운데 조각 하나의 색이 바뀌어 있는 비율
         private const float ERASE_FLASH = 0.2f;
@@ -39,13 +40,15 @@ namespace EyeMaze
             /// <summary>줄을 감춘다.</summary>
             internal void Hide() => _row.gameObject.SetActive(false);
 
-            /// <summary>후보 number의 이름과 기록을 표시한다. 이미 수색한 시설은 흐리게 표시한다.</summary>
-            internal void Show(int number, LocalizedString key, LocalizedString record, LocalizedString searchedLabel, bool chosen, bool searched, bool usable)
+            /// <summary>후보 number의 이름과 기록을 표시한다. 이미 수색한 시설은 흐리게, 직접 제외한 시설은 취소선으로 표시한다.</summary>
+            internal void Show(int number, LocalizedString key, LocalizedString record, LocalizedString searchedLabel, bool chosen, bool searched, bool usable, bool excluded)
             {
                 _row.gameObject.SetActive(true);
-                _name.text = $"{number:00}<pos=42><b>{key.GetLocalizedString()}</b>";
+                string name = key.GetLocalizedString();
+                if (excluded) name = "<s>" + name + "</s>";
+                _name.text = $"{number:00}<pos=42><b>{name}</b>";
                 ShowRecord(record.GetLocalizedString(), searched ? searchedLabel.GetLocalizedString() : "");
-                Color ink = searched ? new Color32(104, 113, 119, 255) : new Color32(32, 46, 66, 255);
+                Color ink = searched || excluded ? new Color32(104, 113, 119, 255) : new Color32(32, 46, 66, 255);
                 _name.color = _record.color = _state.color = chosen ? Color.white : ink;
                 _rowMark.SetActive(chosen);
                 _row.interactable = usable && !searched;
@@ -70,8 +73,8 @@ namespace EyeMaze
             }
 
             /// <summary>주어진 width에 맞게 시설 정보를 배치하고 minimum 이상의 행 높이를 반환한다.</summary>
-            internal float Arrange(float width, float minimum) =>
-                CandidateWindowLayout.ArrangeRow(Row, _name, _record, _state, width, minimum);
+            internal float Arrange(float width, float minimum, bool floorPlan) =>
+                CandidateWindowLayout.ArrangeRow(Row, _name, _record, _state, width, minimum, floorPlan);
         }
 
         /// <summary>한 구역을 가리키는 큰 지도와 작은 지도의 핀</summary>
@@ -106,7 +109,7 @@ namespace EyeMaze
                 small.anchoredPosition = new Vector2(area.width * center.x / FacilityOverlay.WIDTH, -area.height * center.y / FacilityOverlay.HEIGHT);
             }
 
-            /// <summary>두 지도의 핀을 상태 state와 번호 number로 바꾼다. usable이 참이면 큰 지도의 핀을 누를 수 있다.</summary>
+            /// <summary>핀을 상태 state와 번호 number로 바꾼다. room이면 방 전체에, 아니면 핀에 usable에 따른 선택을 적용한다.</summary>
             internal void Show(MapPin.State state, string number, bool usable, bool room)
             {
                 if (room) _large.ShowRoom(state, number, usable);
@@ -135,6 +138,7 @@ namespace EyeMaze
             /// <summary>시설 대조 또는 지리 검색에서 찾은 후보. 이 순서가 화면의 번호다</summary>
             internal int[] Remaining { get; set; } = new int[0];
             internal int Pick { get; set; } = NONE;
+            internal int Excluded { get; set; }
             internal HashSet<int> Searched { get; } = new HashSet<int>();
         }
 
@@ -213,6 +217,9 @@ namespace EyeMaze
         internal event Action Changed;
         internal event Action RowsChanged;
 
+        private readonly LocalizedString _planHint = new("Investigation", "foundation.plan.hint");
+        private readonly LocalizedString _roomHint = new("Investigation", "foundation.plan.roomHint");
+        internal bool IsFloorPlan => _floor != null;
         private IdentityCase Case => _calendar.MapCaseOf(_calendar.Current).Identity;
         private Board Now => _boards.Of(_calendar.MapCaseOf(_calendar.Current));
         internal bool Picked => Now.Pick != NONE;
@@ -321,6 +328,8 @@ namespace EyeMaze
                 GameObject hit = input.GetLastRaycastResult(mouse.deviceId).gameObject;
                 if (hit != null) target = hit.GetComponentInParent<Button>();
             }
+            if (target != null && target.IsInteractable() && IsFloorPlan && mouse.rightButton.wasPressedThisFrame)
+                MarkRoom(target);
             if (target == _hoverTarget) return;
             ClearHover();
             if (target == null || !target.IsInteractable()) return;
@@ -348,6 +357,29 @@ namespace EyeMaze
                     RefreshNameplate();
                     return;
                 }
+            }
+        }
+
+        /// <summary>우클릭한 단추 target의 방을 제외하거나 복원한다. 실제 파견이나 재수색 답장에는 영향을 주지 않는다.</summary>
+        private void MarkRoom(Button target)
+        {
+            foreach (int index in Now.Remaining)
+            {
+                if (_entries[index].Button != target && !Array.Exists(_pins,
+                    pin => pin.Block == Case.BlockOf(index) && pin.Target == target.transform)) continue;
+                if (Now.Searched.Contains(index)) return;
+                Now.Excluded ^= 1 << index;
+                if (Now.Pick == index)
+                {
+                    Now.Pick = NONE;
+                    Changed?.Invoke();
+                }
+                else
+                {
+                    ShowEntries(true);
+                    DrawFloor();
+                }
+                return;
             }
         }
 
@@ -380,6 +412,7 @@ namespace EyeMaze
         public void Choose(int index)
         {
             if (!Now.Remaining.Contains(index) || Now.Searched.Contains(index)) return;
+            if (IsFloorPlan) Now.Excluded &= ~(1 << index);
             Now.Pick = Now.Pick == index ? NONE : index;
             _revealSelection = Picked;
             Changed?.Invoke();
@@ -411,7 +444,11 @@ namespace EyeMaze
         internal void Clear(bool restart)
         {
             Now.Pick = NONE;
-            if (restart) Now.Searched.Clear();
+            if (restart)
+            {
+                Now.Searched.Clear();
+                Now.Excluded = 0;
+            }
         }
 
         /// <summary>수신한 사진 received의 범위 연출을 이어서 마친 뒤 공통 구역에 후보 핀을 꽂는다.</summary>
@@ -468,7 +505,7 @@ namespace EyeMaze
             foreach (int i in Now.Remaining)
             {
                 _entries[i].Show(NumberOf(i), Case.CandidateKey(i), Case.CandidateRecord(i), _searchedLabel,
-                    Now.Pick == i, Now.Searched.Contains(i), usable);
+                    Now.Pick == i, Now.Searched.Contains(i), usable, (Now.Excluded & (1 << i)) != 0);
             }
         }
 
@@ -480,7 +517,7 @@ namespace EyeMaze
             foreach (Entry entry in _entries)
             {
                 if (!entry.Row.gameObject.activeSelf) continue;
-                float row = entry.Arrange(width, _minimumRowHeight);
+                float row = entry.Arrange(width, _minimumRowHeight, IsFloorPlan);
                 if (count >= visibleRows) continue;
                 if (count > 0) height += 1f;
                 height += row;
@@ -518,11 +555,13 @@ namespace EyeMaze
             // 시신을 발견한 뒤에만 범례 자리를 남긴다.
             float top = _legend.gameObject.activeSelf ? 40f : 0f;
             height = Mathf.Max(1f, height - top);
+            float viewport = height;
+            if (IsFloorPlan && _panel.activeSelf) height = Mathf.Max(1f, height - PLAN_STRIP);
             float step = width / _blocks.x;
             _visibleMap = new Rect(0f, -height, width, height);
-            ResponsiveWindowLayout.SetRect((RectTransform)transform, 0f, top, width, height);
+            ResponsiveWindowLayout.SetRect((RectTransform)transform, 0f, top, width, viewport);
             ResponsiveWindowLayout.SetRect(_overlay.rectTransform, 0f, 0f, width, height);
-            ResponsiveWindowLayout.SetRect((RectTransform)_nameplate.parent, 0f, 0f, width, height);
+            ResponsiveWindowLayout.SetRect((RectTransform)_nameplate.parent, 0f, 0f, width, viewport);
             if (top > 0f) ResponsiveWindowLayout.SetRect(_legend, width - 196f, 5f - top, 192f, 30f);
             foreach (Pin pin in _pins)
             {
@@ -531,11 +570,12 @@ namespace EyeMaze
                     int index = CandidateAt(pin.Block);
                     if (index >= 0)
                     {
-                        RectInt room = Case.RoomAt(index);
+                        PlanSpace room = Case.SpaceAt(index);
                         float sx = width / FacilityOverlay.WIDTH;
                         float sy = height / FacilityOverlay.HEIGHT;
-                        pin.Large.FitRoom(room, new Vector2(sx, sy));
-                        pin.PlacePreview(room.center);
+                        FacilityEquipment signage = Case.EquipmentAt(index) & (FacilityEquipment.ExitSign | FacilityEquipment.LeftExit);
+                        pin.Large.FitRoom(room, new Vector2(sx, sy), signage == FacilityEquipment.ExitSign);
+                        pin.PlacePreview(room.Bounds.center);
                     }
                     continue;
                 }
@@ -553,6 +593,16 @@ namespace EyeMaze
             if (_texture == null) return;
             string block = _site ?? _hoverBlock ?? Block;
             Pin selected = block == null ? null : Array.Find(_pins, item => item.Block == block);
+            if (IsFloorPlan && _panel.activeSelf)
+            {
+                _nameplate.gameObject.SetActive(true);
+                _facilityName.text = selected == null ? _planHint.GetLocalizedString() :
+                    string.Format(_roomHint.GetLocalizedString(), Case.FacilityAt(block).GetLocalizedString());
+                float stripWidth = _visibleMap.width;
+                ResponsiveWindowLayout.SetRect(_nameplate, 0f, _visibleMap.height, stripWidth, PLAN_STRIP);
+                ResponsiveWindowLayout.SetRect(_facilityName.rectTransform, 8f, 0f, stripWidth - 16f, PLAN_STRIP);
+                return;
+            }
             _nameplate.gameObject.SetActive(selected != null);
             if (selected == null) return;
 
@@ -604,7 +654,7 @@ namespace EyeMaze
         /// <summary>재단 도면에서 선택한 방, 가리킨 방과 회수 지점만 그린다.</summary>
         private void DrawFloor()
         {
-            _floor?.Draw(_texture, Case, Now.Pick, CandidateAt(_hoverBlock), CandidateAt(_site));
+            _floor?.Draw(_texture, Case, Now.Pick, CandidateAt(_hoverBlock), CandidateAt(_site), Now.Excluded);
         }
 
         /// <summary>점마다 범위가 겹친 정도에 맞는 색을 두 지도에 칠한다. 구역 이름 site가 있으면 그 구역만 칠하고 나머지는 비운다.</summary>

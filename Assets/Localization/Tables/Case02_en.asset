@@ -652,7 +652,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002012
-    m_Localized: "Underground wing · East\nThe plan distinguishes central footbridges from walkways along the wall. Tank access is by stairs or ladder.\n\nThe Power duty engineer checks drainage pumps at night."
+    m_Localized: "Underground wing · East\nRed hatching marks gates locked at night. Inspectors need a clear route across the bridge and straight down the steps.\n\nThe Power duty engineer checks drainage pumps at night."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002013
@@ -676,11 +676,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002018
-    m_Localized: "A straight footbridge with yellow rails\nruns down the center of a rectangular tank."
+    m_Localized: "A yellow-railed bridge bisects a rectangular tank.\nThe way is clear to the far end."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002019
-    m_Localized: "A long, straight bridge divides the rectangular tank lengthwise. I grip the yellow rails and look down. Someone is singing under the water."
+    m_Localized: "A straight bridge runs down the center of the tank. I follow the yellow rail all the way across. Singing below my feet."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002020
@@ -692,11 +692,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002022
-    m_Localized: "Wide concrete steps and a yellow rail sink below the water.\nOnly a mouth rises above it."
+    m_Localized: "Steps lead straight into the water from the bridge.\nA mouth breaks the surface."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002023
-    m_Localized: "Wide concrete steps lead into the water. At the end of the yellow rail, a mouth breaks the surface and sings. I take a step down to hear the next line. Then another."
+    m_Localized: "I step off the bridge and down the wide concrete steps. A mouth sings at the end of the yellow rail. One more line. One more step."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002024
@@ -732,7 +732,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002032
-    m_Localized: "Keep full. Record water level at night."
+    m_Localized: "Keep full. Gates stay locked at night."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002033

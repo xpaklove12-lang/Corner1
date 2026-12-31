@@ -755,7 +755,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001012
-    m_Localized: "Underground wing · West\nThree rooms have identical chairs behind observation windows. Each doorway looks across the hall. All stair rails are red.\n\nIn an emergency, the handle must be held to keep the passage open."
+    m_Localized: "Underground wing · West\nThree rooms have identical observation chairs. Even nearby stairs are only visible if they face the doorway.\n\nHold the handle to keep the passage open in an emergency."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001013
@@ -763,7 +763,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001014
-    m_Localized: "Three empty chairs in a row behind glass."
+    m_Localized: "Three empty chairs behind the observation window."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001015
@@ -779,11 +779,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001018
-    m_Localized: "Straight ahead through the door, stairs with a red railing\nstand across the corridor."
+    m_Localized: "Straight ahead through the open door,\nstairs with a red railing face me across the hall."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001019
-    m_Localized: "I hold the door open. Across the hall, stairs with a red railing face the doorway. One person slips past me."
+    m_Localized: "I hold the door open. Straight across the hall I see the first step and a red railing. Someone slips past me."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001020

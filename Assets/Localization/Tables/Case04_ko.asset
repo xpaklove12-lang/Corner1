@@ -701,7 +701,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003012
-    m_Localized: "재단 지하동 · 중앙 구역\n관제 구역 일부 창문은 원통형 탱크와 마주 본다. 차단문 앞 칸막이는 철망 또는 유리다.\n\n야간 공지 발령에는 야간 통제관 또는 직무 대행자의 직인이 필요하다."
+    m_Localized: "재단 지하동 · 중앙 구역\n격리 후에도 방마다 수신 기록이 남는다. 붉은 생중계 표시가 켜지면 촬영 시각과 단말 시각이 일치한다.\n\n야간 공지에는 야간 통제관 또는 직무 대행자의 직인이 필요하다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003013
@@ -709,7 +709,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003014
-    m_Localized: "감시 화면 여러 대가 켜져 있다.\n왼쪽 창밖으로 커다란 원통형 탱크가 보인다."
+    m_Localized: "감시 화면 여러 대를 마주 본다.\n왼쪽 창밖에 큰 원통형 탱크가 있다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003015
@@ -729,7 +729,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003019
-    m_Localized: "철망 바로 앞에서 차단문 두 짝이 맞물린다. 잠금 표시가 켜졌다. 이제 이 안에는 나밖에 없다."
+    m_Localized: "철망 바로 앞에서 차단문 두 짝이 맞물렸다. 격리 완료. 화면들은 여전히 켜져 있다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003020
@@ -741,11 +741,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003022
-    m_Localized: "실시간 표시가 붉게 켜진 화면에 내 등이 보인다.\n뒤에서 검은 손 두 개가 양옆으로 뻗어 온다."
+    m_Localized: "빨간 생중계 표시. 촬영 시각은 지금이다.\n내 등 뒤로 검은 두 손이 뻗는다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003023
-    m_Localized: "빨간 실시간 표시. 화면에 내 뒷모습이 잡혔다. 등 뒤에 납작하고 검은 것이 붙어 있다. 양옆에서 뻗은 두 손이 나를 화면에 눌러 붙인다."
+    m_Localized: "빨간 생중계 표시. 촬영 시각도 단말과 같다. 내 등이 보인다. 등 뒤의 납작한 것이 검은 두 손으로 나를 화면에 눌러 붙인다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003024
@@ -757,7 +757,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003026
-    m_Localized: "격리 후에도 복도 생중계 수신."
+    m_Localized: "격리 후 실시간 수신. 시각 일치."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003027
@@ -781,7 +781,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003032
-    m_Localized: "전날 녹화분만 재생 가능."
+    m_Localized: "격리 후 전날 녹화분만 재생."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003033
@@ -789,7 +789,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003034
-    m_Localized: "지상 출구 감시 전용 회선."
+    m_Localized: "격리 후에도 지상 출구 생중계 수신."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003035
@@ -933,7 +933,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004012
-    m_Localized: "재단 지하동 · 남쪽 구역\n기록 보관 구역의 서가는 방마다 두 줄 또는 세 줄이다. 평면도의 긴 직사각형 하나가 서가 한 줄이다.\n\n복도 건너 철문에 X자 버팀대가 있는 곳은 화물 승강기다."
+    m_Localized: "재단 지하동 · 남쪽 구역\n도면의 긴 직사각형은 서가 한 줄, X자 철문은 화물 승강기다.\n\n녹색 유도등의 좌우 위치는 방 안에서 출입문을 바라보는 방향을 기준으로 기록한다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004013
@@ -973,11 +973,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004022
-    m_Localized: "녹색 비상구 유도등의 흰 화살표가 위로 돈다.\n의자와 서류가 천장으로 떨어진다."
+    m_Localized: "문을 마주 보니 오른쪽 벽에 녹색 유도등.\n흰 화살표가 천장 쪽으로 돌아간다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004023
-    m_Localized: "녹색 유도등의 흰 화살표가 천장을 가리킨다. 서류가 먼저 떨어지고 의자가 그 뒤를 따른다. 내 손도 천장으로 떨어진다. 바닥이 발밑에서 멀어진다."
+    m_Localized: "방 안에서 문을 본다. 문 오른쪽 벽에 붙은 녹색 유도등의 흰 화살표가 위로 돈다. 서류와 의자, 내 손까지 천장으로 떨어진다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004024

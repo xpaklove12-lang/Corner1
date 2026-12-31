@@ -31,11 +31,27 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
-  _stairs:
-  - x: 393
-    y: 160
-    width: 69
-    height: 84
+  _halls:
+  - {x: 12, y: 174, width: 696, height: 58}
+  - {x: 404, y: 14, width: 50, height: 218}
+  - {x: 455, y: 174, width: 57, height: 244}
+  - {x: 272, y: 12, width: 182, height: 46}
+  _structures:
+  - _kind: 2
+    _bounds: {x: 24, y: 26, width: 68, height: 148}
+    _door: 2
+  - _kind: 2
+    _bounds: {x: 454, y: 24, width: 68, height: 150}
+    _door: 2
+  - _kind: 2
+    _bounds: {x: 190, y: 232, width: 60, height: 156}
+    _door: 0
+  - _kind: 2
+    _bounds: {x: 250, y: 232, width: 60, height: 182}
+    _door: 0
+  - _kind: 2
+    _bounds: {x: 635, y: 232, width: 71, height: 156}
+    _door: 0
   _site: F5
   _attempts: 2
   _candidates:
@@ -58,11 +74,8 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _block: F5
-    _room:
-      x: 87
-      y: 15
-      width: 191
-      height: 97
+    _room: {x: 92, y: 26, width: 180, height: 148}
+    _door: 2
     _equipment: 66496
   - _key:
       m_TableReference:
@@ -83,11 +96,8 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _block: H4
-    _room:
-      x: 278
-      y: 29
-      width: 135
-      height: 83
+    _room: {x: 272, y: 58, width: 132, height: 116}
+    _door: 1
     _equipment: 9088
   - _key:
       m_TableReference:
@@ -108,11 +118,8 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _block: F9
-    _room:
-      x: 481
-      y: 15
-      width: 221
-      height: 97
+    _room: {x: 522, y: 24, width: 180, height: 150}
+    _door: 2
     _equipment: 70464
   - _key:
       m_TableReference:
@@ -133,12 +140,9 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _block: G6
-    _room:
-      x: 18
-      y: 160
-      width: 202
-      height: 94
-    _equipment: 448
+    _room: {x: 18, y: 232, width: 172, height: 156}
+    _door: 0
+    _equipment: 65984
   - _key:
       m_TableReference:
         m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
@@ -158,12 +162,9 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _block: E7
-    _room:
-      x: 220
-      y: 160
-      width: 173
-      height: 84
-    _equipment: 704
+    _room: {x: 310, y: 232, width: 145, height: 182}
+    _door: 0
+    _equipment: 4260544
   - _key:
       m_TableReference:
         m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
@@ -183,11 +184,8 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _block: H8
-    _room:
-      x: 529
-      y: 160
-      width: 173
-      height: 100
+    _room: {x: 512, y: 232, width: 123, height: 156}
+    _door: 0
     _equipment: 66368
   _ranges:
   - _memoryOnly: 0

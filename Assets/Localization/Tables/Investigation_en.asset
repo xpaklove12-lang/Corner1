@@ -561,6 +561,14 @@ MonoBehaviour:
     m_Localized: "Underground wing   /   South floor plan"
     m_Metadata:
       m_Items: []
+  - m_Id: 719890090000006
+    m_Localized: "Dashes show the view out  /  Right-click to cross off or restore"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000007
+    m_Localized: "{0}   /   Right-click to cross off or restore"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

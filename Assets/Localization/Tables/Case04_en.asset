@@ -715,7 +715,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003012
-    m_Localized: "Underground wing · Central\nSome control room windows face a cylindrical tank. Barrier partitions are mesh or glass.\n\nNight notices require the seal of the night controller or acting controller."
+    m_Localized: "Underground wing · Central\nEach room logs its feed after lockdown. On live feeds the red light is on and the camera time matches the terminal clock.\n\nNight notices require the night controller’s or deputy’s seal."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003013
@@ -723,7 +723,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003014
-    m_Localized: "Several monitors are on.\nA huge cylindrical tank fills the window on the left."
+    m_Localized: "I face a bank of monitors. A huge cylindrical tank\nfills the window on my left."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003015
@@ -743,7 +743,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003019
-    m_Localized: "The two halves of the barrier meet just beyond the mesh. The lock indicator comes on. I’m alone in here now."
+    m_Localized: "The gates close just beyond the mesh. Lockdown complete. The screens are still on."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003020
@@ -755,11 +755,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003022
-    m_Localized: "The live indicator glows red. I see my back on the screen.\nTwo black hands reach around me from behind."
+    m_Localized: "Red live light. Camera time matches the clock.\nTwo black hands reach out behind me on screen."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003023
-    m_Localized: "Red live indicator. The camera catches me from behind. A flat black thing clings to my back. Its hands reach around from both sides and press me flat against the screen."
+    m_Localized: "After lockdown, the red live light stays on. Both clocks match. I see my back. A flat thing behind me presses me to the screen with two black hands."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003024
@@ -771,7 +771,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003026
-    m_Localized: "Live hall feed remains on during isolation."
+    m_Localized: "Live after lockdown. Clock synchronized."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003027
@@ -795,7 +795,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003032
-    m_Localized: "Playback limited to the previous day."
+    m_Localized: "After lockdown, yesterday’s footage only."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003033
@@ -803,7 +803,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003034
-    m_Localized: "Surface exit feed only."
+    m_Localized: "Live exit feed remains on after lockdown."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003035
@@ -947,7 +947,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004012
-    m_Localized: "Underground wing · South\nEach room in the archives has two or three rows of shelves. Each long rectangle on the plan represents one row.\n\nAn X-brace on a metal gate across the hall marks a freight lift."
+    m_Localized: "Underground wing · South\nEach long rectangle is one row of shelves. An X-braced gate marks a freight lift.\n\nRecord the green exit sign’s side as seen from inside the room facing the door."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004013
@@ -987,11 +987,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004022
-    m_Localized: "The white arrow on the green exit sign turns up.\nA chair and papers fall toward the ceiling."
+    m_Localized: "I face the door. A green sign on the right wall.\nIts white arrow turns toward the ceiling."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004023
-    m_Localized: "The white arrow on the green exit sign points at the ceiling. Papers fall first, then a chair. My hand falls toward the ceiling too. The floor recedes beneath my feet."
+    m_Localized: "I face the door. On the wall to its right, the white arrow on the green sign turns up. Papers, a chair, even my hand fall toward the ceiling."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004024
