@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.04.00">
+	<object class="AudioFile" id="{874f36f6-9cfa-4a8f-98ac-f2c7cb93c983}">
+		<property name="assetPath">
+			<value>CC0/SFX_DoorPound.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>2.55</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{eede489c-ed4d-4348-a8e0-b7511639aefd}</destination>
+		</relationship>
+	</object>
+</objects>

@@ -162,7 +162,11 @@ namespace EyeMaze
             {
                 _threads[i] = new Conversation { NameColor = _names[i].color };
             }
-            if (_reader.Today.PartnerAbsent) DimPartner();
+            if (_reader.Today.PartnerAbsent)
+            {
+                DimPartner();
+                _contactButtons[Partner].interactable = false;
+            }
             if (!_opened) _contact = _reader.Today.PartnerAbsent ? ReadingRoom : Partner;
             _threads[_contact].Opened = true;
             _log.FileClicked += OpenLinked;
@@ -184,11 +188,19 @@ namespace EyeMaze
             _reader.PhotoReceived -= OfferArticle;
         }
 
-        /// <summary>강연수의 이름을 흐리게 하고 더는 대화를 열지 못하게 한다.</summary>
-        private void DimPartner()
+        /// <summary>강연수의 이름을 흐리게 하고 깜박임과 쌓인 알림을 거둔다. 이미 받은 글은 그대로 열어 볼 수 있다.</summary>
+        internal void DimPartner()
         {
+            _threads[Partner].FirstMessageUnread = false;
             _threads[Partner].NameColor = _names[Partner].color = _absentColor;
-            _contactButtons[Partner].interactable = false;
+            _desktop.Alert.Piling = false;
+        }
+
+        /// <summary>보던 창과 대화를 그대로 둔 채 강연수의 말 key를 바로 받고 알림을 쌓는다. 답장은 준비하지 않는다.</summary>
+        internal void Press(LocalizedString key)
+        {
+            _desktop.Alert.Piling = true;
+            ReceiveLines(Partner, key, _reader.Today);
         }
 
         /// <summary>사건 day의 파일 id를 가리킨다. 눈이 여럿인 날에만 이름에 사건 번호가 붙는다.</summary>
@@ -581,22 +593,10 @@ namespace EyeMaze
             ReceiveLines(ReadingRoom, answer, _reader.Today, complete, report: _rejectionLines);
         }
 
-        /// <summary>경찰 자료에서 맞는 사람을 찾은 뒤 archive에 적힌 오세림과의 대화를 예약하고, 이어서 강연수의 마지막 말과 한서진의 체포 소식을 받게 한다.</summary>
+        /// <summary>경찰 자료에서 맞는 사람을 찾은 뒤 archive에 적힌 오세림과의 대화를 예약하고, 이어서 증거를 제출한 뒤 한서진의 체포 소식을 받게 한다.</summary>
         internal void FinishArchive(ArchiveCase archive) =>
             _wantedTalk.Begin(ReadingRoom, _reader, archive.FoundTalk, archive.FoundLine, () =>
-                _wantedTalk.Begin(Partner, _reader, System.Array.Empty<CaseDay.Exchange>(), archive.LastLine, () => LosePartner(archive)));
-
-        /// <summary>강연수와 더는 대화할 수 없게 하고, archive에 한서진의 마지막 말이 있으면 그 대화를 예약한다. 다 읽거나 말이 없으면 하루를 마치게 한다.</summary>
-        private void LosePartner(ArchiveCase archive)
-        {
-            if (archive.ArrestLine.IsEmpty)
-            {
-                FinishClosing();
-                return;
-            }
-            DimPartner();
-            _wantedTalk.Begin(Lab, _reader, archive.ArrestTalk, archive.ArrestLine, FinishClosing);
-        }
+                _desktop.BeginSubmission(archive, () => _wantedTalk.Begin(Lab, _reader, archive.ArrestTalk, archive.ArrestLine, FinishClosing)));
 
         /// <summary>살아 있는 눈 주인의 소지품을 한서진에게서 받은 뒤 눈 주인의 말, 오세림의 고백, 채울 기록들이 차례로 오게 한다. 할 말은 오늘의 종결 자료에서 읽는다.</summary>
         private void MeetOwner()

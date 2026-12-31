@@ -7,6 +7,18 @@ namespace EyeMaze
     [CreateAssetMenu(menuName = "EyeMaze/경찰 자료 검색", fileName = "ArchiveCase")]
     public sealed class ArchiveCase : ScriptableObject
     {
+        /// <summary>증거를 보내는 동안 오는 강연수의 말 하나</summary>
+        [System.Serializable]
+        internal sealed class PressLine
+        {
+            [Tooltip("사진을 이만큼 다 보내면 온다")]
+            [SerializeField, Min(1)] private int _after = 1;
+            [SerializeField] private LocalizedString _text = new LocalizedString();
+
+            internal int After => _after;
+            internal LocalizedString Text => _text;
+        }
+
         [Header("검색에 앞선 대화 (강연수)")]
         [Tooltip("안구 기록을 모두 쓴 뒤 강연수와 주고받는 말. 오늘의 눈으로 기사를 찾는 날에는 쓰지 않는다")]
         [SerializeField] private CaseDay.Exchange[] _partnerTalk = new CaseDay.Exchange[0];
@@ -41,13 +53,19 @@ namespace EyeMaze
         [Header("맞는 사람을 찾은 뒤의 대화")]
         [SerializeField] private CaseDay.Exchange[] _foundTalk = new CaseDay.Exchange[0];
         [SerializeField] private LocalizedString _foundLine = new LocalizedString();
-        [Tooltip("이어서 오는 강연수의 말. 답장은 할 수 없다")]
-        [SerializeField] private LocalizedString _lastLine = new LocalizedString();
+
+        [Header("증거를 제출하는 동안의 연락 (강연수)")]
+        [Tooltip("보낸 사진 수에 맞춰 오는 말. 답장은 할 수 없다")]
+        [SerializeField] private PressLine[] _pressLines = new PressLine[0];
+        [Tooltip("노크할 때마다 차례로 보내는 말. 다 보내면 마지막 말을 되풀이한다")]
+        [SerializeField] private LocalizedString[] _knockLines = new LocalizedString[0];
+        [Tooltip("마지막 사진을 보내는 동안 거칠게 두드릴 때마다 차례로 보내는 말. 다 보내면 마지막 말을 되풀이한다")]
+        [SerializeField] private LocalizedString[] _poundLines = new LocalizedString[0];
 
         [Header("강연수가 체포된 뒤의 대화 (한서진)")]
-        [Tooltip("강연수의 마지막 말 뒤에 주고받는 말. 이때부터 강연수의 이름이 흐려지고 대화할 수 없다")]
+        [Tooltip("증거를 모두 제출하고 강연수의 이름이 흐려진 뒤 주고받는 말")]
         [SerializeField] private CaseDay.Exchange[] _arrestTalk = new CaseDay.Exchange[0];
-        [Tooltip("답장을 모두 보낸 뒤 오는 마지막 말. 다 읽으면 하루를 마친다. 비우면 강연수의 말로 마친다")]
+        [Tooltip("답장을 모두 보낸 뒤 오는 마지막 말. 다 읽으면 하루를 마친다")]
         [SerializeField] private LocalizedString _arrestLine = new LocalizedString();
 
         internal CaseDay.Exchange[] PartnerTalk => _partnerTalk;
@@ -61,7 +79,9 @@ namespace EyeMaze
         internal LocalizedString RemovedReply => _removed;
         internal CaseDay.Exchange[] FoundTalk => _foundTalk;
         internal LocalizedString FoundLine => _foundLine;
-        internal LocalizedString LastLine => _lastLine;
+        internal PressLine[] PressLines => _pressLines;
+        internal LocalizedString[] KnockLines => _knockLines;
+        internal LocalizedString[] PoundLines => _poundLines;
         internal CaseDay.Exchange[] ArrestTalk => _arrestTalk;
         internal LocalizedString ArrestLine => _arrestLine;
         /// <summary>오늘 받은 눈 사진 한 장만 넣어 기사를 찾는지. 이때는 기사에서 사람을 고르지 않는다</summary>

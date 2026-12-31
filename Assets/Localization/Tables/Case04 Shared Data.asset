@@ -719,6 +719,50 @@ MonoBehaviour:
     m_Key: day4.case.wanted.talk2
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000002410
+    m_Key: day5.case.press.two
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002411
+    m_Key: day5.case.press.three
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002412
+    m_Key: day5.case.press.four
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002413
+    m_Key: day5.case.press.fourAgain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002414
+    m_Key: day5.case.press.door
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002415
+    m_Key: day5.case.knock.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002416
+    m_Key: day5.case.knock.two
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002417
+    m_Key: day5.case.knock.three
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002418
+    m_Key: day5.case.pound.two
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002419
+    m_Key: day5.case.pound.three
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002420
+    m_Key: day5.case.pound.four
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

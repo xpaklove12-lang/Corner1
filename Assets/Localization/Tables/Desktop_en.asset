@@ -1226,6 +1226,34 @@ MonoBehaviour:
       {0} / {1}'
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000002400
+    m_Localized: Submit Evidence
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002401
+    m_Localized: To   Operations
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002402
+    m_Localized: Send
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002403
+    m_Localized: Sending...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002404
+    m_Localized: Sent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002405
+    m_Localized: The photos are sent in order.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002406
+    m_Localized: Submission complete
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

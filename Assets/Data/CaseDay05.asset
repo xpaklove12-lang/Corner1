@@ -1367,7 +1367,7 @@ MonoBehaviour:
     _front: {fileID: 2800000, guid: 8d5ee99dc276e8744a7d9759917d8168, type: 3}
     _back: {fileID: 2800000, guid: 666570dac56c1bb4cb8875c1582b53c3, type: 3}
   _belongingsDelay: 20
-  _apps: 4
+  _apps: 12
   _wantedTalk: []
   _wantedList: {fileID: 0}
   _archive: {fileID: 11400000, guid: 9a6f9eef6eedeed40ac1d74c70603791, type: 2}

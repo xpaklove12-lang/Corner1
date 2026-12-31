@@ -77,6 +77,8 @@ namespace EyeMaze
         private bool _leaving;
 
         public event Action OpenRequested;
+        /// <summary>설정창이 화면에 떠 있는지. Esc를 다른 곳에서 쓴 프레임은 넣지 않는다</summary>
+        public static bool Showing => _visible;
         public static bool BlocksInput => _visible || _handledFrame == Time.frameCount;
 
         /// <summary>현재 프레임을 기록해 다른 창에서 사용한 Esc 입력이 설정창까지 전달되지 않게 한다.</summary>

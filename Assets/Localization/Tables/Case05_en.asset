@@ -348,7 +348,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001831
-    m_Localized: Investigator Kang was just arrested here at HQ.
+    m_Localized: 'This is Han Seojin.
+
+      We arrested Investigator Kang outside
+      your door.'
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001832

@@ -10,5 +10,6 @@ namespace EyeMaze
         PhoneBook = 1 << 0,
         WantedList = 1 << 1,
         Archive = 1 << 2,
+        Submission = 1 << 3,
     }
 }

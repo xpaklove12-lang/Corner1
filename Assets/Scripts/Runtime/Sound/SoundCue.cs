@@ -206,5 +206,15 @@ namespace EyeMaze
         IdentityWrong,
         /// <summary>로고 화면: 글자가 내려앉고 로고 둘이 차례로 나오는 동안의 소리. 영상의 첫 장과 함께 시작한다</summary>
         LogoScreen,
+        /// <summary>증거 제출: 문밖 복도에서 발소리가 다가와 멈춘다</summary>
+        DoorSteps,
+        /// <summary>증거 제출: 방문을 세 번 두드린다</summary>
+        DoorKnock,
+        /// <summary>증거 제출: 방문을 거칠게 두드리고 문손잡이를 덜컥거린다</summary>
+        DoorPound,
+        /// <summary>증거 제출: 다 보낸 뒤 방문을 조용히 두 번 두드린다</summary>
+        DoorKnockSoft,
+        /// <summary>증거 제출: 캄캄한 동안 사이렌이 다가와 멈추고 문밖에서 체포하는 소리가 난다</summary>
+        DoorArrest,
     }
 }

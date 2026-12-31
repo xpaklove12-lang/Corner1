@@ -72,6 +72,14 @@ namespace EyeMaze
         /// <summary>게시판에 걸린 카드에서 종결 기록과 함께 고친 글을 바꾼다.</summary>
         internal void CorrectBoard() => _board.Correct();
 
+        /// <summary>화면을 amount만큼(1이면 캄캄하게) 가린다. 캄캄해지면 조작을 막고, 다시 다 밝아지면 푼다.</summary>
+        internal void Shade(float amount)
+        {
+            _cover.alpha = amount;
+            if (amount >= 1f) LockInput();
+            else if (amount <= 0f) _cover.blocksRaycasts = false;
+        }
+
         /// <summary>업무 종료를 한 번만 받아 조작을 잠그고 다음 날 전환을 시작한다.</summary>
         internal void Begin()
         {

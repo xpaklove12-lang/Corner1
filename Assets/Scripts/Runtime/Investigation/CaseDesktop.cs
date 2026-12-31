@@ -37,6 +37,7 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _textPhoneBook;
         [SerializeField] private LocalizedString _textWanted;
         [SerializeField] private LocalizedString _textArchive;
+        [SerializeField] private LocalizedString _textSubmission;
         [SerializeField] private LocalizedString _textClosing;
         private readonly LocalizedString _textMap = new("Desktop", "evidence.map");
 
@@ -70,6 +71,7 @@ namespace EyeMaze
         [SerializeField] private PhoneBookWindow _phoneBook;
         [SerializeField] private WantedWindow _wanted;
         [SerializeField] private ArchiveWindow _archive;
+        [SerializeField] private SubmissionWindow _submission;
         [SerializeField] private ClosingRecordWindow _closing;
         [SerializeField] private EyeRecordWindow _record;
         [Tooltip("하루 사건의 바탕 화면 추가 기능에서 켠 날, 쓸 때가 되면 나오는 아이콘")]
@@ -130,7 +132,7 @@ namespace EyeMaze
             foreach (CaseNotepad pad in _notepads) _windows.Add(pad.Window);
             _windows.AddRange(new[] { _photoWindow, _mapWindow, _identityWindow });
             _windows.AddRange(_belongings.Select(belongings => belongings.Window));
-            _windows.AddRange(new[] { _messengerWindow, _documentWindow, _mail.Window, _phoneBook.Window, _wanted.Window, _archive.Window, _closing.Window, _record.Window });
+            _windows.AddRange(new[] { _messengerWindow, _documentWindow, _mail.Window, _phoneBook.Window, _wanted.Window, _archive.Window, _submission.Window, _closing.Window, _record.Window });
             _fileButtons = _receivedButtons.Prepend(_profileButton).ToArray();
             _fileLabels = _receivedLabels.Prepend(_profileLabel).ToArray();
             for (int i = 0; i < _fileButtons.Length; i++)
@@ -170,13 +172,14 @@ namespace EyeMaze
             _terminal.SetActive(true);
         }
 
-        /// <summary>오늘 켜는 추가 기능 가운데 전화번호부는 소지품을, 수배 전단은 전단을, 경찰 자료 검색은 오세림의 연락을 받은 뒤에만 아이콘을 보인다. 신원을 확정하지 않는 날에는 신원 확인을, 읽을 눈이 없는 날에는 수사 사진도 숨긴다. 오늘의 사건과 받은 파일을 읽어 아이콘을 켜거나 끈다.</summary>
+        /// <summary>오늘 켜는 추가 기능 가운데 전화번호부는 소지품을, 수배 전단은 전단을, 경찰 자료 검색과 증거 제출은 오세림의 연락을 받은 뒤에만 아이콘을 보인다. 신원을 확정하지 않는 날에는 신원 확인을, 읽을 눈이 없는 날에는 수사 사진도 숨긴다. 오늘의 사건과 받은 파일을 읽어 아이콘을 켜거나 끈다.</summary>
         internal void RefreshApps()
         {
             DesktopApps ready = DesktopApps.None;
             if (_messenger.BelongingsReceived) ready |= DesktopApps.PhoneBook;
             if (_messenger.WantedReceived) ready |= DesktopApps.WantedList;
             if (_messenger.ArchiveReady) ready |= DesktopApps.Archive;
+            if (_submission.Ready) ready |= DesktopApps.Submission;
             foreach (AppIcon icon in _appIcons) icon.Show(_reader.Today.Apps & ready);
             _identityIcon.SetActive(!_reader.Today.Closing);
         }
@@ -206,6 +209,8 @@ namespace EyeMaze
         {
             // 게임이 켜져 있는 시간만큼 사건 시계를 흐르게 한다. 영상이 나오는 동안에만 멈춘다.
             if (!_messenger.Filming) _reader.FlowClock(Time.deltaTime);
+            // 화면이 캄캄해 조작을 막는 동안에도 증거 제출은 이어지게 한다.
+            if (!OptionsWindow.Showing) _submission.Tick();
             if (OptionsWindow.BlocksInput) return;
             _handover.TickTransfer();
             _messenger.TickTransfer();
@@ -284,6 +289,7 @@ namespace EyeMaze
             _phoneBook.Window.RefreshTitle(_textPhoneBook.GetLocalizedString());
             _wanted.Window.RefreshTitle(_textWanted.GetLocalizedString());
             _archive.Window.RefreshTitle(_textArchive.GetLocalizedString());
+            _submission.Window.RefreshTitle(_textSubmission.GetLocalizedString());
             _closing.Window.RefreshTitle(_textClosing.GetLocalizedString());
             if (_record.Window.IsOpen) _record.Window.RefreshTitle(RecordOf(_record.Case).ShortName);
             _mail.Window.RefreshTitle(DocumentFor(MAIL).Title.GetLocalizedString());
@@ -538,6 +544,19 @@ namespace EyeMaze
         public void OpenArchive()
         {
             ShowWindow(_archive.Window, _textArchive.GetLocalizedString());
+        }
+
+        /// <summary>증거 제출 아이콘을 누르면 보내던 사진을 그대로 둔 채 증거 제출 창을 맨 앞에 연다.</summary>
+        public void OpenSubmission()
+        {
+            ShowWindow(_submission.Window, _textSubmission.GetLocalizedString());
+        }
+
+        /// <summary>검색에 쓴 사진과 연락할 말 archive를 증거 제출 창에 넘기고 아이콘을 내놓는다. 다 제출하고 한서진이 오면 complete를 실행한다.</summary>
+        internal void BeginSubmission(ArchiveCase archive, Action complete)
+        {
+            _submission.Begin(archive, _archive.Evidence, complete);
+            RefreshApps();
         }
 
         /// <summary>내 문서에 놓을 파일을 순서대로 반환한다. 접수기록을 보내는 날이면 인계 뒤부터 맨 앞에 넣는다.</summary>

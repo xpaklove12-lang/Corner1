@@ -689,8 +689,11 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613100000000197
     m_Localized: "\uC8FC\uD558\uBBFC\uC758 \uC9D1\uC5D0\uC11C \uB098\uC628 \uC0C1\uC790\uB3C4
-      \uAC15\uC5F0\uC218\uAC00 \uB123\uC740 \uAC81\uB2C8\uB2E4.\n\uC0C1\uD669\uC2E4\uC5D0\uB294
-      \uC81C\uAC00 \uC54C\uB9AC\uACA0\uC2B5\uB2C8\uB2E4."
+      \uAC15\uC5F0\uC218\uAC00 \uB123\uC740 \uAC81\uB2C8\uB2E4.\n\uC0C1\uD669\uC2E4\uC5D0
+      \uC0AC\uC9C4\uC744 \uC9C1\uC811 \uBCF4\uB0B4\uC2ED\uC2DC\uC624. \uAC15\uC5F0\uC218\uB97C
+      \uAC70\uCE58\uBA74 \uC548 \uB429\uB2C8\uB2E4.\n\uD55C\uC11C\uC9C4 \uC528\uAC00
+      \uC0C1\uD669\uC2E4 \uC0AC\uB78C\uB4E4\uACFC \uADF8\uCABD\uC73C\uB85C \uAC00\uACE0
+      \uC788\uC2B5\uB2C8\uB2E4."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000198
@@ -816,6 +819,52 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613100000000164
     m_Localized: "\u2026\u2026\uADF8\uB7FC \uB204\uAC00 \uAE4C\uB9C8\uADC0\uC785\uB2C8\uAE4C?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002410
+    m_Localized: "\uC0C1\uD669\uC2E4\uC5D0 \uBB34\uC5C7\uC744 \uBCF4\uB0B4\uACE0
+      \uACC4\uC2ED\uB2C8\uAE4C?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002411
+    m_Localized: "\uC800\uC5D0\uAC8C \uBA3C\uC800 \uC54C\uB824 \uB2EC\uB77C\uACE0
+      \uD588\uC2B5\uB2C8\uB2E4."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002412
+    m_Localized: "\uBA48\uCD94\uC2ED\uC2DC\uC624."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002413
+    m_Localized: "\uC9C0\uAE08 \uBA48\uCD94\uC2ED\uC2DC\uC624."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002414
+    m_Localized: "\uBB38 \uC5EC\uC2ED\uC2DC\uC624."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002415
+    m_Localized: "\uBB38 \uC55E\uC785\uB2C8\uB2E4."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002416
+    m_Localized: "\uC548\uC5D0 \uACC4\uC2E0 \uAC83 \uC555\uB2C8\uB2E4."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002417
+    m_Localized: "\uC7A0\uAE50 \uC774\uC57C\uAE30\uB9CC \uD558\uACA0\uC2B5\uB2C8\uB2E4."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002418
+    m_Localized: "\uADF8\uB9CC \uBCF4\uB0B4\uACE0 \uBB38 \uC5EC\uC2ED\uC2DC\uC624."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002419
+    m_Localized: "\uB2F9\uC7A5 \uBB38 \uC5F4\uC5B4."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002420
+    m_Localized: "\uBB38 \uC5F4\uC5B4."
     m_Metadata:
       m_Items: []
   references:

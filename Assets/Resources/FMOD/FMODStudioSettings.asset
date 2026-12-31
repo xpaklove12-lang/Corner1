@@ -412,6 +412,7 @@ MonoBehaviour:
   MasterBanks:
   - Master
   Banks:
+  - Door
   - Music
   - SFX
   BanksToLoad: []

@@ -26248,6 +26248,15 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  _textSubmission:
+    m_TableReference:
+      m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
+    m_TableEntryReference:
+      m_KeyId: 613300000002400
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _textClosing:
     m_TableReference:
       m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
@@ -26281,6 +26290,7 @@ MonoBehaviour:
   _phoneBook: {fileID: 1179508147}
   _wanted: {fileID: 767567369}
   _archive: {fileID: 1662856728}
+  _submission: {fileID: 1891857311}
   _closing: {fileID: 777045233}
   _record: {fileID: 1283504867}
   _appIcons:
@@ -26290,6 +26300,8 @@ MonoBehaviour:
     _icon: {fileID: 767567370}
   - _app: 4
     _icon: {fileID: 791720819}
+  - _app: 8
+    _icon: {fileID: 1891857310}
   _identityIcon: {fileID: 663529556}
   _title: {fileID: 238899419}
   _body: {fileID: 1865561406}
@@ -35325,6 +35337,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1073718665}
     m_Modifications:
+    - target: {fileID: 973346831016972978, guid: 957753e91c964bc1a12a1e8b50f24ac3, type: 3}
+      propertyPath: m_fontSize
+      value: 28
+      objectReference: {fileID: 0}
     - target: {fileID: 5453401345364981783, guid: 957753e91c964bc1a12a1e8b50f24ac3, type: 3}
       propertyPath: m_fontSize
       value: 28
@@ -75621,6 +75637,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 7019496197846855261, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
   m_PrefabInstance: {fileID: 6814652162629258360}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1849760879 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4496435625179520793, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+  m_PrefabInstance: {fileID: 6814652162629258360}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb03bc733b0a4a7ea499cc626faf60b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.DayTransition
 --- !u!1 &1857122594
 GameObject:
   m_ObjectHideFlags: 0
@@ -76854,6 +76881,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1888452973}
   m_Mesh: {fileID: 4300000, guid: 75cf97049e901a943b02b0e73089b6ec, type: 2}
+--- !u!1 &1891857310 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9003657804028253814, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+  m_PrefabInstance: {fileID: 6814652162629258360}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1891857311 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3424288964397832124, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+  m_PrefabInstance: {fileID: 6814652162629258360}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3dce3af46d007ac46ae8f2762aa9c3e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.SubmissionWindow
 --- !u!1 &1892363703
 GameObject:
   m_ObjectHideFlags: 0
@@ -87536,10 +87579,34 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 817630170}
+    - target: {fileID: 5368997476949341725, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5368997476949341725, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 817630170}
+    - target: {fileID: 5368997476949341725, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5368997476949341725, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OpenSubmission
+      objectReference: {fileID: 0}
+    - target: {fileID: 5368997476949341725, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: EyeMaze.CaseDesktop, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 5497377114397876535, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 817630170}
+    - target: {fileID: 5698913210537910016, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+      propertyPath: _transition
+      value: 
+      objectReference: {fileID: 1849760879}
     - target: {fileID: 6062570021993437654, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
       propertyPath: _switch
       value: 

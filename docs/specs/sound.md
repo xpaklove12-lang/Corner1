@@ -239,9 +239,9 @@ flowchart TD
 
 - 인트로와 타이틀의 FMOD Studio Listener는 공용 `Assets/Prefabs/Core/MainCamera.prefab`에 있다. 수사실은 씬의 시스템 오브젝트에 있는 리스너를 사용한다. 각 씬에서 하나만 활성화한다.
 - FMOD Studio 프로젝트는 `FMOD/Epic3Audio/`(FMOD Studio 2.04.00), 뱅크 빌드는 `FMOD/Epic3Audio/Build/`이고, Unity 설정은 `Assets/Resources/FMOD/FMODStudioSettings.asset`이 이 프로젝트를 가리킨다.
-- 이벤트는 `event:/AMB/…`(깔리는 소리), `event:/BGM/…`(음악), `event:/SFX/…`(효과음), `event:/UI/…`(화면 조작 소리)로 나누고, 같은 이름의 버스로 나간다. 음악은 Music 뱅크, 나머지는 SFX 뱅크에 넣는다.
+- 이벤트는 `event:/AMB/…`(깔리는 소리), `event:/BGM/…`(음악), `event:/SFX/…`(효과음), `event:/UI/…`(화면 조작 소리)로 나누고, 같은 이름의 버스로 나간다. 음악은 Music 뱅크, 나머지는 SFX 뱅크에 넣는다. 증거 제출의 문밖 소리 다섯 개만 Door 뱅크에 있다. 원본이 없는 PC에서 SFX 뱅크를 빌드하면 기존 소리가 사라지므로, 문소리만 바꿀 때는 `fmodstudiocl -build -export-guids -banks Door`로 이 뱅크만 빌드한다.
 - 소리 크기는 FMOD VCA(`vca:/Master`, `vca:/BGM`, `vca:/SFX`, `vca:/UI`, `vca:/AMB`)로 조절한다. 각 버스는 같은 이름의 VCA와 Master VCA에 걸려 있다. 효과음 값은 SFX와 UI VCA에 함께 넣는다.
-- Splice와 Suno에서 받은 원본과 편집본은 저장소에 올리지 않는다(`FMOD/Epic3Audio/Assets/Licensed/`는 `.gitignore`). 출처는 `FMOD/Epic3Audio/SOURCES.md`에 적는다.
+- Splice와 Suno에서 받은 원본과 편집본은 저장소에 올리지 않는다(`FMOD/Epic3Audio/Assets/Licensed/`는 `.gitignore`). Door 뱅크의 원본은 CC0라 `FMOD/Epic3Audio/Assets/CC0/`에 함께 올린다. 출처는 `FMOD/Epic3Audio/SOURCES.md`에 적는다.
 - 소리 가져오기는 `FMOD/Epic3Audio/Assets/Licensed/Import/`에 넣은 wav를 읽는다. 같은 이름에 같은 GUID를 주는 목록은 `FMOD/Epic3Audio/SoundImportGuids.json`이다.
 
 ### 코드 단서

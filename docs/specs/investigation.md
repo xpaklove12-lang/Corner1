@@ -1,6 +1,6 @@
 # 옵토그래퍼와 수사 단말
 
-접두어 `CASE` · 다음 번호 `CASE-79`
+접두어 `CASE` · 다음 번호 `CASE-80`
 
 왼쪽 옵토그래퍼로 눈 퍼즐을 풀면 오른쪽 컴퓨터가 사진을 받는다. 사진으로 시신이 있는 곳을 찾고, 눈과 시신의 단서를 합쳐 눈 주인의 신원을 밝힌다. 메신저와 사진, 지도, 신원 확인은 컴퓨터에서만 한다.
 
@@ -42,7 +42,8 @@ flowchart TD
     W -->|보고한 수배자가 맞음| N[업무 자동 종료 CASE-51]
     W -->|4일차, 맞는 수배자가 없음 CASE-77| N
     B1 -->|5일차, 오세림의 연락| Q[경찰 자료 검색 CASE-67]
-    Q -->|강연수를 찾음, 체포 소식| N
+    Q -->|강연수를 찾음| R[증거 제출 CASE-79]
+    R -->|다 보냄, 체포 소식 CASE-74| N
     P -->|6일차, 사진을 모두 받음| Q6[어머니의 기사 찾기 CASE-67]
     Q6 -->|마지막 기사까지 봄 CASE-78| V[살아 있는 눈의 주인 CASE-66]
     V --> B2[제7호 쓰기 CASE-71]
@@ -190,9 +191,19 @@ flowchart TD
 
 ### 강연수의 체포 (CASE-74)
 
-5일차에 경찰 자료 검색(CASE-67)으로 까마귀를 확정하면 그날 안에 강연수가 체포된다.
+5일차에 증거를 모두 제출하면(CASE-79) 강연수가 플레이어의 방문 앞에서 체포된다.
 
-- 강연수의 마지막 물음 뒤에 대화 상대에서 강연수가 회색으로 바뀌고 한서진이 체포 소식을 전한다. 이 연락이 끝나면 하루가 끝난다.
+- 캄캄한 채로 정적이 흐른 뒤 사이렌이 다가와 멈추고, 문밖에서 뛰어오는 발소리, 몸싸움, 수갑 소리가 난다. 그동안 조작은 막힌다.
+- 조용한 노크가 두 번 나고 한서진의 연락이 도착하면 화면이 다시 밝아진다. 강연수의 이름은 회색이 되고, 그날 받은 글은 계속 열어 볼 수 있다. 이 연락이 끝나면 하루가 끝난다.
+
+### 증거 제출 (CASE-79)
+
+5일차에 강연수를 찾은 뒤 오세림의 말이 끝나면 바탕 화면에 "증거 제출" 아이콘이 나온다. 검색에 쓴 눈 사진 여섯 장을 상황실에 보낸다.
+
+- "보내기"를 한 번 누르면 그 사진부터 여섯 장이 이어서 전송된다. 실패는 없고, 창을 닫아도 계속 간다.
+- 전송하는 동안 강연수의 연락이 저절로 이어진다. 답장은 할 수 없다. 연락이 올 때마다 화면 오른쪽 아래에 새 알림이 올라오고 앞의 알림은 위로 쌓인다.
+- 세 장을 보내면 깔리던 소리가 가라앉고 등 뒤에서 발소리가 다가온다. 이어서 노크를 네 번 하고 "쾅쾅쾅" 거칠게 네 번 두드린다. 두드릴 때마다 문을 열라는 연락이 한 줄씩 오고, 소리는 커지고 말은 거칠어진다.
+- 전송이 끝나 갈수록 화면이 어두워지고, 다 보내면 캄캄해지면서 두드림이 바로 끊긴다.
 
 ### 피아노 선생님 (CASE-75)
 
@@ -220,7 +231,7 @@ flowchart TD
 - 여섯 장이 모두 맞으면 신문이 차례로 넘어가다 1년 전 기사 "까마귀 사건 종결"에서 멈춘다. 플레이어가 단체 사진의 여섯 사람 중 한 명을 골라 확정한다.
 - 4일차에 맞춘 몽타주가 옆에 보이고, 지금까지 받은 눈 사진을 창 안에서 넘겨 볼 수 있다.
 - 틀린 사람은 다시 고를 수 없다. 두 번 틀리면 수사에서 제외되고, 다시 하면 신문을 찾은 때부터 이어진다.
-- 맞히면 얼굴이 확대되고 가려진 사진 설명에서 강연수의 이름이 드러난다. 오세림과 대화한 뒤 강연수가 한마디를 묻고, 이어서 한서진이 체포 소식을 전한다(CASE-74).
+- 맞히면 얼굴이 확대되고 가려진 사진 설명에서 강연수의 이름이 드러난다. 오세림과 대화한 뒤 증거를 제출한다(CASE-79).
 
 6일차에는 같은 창에서 어머니의 기사를 찾는다.
 
@@ -631,6 +642,8 @@ flowchart TD
 - 남겨 둔 사진 묶음에는 조사 글이 없다. 묶음 수를 늘리려면 그 묶음의 글부터 쓴다.
 - 눈 주인은 명단의 순번으로 저장된다. 명단에서 사람을 빼거나 순서를 바꾸면 순번도 함께 고친다.
 - 사망자 기록은 결과의 맨 끝에서 늦게 멈추므로 명단의 끝에 둔다.
+- `CASE-79` 문밖의 소리 다섯 개는 SFX 뱅크가 아니라 Door 뱅크에 있다(`docs/specs/sound.md`의 구성).
+- `CASE-79` 마지막 사진은 두드릴 때의 말을 모두 보내기 전에는 다 보내지지 않는다. 말이나 간격을 늘리면 마지막 사진의 전송 시간도 함께 늘려야 막대가 멈춰 보이지 않는다.
 - 경찰 자료 검색 창의 사진 칸은 눈마다 받은 순서에 맞춰 놓여 있다. 눈의 수나 사진 수를 바꾸면 프리팹에서 자리도 함께 바꾼다.
 - 특이사항에 위치가 없는 실종자는 시신의 특징과 비교해도 제외되지 않는 후보다. 위치를 새로 적으면 답이 쉬워지거나 달라질 수 있다. 신고자와 위치를 적은 특징은 `Investigation` 표의 `case.roster.reporter`, `case.roster.trait` 항목을 여러 사람이 함께 쓴다.
 - 명단을 고치면 단서대로 조건을 모두 골랐을 때 정답을 포함해 다섯 명 이하가 남는지, 신고 단서로 한 명을 가릴 수 있는지 확인한다. 여섯 명 이상이면 이름이 나오지 않는다.
@@ -653,7 +666,8 @@ flowchart TD
 | CASE-68 | `CaseHandover.Advance`, `CaseMessenger.AnnounceReadingRoom`, `CaseDay`의 Reading Talk |
 | CASE-70 | `RedMessage.ShowSymbol`, `EvidencePuzzle.ShowMessage`, `MemoryGlimpse.ReturnToLens`, `CaseSave` |
 | CASE-67 | `ArchiveWindow.Confirm`, `ArchiveCase.Matches`, `ArchiveCase.OnePhoto`, `WantedTalk`, `CaseMessenger.CallArchive`, `ArchiveWindow.Drop`, `RecordPhoto`, `CaseDay.Shot`의 Shows Crow, `경찰 자료 검색 창.prefab` |
-| CASE-74 | `ArchiveCase`의 Arrest Talk, `CaseMessenger.LosePartner`, `CaseDay.EndsWithTalk` |
+| CASE-74 | `ArchiveCase`의 Arrest Talk, `CaseMessenger.FinishArchive`, `CaseMessenger.DimPartner`, `CaseDay.EndsWithTalk` |
+| CASE-79 | `SubmissionWindow`, `DoorPressure`, `ArchiveCase`의 Press Lines, Knock Lines, Pound Lines, `CaseDesktop.BeginSubmission`, `CaseMessenger.Press`, `MessageAlert.Piling`, `DayTransition.Shade`, `증거 제출 창.prefab` |
 | CASE-77 | `WantedList.NoMatch`, `WantedWindow.FinishLookup`, `CaseMessenger.FinishWithoutMatch`, `CaseDay.FindsCrow`, `ArchiveCase.Montage` |
 | CASE-76 | `ArchiveWindow.TurnArticle`, `ArchiveWindow.ShowPlainArticle` |
 | CASE-75 | `CaseDay04.asset`, `IdentityCase04.asset`, `EyeRecord05.asset`, `CasePiano` 문구 표 |

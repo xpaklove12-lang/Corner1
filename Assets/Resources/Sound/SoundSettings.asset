@@ -2522,6 +2522,136 @@ MonoBehaviour:
       Path: 
     _pitchSpread: 0
     _startSeconds: []
+  - _cue: 103
+    _event:
+      Guid:
+        Data1: 1926390820
+        Data2: 1118147324
+        Data3: -650219592
+        Data4: -379233664
+      Path: event:/SFX/DoorSteps
+    _volume: 1
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+    _startSeconds: []
+  - _cue: 104
+    _event:
+      Guid:
+        Data1: -626698561
+        Data2: 1299059182
+        Data3: -274318662
+        Data4: -1313152455
+      Path: event:/SFX/DoorKnock
+    _volume: 1
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+    _startSeconds: []
+  - _cue: 105
+    _event:
+      Guid:
+        Data1: 563400168
+        Data2: 1237772018
+        Data3: 1538319259
+        Data4: 822196325
+      Path: event:/SFX/DoorPound
+    _volume: 1
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+    _startSeconds: []
+  - _cue: 106
+    _event:
+      Guid:
+        Data1: -186887830
+        Data2: 1341449967
+        Data3: 706201532
+        Data4: -1518576102
+      Path: event:/SFX/DoorKnockSoft
+    _volume: 1
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+    _startSeconds: []
+  - _cue: 107
+    _event:
+      Guid:
+        Data1: 505972596
+        Data2: 1322640027
+        Data3: 1446594480
+        Data4: -74351365
+      Path: event:/SFX/DoorArrest
+    _volume: 1
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+    _startSeconds: []
   _loops:
   - _loop: 0
     _event:

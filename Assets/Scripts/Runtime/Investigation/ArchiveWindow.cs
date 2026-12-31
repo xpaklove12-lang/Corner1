@@ -143,6 +143,9 @@ namespace EyeMaze
         private bool _solved;
 
         private ArchiveCase Case => _calendar.Today.Archive;
+        /// <summary>검색에 쓴 눈 사진과 그 눈이 몇 번째인지를 칸의 순서대로 담은 목록</summary>
+        internal IReadOnlyList<(int eye, CaseDay.Shot shot)> Evidence =>
+            _slots.Where(slot => slot.Day != null).Select(slot => (slot.Eye, _shots[slot.Photo].shot)).ToArray();
         private bool Stopped => _turned >= _turns;
         internal DesktopWindow Window => GetComponent<DesktopWindow>();
 

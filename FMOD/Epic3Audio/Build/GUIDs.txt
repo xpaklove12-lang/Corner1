@@ -1,3 +1,4 @@
+{edd4f539-7554-478b-98ae-43c629f751a1} bank:/Door
 {87568907-aa9c-47ab-ad29-513c22398b63} bank:/Master
 {1f4ba9d3-dbe7-0be9-2b60-dbc2d3ca8dfb} bank:/Master.strings
 {f1d76451-4fd4-4502-a8a6-c8922424b3f4} bank:/Music
@@ -43,6 +44,11 @@
 {f60500bb-7ec6-4dab-8e62-bb60fbf0b9a6} event:/SFX/DispatchL3
 {7553325b-6ea8-4858-b3f4-bfee24e62c9c} event:/SFX/DispatchL5
 {e921bc60-8290-4145-ab50-da132ff9e467} event:/SFX/DispatchL8
+{1e288774-e29b-4ed5-b047-3956fb7c91fb} event:/SFX/DoorArrest
+{daa556bf-11ee-4d6e-ba3a-a6ef39e2bab1} event:/SFX/DoorKnock
+{f4dc516a-e6ef-4ff4-bcc7-172a1a5e7ca5} event:/SFX/DoorKnockSoft
+{2194cde8-e6f2-49c6-9be3-b05b65b80131} event:/SFX/DoorPound
+{72d26424-92fc-42a5-b86f-3ed9805a65e9} event:/SFX/DoorSteps
 {20f6817d-8538-48d3-a322-0773b086641f} event:/SFX/EvidenceArrive
 {1dc0dd14-a1ff-4396-8edc-1fbdfd40b643} event:/SFX/FragmentPick
 {ae65e106-0fb8-41cd-a4b0-d7b60548236e} event:/SFX/GameOverRetry

@@ -704,8 +704,11 @@ MonoBehaviour:
   - m_Id: 613100000000197
     m_Localized: 'Kang Yeonsu planted the boxes at Ju Hamin''s home too.
 
-      I''ll
-      inform the situation room.'
+      Send
+      the photos to Operations yourself. Don''t go through Kang.
+
+      Han Seojin
+      is on the way to you with people from Operations.'
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000198
@@ -823,6 +826,50 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613100000000164
     m_Localized: ...Then who is the Crow?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002410
+    m_Localized: What are you sending to Operations?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002411
+    m_Localized: I asked you to tell me first.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002412
+    m_Localized: Stop.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002413
+    m_Localized: Stop right now.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002414
+    m_Localized: Open the door.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002415
+    m_Localized: I am at your door.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002416
+    m_Localized: I know you are in there.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002417
+    m_Localized: I only want to talk.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002418
+    m_Localized: Stop sending and open the door.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002419
+    m_Localized: Open this door now.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002420
+    m_Localized: Open it.
     m_Metadata:
       m_Items: []
   references:

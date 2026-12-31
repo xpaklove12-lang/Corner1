@@ -140,7 +140,7 @@ namespace EyeMaze.EditorTools
         private void CheckBanks()
         {
             string folder = Path.Combine(BankRoot, BANK_FOLDER);
-            foreach (string name in new[] { "Master.bank", "Master.strings.bank", "Music.bank", "SFX.bank" })
+            foreach (string name in new[] { "Master.bank", "Master.strings.bank", "Music.bank", "SFX.bank", "Door.bank" })
                 if (!File.Exists(Path.Combine(folder, name))) Error("소리 파일 " + name + "이 없습니다. FMOD에서 빌드해야 합니다.");
             string list = Path.Combine(BankRoot, GUID_FILE);
             if (!File.Exists(list))
