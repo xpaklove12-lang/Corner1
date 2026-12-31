@@ -156,11 +156,11 @@ MonoBehaviour:
     m_Localized: 'She has something to say. These are her words.
 
       "That eye
-      is mine. I asked for it to be removed."'
+      is mine. I had it removed at a place that operates in secret."'
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000414
-    m_Localized: Who did you ask?
+    m_Localized: Who sent that eye to headquarters?
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000415
@@ -306,31 +306,55 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001128
-    m_Localized: "Chae Sundeok saw the photos hanging in a red room.\nShe gave this eye willingly, to reopen her son's case."
+    m_Localized: 'Chae Sundeok saw the photos hanging in a red room.
+
+      She gave
+      this eye willingly, to reopen her son''s case.'
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001129
-    m_Localized: "Chae Sundeok saw her own face in a mirror.\nShe gave this eye willingly, to reopen her son's case."
+    m_Localized: 'Chae Sundeok saw her own face in a mirror.
+
+      She gave this
+      eye willingly, to reopen her son''s case.'
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001130
-    m_Localized: "Chae Sundeok saw the photos hanging in a red room and saw her own face in a mirror.\nShe gave this eye willingly, to reopen her son's case."
+    m_Localized: 'Chae Sundeok saw the photos hanging in a red room and saw her own
+      face in a mirror.
+
+      She gave this eye willingly, to reopen her son''s
+      case.'
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001131
-    m_Localized: "Chae Sundeok lay looking up at a round light.\nShe gave this eye willingly, to reopen her son's case."
+    m_Localized: 'Chae Sundeok lay looking up at a round light.
+
+      She gave this
+      eye willingly, to reopen her son''s case.'
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001132
-    m_Localized: "Chae Sundeok saw the photos hanging in a red room and lay looking up at a round light.\nShe gave this eye willingly, to reopen her son's case."
+    m_Localized: 'Chae Sundeok saw the photos hanging in a red room and lay looking
+      up at a round light.
+
+      She gave this eye willingly, to reopen her son''s
+      case.'
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001133
-    m_Localized: "Chae Sundeok saw her own face in a mirror and lay looking up at a round light.\nShe gave this eye willingly, to reopen her son's case."
+    m_Localized: 'Chae Sundeok saw her own face in a mirror and lay looking up at
+      a round light.
+
+      She gave this eye willingly, to reopen her son''s case.'
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001134
-    m_Localized: "Chae Sundeok saw the photos hanging in a red room, saw her own face in a mirror, and lay looking up at a round light.\nShe gave this eye willingly, to reopen her son's case."
+    m_Localized: 'Chae Sundeok saw the photos hanging in a red room, saw her own
+      face in a mirror, and lay looking up at a round light.
+
+      She gave this
+      eye willingly, to reopen her son''s case.'
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001801
