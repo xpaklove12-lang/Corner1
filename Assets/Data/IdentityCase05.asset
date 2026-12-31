@@ -304,7 +304,25 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: GUID:c6ef18652fcf021e6ec53aa6627746e6
     m_TableEntryReference:
-      m_KeyId: 613300000000429
+      m_KeyId: 613300000001043
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _ownerRole:
+    m_TableReference:
+      m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
+    m_TableEntryReference:
+      m_KeyId: 613300000001061
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _correctedRole:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0

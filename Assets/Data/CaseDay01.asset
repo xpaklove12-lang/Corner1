@@ -169,6 +169,24 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  _knownSiteNote:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _knownSiteReply:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _documents:
   - _id: case.computer
     _title:
@@ -921,7 +939,7 @@ MonoBehaviour:
         _focusSeconds: 0.35
         _glare: 0
         _holdSeconds: 0.5
-      _article: {fileID: 0}
+      _showsCrow: 0
     - _survey:
         m_TableReference:
           m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
@@ -998,7 +1016,7 @@ MonoBehaviour:
         _focusSeconds: 0.35
         _glare: 0
         _holdSeconds: 0.5
-      _article: {fileID: 11400000, guid: c49b1190fe9b9f84b9e5990c48b69eef, type: 2}
+      _showsCrow: 1
     - _survey:
         m_TableReference:
           m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
@@ -1066,7 +1084,7 @@ MonoBehaviour:
         _focusSeconds: 0.35
         _glare: 0
         _holdSeconds: 0.5
-      _article: {fileID: 0}
+      _showsCrow: 0
     _point: {x: 237, y: 60}
   - _flag: case_gate
     _photos:
@@ -1110,7 +1128,7 @@ MonoBehaviour:
       _center: {x: 0.45, y: 0.405}
       _zoom: 2.45
       _looks: []
-      _article: {fileID: 0}
+      _showsCrow: 0
     - _survey:
         m_TableReference:
           m_TableCollectionName: 
@@ -1151,7 +1169,7 @@ MonoBehaviour:
       _center: {x: 0.5, y: 0.5}
       _zoom: 1
       _looks: []
-      _article: {fileID: 0}
+      _showsCrow: 0
     - _survey:
         m_TableReference:
           m_TableCollectionName: 
@@ -1192,7 +1210,7 @@ MonoBehaviour:
       _center: {x: 0.52, y: 0.46}
       _zoom: 1.65
       _looks: []
-      _article: {fileID: 0}
+      _showsCrow: 0
     _point: {x: 134, y: 21}
   - _flag: case_ticket
     _photos:
@@ -1236,7 +1254,7 @@ MonoBehaviour:
       _center: {x: 0.6666, y: 0.5}
       _zoom: 1
       _looks: []
-      _article: {fileID: 0}
+      _showsCrow: 0
     - _survey:
         m_TableReference:
           m_TableCollectionName: 
@@ -1277,7 +1295,7 @@ MonoBehaviour:
       _center: {x: 0.5, y: 0.5}
       _zoom: 1
       _looks: []
-      _article: {fileID: 0}
+      _showsCrow: 0
     - _survey:
         m_TableReference:
           m_TableCollectionName: 
@@ -1318,7 +1336,7 @@ MonoBehaviour:
       _center: {x: 0.5, y: 0.747}
       _zoom: 1
       _looks: []
-      _article: {fileID: 0}
+      _showsCrow: 0
     _point: {x: 38, y: 65}
   _redMessage:
     m_TableReference:

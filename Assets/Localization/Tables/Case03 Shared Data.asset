@@ -635,22 +635,6 @@ MonoBehaviour:
     m_Key: day3.case.partner.record.report3
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001621
-    m_Key: day3.case.article.date
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001622
-    m_Key: day3.case.article.headline
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001623
-    m_Key: day3.case.article.lead
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001624
-    m_Key: day3.case.article.body
-    m_Metadata:
-      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

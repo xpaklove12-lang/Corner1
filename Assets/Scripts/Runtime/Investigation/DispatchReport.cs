@@ -236,7 +236,7 @@ namespace EyeMaze
             if (_found) _district = _reader.Site;
             _messenger.BringToFront();
             // 화면이 다 가려진 뒤에 시계를 옮기고 창을 닫아 바뀌는 모습이 보이지 않게 한다.
-            (_found ? _foundScene : _emptyScene).Play(_district, _reader.FinishTrip);
+            (_found && !_reader.MapCase.KnownSite ? _foundScene : _emptyScene).Play(_district, _reader.FinishTrip);
             _step = Step.Search;
         }
 
@@ -246,7 +246,7 @@ namespace EyeMaze
             _step = _found ? Step.Found : Step.Empty;
             LocalizedString found = _reader.MapCase.FoundReport;
             if (_found) Analyst(found.IsEmpty ? _textOperationFound : found, ClockCue.FOUND,
-                () => Prompt(Step.Found, Closing ? Closing.FoundReply : _textOperationAutopsy, _textOperationSend));
+                () => Prompt(Step.Found, Closing ? Closing.FoundReply : _reader.MapCase.KnownSite ? _reader.MapCase.KnownSiteReply : _textOperationAutopsy, _textOperationSend));
             else if (_reader.AttemptsLeft > 0)
             {
                 Analyst(Closing ? Closing.Empty : _textOperationEmpty, ClockCue.EMPTY, () => Prompt(Step.Empty, _textOperationRetry, _textOperationPhotos));

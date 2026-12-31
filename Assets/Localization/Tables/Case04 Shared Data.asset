@@ -239,14 +239,6 @@ MonoBehaviour:
     m_Key: day4.case.identity.body1
     m_Metadata:
       m_Items: []
-  - m_Id: 613100000000039
-    m_Key: day4.case.identity.body3
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000040
-    m_Key: day4.case.identity.body4
-    m_Metadata:
-      m_Items: []
   - m_Id: 613100000000041
     m_Key: day4.case.roster.job0
     m_Metadata:
@@ -687,20 +679,24 @@ MonoBehaviour:
     m_Key: day4.case.record.report7
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001631
-    m_Key: day4.case.article.date
+  - m_Id: 613300000001711
+    m_Key: workplace.photoStudio
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001632
-    m_Key: day4.case.article.headline
+  - m_Id: 613300000001712
+    m_Key: day4.case.person8.death
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001633
-    m_Key: day4.case.article.lead
+  - m_Id: 613300000001713
+    m_Key: day4.case.site.note
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001634
-    m_Key: day4.case.article.body
+  - m_Id: 613300000001714
+    m_Key: day4.case.site.reply
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001715
+    m_Key: day4.case.identity.owner
     m_Metadata:
       m_Items: []
   m_Metadata:

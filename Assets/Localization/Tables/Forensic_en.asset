@@ -84,19 +84,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000086
-    m_Localized: 'Sending the forensic findings.
+    m_Localized: 'This is Han Seojin from Forensics.
 
-      All her coat pockets were
-      empty.
+      A body was found in that
+      building last year.
 
-      We''re still examining the clothes underneath.'
+      Both eyes were missing. Sending the report.'
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000087
-    m_Localized: "02-0114 \xB7 Found [date]\nLocation   [facility]\nSex & age   Female,
-      est. 32\u201339 (tooth wear)\nEst. death   Jan 13, 2001, around 10:00\nCause  
-      Ligature strangulation (homicide)\nFindings   Both wrists bound; other marks
-      obscured\n      No scars or tattoos\n      No other marks on neck"
+    m_Localized: "Forensic report, last year\nName   Withheld at headquarters' request\nLocation  
+      [facility]\nSex & age   Male, est. 28\u201335 (tooth wear)\nEst. death   Before
+      dawn, Feb 2, 2001\nFindings   Both eyes missing\n      Both wrists bound\nRuling  
+      Suicide. Confirmed by lead investigator"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000300

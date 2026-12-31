@@ -56,8 +56,8 @@ namespace EyeMaze
             [SerializeField, Range(1f, 4f)] private float _zoom = 1f;
             [Tooltip("기억을 떠올릴 때 눈을 깜빡이며 차례로 볼 곳. 비우면 눈을 한 번 떠 사진 전체를 본다")]
             [SerializeField] private Look[] _looks = Array.Empty<Look>();
-            [Tooltip("이 사진으로 경찰 자료를 검색하면 나오는 기사. 비우면 일치하는 자료가 없다")]
-            [SerializeField] private PressArticle _article;
+            [Tooltip("켜면 까마귀가 찍힌 사진이다. 경찰 자료 검색에서 이 눈의 칸에 맞는 사진이 된다")]
+            [SerializeField] private bool _showsCrow;
 
             internal LocalizedString Survey => _survey;
             internal LocalizedString ReportTitle => _reportTitle;
@@ -67,7 +67,7 @@ namespace EyeMaze
             internal Vector2 Center => _center;
             internal float Zoom => _zoom;
             internal Look[] Looks => _looks;
-            internal PressArticle Article => _article;
+            internal bool ShowsCrow => _showsCrow;
         }
 
         /// <summary>기록 하나에 묶인 사진들과 지도 위의 자리</summary>
@@ -183,6 +183,10 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _beforeDispatch;
         [Tooltip("눈 주인을 찾았을 때의 보고. 비우면 출동 보고 창의 기본 글이 나온다")]
         [SerializeField] private LocalizedString _foundReport;
+        [Tooltip("맞는 곳이 작년에 이미 시신이 나온 곳일 때 지도에 적는 글. {0}에 시설 이름이 들어간다. 비우면 시신을 새로 찾는 날이다")]
+        [SerializeField] private LocalizedString _knownSiteNote = new LocalizedString();
+        [Tooltip("작년에 이미 시신이 나온 곳이라는 보고에 대한 내 답장. 위의 글이 있는 날에만 쓴다")]
+        [SerializeField] private LocalizedString _knownSiteReply = new LocalizedString();
         [SerializeField] private Document[] _documents;
         [Tooltip("이 날 아침 받은 편지함에 들어와 있는 편지. 먼저 온 것부터 적는다. 눈이 여럿인 날에는 첫 사건의 편지를 쓴다")]
         [SerializeField] private Mail[] _mails = new Mail[0];
@@ -265,6 +269,10 @@ namespace EyeMaze
 
         internal LocalizedString BeforeDispatch => _beforeDispatch;
         internal LocalizedString FoundReport => _foundReport;
+        /// <summary>맞는 곳에 가도 시신이 없고, 작년에 나온 시신의 기록을 받는 날인지</summary>
+        internal bool KnownSite => !_knownSiteNote.IsEmpty;
+        internal LocalizedString KnownSiteNote => _knownSiteNote;
+        internal LocalizedString KnownSiteReply => _knownSiteReply;
         internal Mail[] Mails => _mails;
         internal bool SendsProfile => _sendsProfile;
         internal bool SendsFieldReport => _sendsFieldReport;

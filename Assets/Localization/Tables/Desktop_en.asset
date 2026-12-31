@@ -1117,19 +1117,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001054
-    m_Localized: "Find the eye's owner to write this record."
+    m_Localized: Find the eye's owner to write this record.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001055
-    m_Localized: "Drag photos from this eye into the empty frames."
+    m_Localized: Drag photos from this eye into the empty frames.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001056
-    m_Localized: "This photo is not from this eye."
+    m_Localized: This photo is not from this eye.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001057
-    m_Localized: "The record is written. Save it."
+    m_Localized: The record is written. Save it.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001058
@@ -1153,27 +1153,59 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001150
-    m_Localized: "Start Writing"
+    m_Localized: Start Writing
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001151
-    m_Localized: "Rewrite"
+    m_Localized: Rewrite
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001152
-    m_Localized: "Place an eye photo in the slot and press Search.\nLast year's records will be checked for a related article."
+  - m_Id: 613300000001704
+    m_Localized: No. {0}
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001153
-    m_Localized: "No matching records."
+  - m_Id: 613300000001703
+    m_Localized: None of the photos match.
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001154
-    m_Localized: "Search"
+  - m_Id: 613300000001702
+    m_Localized: 'Matches: {0}. Choose the others again.'
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001155
-    m_Localized: "Eye Photos"
+  - m_Id: 613300000001701
+    m_Localized: Place one photo from each eye that shows the same person.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001705
+    m_Localized: Choose Photos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001706
+    m_Localized: Include death records
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001707
+    m_Localized: 'No missing person matches.
+
+      You can include death records.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001708
+    m_Localized: You can include death records.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001709
+    m_Localized: Death record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001710
+    m_Localized: 'Findings
+
+      Workplace
+
+      Death
+
+      Record'
     m_Metadata:
       m_Items: []
   references:

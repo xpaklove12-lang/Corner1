@@ -1079,20 +1079,44 @@ MonoBehaviour:
     m_Key: case.record.label.rewrite
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001152
-    m_Key: case.lookup.guide
+  - m_Id: 613300000001701
+    m_Key: case.archive.pick.guide
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001153
-    m_Key: case.lookup.none
+  - m_Id: 613300000001702
+    m_Key: case.archive.pick.some
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001154
-    m_Key: case.lookup.search
+  - m_Id: 613300000001703
+    m_Key: case.archive.pick.none
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001155
-    m_Key: case.lookup.photos
+  - m_Id: 613300000001704
+    m_Key: case.archive.pick.slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001705
+    m_Key: case.archive.pick.photos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001706
+    m_Key: roster.deceased
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001707
+    m_Key: roster.deceased.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001708
+    m_Key: roster.deceased.short
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001709
+    m_Key: roster.deceased.report
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001710
+    m_Key: roster.deceased.details
     m_Metadata:
       m_Items: []
   m_Metadata:

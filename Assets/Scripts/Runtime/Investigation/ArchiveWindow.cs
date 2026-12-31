@@ -9,7 +9,7 @@ using TMPro;
 
 namespace EyeMaze
 {
-    /// <summary>맞춘 몽타주로 경찰 자료를 검색해 신문 기사를 찾고, 기사의 단체 사진에서 한 사람을 골라 확정하는 컴퓨터 창. 틀린 사람을 거듭 확정하면 수사에서 제외된다.</summary>
+    /// <summary>눈마다 까마귀가 찍힌 사진을 한 장씩 넣어 경찰 자료를 검색하고, 찾은 기사의 단체 사진에서 한 사람을 골라 확정하는 컴퓨터 창. 틀린 사람을 거듭 확정하면 수사에서 제외된다.</summary>
     [RequireComponent(typeof(DesktopWindow))]
     public sealed class ArchiveWindow : MonoBehaviour
     {
@@ -17,7 +17,33 @@ namespace EyeMaze
         // 프레임이 길어도 과정을 건너뛰지 않게 한 번에 흐르는 시간을 제한한다.
         private const float LONGEST_STEP = 0.05f;
 
+        /// <summary>눈 하나의 사진을 넣는 칸과 그 이름</summary>
+        [System.Serializable]
+        private sealed class Slot
+        {
+            [SerializeField] private RectTransform _rect;
+            [SerializeField] private TMP_Text _label;
+
+            internal RectTransform Rect => _rect;
+            internal TMP_Text Label => _label;
+            /// <summary>이 칸에 넣을 사진이 나온 눈</summary>
+            internal CaseDay Day { get; set; }
+            /// <summary>넣은 사진의 번호</summary>
+            internal int Photo { get; set; } = NONE;
+        }
+
         [Header("현지화 문구")]
+        [Tooltip("사진을 넣기 전의 안내")]
+        [SerializeField] private LocalizedString _textPhotoGuide;
+        [Tooltip("다른 눈의 사진을 넣으려 했을 때의 안내")]
+        [SerializeField] private LocalizedString _textOtherEye;
+        [Tooltip("맞는 사진이 일부일 때의 안내. {0}에 맞는 수가 들어간다")]
+        [SerializeField] private LocalizedString _textSome;
+        [SerializeField] private LocalizedString _textNone;
+        [Tooltip("칸의 이름. {0}에 몇 번째 눈인지가 들어간다")]
+        [SerializeField] private LocalizedString _textSlot;
+        [Tooltip("크게 보던 사진에서 사진 고르기로 돌아가는 단추")]
+        [SerializeField] private LocalizedString _textPhotos;
         [Tooltip("신문을 넘기는 동안의 안내")]
         [SerializeField] private LocalizedString _textSearching;
         [Tooltip("신문을 찾은 뒤 사람을 고르기 전의 안내")]
@@ -40,6 +66,18 @@ namespace EyeMaze
         [Header("찾는 얼굴")]
         [SerializeField] private WantedFace _montage;
         [SerializeField] private TMP_Text _status;
+
+        [Header("사진 넣기")]
+        [Tooltip("기사를 찾기 전에만 보인다")]
+        [SerializeField] private GameObject _picker;
+        [Tooltip("받은 순서대로 눈마다 하나씩 쓰는 칸")]
+        [SerializeField] private Slot[] _slots;
+        [Tooltip("받은 눈 사진 수만큼 쓴다")]
+        [SerializeField] private RecordPhoto[] _photos;
+        [SerializeField] private Button _search;
+        private LocalizedString _message;
+        private int _same;
+        private bool _matched;
 
         [Header("넘어가는 신문")]
         [SerializeField] private RawImage _page;
@@ -97,18 +135,30 @@ namespace EyeMaze
                 int person = i;
                 _people[i].onClick.AddListener(() => Pick(person));
             }
+            int eyes = 0;
             foreach (CaseDay first in _calendar.DaysSoFar)
                 foreach (CaseDay day in first.Others.Prepend(first))
                 {
                     CaseDay.Shot[] shots = day.Frames.SelectMany(frame => frame.Photos).Take(day.PhotoTotal).ToArray();
                     for (int i = 0; i < shots.Length; i++) _shots.Add((day, shots[i], i + 1));
+                    if (eyes < _slots.Length) _slots[eyes++].Day = day;
                 }
+            for (int i = 0; i < _slots.Length; i++)
+            {
+                _slots[i].Rect.gameObject.SetActive(i < eyes);
+                _slots[i].Label.gameObject.SetActive(i < eyes);
+            }
+            foreach (RecordPhoto photo in _photos)
+            {
+                photo.Clicked += Enlarge;
+                photo.Dropped += Drop;
+            }
+            _search.onClick.AddListener(Search);
         }
 
         void OnEnable()
         {
             Loc.LanguageChanged += Refresh;
-            if (!ArticleFound && _turned == 0) GameSound.Play(SoundCue.LookupStart);
             Refresh();
         }
 
@@ -116,7 +166,7 @@ namespace EyeMaze
 
         void Update()
         {
-            if (ArticleFound) return;
+            if (!_matched || ArticleFound) return;
             _untilTurn -= Mathf.Min(Time.unscaledDeltaTime, LONGEST_STEP);
             if (_untilTurn > 0f) return;
             _turned++;
@@ -125,7 +175,7 @@ namespace EyeMaze
             Refresh();
         }
 
-        /// <summary>기사와 나흘 동안의 눈 사진을 번갈아 보인다.</summary>
+        /// <summary>기사나 사진 고르기와 나흘 동안의 눈 사진을 번갈아 보인다.</summary>
         public void ToggleEyes()
         {
             _eyePanel.SetActive(!_eyePanel.activeSelf);
@@ -153,6 +203,64 @@ namespace EyeMaze
             _waiting = true;
             Refresh();
             _messenger.RejectArchive(_cleared.Count + 1 < Case.Chances ? Case.WrongReply : Case.RemovedReply, () => ReceiveAnswer(person));
+        }
+
+        /// <summary>누른 사진 photo를 크게 보인다.</summary>
+        private void Enlarge(RecordPhoto photo)
+        {
+            _shot = System.Array.IndexOf(_photos, photo);
+            _eyePanel.SetActive(true);
+            GameSound.Play(SoundCue.PhotoTurn);
+            Refresh();
+        }
+
+        /// <summary>끌던 사진 photo를 놓은 자리의 칸에 넣는다. 다른 눈의 칸이면 돌려보내고, 칸 밖이면 넣었던 칸에서 뺀다.</summary>
+        private void Drop(RecordPhoto photo)
+        {
+            int index = System.Array.IndexOf(_photos, photo);
+            Slot target = System.Array.Find(_slots, slot => slot.Day != null && photo.IsOver(slot.Rect));
+            _message = null;
+            if (target != null && target.Day != _shots[index].day)
+            {
+                _message = _textOtherEye;
+                GameSound.Play(SoundCue.LookupFail);
+            }
+            else
+            {
+                foreach (Slot slot in _slots) if (slot.Photo == index) slot.Photo = NONE;
+                if (target != null) target.Photo = index;
+                GameSound.Play(SoundCue.PhotoTurn);
+            }
+            Refresh();
+        }
+
+        /// <summary>넣은 사진 가운데 까마귀가 찍힌 수를 센다. 모두 맞으면 신문을 넘기기 시작하고, 아니면 맞는 수만 알린다.</summary>
+        private void Search()
+        {
+            Slot[] used = _slots.Where(slot => slot.Day != null).ToArray();
+            _same = used.Count(slot => _shots[slot.Photo].shot.ShowsCrow);
+            _matched = _same == used.Length;
+            _message = _same > 0 ? _textSome : _textNone;
+            // 크게 보던 사진이 넘어가는 신문이나 사진 칸을 가리지 않게 한다.
+            _eyePanel.SetActive(false);
+            GameSound.Play(_matched ? SoundCue.LookupStart : SoundCue.LookupFail);
+            Refresh();
+        }
+
+        /// <summary>눈 사진을 자기 자리나 넣은 칸에 놓고, 칸의 이름과 검색 단추를 갱신한다.</summary>
+        private void ShowPicker()
+        {
+            for (int i = 0; i < _photos.Length; i++)
+            {
+                bool shown = i < _shots.Count;
+                _photos[i].gameObject.SetActive(shown);
+                if (!shown) continue;
+                int photo = i;
+                _photos[i].Show(_shots[i].shot);
+                _photos[i].Place(System.Array.Find(_slots, slot => slot.Photo == photo)?.Rect);
+            }
+            for (int i = 0; i < _slots.Length; i++) _slots[i].Label.text = string.Format(_textSlot.GetLocalizedString(), i + 1);
+            _search.interactable = System.Array.TrueForAll(_slots, slot => slot.Day == null || slot.Photo != NONE);
         }
 
         /// <summary>단체 사진에서 번호 person인 사람을 고른다.</summary>
@@ -195,7 +303,11 @@ namespace EyeMaze
             bool usable = ArticleFound && !_waiting && !_solved;
             bool viewing = _eyePanel.activeSelf;
             _montage.Show(_calendar.Today.WantedList, _wanted.Parts);
-            _page.gameObject.SetActive(!ArticleFound);
+            _picker.SetActive(!_matched);
+            _search.gameObject.SetActive(!_matched);
+            _confirm.gameObject.SetActive(_matched);
+            if (!_matched) ShowPicker();
+            _page.gameObject.SetActive(_matched && !ArticleFound);
             if (!ArticleFound) _page.texture = _pages[_turned % _pages.Length];
             _article.SetActive(ArticleFound);
 
@@ -207,9 +319,10 @@ namespace EyeMaze
             _cover.SetActive(!_solved);
             _caption.text = (_solved ? _textCaptionFound : _textCaption).GetLocalizedString();
 
-            _status.text = (!ArticleFound ? _textSearching : _solved ? _textDone : _cleared.Count > 0 ? _textLastChance : _textGuide).GetLocalizedString();
-            _eyes.interactable = ArticleFound;
-            _eyesLabel.text = (viewing ? _textArticle : _textEyes).GetLocalizedString();
+            _status.text = !_matched ? string.Format((_message ?? _textPhotoGuide).GetLocalizedString(), _same)
+                : (!ArticleFound ? _textSearching : _solved ? _textDone : _cleared.Count > 0 ? _textLastChance : _textGuide).GetLocalizedString();
+            _eyes.interactable = !_matched || ArticleFound;
+            _eyesLabel.text = (!viewing ? _textEyes : _matched ? _textArticle : _textPhotos).GetLocalizedString();
             _confirm.interactable = usable && _picked != NONE && !viewing;
             if (viewing) ShowEye();
         }

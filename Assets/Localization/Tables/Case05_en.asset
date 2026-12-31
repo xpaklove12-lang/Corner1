@@ -27,11 +27,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000003
-    m_Localized: Hwabong Barbershop
+    m_Localized: Hwabong ID Photo Studio
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000004
-    m_Localized: Closed 2001, 0 staff / Haircuts, shaves
+    m_Localized: Closed 2001, 0 staff / ID photos, picture frames
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000005
@@ -191,7 +191,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000402
-    m_Localized: Then who was Ju Hamin?
+    m_Localized: Why did Ju Hamin die?
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000403
@@ -260,8 +260,8 @@ MonoBehaviour:
   - m_Id: 613300000000415
     m_Localized: '"Oh Serim, from the Reading Room."
 
-      "My Hamin is not the
-      Crow."'
+      "People had to know why
+      my Hamin died."'
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000416
@@ -283,7 +283,9 @@ MonoBehaviour:
     m_Localized: '"Hamin did."
 
       "He said that detective was the Crow. Even
-      I didn''t believe him."'
+      I didn''t believe him."
+
+      "That''s why Hamin is dead."'
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000420
@@ -388,31 +390,40 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001128
-    m_Localized: "Chae Sundeok saw the photos hanging in a red room. And she survived."
+    m_Localized: Chae Sundeok saw the photos hanging in a red room. And she survived.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001129
-    m_Localized: "Chae Sundeok saw an empty chair in front of a cloth. And she survived."
+    m_Localized: Chae Sundeok saw an empty chair in front of a cloth. And she survived.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001130
-    m_Localized: "Chae Sundeok saw the photos hanging in a red room and an empty chair in front of a cloth. And she survived."
+    m_Localized: Chae Sundeok saw the photos hanging in a red room and an empty chair
+      in front of a cloth. And she survived.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001131
-    m_Localized: "Chae Sundeok saw the man sitting in a chair in front of a cloth. And she survived."
+    m_Localized: Chae Sundeok saw the man sitting in a chair in front of a cloth.
+      And she survived.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001132
-    m_Localized: "Chae Sundeok saw the photos hanging in a red room and the man sitting in a chair in front of a cloth. And she survived."
+    m_Localized: Chae Sundeok saw the photos hanging in a red room and the man sitting
+      in a chair in front of a cloth. And she survived.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001133
-    m_Localized: "Chae Sundeok saw an empty chair in front of a cloth and the man sitting in that chair. And she survived."
+    m_Localized: Chae Sundeok saw an empty chair in front of a cloth and the man
+      sitting in that chair. And she survived.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001134
-    m_Localized: "Chae Sundeok saw the photos hanging in a red room, an empty chair in front of a cloth, and the man sitting in that chair. And she survived."
+    m_Localized: Chae Sundeok saw the photos hanging in a red room, an empty chair
+      in front of a cloth, and the man sitting in that chair. And she survived.
+    m_Metadata:
+      m_Items: []
+
+      Photo Studio'
     m_Metadata:
       m_Items: []
   references:

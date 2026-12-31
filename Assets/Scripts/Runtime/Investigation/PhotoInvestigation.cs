@@ -365,7 +365,7 @@ namespace EyeMaze
             if (!Searching) CollectReceived();
             _reader.ShowCandidates(listed);
             _candidates.Show(listed, !Locked, _reader.SiteFound ? _reader.Site : null, _received, _selectedPhoto);
-            _siteLegend.SetActive(_reader.SiteFound && !_reader.Today.Closing);
+            _siteLegend.SetActive(_reader.SiteFound && !_reader.Today.Closing && !_reader.MapCase.KnownSite);
             _choosing = false;
             _confirm.interactable = true;
             if (string.IsNullOrEmpty(_shown))
@@ -387,7 +387,7 @@ namespace EyeMaze
             _area.text = remaining;
             if (_reader.SiteFound)
             {
-                _notes.text = string.Format((_reader.Today.Closing ? _reader.Today.Closing.FoundNote : _textDispatched).GetLocalizedString(), Facility);
+                _notes.text = string.Format((_reader.Today.Closing ? _reader.Today.Closing.FoundNote : _reader.MapCase.KnownSite ? _reader.MapCase.KnownSiteNote : _textDispatched).GetLocalizedString(), Facility);
                 _reader.RestoreAction();
             }
             else if (_candidates.Searching)

@@ -10627,22 +10627,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 333207452}
   m_Mesh: {fileID: 4300000, guid: 5067abedf0e31794cbd12f10d24623b9, type: 2}
---- !u!1 &334329094 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1777172170143239879, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
-  m_PrefabInstance: {fileID: 6814652162629258360}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &334329095 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2634449943651791758, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
-  m_PrefabInstance: {fileID: 6814652162629258360}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c28c7cd4c80933f4690ae332993a02c4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.PhotoLookupWindow
 --- !u!1 &335139598
 GameObject:
   m_ObjectHideFlags: 0
@@ -26292,7 +26276,6 @@ MonoBehaviour:
   _phoneBook: {fileID: 1179508147}
   _wanted: {fileID: 767567369}
   _archive: {fileID: 1662856728}
-  _lookup: {fileID: 334329095}
   _closing: {fileID: 777045233}
   _record: {fileID: 1283504867}
   _appIcons:
@@ -26300,8 +26283,6 @@ MonoBehaviour:
     _icon: {fileID: 1179508148}
   - _app: 2
     _icon: {fileID: 767567370}
-  - _app: 4
-    _icon: {fileID: 334329094}
   _identityIcon: {fileID: 663529556}
   _title: {fileID: 238899419}
   _body: {fileID: 1865561406}
@@ -87656,26 +87637,6 @@ PrefabInstance:
       propertyPath: _desktop
       value: 
       objectReference: {fileID: 817630170}
-    - target: {fileID: 8843640215227892162, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8843640215227892162, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 817630170}
-    - target: {fileID: 8843640215227892162, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8843640215227892162, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: OpenPhotoLookup
-      objectReference: {fileID: 0}
-    - target: {fileID: 8843640215227892162, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: EyeMaze.CaseDesktop, Assembly-CSharp
-      objectReference: {fileID: 0}
     - target: {fileID: 8880770352789765291, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 

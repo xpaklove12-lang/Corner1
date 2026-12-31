@@ -19,7 +19,7 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 6542196801020
-    m_Localized: Hospital pharmacy
+    m_Localized: Wedding hall
     m_Metadata:
       m_Items: []
   - m_Id: 6542196801021
@@ -59,7 +59,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196801030
-    m_Localized: Local pharmacy
+    m_Localized: Newspaper
     m_Metadata:
       m_Items: []
   - m_Id: 6542196801031
@@ -75,8 +75,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800221
-    m_Localized: Doors line both sides of the dark corridor. Someone holding a clipboard
-      checks a watch. The writing is illegible.
+    m_Localized: Doors line both sides of the dark corridor. Someone holding a camera
+      checks a watch.
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800222
@@ -101,62 +101,51 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000036
-    m_Localized: "Female, 32\u201339 by tooth wear"
+    m_Localized: "Male, 28\u201335 by tooth wear"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000037
-    m_Localized: Both wrists bound, other marks unclear
+    m_Localized: Both eyes missing, both wrists bound
     m_Metadata:
       m_Items: []
-  - m_Id: 613100000000039
-    m_Localized: No surgery marks, scars or tattoos
+  - m_Id: 613300000001712
+    m_Localized: Feb 2, 2001, Hwabong Nursing Home
     m_Metadata:
       m_Items: []
-  - m_Id: 613100000000040
-    m_Localized: No other marks on neck
+  - m_Id: 613300000001711
+    m_Localized: Photo studio
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000089
-    m_Localized: 'We found the body at {0}.
+    m_Localized: 'There is no body at {0}.
 
-      It was wrapped in plastic and
-      hidden in a bathtub.
-
-      Both eyes are missing from the body.
-
-      Forensics
-      just finished the examination. The findings will follow shortly.'
+      We already checked that place last
+      year.'
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000032
-    m_Localized: 'We found three items in the clothes under her coat.
+    m_Localized: 'We also kept his belongings.
 
-      The
-      killer seems to have searched only the coat.
+      No one ever claimed them.
 
-      Sending photos.'
+      Sending
+      photos.'
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000033
-    m_Localized: Torn table
+    m_Localized: Film canister
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000034
-    m_Localized: '"10 11 12 13"
+    m_Localized: 'It is empty.
 
-      "Day Evening Night Night"
-
-      Top and bottom
-      torn off.'
+      "36" is written on the lid.'
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000035
-    m_Localized: 'Written in pen.
+    m_Localized: 'A label is stuck to the bottom.
 
-      "Day 7:00, Evening 3:00, Night 11:00"
-
-      "Blind
-      date, 14th, 2 PM"'
+      "Jan 30, headquarters window"'
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000002
@@ -232,7 +221,7 @@ MonoBehaviour:
   - m_Id: 613100000000017
     m_Localized: 'All the lights in the hallway are off.
 
-      I''m holding a clipboard
+      I''m holding a camera
       and checking the watch.'
     m_Metadata:
       m_Items: []
@@ -318,11 +307,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000046
-    m_Localized: Kwak Sujeong
+    m_Localized: Bae Doyun
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000047
-    m_Localized: We were going to see a movie, but she never showed up.
+    m_Localized: He called to say the shoot was done and he was coming home. No word
+      since.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000048
@@ -378,12 +368,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000060
-    m_Localized: Seo Miran
+    m_Localized: Ju Hamin
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000061
-    m_Localized: We were going to shop for clothes after her night shift, but she
-      never came.
+    m_Localized: Suspect in the Crow case. Suicide, left a note. Closed.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000062
@@ -420,12 +409,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000070
-    m_Localized: Jeon Sodam
+    m_Localized: Moon Seonggi
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000071
-    m_Localized: Did not turn up at opening time. I went to check, and she was not
-      home either.
+    m_Localized: He left before dawn to photograph the mountains and never came back.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000072
@@ -488,37 +476,37 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000100
-    m_Localized: Small flashlight
+    m_Localized: Wooden clip
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000101
-    m_Localized: 'Slim as a pen.
+    m_Localized: 'A clip the size of a finger.
 
-      Dots of different sizes line the side.'
+      Its tips are stained.'
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000102
-    m_Localized: 'Numbers are printed beside the dots.
-
-      "2 3 4 5 6 7 mm"'
+    m_Localized: The stains smell of chemicals.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000103
-    m_Localized: Broken name tag
+    m_Localized: Torn receipt
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000104
-    m_Localized: '"Seongun Hospital"
+    m_Localized: '"ID photos, four"
 
-      The side with the name has broken off.'
+      The top has been torn off.'
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000105
-    m_Localized: It has a clip for fastening to clothes.
+    m_Localized: 'Written in pen.
+
+      "Customer picks up Feb 3"'
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000106
-    m_Localized: Pharmacist
+    m_Localized: Photographer
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000120
@@ -601,33 +589,32 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000160
-    m_Localized: 'She''s been identified as Seo Miran.
+    m_Localized: 'You wrote Ju Hamin on No. 5.
 
-      I''ll contact the family
-      myself.'
+      Isn''t that a mistake?'
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000161
-    m_Localized: Please look at the last photo again.
+    m_Localized: Last year's report says both his eyes were missing.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000162
-    m_Localized: The one with the IV stand?
+    m_Localized: ...Then the Crow must have sent his own eye.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000163
-    m_Localized: Someone is standing beside it.
+    m_Localized: 'Both his wrists were bound.
+
+      Ju Hamin wasn''t the Crow. He
+      was a victim.'
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000164
-    m_Localized: '...That could be the Crow.
-
-      We''ve never had a face in a
-      photo before.'
+    m_Localized: ...Then who is the Crow?
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000165
-    m_Localized: The man who died last year?
+    m_Localized: There's a face in the last photo.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000166
@@ -655,7 +642,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000180
-    m_Localized: This is the last of last year's eyes.
+    m_Localized: 'This is the last of last year''s eyes.
+
+      It arrived the day
+      the case was closed.'
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000181
@@ -672,7 +662,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000183
-    m_Localized: "You are sitting where I used to sit.\nDid you see my face?"
+    m_Localized: 'You are sitting where I used to sit.
+
+      Did you see my face?'
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000190
@@ -684,7 +676,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000192
-    m_Localized: 'Search the police archive for that face.
+    m_Localized: 'One face isn''t enough.
+
+      See if the same person is in the
+      other eyes too.
 
       Don''t tell headquarters.'
     m_Metadata:
@@ -728,7 +723,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000201
-    m_Localized: Suspect dead, leaving a note; no bodies ever found
+    m_Localized: Suspect dead, leaving a note; no victims' bodies ever found
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000202
@@ -742,7 +737,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613100000000204
     m_Localized: Police say the Crow, who sent human eyes to public offices, died
-      leaving a note. No victims' bodies were found. The team disbands today.
+      in a closed building, leaving a note. No victims' bodies were found. The team
+      disbands today.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001032
@@ -754,51 +750,61 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001034
-    m_Localized: Jan 14, 2001   Hwabong Fire Station
+    m_Localized: Feb 3, 2001   Hwabong Fire Station
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001121
-    m_Localized: "The victim, Seo Miran, was checking her watch in a dark corridor when she was killed."
+    m_Localized: The victim, Ju Hamin, was checking his watch in a dark corridor
+      when he was killed.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001122
-    m_Localized: "The victim, Seo Miran, was killed in a room lined with empty bathtubs."
+    m_Localized: The victim, Ju Hamin, was killed in a room lined with empty bathtubs.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001123
-    m_Localized: "The victim, Seo Miran, was checking her watch in a dark corridor when she was killed in a room lined with empty bathtubs."
+    m_Localized: The victim, Ju Hamin, was checking his watch in a dark corridor
+      when he was killed in a room lined with empty bathtubs.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001124
-    m_Localized: "The victim, Seo Miran, was looking at a hooded figure when she was killed."
+    m_Localized: The victim, Ju Hamin, was looking at a hooded figure when he was
+      killed.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001125
-    m_Localized: "The victim, Seo Miran, checked her watch in a dark corridor and was looking at a hooded figure when she was killed."
+    m_Localized: The victim, Ju Hamin, checked his watch in a dark corridor and was
+      looking at a hooded figure when he was killed.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001126
-    m_Localized: "The victim, Seo Miran, was looking at a hooded figure when she was killed in a room lined with empty bathtubs."
+    m_Localized: The victim, Ju Hamin, was looking at a hooded figure when he was
+      killed in a room lined with empty bathtubs.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001127
-    m_Localized: "The victim, Seo Miran, checked her watch in a dark corridor and was looking at a hooded figure when she was killed in a room lined with empty bathtubs."
+    m_Localized: The victim, Ju Hamin, checked his watch in a dark corridor and was
+      looking at a hooded figure when he was killed in a room lined with empty bathtubs.
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001631
-    m_Localized: "Monday, January 15, 2001"
+  - m_Id: 613300000001713
+    m_Localized: No body at {0}. It was already checked last year.
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001632
-    m_Localized: "\"A Detective Was Already There\""
+  - m_Id: 613300000001714
+    m_Localized: Understood.
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001633
-    m_Localized: "Call from a dark building; no officers sent"
+  - m_Id: 613300000001715
+    m_Localized: 'Owner of eye No. 5: {0}'
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001634
-    m_Localized: "On the night of the 13th, a caller reported a stranger in a building with its lights out. Police sent no one after a radio message said a detective had already arrived.\n\nThere is no record of who that detective was. The caller cannot be reached."
+
+      Headquarters window'
+    m_Metadata:
+      m_Items: []
+
+      Feb 3'
     m_Metadata:
       m_Items: []
   references:

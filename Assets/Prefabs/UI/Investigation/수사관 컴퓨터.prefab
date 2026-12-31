@@ -1476,10 +1476,6 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 4058938023492792366}
-    - target: {fileID: 910668346866209536, guid: 8a3894c5ca192f34bba5e6db76dd1c85, type: 3}
-      propertyPath: _reader
-      value: 
-      objectReference: {fileID: 6249879973103242892}
     - target: {fileID: 1029682080609466524, guid: 8a3894c5ca192f34bba5e6db76dd1c85, type: 3}
       propertyPath: _reader
       value: 

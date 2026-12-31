@@ -639,47 +639,38 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001108
-    m_Localized: "The victim, Yang Gihun, was passing a rusty bus at dawn when he was killed."
+    m_Localized: The victim, Yang Gihun, was passing a rusty bus at dawn when he
+      was killed.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001109
-    m_Localized: "The victim, Yang Gihun, was killed in a scrapyard with a running press."
+    m_Localized: The victim, Yang Gihun, was killed in a scrapyard with a running
+      press.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001110
-    m_Localized: "The victim, Yang Gihun, was passing a rusty bus at dawn when he was killed in a scrapyard with a running press."
+    m_Localized: The victim, Yang Gihun, was passing a rusty bus at dawn when he
+      was killed in a scrapyard with a running press.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001111
-    m_Localized: "The victim, Yang Gihun, was crossing a railway at night when he was killed."
+    m_Localized: The victim, Yang Gihun, was crossing a railway at night when he
+      was killed.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001112
-    m_Localized: "The victim, Yang Gihun, passed a rusty bus at dawn and was crossing a railway at night when he was killed."
+    m_Localized: The victim, Yang Gihun, passed a rusty bus at dawn and was crossing
+      a railway at night when he was killed.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001113
-    m_Localized: "The victim, Yang Gihun, was crossing a railway at night when he was killed in a scrapyard with a running press."
+    m_Localized: The victim, Yang Gihun, was crossing a railway at night when he
+      was killed in a scrapyard with a running press.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001114
-    m_Localized: "The victim, Yang Gihun, passed a rusty bus at dawn and was crossing a railway at night when he was killed in a scrapyard with a running press."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001611
-    m_Localized: "Friday, January 12, 2001"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001612
-    m_Localized: "No Train, but Signal Rings Two Hours"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001613
-    m_Localized: "Railway: \"Something was on the track\""
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001614
-    m_Localized: "On the night of the 10th, a crossing signal stayed on for two hours when no trains were running. The railway believes something was left on the track and told police.\n\nPolice examined the site but have not released their findings."
+    m_Localized: The victim, Yang Gihun, passed a rusty bus at dawn and was crossing
+      a railway at night when he was killed in a scrapyard with a running press.
     m_Metadata:
       m_Items: []
   references:

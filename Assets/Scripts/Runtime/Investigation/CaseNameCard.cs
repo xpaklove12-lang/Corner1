@@ -22,10 +22,13 @@ namespace EyeMaze
         [Header("정정과 확인")]
         [SerializeField] private Image _strike;
         [SerializeField] private TMP_Text _owner;
+        [Tooltip("이름 아래에 적는 글. 피의자나 피해자처럼 그 사람이 어떻게 기록됐는지를 적는다")]
+        [SerializeField] private TMP_Text _role;
         [SerializeField] private CanvasGroup _seal;
         [SerializeField] private TMP_Text _sealText;
         private readonly LocalizedString _stampText = new("Investigation", "case.card.stamp");
         private bool _identified;
+        private bool _corrected;
 
         internal CaseDay Subject { get; private set; }
 
@@ -43,6 +46,13 @@ namespace EyeMaze
             _seal.alpha = identified ? 1f : 0f;
         }
 
+        /// <summary>종결 기록을 고친 뒤 이 사람에 대한 글도 고친 글로 바꾼다.</summary>
+        internal void Correct()
+        {
+            _corrected = true;
+            RefreshText();
+        }
+
         /// <summary>현재 언어로 사건 번호와 날짜, 인쇄된 항목을 채우고 확인한 사람의 이름만 적는다.</summary>
         private void RefreshText()
         {
@@ -54,6 +64,9 @@ namespace EyeMaze
             _unknown.text = _unknownText.GetLocalizedString();
             _sealText.text = _stampText.GetLocalizedString();
             _owner.text = _identified ? Subject.Identity.OwnerName : string.Empty;
+            IdentityCase identity = Subject.Identity;
+            LocalizedString role = _corrected && !identity.CorrectedRole.IsEmpty ? identity.CorrectedRole : identity.OwnerRole;
+            _role.text = _identified && !role.IsEmpty ? role.GetLocalizedString() : string.Empty;
         }
     }
 }

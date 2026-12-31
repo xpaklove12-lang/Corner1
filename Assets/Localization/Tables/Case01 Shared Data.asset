@@ -667,22 +667,6 @@ MonoBehaviour:
     m_Key: case.record.report7
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001601
-    m_Key: case.article.date
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001602
-    m_Key: case.article.headline
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001603
-    m_Key: case.article.lead
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001604
-    m_Key: case.article.body
-    m_Metadata:
-      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

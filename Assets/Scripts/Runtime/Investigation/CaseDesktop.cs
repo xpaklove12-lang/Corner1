@@ -70,7 +70,6 @@ namespace EyeMaze
         [SerializeField] private PhoneBookWindow _phoneBook;
         [SerializeField] private WantedWindow _wanted;
         [SerializeField] private ArchiveWindow _archive;
-        [SerializeField] private PhotoLookupWindow _lookup;
         [SerializeField] private ClosingRecordWindow _closing;
         [SerializeField] private EyeRecordWindow _record;
         [Tooltip("하루 사건의 바탕 화면 추가 기능에서 켠 날, 쓸 때가 되면 나오는 아이콘")]
@@ -130,7 +129,7 @@ namespace EyeMaze
             foreach (CaseNotepad pad in _notepads) _windows.Add(pad.Window);
             _windows.AddRange(new[] { _photoWindow, _mapWindow, _identityWindow });
             _windows.AddRange(_belongings.Select(belongings => belongings.Window));
-            _windows.AddRange(new[] { _messengerWindow, _documentWindow, _mail.Window, _phoneBook.Window, _wanted.Window, _archive.Window, _lookup.Window, _closing.Window, _record.Window });
+            _windows.AddRange(new[] { _messengerWindow, _documentWindow, _mail.Window, _phoneBook.Window, _wanted.Window, _archive.Window, _closing.Window, _record.Window });
             _fileButtons = _receivedButtons.Prepend(_profileButton).ToArray();
             _fileLabels = _receivedLabels.Prepend(_profileLabel).ToArray();
             for (int i = 0; i < _fileButtons.Length; i++)
@@ -156,13 +155,11 @@ namespace EyeMaze
         void OnEnable()
         {
             Loc.LanguageChanged += RefreshDesktopLabels;
-            _reader.PhotoReceived += RefreshApps;
         }
 
         void OnDisable()
         {
             Loc.LanguageChanged -= RefreshDesktopLabels;
-            _reader.PhotoReceived -= RefreshApps;
         }
 
         /// <summary>기존 바탕 화면을 모니터의 월드 캔버스 screen에 연결해 착석 위치에서도 표시한다.</summary>
@@ -172,13 +169,12 @@ namespace EyeMaze
             _terminal.SetActive(true);
         }
 
-        /// <summary>오늘 켜는 추가 기능 가운데 전화번호부는 소지품을, 수배 전단은 전단을, 경찰 자료 검색은 눈 사진을 받은 뒤에만 아이콘을 보이고, 신원을 확정하지 않는 날에는 신원 확인 아이콘을 숨긴다. 오늘의 사건과 받은 파일을 읽어 아이콘을 켜거나 끈다.</summary>
+        /// <summary>오늘 켜는 추가 기능 가운데 전화번호부는 소지품을, 수배 전단은 전단을 받은 뒤에만 아이콘을 보이고, 신원을 확정하지 않는 날에는 신원 확인 아이콘을 숨긴다. 오늘의 사건과 받은 파일을 읽어 아이콘을 켜거나 끈다.</summary>
         internal void RefreshApps()
         {
             DesktopApps ready = DesktopApps.None;
             if (_messenger.BelongingsReceived) ready |= DesktopApps.PhoneBook;
             if (_messenger.WantedReceived) ready |= DesktopApps.WantedList;
-            if (Enumerable.Range(0, _reader.CaseCount).Any(i => _reader.PhotosOf(_reader.CaseAt(i)) > 0)) ready |= DesktopApps.PhotoLookup;
             foreach (AppIcon icon in _appIcons) icon.Show(_reader.Today.Apps & ready);
             _identityIcon.SetActive(!_reader.Today.Closing);
         }
@@ -286,7 +282,6 @@ namespace EyeMaze
             _phoneBook.Window.RefreshTitle(_textPhoneBook.GetLocalizedString());
             _wanted.Window.RefreshTitle(_textWanted.GetLocalizedString());
             _archive.Window.RefreshTitle(_textArchive.GetLocalizedString());
-            _lookup.Window.RefreshTitle(_textArchive.GetLocalizedString());
             _closing.Window.RefreshTitle(_textClosing.GetLocalizedString());
             if (_record.Window.IsOpen) _record.Window.RefreshTitle(RecordOf(_record.Case).ShortName);
             _mail.Window.RefreshTitle(DocumentFor(MAIL).Title.GetLocalizedString());
@@ -537,13 +532,7 @@ namespace EyeMaze
             ShowWindow(_wanted.Window, _textWanted.GetLocalizedString());
         }
 
-        /// <summary>경찰 자료 검색 아이콘을 누르면 넣은 사진과 결과를 그대로 둔 채 눈 사진으로 기사를 찾는 창을 맨 앞에 연다.</summary>
-        public void OpenPhotoLookup()
-        {
-            ShowWindow(_lookup.Window, _textArchive.GetLocalizedString());
-        }
-
-        /// <summary>경찰 자료 검색 창을 고른 사람과 결과를 그대로 둔 채 맨 앞에 연다.</summary>
+        /// <summary>경찰 자료 검색 창을 넣은 사진과 고른 사람, 결과를 그대로 둔 채 맨 앞에 연다.</summary>
         internal void OpenArchive()
         {
             ShowWindow(_archive.Window, _textArchive.GetLocalizedString());

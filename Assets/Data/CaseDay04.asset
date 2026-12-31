@@ -121,6 +121,24 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  _knownSiteNote:
+    m_TableReference:
+      m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
+    m_TableEntryReference:
+      m_KeyId: 613300000001713
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _knownSiteReply:
+    m_TableReference:
+      m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
+    m_TableEntryReference:
+      m_KeyId: 613300000001714
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _documents:
   - _id: case.computer
     _title:
@@ -889,7 +907,7 @@ MonoBehaviour:
         _focusSeconds: 0.35
         _glare: 0
         _holdSeconds: 0.5
-      _article: {fileID: 11400000, guid: 7ce946b0605d5c642a585aa1330220d1, type: 2}
+      _showsCrow: 0
     - _survey:
         m_TableReference:
           m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
@@ -957,7 +975,7 @@ MonoBehaviour:
         _focusSeconds: 0.35
         _glare: 0
         _holdSeconds: 0.5
-      _article: {fileID: 0}
+      _showsCrow: 0
     - _survey:
         m_TableReference:
           m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
@@ -1025,7 +1043,7 @@ MonoBehaviour:
         _focusSeconds: 0.35
         _glare: 0
         _holdSeconds: 0.5
-      _article: {fileID: 0}
+      _showsCrow: 1
     _point: {x: 237, y: 60}
   - _flag: case_gate
     _photos:
@@ -1069,7 +1087,7 @@ MonoBehaviour:
       _center: {x: 0.45, y: 0.405}
       _zoom: 2.45
       _looks: []
-      _article: {fileID: 0}
+      _showsCrow: 0
     - _survey:
         m_TableReference:
           m_TableCollectionName: 
@@ -1110,7 +1128,7 @@ MonoBehaviour:
       _center: {x: 0.5, y: 0.5}
       _zoom: 1
       _looks: []
-      _article: {fileID: 0}
+      _showsCrow: 0
     - _survey:
         m_TableReference:
           m_TableCollectionName: 
@@ -1151,7 +1169,7 @@ MonoBehaviour:
       _center: {x: 0.52, y: 0.46}
       _zoom: 1.65
       _looks: []
-      _article: {fileID: 0}
+      _showsCrow: 0
     _point: {x: 134, y: 21}
   - _flag: case_ticket
     _photos:
@@ -1195,7 +1213,7 @@ MonoBehaviour:
       _center: {x: 0.6666, y: 0.5}
       _zoom: 1
       _looks: []
-      _article: {fileID: 0}
+      _showsCrow: 0
     - _survey:
         m_TableReference:
           m_TableCollectionName: 
@@ -1236,7 +1254,7 @@ MonoBehaviour:
       _center: {x: 0.5, y: 0.5}
       _zoom: 1
       _looks: []
-      _article: {fileID: 0}
+      _showsCrow: 0
     - _survey:
         m_TableReference:
           m_TableCollectionName: 
@@ -1277,7 +1295,7 @@ MonoBehaviour:
       _center: {x: 0.5, y: 0.747}
       _zoom: 1
       _looks: []
-      _article: {fileID: 0}
+      _showsCrow: 0
     _point: {x: 38, y: 65}
   _redMessage:
     m_TableReference:
@@ -1325,8 +1343,8 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-    _front: {fileID: 2800000, guid: 4cb50c86503842e8a370140b0d8aa4e7, type: 3}
-    _back: {fileID: 2800000, guid: c3dafe70667a472684fe306f794a6ccc, type: 3}
+    _front: {fileID: 2800000, guid: 3d385deea1a4514489fd46ed34e5f865, type: 3}
+    _back: {fileID: 2800000, guid: dd475b2e9a5ce2a448a3bb8536567ee2, type: 3}
   - _name:
       m_TableReference:
         m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
@@ -1354,8 +1372,8 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-    _front: {fileID: 2800000, guid: 42d2dda9325e4758b7d19661de95b4f6, type: 3}
-    _back: {fileID: 2800000, guid: 13e463f69db246eea26fcff1afb26e6f, type: 3}
+    _front: {fileID: 2800000, guid: 6f4e7b9e5b1cca84eb288aad3acb948e, type: 3}
+    _back: {fileID: 2800000, guid: 6dba84134105c214993626ce9a1b732b, type: 3}
   - _name:
       m_TableReference:
         m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
@@ -1383,8 +1401,8 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-    _front: {fileID: 2800000, guid: 3f27f7bf134b42d6a8ee2613fa8f2621, type: 3}
-    _back: {fileID: 2800000, guid: ba78ecd7f1a0413181ad404ebe6470f9, type: 3}
+    _front: {fileID: 2800000, guid: 8d5ee99dc276e8744a7d9759917d8168, type: 3}
+    _back: {fileID: 2800000, guid: 666570dac56c1bb4cb8875c1582b53c3, type: 3}
   _belongingsDelay: 20
   _apps: 2
   _wantedTalk:

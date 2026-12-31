@@ -34,6 +34,13 @@ namespace EyeMaze
             }
         }
 
+        /// <summary>종결 기록을 고친 뒤 걸려 있는 카드에서 잘못 적힌 글을 고친다.</summary>
+        internal void Correct()
+        {
+            foreach (CaseNameCard card in _cards)
+                if (card.Subject != null) card.Correct();
+        }
+
         /// <summary>하루가 끝나면 게시판과 책상을 비추는 스탠드의 불을 끈다. 다음 날에는 씬에 저장한 조명이 켜진다.</summary>
         internal void LightsOut()
         {

@@ -54,6 +54,7 @@ namespace EyeMaze
         [SerializeField] private RectTransform _search;
         [SerializeField] private RectTransform _exclude;
         [SerializeField] private RectTransform _submit;
+        [SerializeField] private RectTransform _deceased;
         private bool _revealReport;
 
         /// <summary>사람을 선택한 뒤 길어진 신고 기록이 보이도록 다음 배치에서 본문 끝으로 이동한다.</summary>
@@ -192,14 +193,17 @@ namespace EyeMaze
         private float ArrangeFooter(float width, float height)
         {
             float status = TextHeight(_status, width - 20f, 30f);
+            // 사망자 기록 단추는 신고 기록과 판정 안내 사이에 한 줄을 더 쓴다.
+            float option = _deceased.gameObject.activeSelf ? 38f : 0f;
             float top = height - 53f;
-            SetRect(_footerLine, 10f, top - status - 4f, width - 20f, 1f);
+            SetRect(_footerLine, 10f, top - status - option - 4f, width - 20f, 1f);
+            SetRect(_deceased, 9f, top - status - option + 1f, Mathf.Min(width - 18f, 260f), 32f);
             SetRect(_status.rectTransform, 10f, top - status - 3f, width - 20f, status);
             SetRect(_reset, 9f, top, 76f, 43f);
             SetRect(_search, 90f, top, 76f, 43f);
             SetRect(_exclude, 171f, top, 121f, 43f);
             SetRect(_submit, width - 165f, top, 156f, 43f);
-            return status + 60f;
+            return status + option + 60f;
         }
 
         /// <summary>주어진 width에 label을 줄바꿈했을 때의 높이를 minimum 이상으로 반환한다.</summary>

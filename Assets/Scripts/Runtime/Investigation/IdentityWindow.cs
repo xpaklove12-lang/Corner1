@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -16,6 +17,8 @@ namespace EyeMaze
     {
         private const int NONE = IdentityCase.NONE;
         private const int MAX_ATTEMPTS = 3;
+        // 신고 기록의 항목 수
+        private const int DETAIL_LINES = 4;
 
         /// <summary>선택이 풀린 뒤에도 결과창에서 사용할 제출 당시의 사건과 판정.</summary>
         internal readonly struct Result
@@ -55,6 +58,8 @@ namespace EyeMaze
             /// <summary>지금 고른 조건으로 검색을 눌렀는지</summary>
             internal bool Searched { get; set; }
             internal bool Confirmed { get; set; }
+            /// <summary>사망자 기록까지 찾는지</summary>
+            internal bool Deceased { get; set; }
 
             /// <summary>새 피해자의 검색 조건을 모두 미지정 상태로 시작한다.</summary>
             public Inquiry() => Array.Fill(Picks, NONE);
@@ -130,6 +135,17 @@ namespace EyeMaze
         private readonly LocalizedString _report = new("Desktop", "roster.report");
         private readonly LocalizedString _guide = new("Desktop", "roster.guide");
 
+        [Tooltip("사망자 기록까지 찾는 단추")]
+        [SerializeField] private LocalizedString _textDeceased;
+        [Tooltip("실종자만 찾아 맞는 사람이 없을 때의 안내")]
+        [SerializeField] private LocalizedString _textDeceasedHint;
+        [Tooltip("틀린 사람을 확정하려 한 뒤 판정 안내에 나오는 짧은 글")]
+        [SerializeField] private LocalizedString _textDeceasedShort;
+        [Tooltip("사망자 기록의 제목")]
+        [SerializeField] private LocalizedString _textDeceasedReport;
+        [Tooltip("사망자 기록의 항목 이름. 실종 신고 기록과 같은 네 줄이다")]
+        [SerializeField] private LocalizedString _textDeceasedLabels;
+
         [Header("사건")]
         [SerializeField] private CaseCalendar _calendar;
         [SerializeField] private CaseMessenger _messenger;
@@ -156,6 +172,19 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _note;
         private readonly LocalizedString _labels = new("Desktop", "roster.details");
         [SerializeField] private Color _closedText;
+
+        [Header("사망자 기록")]
+        [Tooltip("사망자 기록이 있는 날에만 나오는 단추")]
+        [SerializeField] private Button _deceased;
+        [SerializeField] private TMP_Text _deceasedLabel;
+        [SerializeField] private GameObject _deceasedMark;
+        [Tooltip("사망자 기록이 명단에 멈추기 전에 더 돌아가는 시간(초)")]
+        [SerializeField, Min(0f)] private float _deceasedDelay = 1.2f;
+        [Tooltip("고른 사망자 기록이 한 줄씩 나타나는 간격(초)")]
+        [SerializeField, Min(0.01f)] private float _lineSeconds = 0.5f;
+        // 지금 고른 사망자 기록에서 나타난 줄 수와 다음 줄까지 남은 시간
+        private int _lines;
+        private float _untilLine;
 
         [Header("판정")]
         [SerializeField] private Button _toggleExclusion;
@@ -194,6 +223,8 @@ namespace EyeMaze
         private int AttemptsLeft => MAX_ATTEMPTS - Now.Rejected.Count;
         private string AttemptsText => string.Format(_attempts.GetLocalizedString(), AttemptsLeft, MAX_ATTEMPTS);
         private bool Usable => !_desktop.AwaitingHandover && !Confirmed && !Busy;
+        /// <summary>사망자 기록이 있는 날인데 실종자만 찾고 있는지</summary>
+        private bool SuggestDeceased => Case.HasDeceased && !Now.Deceased;
         internal bool Confirmed => Now.Confirmed;
         internal bool Busy => _searching || _matching || AttemptsLeft == 0;
         internal string OwnerName => Case.NameOf(Now.Person);
@@ -205,6 +236,7 @@ namespace EyeMaze
             _searchButton.onClick.AddListener(Search);
             _scrollbar.onValueChanged.AddListener(ScrollTo);
             _toggleExclusion.onClick.AddListener(ToggleExclusion);
+            _deceased.onClick.AddListener(ToggleDeceased);
         }
 
         void OnEnable()
@@ -227,6 +259,7 @@ namespace EyeMaze
                 if (_messenger.AutopsyReceived && Now.Person != NONE && !Confirmed) Now.Message = null;
                 Refresh();
             }
+            TickLines();
             if (!Busy || OptionsWindow.BlocksInput) return;
             _elapsed += Time.unscaledDeltaTime;
             if (_searching) TickSearch();
@@ -286,6 +319,27 @@ namespace EyeMaze
             ClearResult();
         }
 
+        /// <summary>사망자 기록까지 찾을지 바꾸고 지난 결과를 지운다.</summary>
+        private void ToggleDeceased()
+        {
+            if (!Usable) return;
+            Now.Deceased = !Now.Deceased;
+            ClearResult();
+        }
+
+        /// <summary>고른 사망자 기록의 항목을 정한 간격마다 한 줄씩 더 보인다.</summary>
+        private void TickLines()
+        {
+            if (Now.Person == NONE || !Case.IsDeceased(Now.Person) || _lines >= DETAIL_LINES || OptionsWindow.BlocksInput) return;
+            _untilLine -= Time.unscaledDeltaTime;
+            if (_untilLine > 0f) return;
+            _lines++;
+            _untilLine = _lineSeconds;
+            GameSound.Play(SoundCue.SurveyWrite);
+            Refresh();
+            _layout.RevealReport();
+        }
+
         /// <summary>지난 검색 결과와 선택을 비워 검색을 다시 눌러야 이름이 나오게 한다.</summary>
         private void ClearResult()
         {
@@ -316,6 +370,9 @@ namespace EyeMaze
         private void TickSearch()
         {
             int stopped = _elapsed < _spinSeconds ? 0 : 1 + (int)((_elapsed - _spinSeconds) / _stopSeconds);
+            // 사망자 기록은 명단 끝에 있으므로 앞줄이 모두 멈춘 뒤 더 기다린다.
+            int living = Now.Found.FindIndex(Case.IsDeceased);
+            if (living >= 0 && stopped > living && _elapsed < _spinSeconds + living * _stopSeconds + _deceasedDelay) stopped = living;
             if (stopped > 0 && stopped >= Now.Found.Count)
             {
                 _searching = false;
@@ -338,6 +395,8 @@ namespace EyeMaze
                 else
                 {
                     int person = UnityEngine.Random.Range(0, Case.PeopleCount);
+                    // 돌아가는 이름에 사망자 기록이 섞여 미리 보이지 않게 한다.
+                    if (Case.IsDeceased(person)) person = 0;
                     _rows[i].Show(RowText(person, Case.WorkplaceOf(person)), false, false, Color.black);
                 }
             }
@@ -374,6 +433,8 @@ namespace EyeMaze
             Now.Person = Now.Found[offset];
             Now.Message = _messenger.AutopsyReceived ? null : _textIdentityWait;
             _messenger.NoteSearched(_calendar.Current);
+            _lines = 0;
+            _untilLine = _lineSeconds;
             Refresh();
             _layout.RevealReport();
         }
@@ -386,8 +447,8 @@ namespace EyeMaze
             Refresh();
         }
 
-        /// <summary>직접 제외하지 않은 후보 중 검안 정보가 준비된 사람만 확정할 수 있다.</summary>
-        private bool CanSubmit => Usable && Now.Person != NONE && !IsClosed(Now.Person)
+        /// <summary>직접 제외하지 않은 후보 중 검안 정보가 준비된 사람만 확정할 수 있다. 사망자 기록은 모두 나타난 뒤에 확정한다.</summary>
+        private bool CanSubmit => Usable && Now.Person != NONE && !IsClosed(Now.Person) && (_lines >= DETAIL_LINES || !Case.IsDeceased(Now.Person))
             && !Now.Excluded.Contains(Now.Person) && _messenger.AutopsyReceived;
 
         /// <summary>고른 사람의 신원을 판정하고 정답은 기록에 추가한다. 오답은 한 번만 차감하고 제출한 이름을 결과창에 넘긴다.</summary>
@@ -397,7 +458,7 @@ namespace EyeMaze
             int person = Now.Person;
             GameSound.Play(SoundCue.IdentityPress);
             Now.Confirmed = Case.IsOwner(person);
-            Now.Message = Confirmed ? _textIdentityDone : _textIdentityWrong;
+            Now.Message = !Confirmed ? _textIdentityWrong : Case.OwnerNote.IsEmpty ? _textIdentityDone : Case.OwnerNote;
             if (Confirmed)
             {
                 _identified.Add(Case.KeyOf(person));
@@ -444,8 +505,12 @@ namespace EyeMaze
             _dayTransition.Begin();
         }
 
-        /// <summary>오늘 사건의 카드에 이름을 적어 게시판에 남긴다.</summary>
-        internal void PinToday() => _dayTransition.Pin(_calendar.Today);
+        /// <summary>오늘 사건의 카드에 이름을 적어 게시판에 남기고, 지난 카드에서 종결 기록과 함께 고친 글을 바꾼다.</summary>
+        internal void PinToday()
+        {
+            _dayTransition.Pin(_calendar.Today);
+            _dayTransition.CorrectBoard();
+        }
 
         /// <summary>그날의 직업 목록을 조회하는 동안 검색 입력을 잠근다.</summary>
         public void BeginMatch()
@@ -475,7 +540,7 @@ namespace EyeMaze
             Now.Found.Clear();
             if (!_awaitingHandover && Now.Searched)
                 for (int i = 0; i < Case.PeopleCount; i++)
-                    if (Case.Matches(i, Now.Picks, Now.Marks)) Now.Found.Add(i);
+                    if ((Now.Deceased || !Case.IsDeceased(i)) && Case.Matches(i, Now.Picks, Now.Marks)) Now.Found.Add(i);
             _tooMany = Now.Found.Count > _rows.Length;
             if (_tooMany) Now.Found.Clear();
             Now.FirstRow = Mathf.Min(Now.FirstRow, LastOffset);
@@ -548,7 +613,11 @@ namespace EyeMaze
                 _searching ? "" :
                 !Now.Searched ? _textIdentityStart.GetLocalizedString() :
                 _tooMany ? _textIdentityMany.GetLocalizedString() :
-                Now.Found.Count == 0 ? _textIdentityNone.GetLocalizedString() : "";
+                Now.Found.Count == 0 ? (SuggestDeceased ? _textDeceasedHint : _textIdentityNone).GetLocalizedString() : "";
+            _deceased.gameObject.SetActive(Case.HasDeceased);
+            _deceased.interactable = Usable;
+            _deceasedLabel.text = _textDeceased.GetLocalizedString();
+            _deceasedMark.SetActive(Now.Deceased);
 
             bool selected = Now.Person != NONE;
             bool excluded = Now.Excluded.Contains(Now.Person);
@@ -580,19 +649,20 @@ namespace EyeMaze
                 for (int i = 0; i < _rows.Length; i++) ShowRow(i);
 
             bool selected = Now.Person != NONE;
-            string heading = _report.GetLocalizedString();
+            bool deceased = selected && Case.IsDeceased(Now.Person);
+            int lines = deceased ? _lines : DETAIL_LINES;
+            string names = (deceased ? _textDeceasedLabels : _labels).GetLocalizedString();
+            string heading = (deceased ? _textDeceasedReport : _report).GetLocalizedString();
             _recordHeading.text = selected ? $"{Case.NameOf(Now.Person)}  ·  {heading}" : heading;
-            _detailLabels.text = selected && !_stacked ? _labels.GetLocalizedString() : "";
-            _traits.text = selected ? Case.TraitsOf(Now.Person) : _guide.GetLocalizedString();
-            _workplace.text = selected ? Case.WorkplaceOf(Now.Person) : "";
-            _reporter.text = selected ? Case.ReporterOf(Now.Person) : "";
-            _note.text = selected ? Case.NoteOf(Now.Person) : "";
+            _detailLabels.text = selected && !_stacked ? string.Join("\n", names.Split('\n').Take(lines)) : "";
+            _traits.text = selected ? (lines > 0 ? Case.TraitsOf(Now.Person) : "") : _guide.GetLocalizedString();
+            _workplace.text = selected && lines > 1 ? Case.WorkplaceOf(Now.Person) : "";
+            _reporter.text = selected && lines > 2 ? Case.ReporterOf(Now.Person) : "";
+            _note.text = selected && lines > 3 ? Case.NoteOf(Now.Person) : "";
             if (!selected || !_stacked) return;
-            string[] labels = _labels.GetLocalizedString().Split('\n');
-            _traits.text = $"<b>{labels[0]}</b>  {_traits.text}";
-            _workplace.text = $"<b>{labels[1]}</b>  {_workplace.text}";
-            _reporter.text = $"<b>{labels[2]}</b>  {_reporter.text}";
-            _note.text = $"<b>{labels[3]}</b>  {_note.text}";
+            string[] labels = names.Split('\n');
+            TMP_Text[] values = { _traits, _workplace, _reporter, _note };
+            for (int i = 0; i < lines; i++) values[i].text = $"<b>{labels[i]}</b>  {values[i].text}";
         }
 
         /// <summary>확정 전까지 남은 신원 확인 기회를 표시하고 오답 또는 마지막 기회는 붉게 강조한다.</summary>
@@ -609,7 +679,7 @@ namespace EyeMaze
             }
 
             string left = AttemptsText;
-            if (wrong) message = _textIdentityRejected.GetLocalizedString();
+            if (wrong) message = (SuggestDeceased ? _textDeceasedShort : _textIdentityRejected).GetLocalizedString();
             _status.text = message.Length == 0 ? left : message + "\n" + left;
         }
     }

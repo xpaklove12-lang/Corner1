@@ -138,6 +138,24 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  _knownSiteNote:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _knownSiteReply:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _documents:
   - _id: case.computer
     _title:
@@ -904,7 +922,7 @@ MonoBehaviour:
         _focusSeconds: 0.35
         _glare: 0
         _holdSeconds: 0.5
-      _article: {fileID: 0}
+      _showsCrow: 1
     - _survey:
         m_TableReference:
           m_TableCollectionName: GUID:b3fed1be48d14018817a858928297c8c
@@ -972,7 +990,7 @@ MonoBehaviour:
         _focusSeconds: 0.35
         _glare: 0
         _holdSeconds: 0.5
-      _article: {fileID: 0}
+      _showsCrow: 0
     _point: {x: 237, y: 60}
   _redMessage:
     m_TableReference:

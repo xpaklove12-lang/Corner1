@@ -69,6 +69,9 @@ namespace EyeMaze
         /// <summary>사건 day의 카드에 이름을 적어 게시판에 남긴다.</summary>
         internal void Pin(CaseDay day) => _board.Record(day);
 
+        /// <summary>게시판에 걸린 카드에서 종결 기록과 함께 고친 글을 바꾼다.</summary>
+        internal void CorrectBoard() => _board.Correct();
+
         /// <summary>업무 종료를 한 번만 받아 조작을 잠그고 다음 날 전환을 시작한다.</summary>
         internal void Begin()
         {
