@@ -26379,7 +26379,7 @@ MonoBehaviour:
   _scopePoint: {fileID: 132895178}
   _scopeFov: 41.75
   _moveTime: 0.85
-  _returnSeconds: 0.3
+  _returnSeconds: 0.5
   _movement:
     serializedVersion: 2
     m_Curve:

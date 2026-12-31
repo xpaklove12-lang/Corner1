@@ -20,7 +20,8 @@ namespace EyeMaze
         [SerializeField] private Transform _scopePoint;
         [SerializeField, Range(5f, 100f)] private float _scopeFov;
         [SerializeField, Min(.1f)] private float _moveTime = .85f;
-        [SerializeField, Min(.1f)] private float _returnSeconds = .3f;
+        [Tooltip("컴퓨터에서 같은 눈의 다음 사진을 가지러 올 때 조리개가 열리는 시간(초). 처음 다가갈 때보다 짧게 둔다")]
+        [SerializeField, Min(.1f)] private float _returnSeconds = .5f;
         [SerializeField] private AnimationCurve _movement = AnimationCurve.EaseInOut(0, 0, 1, 1);
         [SerializeField, Min(1f)] private float _monitorMinAspect = 1.46f;
         private Vector3 _seatPosition;
@@ -238,14 +239,14 @@ namespace EyeMaze
         private void MoveView()
         {
             _elapsed += Time.unscaledDeltaTime;
-            bool arrived = _quickReturn || _elapsed >= _moveTime;
+            bool arrived = _elapsed >= _moveTime;
             float t = arrived ? 1f : _movement.Evaluate(_elapsed / _moveTime);
             var to = _approachLens ? LensFraming() : Framing(_destination);
             if (_approachLens)
             {
                 _puzzle.Scope.FollowApproach(t);
                 arrived &= _quickReturn
-                    ? _aperture.OpenAt(_elapsed / _returnSeconds)
+                    ? _aperture.Open(_elapsed, _moveTime, _returnSeconds)
                     : _aperture.Open(_elapsed, _moveTime);
             }
             else if (_approachEmpty)
