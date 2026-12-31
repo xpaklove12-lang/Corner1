@@ -612,7 +612,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002002
-    m_Localized: "I held the door until you were through.\nForty-six seconds. I’m still out of breath."
+    m_Localized: "I held the door until you were through.\nForty-six seconds. Did you hear that click at the end?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002003
@@ -628,7 +628,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002006
-    m_Localized: "The second eye.\nDinner was before the incident. Compare the last two photos. See why the lights stay on."
+    m_Localized: "The second eye. Dinner was before the incident.\nHow old do you think she was when your lights came on?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002007
@@ -680,7 +680,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002019
-    m_Localized: "Batteries line the wall. With every beat of my heart, a second thud comes from the floor, just a little late."
+    m_Localized: "Batteries are bolted along the wall. Glowing dust settles on the dark casings. Above me, a sound like tearing paper."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002020
@@ -692,11 +692,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002022
-    m_Localized: "A gloved hand pulls the lever.\nThe red lamp comes on. The wall starts to pulse."
+    m_Localized: "A pale moth clings to the red emergency lamp above\nthe manual lever. Glowing dust falls on my glove."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002023
-    m_Localized: "I pull the manual lever under the red lamp. A heart-shaped growth in the pipes to my left begins to beat. My own heart skips a beat."
+    m_Localized: "A huge pale moth clings to the red emergency lamp above the manual lever. Glowing dust spills from its cracked, brittle wings. The lit patch of my glove crumbles."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002024
@@ -752,11 +752,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002037
-    m_Localized: "Her glove melted onto the lever in {0}.\nHer heart stopped. Put your ear to the wall in your room."
+    m_Localized: "I peeled a glove off the lever in {0}.\nHer hand looks about your age. Her chest was old before you were born."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002038
-    m_Localized: "The mains were dead. The pulse in the wrist holding the lever stopped as Reading Room 2 lit up."
+    m_Localized: "In the 12 seconds the lamp was on, only the dusted patch of chest and the heart beneath it aged 70 years."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002044
@@ -764,7 +764,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002045
-    m_Localized: "A black scorch crosses the palm."
+    m_Localized: "A patch on the palm has gone black with age. Brush off the glowing dust and the rubber crumbles with it."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002046
@@ -776,7 +776,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002048
-    m_Localized: "Scorched cap, intact wire."
+    m_Localized: "Glowing dust coats the metal cap. The fuse wire is intact."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002049
@@ -784,7 +784,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002050
-    m_Localized: "Duty log · Before the blackout\nOne night worker in Reading Room 2. Long scratch on the wristband I saw when they took the meal. Ends in 17. Get them a new one tomorrow.<page>Last recording\n“The mains are dead. How is it charging? If I let go, that room goes dark. Wait, my hand’s on my chest… Why can I only feel it beating in the wall?”"
+    m_Localized: "Duty log · Before the blackout\nOne night worker in Reading Room 2. Long scratch on the wristband I saw when they took the meal. Ends in 17. Get them a new one tomorrow.<page>Last recording · Lamp on for 12 seconds\n“If I let go, that room goes dark. A moth… Why’s my glove so brittle? It was new this morning. This stuff on my chest won’t brush off. That’s… my skin.”"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002051

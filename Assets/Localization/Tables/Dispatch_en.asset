@@ -47,7 +47,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049889
-    m_Localized: "Found the body in {0}.\nI’ll bring what was beside it."
+    m_Localized: "Found the body in {0}.\nThose eyes only stay shut while you’re watching."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049890

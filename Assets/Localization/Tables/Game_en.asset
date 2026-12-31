@@ -223,7 +223,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000003
-    m_Localized: "Choose your name from the three records. Open the door under a dead person’s name and you die."
+    m_Localized: "Find my name in the three records. The wrong name will kill me."
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000004
@@ -251,7 +251,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000010
-    m_Localized: "<b>Last transmission    /    All personnel</b>\nHan Jae-yeong    Memory Lab · Acting night controller\n\nIf you hear two knocks, do not knock back once. It crosses to the source of the answer. The door need not open.\n\nSent  1     Read  0\n\nI wrote this. I’m the only one left to read it."
+    m_Localized: "<b>ALL STAFF    /    LAST TRANSMISSION</b>\nHan Jae-yeong    Memory Lab · Acting night controller\n\nNever answer two knocks with one.\nThe third sound comes from inside whoever answers.\n\nSent    1     Read    0\n\nI wrote this. I’m the only one left to read it."
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000011
@@ -263,7 +263,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000013
-    m_Localized: "After sending the warning, I made it back through the white corridor.\n\n<b>Do-yun</b>    Only the reflection flooded. He held the door for 46 seconds so I could pass.\n\n<b>Yu-jin</b>    Every flash of my emergency light took another beat from her heart.\n\n<b>Tae-o</b>    He sealed the door. One answering tap on his radio and the thing on the screen was behind him."
+    m_Localized: "I ran back here after sending the notice.\n\n<b>Lee Do-yun</b>    The belts tightened a notch at a time on an empty chair. He held the door for 46 seconds so I could pass.\n\n<b>Seo Yu-jin</b>    She switched the power over. In 12 seconds the light aged her chest by 70 years.\n\n<b>Kang Tae-o</b>    He locked the door. Two knocks. He tapped back once. A bell rang through the radio against his chest."
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000014
@@ -307,7 +307,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000024
-    m_Localized: "I tapped once.\n\nMy own laugh came from outside. The door stayed shut. Two hands closed around my throat. Both of mine were still on the door.\n\n<b>Han Jae-yeong   DEAD    /    Survivors 0</b>\n\nA new message arrived.\n“Jae-yeong. I brought your lunch.”"
+    m_Localized: "I tapped once.\n\nSomething swung between my ribs.\nThe third sound. I couldn’t hear it.\nWater leapt from the paper cup each time my chest rang.\n\n<b>Han Jae-yeong   Dead   /   Survivors   0</b>\n\nA recording appeared on the emergency network.\n“Bell    00:03”"
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000025
@@ -315,7 +315,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000026
-    m_Localized: "I kept silent.\n\nThe splashing receded down the stairs. I turned the handle. This time only my hand moved.\n\nI signed the empty shelter register. Beneath my name I wrote three more, so I wouldn’t forget.\nLee Do-yun. Seo Yu-jin. Kang Tae-o.\n\n<b>Reached the surface    1    /    Han Jae-yeong</b>"
+    m_Localized: "I stayed silent.\n\nThe shadow under the door drew back, one rib at a time. I waited, then turned the handle. Only my hand moved.\n\nI wrote my name in the empty shelter register. Below it, three names I never want to forget.\nLee Do-yun. Seo Yu-jin. Kang Tae-o.\n\n<b>Surface arrivals    1    /    Han Jae-yeong</b>"
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000027
@@ -327,7 +327,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000029
-    m_Localized: "<b>Power</b>    Mains disconnected. Fuse intact.\n<b>ECG</b>    A heartbeat went missing with each charge.\n<b>Final pulse</b>    Room 2 lit up the instant her heart stopped."
+    m_Localized: "<b>LOG</b>    Red lamp lit for 12 seconds. Fuse intact.\n<b>TRACE</b>    Only the glove’s outer layer, dusted by a white moth, decayed.\n<b>EXAM</b>    Hands in their thirties. The lit chest and heart were 70 years older."
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000030
@@ -339,23 +339,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000032
-    m_Localized: "The thing in the wall converted her heartbeat into current."
+    m_Localized: "Time sped up where the lamp lit the moth dust."
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000033
-    m_Localized: "A shard from the blown fuse struck her heart."
+    m_Localized: "Inhaled moth dust blocked her airway."
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000034
-    m_Localized: "<b>Look again</b>    Charging continued with the mains cut."
+    m_Localized: "<b>CHECK</b>    No electrical burns. Why was the heart 70 years older?"
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000035
-    m_Localized: "<b>Look again</b>    The recovered fuse never blew."
+    m_Localized: "<b>CHECK</b>    What made the glove decay too?"
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000036
-    m_Localized: "Her heart stopped. Room 2 lit up."
+    m_Localized: "Her heart aged 70 years in 12 seconds of light."
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000001
@@ -363,31 +363,31 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000002
-    m_Localized: "<b>Last sight</b>    Webbed fingers behind glass. A rising waterline in the reflection.\n<b>Room</b>    Dust and clothes bone dry. No water pipe.\n<b>Autopsy</b>    Both lungs filled with water."
+    m_Localized: "<b>SCENE</b>    Sealed glass. Do-yun was still holding the handle on this side.\n<b>LAST SIGHT</b>    Long fingers tightened two belts on an empty chair beyond it.\n<b>EXAM</b>    An X pressed into his chest. A buckle mark at its center."
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000003
-    m_Localized: "<b>What submerged Do-yun?</b>"
+    m_Localized: "<b>What kept Lee Do-yun from breathing?</b>"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000004
-    m_Localized: "A burst pipe flooded the transfer room."
+    m_Localized: "He was strapped into the chair and crushed."
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000005
-    m_Localized: "A trolley crushed his chest."
+    m_Localized: "A trolley pinned him against the glass."
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000006
-    m_Localized: "The creature beyond the glass flooded only his lungs."
+    m_Localized: "Pressure from the empty seat’s belts crossed the glass and crushed him."
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000007
-    m_Localized: "<b>Look again</b>    Would a flood have left dry dust on the rails?"
+    m_Localized: "<b>CHECK</b>    The chair was empty. Which side was he on?"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000008
-    m_Localized: "<b>Look again</b>    The pressure marks are on his hand. Where did the water come from?"
+    m_Localized: "<b>CHECK</b>    Could a trolley leave a buckle print?"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000009
@@ -395,23 +395,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000010
-    m_Localized: "<b>Access</b>    No entry after lockdown.\n<b>Radio</b>    One tap in reply to two knocks. The figure vanished from the live feed.\n<b>Autopsy</b>    Unbroken skin. Handprints underneath it, around his throat."
+    m_Localized: "<b>FEED</b>    A bell-headed figure beyond the mesh. Gate locked.\n<b>RADIO</b>    Two knocks. A single reply and a bell at the same instant.\n<b>EXAM</b>    Glass and eardrums intact. Only organs inside the ribs torn."
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000011
-    m_Localized: "<b>What strangled Tae-o?</b>"
+    m_Localized: "<b>Where did the third sound come from?</b>"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000012
-    m_Localized: "A mimic that followed the reply through the live screen."
+    m_Localized: "The bell rang inside his chest as he answered."
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000013
-    m_Localized: "A guard who opened the gate and entered."
+    m_Localized: "Someone came through the gate and struck him."
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000014
-    m_Localized: "A radio cord wrapped around his neck."
+    m_Localized: "A deafening blast came from the radio speaker."
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000015
@@ -419,7 +419,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000016
-    m_Localized: "<b>Look again</b>    No cord marks outside. The handprints are beneath the skin."
+    m_Localized: "<b>CHECK</b>    Why would an outside blast spare his eardrums?"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000017
@@ -427,7 +427,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000018
-    m_Localized: "<b>Exit request    /    {0}</b>\n{1}\n\n“That name belongs to someone who’s already dead.”\n\nA huge eye opened in the glass where my face should be. The floor was dry. I breathed in and my lungs filled with water.\n\n<b>Last vital signal lost    /    Survivors 0</b>"
+    m_Localized: "<b>EXIT REQUEST    /    {0}</b>\n{1}\n\n“That seat’s empty. Sit down.”\n\nIn the glass, fingers sprouted from an empty chair. The buckle clicked tighter. Two lines sank into my chest. There was no belt to pull off.\n\n<b>Last vital signal lost    /    Survivors    0</b>"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000019
@@ -439,7 +439,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000021
-    m_Localized: "Reading Room 2   ·   Unidentified"
+    m_Localized: "Hover over a name to read the file. Click to pin it while you check other staff."
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000022
@@ -455,31 +455,31 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000025
-    m_Localized: "Drowned in a dry room"
+    m_Localized: "Crushed by an empty seat’s belts"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000026
-    m_Localized: "Heartbeat drained by the grid"
+    m_Localized: "Heart aged under the lamp"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000027
-    m_Localized: "Strangled by the mimic"
+    m_Localized: "Organs torn by an internal bell"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000028
-    m_Localized: "One person crossed. They were assigned to Reading Room 2."
+    m_Localized: "Room 2 · Night shift"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000029
-    m_Localized: "The lunch recipient’s band had my scratch. Last digits 17."
+    m_Localized: "Wristband ends in 17"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000030
-    m_Localized: "I used the seal. Only the night controller or deputy could."
+    m_Localized: "Seal access\nActing or full controller"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000031
-    m_Localized: "Identity clues recovered"
+    m_Localized: "My shift"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000032
@@ -495,7 +495,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000035
-    m_Localized: "Position"
+    m_Localized: "Role"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000036
@@ -515,7 +515,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000040
-    m_Localized: "Acting night controller"
+    m_Localized: "Acting controller"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000041
@@ -523,15 +523,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000042
-    m_Localized: "Identify each of the three dead to restore a part of my record."
+    m_Localized: "Each body I identify restores one line of my shift record."
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000043
-    m_Localized: "Now I know which room I worked in."
+    m_Localized: "Do-yun held the door for 46 seconds. A Room 2 worker passed through."
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000044
-    m_Localized: "Two people assigned to my room share those last digits."
+    m_Localized: "The scratch matches my wristband. The last two digits are 17."
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000045
@@ -555,11 +555,251 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000050
-    m_Localized: "{0}  ·  This cannot be undone. A false name lets it in."
+    m_Localized: "{0}  ·  One attempt. Someone else’s name will kill me."
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000051
     m_Localized: "Personnel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000001
+    m_Localized: "Staff list"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000002
+    m_Localized: "Hover to read   /   Click to pin"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000003
+    m_Localized: "Personnel file"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000004
+    m_Localized: "Personnel file   /   Pinned"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000005
+    m_Localized: "Selected    {0}     /     Will this name open the door?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000006
+    m_Localized: "Underground HQ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000007
+    m_Localized: "Operations"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000008
+    m_Localized: "Engineering"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000009
+    m_Localized: "Research"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000010
+    m_Localized: "Safety"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000011
+    m_Localized: "Transfer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000012
+    m_Localized: "Facilities"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000013
+    m_Localized: "Power"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000014
+    m_Localized: "Comms"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000015
+    m_Localized: "Memory Lab"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000016
+    m_Localized: "Site Control"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000017
+    m_Localized: "Security"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000018
+    m_Localized: "Fire"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000019
+    m_Localized: "HQ duty room"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000020
+    m_Localized: "Transfer bay"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000021
+    m_Localized: "Power room"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000022
+    m_Localized: "Control room"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000023
+    m_Localized: "Radio room"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000024
+    m_Localized: "Archive"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000025
+    m_Localized: "Director"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000026
+    m_Localized: "Division head"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000027
+    m_Localized: "Registrar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000028
+    m_Localized: "Mechanic"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000029
+    m_Localized: "Duty assistant"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000030
+    m_Localized: "Patrol officer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000031
+    m_Localized: "Park Tae-jun"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000032
+    m_Localized: "Reviewed the minutes. Check the remarks after adjournment against the original recording."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000033
+    m_Localized: "Choi Eun-gyeong"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000034
+    m_Localized: "Checked the meal count again. The kitchen always gets one extra empty bowl back."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000035
+    m_Localized: "Oh Seung-jae"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000036
+    m_Localized: "Added shutdown times to the checklist. Some meters reportedly keep turning after power is cut."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000037
+    m_Localized: "Jang Mi-yeon"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000038
+    m_Localized: "The same hall appeared in several people's memories. Shuffle the photos for the next reading."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000039
+    m_Localized: "Baek Jun-ho"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000040
+    m_Localized: "Requested another drill. Find out who keeps answering after the last name is called."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000041
+    m_Localized: "Go Yeon-u"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000042
+    m_Localized: "The left wheel locks only when the bed is empty. Send it to the workshop unloaded."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000043
+    m_Localized: "Bae Jeong-min"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000044
+    m_Localized: "Repainted the window frame. The handprints left overnight wouldn't wipe off from inside."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000045
+    m_Localized: "Song Hyeon-u"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000046
+    m_Localized: "Opened a spare bulb. Found fine dust in the wrapping and set the batch aside."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000047
+    m_Localized: "Lim Su-jin"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000048
+    m_Localized: "Replaced a noisy handset. Breathing was still audible on the one I'd unplugged."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000049
+    m_Localized: "Nam Eun-chae"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000050
+    m_Localized: "Cleaned the lens. The black speck I took for dust shifts slightly from photo to photo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000051
+    m_Localized: "An Jae-min"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000052
+    m_Localized: "Filed the original access log separately. Keep entries where exit precedes entry."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000053
+    m_Localized: "Yu Seong-ho"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000054
+    m_Localized: "Reviewed the empty hall after my rounds. The footsteps went on after I stopped."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000055
+    m_Localized: "Mun Da-hui"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000056
+    m_Localized: "Replaced the exit sign. Another report says the arrow points at the wall in the dark."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000057
+    m_Localized: "Put the prints in order. Slipped a sheet of paper between repeats of the same scene."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000058
+    m_Localized: "Took up the slack in the tape. The silent stretch gets longer with each playback."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000059
+    m_Localized: "Checked the door logs. Marked the stretches where only the sound of doors closing remains."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000060
+    m_Localized: "Issued revised plans. One copy came back with the blocked passage pencilled in again."
     m_Metadata:
       m_Items: []
   references:

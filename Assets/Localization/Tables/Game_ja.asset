@@ -223,7 +223,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000003
-    m_Localized: "三人の記録から自分の名前を選ぶ。他人の名前で扉を開ければ死ぬ。"
+    m_Localized: "三人の記録から自分の名前を探す。他人の名で退室すれば死ぬ。"
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000004
@@ -251,7 +251,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000010
-    m_Localized: "<b>財団全職員宛　最終送信</b>\nハン・ジェヨン　記憶研究室・夜間統制官代行\n\n外から二度ノックされても一度で返さないでください。返事をした場所へ移ってきます。扉は閉まったままでも。\n\n送信 1件　既読 0人\n\n書いたのは私だ。まだこれを読めるのも私だけだ。"
+    m_Localized: "<b>財団職員各位    /    最後の送信</b>\nハン・ジェヨン    記憶研究室・夜間統制官代行\n\n二度のノックに一度で応じないでください。\n三つ目の音は扉ではなく、応じた人の体内で鳴ります。\n\n送信  1件     既読  0人\n\n送ったのも、まだこれを読めるのも、私だ。"
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000011
@@ -263,7 +263,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000013
-    m_Localized: "警告を送った後、私は白い廊下を抜け、この部屋へ戻った。\n\n<b>ドユン</b>　水が満ちたのはガラスの中だけだった。私が通り抜けるまで、46秒間取っ手を離さなかった。\n\n<b>ユジン</b>　判読室の非常灯が一度光るたびに、心臓から一拍ずつ消えた。\n\n<b>テオ</b>　扉を封鎖した。無線で一度返した瞬間、画面の中のものが背後に現れた。"
+    m_Localized: "通達を送り、白い廊下を走ってここまで戻った。\n\n<b>イ・ドユン</b>    空席のベルトが一段ずつ締まった。私が通り抜けるまでの46秒間、彼は取っ手を離さなかった。\n\n<b>ソ・ユジン</b>    電源を切り替えてくれた。非常灯がついた12秒間に、照らされた胸は70年も老いた。\n\n<b>カン・テオ</b>    扉に鍵をかけ、二度のノックに一度応じた。胸に当てた無線機から鐘が鳴った。"
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000014
@@ -307,7 +307,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000024
-    m_Localized: "一度、叩き返した。\n\n外で私の声が笑った。扉は閉じたままだ。二本の手が私の首を絞めた。私の両手は、まだ扉についている。\n\n<b>ハン・ジェヨン　死亡　生存者 0名</b>\n\n新着メッセージ。\n「ジェヨン、お弁当持ってきたよ」"
+    m_Localized: "一度、叩き返した。\n\n肋骨の間で長いものが揺れた。\n三つ目の音。私の耳には聞こえなかった。\n胸が鳴るたび、机の紙コップから水が跳ねた。\n\n<b>ハン・ジェヨン　死亡　/　生存者 0名</b>\n\n非常回線に録音ファイルが届いた。\n「鐘の音　00:03」"
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000025
@@ -315,7 +315,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000026
-    m_Localized: "何も返さなかった。\n\n水音が階段の下へ遠ざかった。取っ手を回した。今度は私の手だけが動いた。\n\n避難所の白紙の名簿に自分の名前を書いた。忘れないように、その下に三人の名前を書いた。\nイ・ドユン。ソ・ユジン。カン・テオ。\n\n<b>地上到着　1名　ハン・ジェヨン</b>"
+    m_Localized: "何も答えなかった。\n\n扉の隙間から伸びた影が、肋骨一本ずつ遠ざかった。しばらくして取っ手を回す。今度は私の手だけが動いた。\n\n避難所の白紙の名簿に自分の名を書いた。忘れないよう、その下に三人の名前を書いた。\nイ・ドユン。ソ・ユジン。カン・テオ。\n\n<b>地上到着　1名　/　ハン・ジェヨン</b>"
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000027
@@ -327,7 +327,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000029
-    m_Localized: "<b>電源</b>　外部電源遮断。ヒューズは正常。\n<b>心電図</b>　充電のたびに一拍ずつ消失。\n<b>最終記録</b>　心停止と同時に第2判読室が点灯。"
+    m_Localized: "<b>電源記録</b>　赤い非常灯が12秒間点灯。ヒューズに異常なし。\n<b>付着物</b>　白い蛾の粉が付いた手袋の表面だけが朽ちた。\n<b>検視</b>　手は30代。光を浴びた胸と心臓だけが70年分老化。"
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000030
@@ -339,23 +339,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000032
-    m_Localized: "壁の中のものが心拍を電流に変えた。"
+    m_Localized: "非常灯が蛾の粉を照らした部分だけ、時間が加速した。"
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000033
-    m_Localized: "切れたヒューズの破片が心臓を傷つけた。"
+    m_Localized: "蛾の粉を吸い込んで気道が詰まった。"
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000034
-    m_Localized: "<b>再照合</b>　外部電源の遮断後も充電は続いた。"
+    m_Localized: "<b>再照合</b>　電撃による熱傷はない。なぜ心臓が70年も老いたのか。"
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000035
-    m_Localized: "<b>再照合</b>　回収したヒューズは切れていない。"
+    m_Localized: "<b>再照合</b>　粉が付いた手袋まで朽ちたのはなぜか。"
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000036
-    m_Localized: "心臓が止まり、判読室が点灯した。"
+    m_Localized: "非常灯がついた12秒間に心臓が70年老いた。"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000001
@@ -363,31 +363,31 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000002
-    m_Localized: "<b>最後の視界</b>　観察窓の向こうの指。ガラスに映る水位が上がる。\n<b>現場</b>　レールの埃も襟も乾いている。給水管なし。\n<b>検案</b>　両肺に水が満ちている。"
+    m_Localized: "<b>現場</b>　観察窓は密閉。ドユンは手前で取っ手を握ったまま発見された。\n<b>最後の視界</b>　長い指が窓の向こうの空席で二本のベルトを締めた。\n<b>検視</b>　胸にX字の圧痕。交点にバックルの跡まである。"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000003
-    m_Localized: "<b>ドユンを沈めたのは？</b>"
+    m_Localized: "<b>なぜイ・ドユンは呼吸できなかったのか。</b>"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000004
-    m_Localized: "給水管が破裂して部屋が水没した。"
+    m_Localized: "椅子に縛られ胸を圧迫された。"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000005
-    m_Localized: "搬送台に胸を押し潰された。"
+    m_Localized: "運搬台とガラスの間に挟まれた。"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000006
-    m_Localized: "ガラスの向こうのものが肺だけを水で満たした。"
+    m_Localized: "空席のベルトの圧力がガラス越しに彼の胸へ移った。"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000007
-    m_Localized: "<b>再照合</b>　水没した部屋に乾いた埃が残るだろうか。"
+    m_Localized: "<b>再照合</b>　椅子は空だった。彼はガラスのどちら側にいたか。"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000008
-    m_Localized: "<b>再照合</b>　圧迫痕は手にある。肺の水はどこから来た？"
+    m_Localized: "<b>再照合</b>　運搬台がバックルの跡まで残せるか。"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000009
@@ -395,23 +395,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000010
-    m_Localized: "<b>入室</b>　閉鎖後の入室なし。\n<b>無線</b>　二度のノックに一度返した瞬間、画面から人影が消えた。\n<b>検案</b>　首に外傷なし。皮膚の下に手形がある。"
+    m_Localized: "<b>監視映像</b>　金網越しに鐘をかぶった影。遮断扉は施錠。\n<b>無線</b>　二度のノック。一度の返事と重なって響く鐘。\n<b>検視</b>　鼓膜と窓は無傷。肋骨の内側の臓器だけが裂けている。"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000011
-    m_Localized: "<b>テオの首を絞めたのは？</b>"
+    m_Localized: "<b>三つ目の音はどこで鳴ったのか。</b>"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000012
-    m_Localized: "返事をたどって生中継の画面から来た擬態体。"
+    m_Localized: "応じた瞬間、テオの胸の中で鐘が鳴った。"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000013
-    m_Localized: "遮断扉を開けて入った当直員。"
+    m_Localized: "遮断扉から入った誰かが彼を殴った音。"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000014
-    m_Localized: "首の外側に絡んだ無線機のコード。"
+    m_Localized: "無線機のスピーカーから出た爆音。"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000015
@@ -419,7 +419,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000016
-    m_Localized: "<b>再照合</b>　外側にひもの痕はない。手形は皮膚の下だ。"
+    m_Localized: "<b>再照合</b>　外からの爆音なら、なぜ鼓膜に傷がないのか。"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000017
@@ -427,7 +427,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000018
-    m_Localized: "<b>退室申請　{0}</b>\n{1}\n\n「それはもう死んだ人の名前だよ」\n\n廊下のガラスに私の顔の代わりに巨大な目が開いた。床は乾いている。息を吸うと肺に水が満ちた。\n\n<b>最後の生体反応消失　生存者 0名</b>"
+    m_Localized: "<b>退室申請    /    {0}</b>\n{1}\n\n「そこ、空いてるよ。座って」\n\n扉のガラスに映った空席から指が生えた。バックルが一段ずつ締まる。何も巻いていない私の胸に二本の線が食い込んだ。\n\n<b>最後の生体反応が消失    /    生存者 0名</b>"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000019
@@ -439,7 +439,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000021
-    m_Localized: "第2判読室　身元不明"
+    m_Localized: "名前にカーソルを置くと記録を表示。クリックで固定し、他の職員の記録と見比べられる。"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000022
@@ -455,31 +455,31 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000025
-    m_Localized: "乾いた部屋で溺死"
+    m_Localized: "空席のベルトによる胸部圧迫"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000026
-    m_Localized: "電源室に脈を奪われた"
+    m_Localized: "非常灯の下で心臓が急速に老化"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000027
-    m_Localized: "応答を追った擬態体に絞殺"
+    m_Localized: "体内の鐘の振動で臓器破裂"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000028
-    m_Localized: "通過者は一名。第2判読室の夜勤者。"
+    m_Localized: "第2判読室の夜勤"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000029
-    m_Localized: "弁当を受け取った腕。同じ傷のバンド、末尾17。"
+    m_Localized: "入館バンドの末尾 17"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000030
-    m_Localized: "私が押した公印。夜間統制官と代行者だけが使える。"
+    m_Localized: "押印権限\n夜間統制官または代行"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000031
-    m_Localized: "身元の手掛かり"
+    m_Localized: "私の勤務記録"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000032
@@ -523,15 +523,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000042
-    m_Localized: "三人の身元を確かめるたび、自分の勤務記録が一つずつ戻る。"
+    m_Localized: "遺体の身元が判明するたび、私の勤務記録が一行ずつ戻る。"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000043
-    m_Localized: "自分の勤務していた部屋がわかった。"
+    m_Localized: "ドユンが扉を押さえた46秒間に、第2判読室の職員が通った。"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000044
-    m_Localized: "同じ部屋で末尾が一致するのは二人。"
+    m_Localized: "写真の入館バンドの傷が私のものと同じだ。末尾は17。"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000045
@@ -555,11 +555,251 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000050
-    m_Localized: "{0}　確定後は戻れない。違う名前なら扉の外のものが入ってくる。"
+    m_Localized: "{0}　申請は一度だけ。他人の名前なら私は死ぬ。"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000051
     m_Localized: "人事照会"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000001
+    m_Localized: "職員名簿"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000002
+    m_Localized: "名前にカーソルを置いて閲覧   /   クリックで固定"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000003
+    m_Localized: "人事記録"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000004
+    m_Localized: "人事記録   /   選択中"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000005
+    m_Localized: "選択中　{0}　/　この名前で扉が開くだろうか。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000006
+    m_Localized: "地下棟本部"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000007
+    m_Localized: "運営部"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000008
+    m_Localized: "技術部"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000009
+    m_Localized: "研究部"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000010
+    m_Localized: "安全部"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000011
+    m_Localized: "移送班"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000012
+    m_Localized: "管理班"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000013
+    m_Localized: "電力班"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000014
+    m_Localized: "通信班"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000015
+    m_Localized: "記憶研究室"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000016
+    m_Localized: "施設統制室"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000017
+    m_Localized: "保安班"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000018
+    m_Localized: "防災班"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000019
+    m_Localized: "本部当直室"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000020
+    m_Localized: "引継室"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000021
+    m_Localized: "電源室"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000022
+    m_Localized: "管制室"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000023
+    m_Localized: "通信室"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000024
+    m_Localized: "資料室"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000025
+    m_Localized: "本部長"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000026
+    m_Localized: "部長"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000027
+    m_Localized: "記録担当"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000028
+    m_Localized: "整備員"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000029
+    m_Localized: "当直補佐"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000030
+    m_Localized: "巡回員"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000031
+    m_Localized: "パク・テジュン"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000032
+    m_Localized: "定例会議の議事録を確認。閉会後の発言は録音原本と照合すること。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000033
+    m_Localized: "チェ・ウンギョン"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000034
+    m_Localized: "夜食の食数を再確認。食堂には毎回、空の器が一つ余分に戻るという。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000035
+    m_Localized: "オ・スンジェ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000036
+    m_Localized: "点検表に停止時刻の欄を追加。電源を切っても計器が回り続けるとの報告あり。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000037
+    m_Localized: "チャン・ミヨン"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000038
+    m_Localized: "複数人の記憶に同じ廊下が現れた。次回は写真の順を入れ替えて判読すること。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000039
+    m_Localized: "ペク・ジュノ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000040
+    m_Localized: "避難訓練の再実施を要請。点呼が終わってから返事をするのが誰か確認すること。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000041
+    m_Localized: "コ・ヨヌ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000042
+    m_Localized: "空の寝台を押すと左の車輪が止まる。整備に出すときは荷物を載せないこと。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000043
+    m_Localized: "ペ・ジョンミン"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000044
+    m_Localized: "窓枠を塗り直した。一晩でついた手形は内側から拭いても落ちなかった。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000045
+    m_Localized: "ソン・ヒョヌ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000046
+    m_Localized: "予備の電球を開封。包みの中に細かい粉があり、同じ箱の分を取り分けた。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000047
+    m_Localized: "イム・スジン"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000048
+    m_Localized: "雑音のひどい受話器を交換。線を抜いた方からも息遣いが聞こえた。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000049
+    m_Localized: "ナム・ウンチェ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000050
+    m_Localized: "レンズの埃を拭いた。埃だと思っていた黒い点は、写真ごとに少しずつ移動している。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000051
+    m_Localized: "アン・ジェミン"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000052
+    m_Localized: "入退室記録の原本を別途保管。退室が入室より早い行も消さないこと。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000053
+    m_Localized: "ユ・ソンホ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000054
+    m_Localized: "巡回後に無人の廊下の録画を確認。立ち止まってからも足音が続いていた。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000055
+    m_Localized: "ムン・ダヒ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000056
+    m_Localized: "非常口の標識を交換。暗くなると矢印が壁を指すという通報がまた入った。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000057
+    m_Localized: "記憶写真を順番に並べ、同じ場面が続く箇所に紙を挟んだ。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000058
+    m_Localized: "テープのたるみを巻き取った。再生するたびに無音の部分が長くなる。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000059
+    m_Localized: "扉の開閉記録を照合。閉まる音しか残っていない箇所に印をつけた。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000060
+    m_Localized: "修正版の図面を配布した。塞いだ通路を鉛筆で描き戻した写しが返ってきた。"
     m_Metadata:
       m_Items: []
   references:

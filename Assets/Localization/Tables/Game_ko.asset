@@ -228,7 +228,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000003
-    m_Localized: "세 사람의 기록이 가리키는 내 이름을 고른다. 남의 이름으로 문을 열면 죽는다."
+    m_Localized: "세 사람의 기록에서 내 이름을 찾는다. 남의 이름으로 퇴실하면 죽는다."
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000004
@@ -256,7 +256,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000010
-    m_Localized: "<b>재단 전 직원에게    /    마지막 발신</b>\n한재영    기억연구실 · 야간 통제관 직무 대행\n\n문밖에서 두 번 두드려도 한 번으로 답하지 마십시오.\n응답이 들리면 그 소리가 난 곳으로 넘어옵니다. 문은 열릴 필요가 없습니다.\n\n전송  1건     수신 확인  0명\n\n보낸 사람도, 아직 이걸 읽을 수 있는 사람도 나다."
+    m_Localized: "<b>재단 전 직원에게    /    마지막 발신</b>\n한재영    기억연구실 · 야간 통제관 직무 대행\n\n두 번 두드리는 소리에 한 번으로 답하지 마십시오.\n세 번째 소리는 문에서 나지 않습니다. 대답한 사람 안에서 납니다.\n\n전송  1건     수신 확인  0명\n\n보낸 사람도, 아직 이걸 읽을 수 있는 사람도 나다."
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000011
@@ -268,7 +268,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000013
-    m_Localized: "공지를 보낸 뒤 나는 흰 복도를 지나 이 방으로 돌아왔다.\n\n<b>이도윤</b>    유리 속에서만 물이 차올랐다. 도윤 씨는 내가 통과할 때까지 46초 동안 손잡이를 놓지 않았다.\n\n<b>서유진</b>    판독실 비상등이 한 번 깜빡일 때마다 유진 씨의 심장이 한 박자씩 비었다.\n\n<b>강태오</b>    태오 씨가 문을 잠갔다. 무전으로 한 번 답한 순간, 화면에 있던 게 등 뒤로 넘어갔다."
+    m_Localized: "공지를 보낸 뒤 흰 복도를 달려 이 방으로 돌아왔다.\n\n<b>이도윤</b>    빈 의자의 띠가 한 칸씩 조여졌다. 도윤 씨는 내가 지나갈 때까지 46초 동안 손잡이를 놓지 않았다.\n\n<b>서유진</b>    유진 씨가 전원을 넘겨줬다. 비상등이 켜진 12초 동안 그 빛을 받은 가슴은 70년을 살았다.\n\n<b>강태오</b>    태오 씨가 문을 잠갔다. 두 번의 노크에 한 번 답했다. 가슴팍에 댄 무전기에서 종이 울렸다."
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000014
@@ -312,7 +312,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000024
-    m_Localized: "한 번 두드렸다.\n\n문밖에서 내 목소리가 웃었다. 문은 아직 닫혀 있다.\n두 손이 내 목을 조였다. 내 두 손은 문을 짚고 있는데.\n\n<b>한재영   사망   /   재단 생존자 0명</b>\n\n비상망에서 새 메시지가 도착했다.\n“재영아. 도시락 가져왔어.”"
+    m_Localized: "한 번 두드렸다.\n\n갈비뼈 한가운데서 무언가 길게 흔들렸다.\n세 번째 소리가 났다. 내 귀에는 들리지 않았다.\n책상 위 종이컵의 물이 내 가슴이 울릴 때마다 튀었다.\n\n<b>한재영   사망   /   재단 생존자 0명</b>\n\n비상망에 녹음 파일 하나가 올라왔다.\n“종소리    00:03”"
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000025
@@ -320,7 +320,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000026
-    m_Localized: "아무 대답도 하지 않았다.\n\n한참 뒤 물소리가 계단 아래로 멀어졌다. 손잡이를 돌렸다. 이번에는 내 손만 움직였다.\n\n대피소의 빈 명부에 내 이름을 적었다. 그 아래, 내가 잊지 않으려고 세 사람의 이름을 적었다.\n이도윤. 서유진. 강태오.\n\n<b>지상 도착    1명    /    한재영</b>"
+    m_Localized: "아무 대답도 하지 않았다.\n\n문틈으로 길게 드리운 갈비뼈 그림자가 한 마디씩 물러났다. 한참 뒤 손잡이를 돌렸다. 이번에는 내 손만 움직였다.\n\n대피소의 빈 명부에 내 이름을 적었다. 그 아래, 내가 잊지 않으려고 세 사람의 이름을 적었다.\n이도윤. 서유진. 강태오.\n\n<b>지상 도착    1명    /    한재영</b>"
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000027
@@ -332,7 +332,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000029
-    m_Localized: "<b>전원 기록</b>    외부 전원 차단. 퓨즈의 선은 끊어지지 않았다.\n<b>심전도</b>    축전지가 충전될 때마다 한 박자가 사라졌다.\n<b>마지막 시각</b>    심장이 멎은 순간 제2판독실에 불이 들어왔다."
+    m_Localized: "<b>전원 기록</b>    붉은 비상등 점등 12초. 퓨즈는 멀쩡하다.\n<b>부착물</b>    흰 나방의 가루가 앉은 장갑 겉만 삭았다.\n<b>검안</b>    손은 30대. 빛이 닿은 가슴과 심장만 70년 더 늙었다."
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000030
@@ -344,23 +344,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000032
-    m_Localized: "벽 속의 것이 심장 박동을 전류로 바꿔 썼다."
+    m_Localized: "나방의 가루에 비상등 빛이 닿자 그 자리만 시간이 빨라졌다."
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000033
-    m_Localized: "퓨즈가 끊어질 때 튄 파편에 심장이 손상됐다."
+    m_Localized: "나방의 가루를 들이마셔 기도가 막혔다."
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000034
-    m_Localized: "<b>다시 대조</b>    전원이 차단된 뒤에도 충전은 계속됐다."
+    m_Localized: "<b>다시 대조</b>    전기 화상이 없다. 심장은 왜 70년 더 늙었을까?"
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000035
-    m_Localized: "<b>다시 대조</b>    회수한 퓨즈의 선은 멀쩡하다."
+    m_Localized: "<b>다시 대조</b>    가루가 묻은 장갑까지 삭은 이유는 무엇인가?"
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000036
-    m_Localized: "심장이 멎고 판독실에 불이 켜졌다."
+    m_Localized: "비상등이 켜진 12초 동안 심장이 70년 늙었다."
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000001
@@ -368,31 +368,31 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000002
-    m_Localized: "<b>마지막 시야</b>    관찰창 너머의 손가락. 유리에 비친 수면이 올라왔다.\n<b>현장</b>    레일 위 먼지도 옷깃도 말랐다. 급수관이 없다.\n<b>검안</b>    양쪽 폐가 물로 가득 찼다."
+    m_Localized: "<b>현장</b>    관찰창은 밀폐돼 있다. 이도윤은 유리 이쪽에서 손잡이를 쥔 채 발견됐다.\n<b>마지막 시야</b>    긴 손가락이 건너편 빈 의자에 띠 두 줄을 조였다.\n<b>검안</b>    가슴의 X자 압흔. 교차점에 버클 모양까지 찍혔다."
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000003
-    m_Localized: "<b>이도윤은 무엇에 잠겼나?</b>"
+    m_Localized: "<b>왜 이도윤은 숨을 쉴 수 없었나?</b>"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000004
-    m_Localized: "파열된 급수관이 인계실을 채웠다."
+    m_Localized: "의자에 묶인 채로 가슴을 압박당했다."
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000005
-    m_Localized: "운반대에 가슴이 눌려 숨이 멎었다."
+    m_Localized: "레일의 운반대와 유리 사이에 끼었다."
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000006
-    m_Localized: "유리 너머의 것이 방을 적시지 않고 폐만 채웠다."
+    m_Localized: "빈 의자에 가해진 압력이 유리 너머 그의 가슴에 옮겨갔다."
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000007
-    m_Localized: "<b>다시 대조</b>    물이 방 안에 찼다면 레일 위 먼지가 남았을까?"
+    m_Localized: "<b>다시 대조</b>    의자는 비어 있었다. 손잡이를 쥔 사람은 유리 어느 쪽에 있었나?"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000008
-    m_Localized: "<b>다시 대조</b>    눌린 자국은 손에 있다. 폐 속의 물은 어디서 왔나?"
+    m_Localized: "<b>다시 대조</b>    운반대가 버클 자국까지 남길 수 있나?"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000009
@@ -400,23 +400,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000010
-    m_Localized: "<b>출입 기록</b>    차단문 폐쇄 뒤 입실 기록 없음.\n<b>무전</b>    두 번의 노크에 한 번 답한 순간, 화면에서 형체가 사라졌다.\n<b>검안</b>    목 바깥은 멀쩡하다. 피부 아래에 손자국이 있다."
+    m_Localized: "<b>감시 화면</b>    철망 너머 종을 뒤집어쓴 형체. 차단문은 잠겨 있다.\n<b>무전</b>    두 번의 노크. 한 번의 응답과 겹쳐 울린 종소리.\n<b>검안</b>    고막과 유리창은 멀쩡하다. 갈비뼈 안쪽 장기만 찢어졌다."
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000011
-    m_Localized: "<b>무엇이 강태오의 목을 졸랐나?</b>"
+    m_Localized: "<b>세 번째 소리는 어디에서 났나?</b>"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000012
-    m_Localized: "응답을 따라 생중계 화면에서 넘어온 모방체."
+    m_Localized: "답하는 순간 강태오의 흉곽 안에서 종이 울렸다."
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000013
-    m_Localized: "차단문을 열고 들어온 당직자."
+    m_Localized: "차단문으로 들어온 누군가가 강태오를 내리쳤다."
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000014
-    m_Localized: "밖에서 목에 감긴 무전기 줄."
+    m_Localized: "무전기 스피커에서 폭음이 터져 나왔다."
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000015
@@ -424,7 +424,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000016
-    m_Localized: "<b>다시 대조</b>    바깥에 줄 자국이 없다. 손자국은 피부 안쪽이다."
+    m_Localized: "<b>다시 대조</b>    밖에서 난 폭음인데 고막은 어떻게 멀쩡한가?"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000017
@@ -432,7 +432,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000018
-    m_Localized: "<b>퇴실 신청    /    {0}</b>\n{1}\n\n“그건 이미 죽은 사람 이름이야.”\n\n복도 쪽 유리에 내 얼굴 대신 커다란 눈이 떠졌다. 바닥은 말라 있는데, 숨을 들이쉬자 폐가 물로 찼다.\n\n<b>마지막 생체 신호 소실    /    재단 생존자 0명</b>"
+    m_Localized: "<b>퇴실 신청    /    {0}</b>\n{1}\n\n“그 자린 비어 있어. 앉아.”\n\n문 유리에 비친 빈 의자에서 손가락이 돋아났다. 버클이 한 칸씩 잠겼다. 내 가슴에 두 줄이 깊이 파였다. 아무것도 걸치지 않은 자리였다.\n\n<b>마지막 생체 신호 소실    /    재단 생존자 0명</b>"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000019
@@ -444,7 +444,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000021
-    m_Localized: "제2판독실   /   접속자 미상"
+    m_Localized: "이름 위에 마우스를 올리면 인사 기록이 보인다. 한 명을 클릭해 두면 다른 기록을 보고 돌아올 수 있다."
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000022
@@ -460,31 +460,31 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000025
-    m_Localized: "마른 인계실에서 익사"
+    m_Localized: "빈 의자의 구속띠에 의한 흉부 압박"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000026
-    m_Localized: "전원실에 맥박을 빼앗김"
+    m_Localized: "비상등 아래서 심장 급속 노화"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000027
-    m_Localized: "응답을 따라온 모방체에 질식"
+    m_Localized: "흉곽 안에서 울린 종에 장기 파열"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000028
-    m_Localized: "통과자 한 명. 제2판독실 야간 근무자였다."
+    m_Localized: "제2판독실 야간 근무"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000029
-    m_Localized: "도시락을 받은 손목. 내 흠집과 같은 자리, 끝자리 17."
+    m_Localized: "출입띠 끝자리 17"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000030
-    m_Localized: "내가 찍은 직인. 야간 통제관과 직무 대행자만 쓸 수 있다."
+    m_Localized: "직인 사용 권한\n야간 통제관 또는 대행"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000031
-    m_Localized: "퇴실자 단서 복원"
+    m_Localized: "내 근무 기록"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000032
@@ -528,15 +528,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000042
-    m_Localized: "세 사람의 신원을 확인하면 내 근무 기록이 한 칸씩 돌아온다."
+    m_Localized: "사망자의 신원을 확인할 때마다 내 근무 기록이 한 줄씩 돌아온다."
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000043
-    m_Localized: "인계실을 빠져나온 내가 근무하던 방을 찾았다."
+    m_Localized: "도윤 씨가 문을 잡아 준 46초. 지나간 사람은 제2판독실 근무자였다."
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000044
-    m_Localized: "출입띠의 끝자리까지 일치하는 이름이 둘이다."
+    m_Localized: "사진 속 출입띠의 흠집이 내 것과 같다. 끝 두 자리는 17이다."
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000045
@@ -560,11 +560,251 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000050
-    m_Localized: "{0}  ·  이 이름을 확정하면 되돌릴 수 없다. 틀리면 문밖의 것이 들어온다."
+    m_Localized: "{0}  ·  한 번만 신청할 수 있다. 남의 이름이면 내가 죽는다."
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000051
     m_Localized: "인사 조회"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000001
+    m_Localized: "직원 명부"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000002
+    m_Localized: "이름을 가리켜 열람   /   클릭으로 고정"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000003
+    m_Localized: "인사 기록"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000004
+    m_Localized: "인사 기록   /   선택됨"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000005
+    m_Localized: "선택한 이름    {0}     /     이 이름으로 문을 열 수 있을까?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000006
+    m_Localized: "지하동 본부"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000007
+    m_Localized: "운영부"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000008
+    m_Localized: "기술부"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000009
+    m_Localized: "연구부"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000010
+    m_Localized: "안전부"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000011
+    m_Localized: "이송반"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000012
+    m_Localized: "관리반"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000013
+    m_Localized: "전력반"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000014
+    m_Localized: "통신반"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000015
+    m_Localized: "기억연구실"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000016
+    m_Localized: "시설통제실"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000017
+    m_Localized: "보안반"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000018
+    m_Localized: "방재반"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000019
+    m_Localized: "본부 당직실"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000020
+    m_Localized: "인계실"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000021
+    m_Localized: "전원실"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000022
+    m_Localized: "관제실"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000023
+    m_Localized: "통신실"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000024
+    m_Localized: "기록실"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000025
+    m_Localized: "본부장"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000026
+    m_Localized: "부장"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000027
+    m_Localized: "기록 담당"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000028
+    m_Localized: "정비원"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000029
+    m_Localized: "당직 보조"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000030
+    m_Localized: "순찰원"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000031
+    m_Localized: "박태준"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000032
+    m_Localized: "정례 회의록 검토. 폐회 뒤에 이어지는 발언은 녹음 원본과 대조할 것."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000033
+    m_Localized: "최은경"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000034
+    m_Localized: "야식 수량 재확인. 식당에서 빈 그릇이 늘 하나 더 돌아온다고 한다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000035
+    m_Localized: "오승재"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000036
+    m_Localized: "설비 점검표에 정지 시각을 추가했다. 전원을 내린 뒤에도 계기가 돈다는 보고가 있다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000037
+    m_Localized: "장미연"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000038
+    m_Localized: "여러 사람의 기억에 같은 복도가 나왔다. 다음 판독 때는 사진 순서를 섞어 볼 것."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000039
+    m_Localized: "백준호"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000040
+    m_Localized: "대피 훈련 재실시 요청. 마지막 인원 점검 뒤에 누가 대답하는지 확인할 것."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000041
+    m_Localized: "고연우"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000042
+    m_Localized: "빈 침대를 밀 때만 왼쪽 바퀴가 잠긴다. 정비소에 보낼 때는 짐을 싣지 말 것."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000043
+    m_Localized: "배정민"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000044
+    m_Localized: "창틀을 다시 칠했다. 밤새 페인트에 남은 손자국은 안쪽에서 닦이지 않았다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000045
+    m_Localized: "송현우"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000046
+    m_Localized: "예비 전구를 개봉했다. 포장 안에 고운 가루가 있어 같은 묶음은 따로 뒀다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000047
+    m_Localized: "임수진"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000048
+    m_Localized: "잡음이 심한 수화기를 교체했다. 뽑아 둔 쪽에서도 숨소리가 났다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000049
+    m_Localized: "남은채"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000050
+    m_Localized: "렌즈 표면의 먼지를 닦았다. 같은 자리에 찍히던 검은 점은 사진마다 조금씩 움직인다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000051
+    m_Localized: "안재민"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000052
+    m_Localized: "출입 기록 원본을 별도 보관했다. 퇴실 시각이 입실보다 빠른 줄은 지우지 말 것."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000053
+    m_Localized: "유성호"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000054
+    m_Localized: "순찰 후 빈 복도의 녹화분을 돌려 봤다. 걸음을 멈춘 뒤에도 발소리가 이어졌다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000055
+    m_Localized: "문다희"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000056
+    m_Localized: "비상구 표지 교체. 불을 끄고 나면 화살표가 벽을 가리킨다는 신고가 또 들어왔다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000057
+    m_Localized: "기억 사진의 인화 순서를 맞췄다. 같은 장면이 반복되는 곳에 종이를 끼워 뒀다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000058
+    m_Localized: "녹음테이프의 늘어진 부분을 감아 뒀다. 재생할 때마다 무음 구간이 길어진다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000059
+    m_Localized: "문 개폐 기록을 대조했다. 닫히는 소리만 남은 구간은 원본에 표시해 뒀다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673010000000060
+    m_Localized: "시설 도면의 정정본을 배포했다. 막힌 통로를 연필로 다시 그려 넣은 사본이 돌아왔다."
     m_Metadata:
       m_Items: []
   references:

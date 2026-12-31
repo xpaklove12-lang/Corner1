@@ -106,7 +106,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001039
-    m_Localized: "F-01 · [date] 발견\n발견 장소   [facility]\n신체   남성 · 30대 추정\n오른손에 손잡이를 꽉 쥔 자국. 양쪽 폐에 물이 가득하다.\n머리카락과 옷, 레일 위 먼지까지 말라 있다. 이 방에는 급수관이 없다.\n특이사항   물이 들어온 경로 불명"
+    m_Localized: "F-01 · [date] 발견\n발견 장소   [facility]\n신체   남성 · 30대 추정\n오른손에 손잡이 자국. 가슴에 X자로 교차한 압박흔 두 줄.\n몸에는 띠가 없다. 빈 의자의 가죽띠와 폭과 각도가 일치한다.\n사망 시점   빈 의자의 버클이 잠긴 순간"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001040
@@ -118,15 +118,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001042
-    m_Localized: "마른 옷과 바닥"
+    m_Localized: "몸에 구속띠 없음"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001043
-    m_Localized: "양쪽 폐에 가득 찬 물"
+    m_Localized: "가슴에 X자 압박흔"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002039
-    m_Localized: "F-02 · [date] 발견\n발견 장소   [facility]\n신체   여성 · 30대 추정\n손바닥과 절연 장갑 안쪽에 같은 화상. 주 전원은 이미 차단된 상태.\n축전지가 한 번 충전될 때마다 심전도에서 한 박자씩 사라졌다.\n심정지   제2판독실 전력 복구와 동시"
+    m_Localized: "F-02 · [date] 발견\n발견 장소   [facility]\n신체   여성 · 30대 추정\n전기 화상 없음. 퓨즈 정상. 장갑 안쪽 피부는 30대.\n빛나는 가루가 묻은 가슴과 그 아래 심장만 100세에 가깝다.\n비상등 점등   12초 사이 70년 노화"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002040
@@ -134,19 +134,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002041
-    m_Localized: "손바닥 화상"
+    m_Localized: "전기 화상 없음"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002042
-    m_Localized: "녹아붙은 장갑"
+    m_Localized: "빛이 닿은 곳만 삭은 장갑"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002043
-    m_Localized: "충전 때마다 맥박 누락"
+    m_Localized: "심장도 70년 노화"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003039
-    m_Localized: "F-03 · [date] 발견\n발견 장소   [facility]\n신체   남성 · 40대 추정\n손가락은 격리 스위치 위에 있다. 차단문이 닫힌 뒤 출입 기록 없음.\n목의 피부는 멀쩡하다. 안쪽 근육에만 목을 감싼 손가락 자국 다섯 개.\n호흡 정지   영상에서 형체가 사라진 직후"
+    m_Localized: "F-03 · [date] 발견\n발견 장소   [facility]\n신체   남성 · 40대 추정\n한 손은 격리 스위치 위. 양쪽 고막과 관제실 유리 모두 온전하다.\n갈비뼈 안쪽 장기만 강한 진동에 찢어졌다.\n마지막 녹음   노크 두 번에 한 번 응답. 흉곽 안에서 종소리"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003040
@@ -154,7 +154,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003041
-    m_Localized: "목 피부에 상처 없음"
+    m_Localized: "고막과 유리 모두 온전함"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003042
@@ -162,7 +162,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003043
-    m_Localized: "목 안쪽에 손자국"
+    m_Localized: "진동에 찢어진 흉부 장기"
     m_Metadata:
       m_Items: []
   references:

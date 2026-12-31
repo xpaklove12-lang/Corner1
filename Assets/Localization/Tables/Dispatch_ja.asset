@@ -47,7 +47,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049889
-    m_Localized: "{0}で見つけたよ。\n遺体のそばにあるものも持って帰るね。"
+    m_Localized: "{0}で見つけたよ。\n君が見ている間だけ目を閉じてるね。"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049890

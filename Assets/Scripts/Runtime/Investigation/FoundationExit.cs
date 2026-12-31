@@ -56,16 +56,16 @@ namespace EyeMaze
             switch (number)
             {
                 case "F-01":
-                    yield return Solve("flood", "floodClues", "floodQuestion",
-                        ("pipe", "noPipe"), ("crush", "noCrush"), ("reflection", null));
+                    yield return Solve("restraint", "restraintClues", "restraintQuestion",
+                        ("seat", "noSeat"), ("crush", "noCrush"), ("transfer", null));
                     break;
                 case "F-02":
-                    yield return Solve("power", "powerClues", "powerQuestion",
-                        ("fuse", "wrongFuse"), ("lever", null), ("impact", "wrongImpact"));
+                    yield return Solve("moth", "mothClues", "mothQuestion",
+                        ("fuse", "wrongFuse"), ("aging", null), ("dust", "wrongDust"));
                     break;
                 case "F-03":
-                    yield return Solve("screen", "screenClues", "screenQuestion",
-                        ("mimic", null), ("intruder", "noEntry"), ("cable", "noCable"));
+                    yield return Solve("bell", "bellClues", "bellQuestion",
+                        ("resonance", null), ("intruder", "noEntry"), ("blast", "noBlast"));
                     break;
             }
         }

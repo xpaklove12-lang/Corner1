@@ -655,7 +655,7 @@ MonoBehaviour:
       _center: {x: 0.5, y: 0.5}
       _zoom: 1
       _looks: []
-    - _photo: {fileID: 2800000, guid: cd7c9ef5d1a7428ea5a12bb90ca67f88, type: 3}
+    - _photo: {fileID: 2800000, guid: 3836dea060fb45d3a390f50c48b39507, type: 3}
       _survey:
         m_TableReference:
           m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df

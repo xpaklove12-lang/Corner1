@@ -105,7 +105,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001039
-    m_Localized: "F-01 · Found [date]\nLocation   [facility]\nBody   Male, estimated 30s\nHandle imprinted on right palm. Both lungs full of water.\nHair, clothes and dust on the rails dry. No water supply to this room.\nSource   No point of entry for the water"
+    m_Localized: "F-01 · Found [date]\nLocation   [facility]\nBody   Male, estimated 30s\nHandle mark on right palm. Two pressure marks form an X across chest.\nNo straps on body. Width and angle match those on the empty chair.\nTime of death   The instant the buckle clicked shut"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001040
@@ -117,15 +117,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001042
-    m_Localized: "Dry clothes and floor"
+    m_Localized: "No straps on body"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001043
-    m_Localized: "Both lungs full of water"
+    m_Localized: "X-shaped marks on chest"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002039
-    m_Localized: "F-02 · Found [date]\nLocation   [facility]\nBody   Female, estimated 30s\nMatching burns on palm and glove lining. Mains already cut.\nOne beat vanished from the ECG with each charge.\nArrest   Exactly when Reading Room 2 regained power"
+    m_Localized: "F-02 · Found [date]\nLocation   [facility]\nBody   Female, estimated 30s\nNo electrical burns. Fuse intact. Skin under glove consistent with 30s.\nOnly the dusted patch of chest and the heart beneath appear nearly 100.\nLamp exposure   70 years of aging in 12 seconds"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002040
@@ -133,19 +133,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002041
-    m_Localized: "Burn to palm"
+    m_Localized: "No electrical burns"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002042
-    m_Localized: "Fused glove"
+    m_Localized: "Glove brittle only in light"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002043
-    m_Localized: "Beat lost with each charge"
+    m_Localized: "Heart aged 70 years"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003039
-    m_Localized: "F-03 · Found [date]\nLocation   [facility]\nBody   Male, estimated 40s\nFinger on isolation switch. No entry after lockdown.\nNeck skin intact. Five finger marks encircle the throat in the muscle beneath.\nLast breath   Just after the figure vanished from the feed"
+    m_Localized: "F-03 · Found [date]\nLocation   [facility]\nBody   Male, estimated 40s\nHand on isolation switch. Both eardrums and all windowpanes intact.\nViolent vibration tore only the organs inside the rib cage.\nLast audio   Two knocks, one reply. A toll inside the chest"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003040
@@ -153,7 +153,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003041
-    m_Localized: "Neck skin intact"
+    m_Localized: "Eardrums and glass intact"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003042
@@ -161,7 +161,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003043
-    m_Localized: "Handprint beneath the skin"
+    m_Localized: "Organs torn by vibration"
     m_Metadata:
       m_Items: []
   references:

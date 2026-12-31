@@ -3,6 +3,8 @@ using System.Collections;
 
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.UI;
 using UnityEngine.Localization;
 using UnityEngine.UI;
 
@@ -10,12 +12,11 @@ using TMPro;
 
 namespace EyeMaze
 {
-    /// <summary>사망자의 소속과 사인, 퇴실자에게 연결되는 기록을 한 가지씩 복원하는 조직도.</summary>
+    /// <summary>야간 조직도와 이름순 명부에서 인사 기록을 열람하고 마지막 퇴실자를 선택한다.</summary>
     public sealed class FoundationChart : MonoBehaviour
     {
         private const int NO_SELECTION = -1;
         private enum Mode { Review, Report, Identify, Confirm }
-        private enum Post { Reader, Controller, Deputy }
 
         [Serializable]
         private sealed class Branch
@@ -23,86 +24,72 @@ namespace EyeMaze
             [SerializeField] private CaseDay _day;
             [SerializeField] private LocalizedString _causeText;
             [SerializeField] private LocalizedString _clueText;
-            [SerializeField] private Image _header;
             [SerializeField] private RawImage _memory;
-            [SerializeField] private TMP_Text _team;
-            [SerializeField] private TMP_Text _name;
-            [SerializeField] private TMP_Text _status;
-            [SerializeField] private TMP_Text _cause;
             [SerializeField] private TMP_Text _clue;
 
             internal CaseDay Day => _day;
+            internal string Cause => _causeText.GetLocalizedString();
 
-            /// <summary>해당 렌즈의 확인 여부 known에 맞춰 사망자의 명단과 퇴실자 단서를 함께 공개한다.</summary>
+            /// <summary>공개 여부 known에 따라 마지막 시야 사진과 퇴실자 단서를 표시한다.</summary>
             internal void Show(bool known)
             {
-                _header.color = known ? new Color32(16, 57, 126, 255) : new Color32(93, 103, 112, 255);
                 _memory.gameObject.SetActive(known);
-                if (known)
-                {
-                    CaseDay.Shot[] shots = _day.Frames[0].Photos;
-                    _memory.texture = shots[shots.Length - 1].Photo;
-                }
-                _team.text = known ? _day.Identity.OwnerAssignment : _day.Number;
-                _name.text = known ? _day.Identity.OwnerName : Text("unknown");
-                _status.text = known ? Text("dead") : "";
-                _cause.text = known ? _causeText.GetLocalizedString() : Text("unread");
-                _clue.text = known ? _clueText.GetLocalizedString() : "";
+                if (known) _memory.texture = _day.Frames[0].Photos[^1].Photo;
+                _clue.text = known ? _clueText.GetLocalizedString() : _day.Number + "   " + Text("unread");
             }
         }
 
         [Serializable]
-        private sealed class Staff
+        private sealed class Entry
         {
-            [SerializeField] private LocalizedString _person;
-            [SerializeField, Range(1, 2)] private int _room;
-            [SerializeField, Range(0, 99)] private int _digits;
-            [SerializeField] private Post _post;
-            [SerializeField] private Button _row;
-            [SerializeField] private TMP_Text _serial;
-            [SerializeField] private TMP_Text _name;
-            [SerializeField] private TMP_Text _station;
-            [SerializeField] private TMP_Text _band;
-            [SerializeField] private TMP_Text _role;
+            [SerializeField] private Button _button;
+            [SerializeField] private TMP_Text _label;
 
-            internal Button Row => _row;
-            internal string Name => _person.GetLocalizedString();
+            internal Button Button => _button;
 
-            /// <summary>배정 방 room과 끝자리 digits, 직인 권한을 차례로 대조하고 처음 어긋난 근거의 키를 반환한다.</summary>
-            internal string Mismatch(int room, int digits)
+            /// <summary>표시할 이름 label과 선택 및 신원 확인 상태를 단추의 글과 배경색에 반영한다.</summary>
+            internal void Show(string label, bool selected, bool dead = false)
             {
-                if (_room != room) return "wrongRoom";
-                if (_digits != digits) return "wrongBand";
-                return _post == Post.Reader ? "wrongSeal" : null;
-            }
-
-            /// <summary>복원된 기록 수 count만큼 명단의 열을 공개하고 선택한 행만 강조한다.</summary>
-            internal void Show(int count, bool selected, bool canSelect, bool excluded)
-            {
-                _row.interactable = canSelect;
-                _row.image.color = selected ? new Color32(16, 57, 126, 255) : new Color32(254, 253, 248, 255);
-                Color ink = selected ? Color.white : excluded ? new Color32(120, 125, 135, 255) : new Color32(29, 37, 51, 255);
-                _serial.color = _name.color = _station.color = _band.color = _role.color = ink;
-                _name.text = count > 0 ? Name : "──";
-                _station.text = count > 0 ? Text(_room == 1 ? "room1" : "room2") : "──";
-                _band.text = count > 1 ? _digits.ToString("00") : "??";
-                _role.text = count > 2 ? Text(_post == Post.Reader ? "reader" : _post == Post.Controller ? "controller" : "deputy") : "──";
+                _button.image.color = selected ? new Color32(16, 57, 126, 255) :
+                    dead ? new Color32(249, 224, 218, 255) : new Color32(254, 253, 248, 255);
+                _label.color = selected ? Color.white :
+                    dead ? new Color32(142, 32, 28, 255) : new Color32(29, 37, 51, 255);
+                _label.text = label;
             }
         }
 
-        [Header("조직도와 인사 기록")]
+        [Header("조직도와 이름순 직원 명부")]
         [SerializeField] private Button _icon;
         [SerializeField] private TMP_Text _iconLabel;
         [SerializeField] private TMP_Text _title;
         [SerializeField] private TMP_Text _signal;
-        [SerializeField] private TMP_Text _root;
-        [SerializeField] private Branch[] _branches;
-        [SerializeField] private Staff[] _staff;
+        [SerializeField] private Entry _chartTab;
+        [SerializeField] private Entry _listTab;
+        [SerializeField] private GameObject _tree;
+        [SerializeField] private GameObject _list;
+        [SerializeField] private TMP_Text _hint;
+        [SerializeField] private TMP_Text[] _units;
+        [SerializeField] private FoundationEmployee[] _staff;
+        [SerializeField] private Entry[] _nodes;
+        [SerializeField] private Entry[] _rows;
+        private string[] _names;
+        private int[] _order;
+        private bool _listing;
+        private int _hover = NO_SELECTION;
+        private Button _lastHit;
+
+        [Header("인사 기록")]
+        [SerializeField] private TMP_Text _profile;
+        [SerializeField] private TMP_Text _person;
+        [SerializeField] private TMP_Text _assignment;
+        [SerializeField] private TMP_Text _details;
+        [SerializeField] private TMP_Text _note;
+        [SerializeField] private TMP_Text _cause;
         [SerializeField] private TMP_Text _roster;
-        [SerializeField] private TMP_Text[] _columns;
+        [SerializeField] private Branch[] _branches;
 
         [Header("퇴실자 단서")]
-        [SerializeField, Range(1, 2)] private int _room = 2;
+        [SerializeField, Range(1, 8)] private int _room = 2;
         [SerializeField, Range(0, 99)] private int _digits = 17;
         [SerializeField] private TMP_Text _prompt;
 
@@ -119,13 +106,13 @@ namespace EyeMaze
         private int _changedFrame;
 
         internal bool IsOpen => gameObject.activeSelf;
-        internal string ChosenName => _staff[_selected].Name;
+        internal string ChosenName => _names[_selected];
         internal string Mismatch => _staff[_selected].Mismatch(_room, _digits);
 
         /// <summary>조직도의 단말 문구 key를 현재 언어로 반환한다.</summary>
         private static string Text(string key) => new LocalizedString("Game", "foundation.chart." + key).GetLocalizedString();
 
-        /// <summary>단말 desktop과 오늘의 렌즈 today를 연결하고 지난 렌즈까지 복원한 상태에서 시작한다.</summary>
+        /// <summary>단말 desktop과 오늘의 렌즈 today를 연결하고 두 보기의 이름 단추에 선택 동작을 등록한다.</summary>
         internal void Bind(CaseDesktop desktop, CaseDay today)
         {
             _desktop = desktop;
@@ -135,10 +122,15 @@ namespace EyeMaze
             _close.onClick.AddListener(Back);
             _action.onClick.AddListener(Advance);
             _secondary.onClick.AddListener(Secondary);
+            _chartTab.Button.onClick.AddListener(() => SwitchView(false));
+            _listTab.Button.onClick.AddListener(() => SwitchView(true));
+            _names = new string[_staff.Length];
+            _order = new int[_staff.Length];
             for (int i = 0; i < _staff.Length; i++)
             {
                 int slot = i;
-                _staff[i].Row.onClick.AddListener(() => Select(slot));
+                _nodes[i].Button.onClick.AddListener(() => Select(slot));
+                _rows[i].Button.onClick.AddListener(() => Select(_order[slot]));
             }
         }
 
@@ -150,23 +142,102 @@ namespace EyeMaze
             while (IsOpen) yield return null;
         }
 
-        /// <summary>열람 또는 확인 단계 mode로 창을 맨 앞에 열고 직전 입력이 남지 않게 한다.</summary>
+        /// <summary>열람 단계 mode에 맞춰 창을 열고 새 사건 보고 때는 해당 시신의 인사 기록을 먼저 보여 준다.</summary>
         private void Open(Mode mode)
         {
             _desktop.HideMenu();
-            _selected = NO_SELECTION;
             _mode = mode;
+            _selected = mode == Mode.Review ? NO_SELECTION : Array.FindIndex(_staff, person => person.IsVictim(_branches[_known - 1].Day));
             gameObject.SetActive(true);
             transform.SetAsLastSibling();
+            SwitchView(false);
+        }
+
+        /// <summary>listing이 참이면 이름순 직원 명부를, 아니면 계통도를 열고 고정한 직원은 유지한다.</summary>
+        private void SwitchView(bool listing)
+        {
+            if (_mode == Mode.Confirm) return;
+            _listing = listing;
+            _hover = NO_SELECTION;
+            _lastHit = null;
+            _tree.SetActive(!listing);
+            _list.SetActive(listing);
             Refresh();
         }
 
-        /// <summary>최종 조회에서만 명단의 번호 index를 선택하며, 이름은 아직 확정하지 않는다.</summary>
+        void LateUpdate()
+        {
+            if (_mode == Mode.Confirm) return;
+            Button target = null;
+            if (Mouse.current != null && Application.isFocused && !OptionsWindow.BlocksInput &&
+                EventSystem.current?.currentInputModule is InputSystemUIInputModule input)
+            {
+                GameObject hit = input.GetLastRaycastResult(Mouse.current.deviceId).gameObject;
+                if (hit != null) target = hit.GetComponentInParent<Button>();
+            }
+            if (_lastHit == target) return;
+            _lastHit = target;
+            Entry[] entries = _listing ? _rows : _nodes;
+            int slot = Array.FindIndex(entries, entry => entry.Button == target);
+            _hover = slot >= 0 && _listing ? _order[slot] : slot;
+            ShowProfile();
+        }
+
+        /// <summary>선택한 직원 index의 기록을 고정하고 확인 전까지 다른 직원도 비교할 수 있게 한다.</summary>
         private void Select(int index)
         {
-            if (_mode != Mode.Identify || index < 0 || index >= _staff.Length) return;
+            if (_mode == Mode.Confirm) return;
             _selected = index;
-            Refresh();
+            _hover = NO_SELECTION;
+            ShowEntries();
+            ShowProfile();
+            ShowActions();
+        }
+
+        /// <summary>복원한 사건 중 직원 index가 확인된 시신이면 해당 기록을 반환한다.</summary>
+        private Branch DeathOf(int index)
+        {
+            for (int i = 0; i < _known; i++)
+                if (_staff[index].IsVictim(_branches[i].Day)) return _branches[i];
+            return null;
+        }
+
+        /// <summary>가리킨 직원이 없으면 고정한 직원으로 돌아가고, 복원된 항목과 해당 시신의 사인만 표시한다.</summary>
+        private void ShowProfile()
+        {
+            int index = _hover >= 0 ? _hover : _selected;
+            _profile.text = Text(index >= 0 && index == _selected ? "pinned" : "profile");
+            if (index < 0)
+            {
+                _person.text = Text("unknown");
+                _assignment.text = _details.text = _cause.text = "";
+                _note.text = Text("root");
+                return;
+            }
+            FoundationEmployee person = _staff[index];
+            Branch death = DeathOf(index);
+            _person.text = _names[index];
+            _assignment.text = _units[person.Unit].text;
+            string room = _known > 0 ? Text("room" + person.Room) : "──";
+            string digits = _known > 1 ? person.Digits : "──";
+            string role = _known > 2 ? person.Role : "──";
+            _details.text = $"{Text("room")}    <b>{room}</b>\n{Text("band")}    <b>{digits}</b>\n{Text("role")}    <b>{role}</b>";
+            _note.text = person.Note;
+            _cause.text = death == null ? "" : Text("dead") + "   " + death.Cause;
+        }
+
+        /// <summary>두 보기의 단추에 같은 직원의 선택과 사망 확인 표시를 적용하고 이름순 명부에는 소속을 함께 표시한다.</summary>
+        private void ShowEntries()
+        {
+            Entry[] entries = _listing ? _rows : _nodes;
+            for (int slot = 0; slot < entries.Length; slot++)
+            {
+                int index = _listing ? _order[slot] : slot;
+                bool dead = DeathOf(index) != null;
+                string label = dead ? "<s>" + _names[index] + "</s>" : _names[index];
+                if (_listing) label += "     " + _units[_staff[index].Unit].text;
+                entries[slot].Show(label, _selected == index, dead);
+            }
         }
 
         /// <summary>열람 중에는 인사 조회를 열고, 이름 선택과 다른 위치의 단추로 최종 확정을 받는다.</summary>
@@ -203,7 +274,8 @@ namespace EyeMaze
             }
             if (_mode == Mode.Identify)
             {
-                if (_selected == NO_SELECTION) return;
+                if (!_action.interactable) return;
+                _hover = NO_SELECTION;
                 _mode = Mode.Confirm;
                 Refresh();
                 return;
@@ -218,7 +290,7 @@ namespace EyeMaze
             EventSystem.current.SetSelectedGameObject(null);
         }
 
-        /// <summary>조직도에서만 숫자키와 확인 입력을 처리하고 Esc는 취소로 소비한다.</summary>
+        /// <summary>방향키로 현재 보기 순서에서 직전 또는 다음 직원의 기록을 고정하고 확인 입력을 처리한다.</summary>
         internal void HandleInput()
         {
             if (GameInputManager.EscapePressed)
@@ -228,7 +300,14 @@ namespace EyeMaze
                 return;
             }
             if (_changedFrame == Time.frameCount) return;
-            if (_mode == Mode.Identify && GameInputManager.TryReadDigit(out int digit)) Select(digit - 1);
+            int step = GameInputManager.PreviousRecordPressed ? -1 : GameInputManager.NextRecordPressed ? 1 : 0;
+            if (_mode != Mode.Confirm && step != 0)
+            {
+                int slot = _listing ? Array.IndexOf(_order, _selected) : _selected;
+                if (slot < 0 && step < 0) slot = 0;
+                slot = (slot + step + _staff.Length) % _staff.Length;
+                Select(_listing ? _order[slot] : slot);
+            }
             else if (GameInputManager.TryConsumeConfirm())
             {
                 if (_mode == Mode.Confirm) Secondary();
@@ -236,36 +315,44 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>현재 공개 단계와 선택을 바탕으로 조직도, 명단과 조작 안내를 현재 언어로 표시한다.</summary>
+        /// <summary>현재 언어로 이름을 정렬하고, 부서와 공개된 단서 및 직원 정보를 갱신한다.</summary>
         internal void Refresh()
         {
             _iconLabel.text = Text("icon");
             if (!IsOpen) return;
-            _changedFrame = Time.frameCount;
-            EventSystem.current.SetSelectedGameObject(null);
             _title.text = Text("title");
             _signal.text = new LocalizedString("Game", "foundation.exit.clues").GetLocalizedString();
-            _root.text = Text("root");
-            for (int i = 0; i < _branches.Length; i++) _branches[i].Show(i < _known);
-            _roster.text = Text("roster") + $"   {_known} / {_branches.Length}";
-            _columns[0].text = Text("name");
-            _columns[1].text = Text("room");
-            _columns[2].text = Text("band");
-            _columns[3].text = Text("role");
+            _hint.text = Text("hint");
+            _chartTab.Show(Text("icon"), !_listing);
+            _listTab.Show(Text("list") + $"  ({_staff.Length})", _listing);
+            for (int i = 0; i < _units.Length; i++) _units[i].text = Text("unit" + i);
             for (int i = 0; i < _staff.Length; i++)
             {
-                string reason = _staff[i].Mismatch(_room, _digits);
-                bool excluded = (_known > 0 && reason == "wrongRoom") || (_known > 1 && reason == "wrongBand");
-                _staff[i].Show(_known, _selected == i, _mode == Mode.Identify, excluded);
+                _names[i] = _staff[i].Name;
+                _order[i] = i;
             }
+            Array.Sort(_order, (a, b) => string.CompareOrdinal(_names[a], _names[b]));
+            for (int i = 0; i < _branches.Length; i++) _branches[i].Show(i < _known);
+            _roster.text = Text("roster") + $"    {_known} / {_branches.Length}";
+            ShowEntries();
+            ShowProfile();
+            ShowActions();
+        }
+
+        /// <summary>열람과 선택 단계에 맞게 진행 단추를 표시하고 고정한 이름만 퇴실 신청에 사용한다.</summary>
+        private void ShowActions()
+        {
+            _changedFrame = Time.frameCount;
+            EventSystem.current.SetSelectedGameObject(null);
             bool review = _mode == Mode.Review;
             bool confirm = _mode == Mode.Confirm;
             _close.gameObject.SetActive(review);
             _secondary.gameObject.SetActive(confirm || review && !_desktop.AwaitingHandover);
             _secondaryText.text = Text(confirm ? "confirm" : "lookup");
-            _action.interactable = _mode != Mode.Identify || _selected != NO_SELECTION;
+            _action.interactable = _mode != Mode.Identify || _selected >= 0 && DeathOf(_selected) == null;
             _actionText.text = Text(review ? "close" : confirm ? "cancel" : _mode == Mode.Report ? "continue" : "pick");
             if (confirm) _prompt.text = string.Format(Text("warn"), ChosenName);
+            else if (_mode == Mode.Identify && _action.interactable) _prompt.text = string.Format(Text("chosen"), ChosenName);
             else if (_mode == Mode.Identify) _prompt.text = new LocalizedString("Game", "foundation.exit.choose").GetLocalizedString();
             else _prompt.text = Text(_known == 0 ? "start" : _known == 1 ? "first" : "second");
         }

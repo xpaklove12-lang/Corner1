@@ -58,7 +58,7 @@ Unity 시작과 포커스 복귀, 파일 임포트, 편집 모드 복귀 때 파
 
 - 타이틀, 설정, 인트로, 수사실과 단말(CASE-27)의 표시 문구를 같은 표에서 관리한다.
 - 재단 시설 도면의 고정·해제, 일치 수, 회수물 대기 안내는 Investigation 표에서 관리한다. 사진별 설비명과 후보 기록은 렌즈 순서대로 Case01, Case02, Case04 표에 연결한다.
-- 발신자 불명 대화와 검안은 사건별 표와 Forensic, Dispatch에서 편집한다. 조직도와 사인 문항, 퇴실과 사망 기록은 Game 표의 `foundation.chart`와 `foundation.exit`를 사용한다.
+- 발신자 불명 대화와 검안은 사건별 표와 Forensic, Dispatch에서 편집한다. 조직도와 사인 문항, 퇴실과 사망 기록은 Game 표의 `foundation.chart`와 `foundation.exit`를 사용한다. 인사 조회에 등록된 12명은 사건별 표의 이름과 기록을 함께 쓴다. 언어를 바꾸면 현재 선택한 사람을 유지하고 명부를 다시 정렬한다.
 - 단말의 비교와 복원 단추는 Desktop 표를 쓴다. “검안 정보”는 Forensic 표에서 사람마다 본문 하나를 번역한다. 언어를 바꾸면 열어 둔 기록과 신원 확인 창의 단서가 함께 바뀌고, 사건 번호와 항목 순서는 유지된다.
 - 어순이 언어마다 다른 문장(선택지 번호, 상호작용 안내)은 칸이 있는 한 문장으로 쓴다.
 
@@ -115,7 +115,7 @@ KoPub바탕 글꼴 파일을 게임에서 뺐다. 게임 이름, 첫 화면 버�
 | LOC-13 | LocalizationRefresh, Tools/check-localization.ps1, LanguageOption, OptionsWindow, Assets/Localization/Settings.asset |
 | LOC-01 | `Loc.Init` |
 | LOC-02 | `Loc.SetLanguage`, `DialogueLog.Add`, `DialogueLogUI` |
-| LOC-03 | DialogueTables, CaseMessenger, DesktopComparison.RefreshLabel, CaseNotepad.Read |
+| LOC-03 | DialogueTables, CaseMessenger, DesktopComparison.RefreshLabel, CaseNotepad.Read, FoundationChart.Refresh, FoundationExit.ReconstructIncident |
 | LOC-04 | LocalizeStringEvent, TMP_Text.text |
 | LOC-05 | ClientSession.Fill, IdentityCase.NameOf |
 | LOC-06 | 씬과 프리팹의 TMP 글꼴 |

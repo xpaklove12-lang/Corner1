@@ -695,7 +695,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000009
-    m_Localized: "Two items and the duty log.\nTurn them over. Don’t wipe anything off."
+    m_Localized: "Two items and a duty log.\nTurn them over. If you can see it, I can read it."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000010
@@ -731,7 +731,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001006
-    m_Localized: "Yes. I’ve still got three eyes.\nOpen the first one. Hear the water leaking?"
+    m_Localized: "Yes. I’ve still got three eyes.\nCan you hear the leather tightening in the first one?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001007
@@ -767,7 +767,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001015
-    m_Localized: "Three fixed chairs behind the glass. I press my ear to the pane. Someone is breathing out underwater."
+    m_Localized: "Three empty chairs bolted to the floor behind glass. Leather creaks on the middle seat."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001016
@@ -783,7 +783,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001019
-    m_Localized: "Two steel rails run under my feet. The wheels stop rattling. All I hear now is something scratching the glass."
+    m_Localized: "Two steel rails run under my feet. Wheel marks end in the dry dust. All I hear now is something scratching the glass."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001020
@@ -791,15 +791,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001021
-    m_Localized: "Underwater"
+    m_Localized: "Buckle on an empty seat"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001022
-    m_Localized: "An emergency light ripples above the water.\nA webbed hand presses against the glass."
+    m_Localized: "Under a red emergency lamp, long fingers behind glass\nfasten two crossed straps over an empty seat."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001023
-    m_Localized: "The emergency light blurs above the water. Long, webbed fingers press against the observation window. A huge milky eye stares at me."
+    m_Localized: "The red emergency lamp comes on. Long pale fingers behind the glass pull two straps tight in an X over the empty middle seat. The buckle clicks. My chest caves in."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001024
@@ -855,11 +855,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001037
-    m_Localized: "Found him in {0}. He’s still gripping the handle.\nDry dust on the rails. Water keeps spilling out of his mouth."
+    m_Localized: "Found him in {0}. Still holding the handle.\nTwo strap marks across his chest. Who’s wearing the straps?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001038
-    m_Localized: "The Transfer Room floor was dry. Only the man’s reflection went under."
+    m_Localized: "The buckle clicked on an empty chair in the Transfer Room. At that instant, the chest of the man across the glass buckled in an X."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001044
@@ -887,7 +887,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001050
-    m_Localized: "Handover notebook · Folded corner\nOne extra meal for Reading Room 2. Bell broken. Knock twice as usual.<page>Passage sensor · Restored video\nHandle held for 46 seconds. One person crossed, the night worker from Reading Room 2.\nThe room stays dry. In the glass, the water rises to the man’s chin."
+    m_Localized: "Handover notebook · Folded corner\nOne extra meal for Reading Room 2. Bell broken. Knock twice as usual.<page>Passage sensor · Restored video\nHandle held for 46 seconds. Only the night worker from Reading Room 2 crosses.\nAt 46 seconds the buckle clicks on the empty middle seat. The man at the handle collapses."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001051
