@@ -1340,7 +1340,7 @@ MonoBehaviour:
     m_LocalVariables: []
   _belongings: []
   _belongingsDelay: 0
-  _apps: 4
+  _apps: 0
   _wantedTalk: []
   _wantedList: {fileID: 0}
   _eyeRecord: {fileID: 11400000, guid: 7973a58a338dfd44bb18267bcd901bc6, type: 2}

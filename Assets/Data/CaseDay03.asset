@@ -1023,7 +1023,7 @@ MonoBehaviour:
     _front: {fileID: 2800000, guid: 0332ad79139a428e9ff27733d572760b, type: 3}
     _back: {fileID: 2800000, guid: a21b0dc99fde425ab578deec636237e5, type: 3}
   _belongingsDelay: 20
-  _apps: 4
+  _apps: 0
   _wantedTalk: []
   _wantedList: {fileID: 0}
   _eyeRecord: {fileID: 11400000, guid: a244d669dc08b7542a054a9c93a1869b, type: 2}
