@@ -670,6 +670,90 @@ MonoBehaviour:
     m_Localized: "捜索候補"
     m_Metadata:
       m_Items: []
+  - m_Id: 719890090000129
+    m_Localized: "旧図面"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000130
+    m_Localized: "現行図面"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000131
+    m_Localized: "閉鎖階段"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000132
+    m_Localized: "B4保存書庫の裏。緑の誘導灯と給水管。上下の防火扉を閉鎖。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000133
+    m_Localized: "旧図面   /   {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000134
+    m_Localized: "西搬送棟・観察窓"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000135
+    m_Localized: "西・扉の正面に階段"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000136
+    m_Localized: "西・赤い手すりの正面"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000137
+    m_Localized: "東水処理棟・水槽"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000138
+    m_Localized: "東・水槽を渡る橋"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000139
+    m_Localized: "東・水中へ続く階段"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000140
+    m_Localized: "中央管制棟・複数の画面"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000141
+    m_Localized: "中央・金網の扉"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000142
+    m_Localized: "中央・生中継の受信"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000143
+    m_Localized: "南記録棟・緑の誘導灯"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000144
+    m_Localized: "南・誘導灯と給水管"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000145
+    m_Localized: "南・旧図面の防火扉"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000146
+    m_Localized: "写真 {0}   /   {1}   ·   共通 {2}か所"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000147
+    m_Localized: "橙枠  この写真    青  共通候補    区画を選ぶと一覧表示"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000148
+    m_Localized: "すべて"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000149
+    m_Localized: "候補のみ"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

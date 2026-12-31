@@ -38,6 +38,15 @@ namespace EyeMaze
 
         // 인계 대화는 눈이 여럿이어도 그날의 첫 사건 글을 쓴다.
         private CaseDay Day => _reader.Today;
+        private bool Scanning => Day.Identity.IsFacility;
+        private LocalizedString Message => Scanning
+            ? ScanText(_sent == 0 ? "scanStart" : _sent == 1 ? "signal" + Day.Number : "eyeReady")
+            : Day.Messages[_sent];
+        private LocalizedString Reply => Scanning ? ScanText(_sent == 0 ? "detectBody" : "detectEye") : Day.Answers[_sent];
+
+        /// <summary>탐지 단계 key에 맞는 단말 문구를 현재 언어의 게임 표에서 가져온다.</summary>
+        private static LocalizedString ScanText(string key) => new("Game", "foundation.exit." + key);
+
         internal bool ProfileReceived { get; private set; }
         /// <summary>수정체 파일을 모두 받아 눈을 고를 수 있는지</summary>
         internal bool LensReady => ProfileReceived && !ReceivingLens;
@@ -59,7 +68,7 @@ namespace EyeMaze
                 Prepare();
                 return;
             }
-            _previewMessage.text = _typing ? _textTyping.GetLocalizedString() : Day.Text(Day.Messages[_sent], _messageTime);
+            _previewMessage.text = _typing ? _textTyping.GetLocalizedString() : Day.Text(Message, _messageTime);
             if (!ProfileReceived)
                 _messenger.ShowReply(_typing ? _previewMessage.text : ReplyText(),
                     _typing);
@@ -78,7 +87,7 @@ namespace EyeMaze
         }
 
         /// <summary>현재 답장 순번에 연결된 발신 시각을 미리 적용한 문구를 반환한다.</summary>
-        private string ReplyText() => Day.Text(Day.Answers[_sent], Day.ClockAt(ClockCue.Answer(_sent), _reader.ClockOf(Day)));
+        private string ReplyText() => Day.Text(Reply, Day.ClockAt(ClockCue.Answer(_sent), _reader.ClockOf(Day)));
 
         /// <summary>보낸 답장 수에 맞는 연락을 강연수 대화에 추가하고 수신 뒤 다음 동작을 준비한다.</summary>
         private void ReceivePage()
@@ -86,13 +95,13 @@ namespace EyeMaze
             _typing = true;
             _previewMessage.text = _textTyping.GetLocalizedString();
             _messenger.ShowReply(_previewMessage.text, true);
-            LocalizedString message = Day.Messages[_sent];
+            LocalizedString message = Message;
             _messenger.ReceiveLines(message, () =>
             {
                 _typing = false;
                 _messageTime = _reader.ClockOf(Day);
                 _previewMessage.text = Day.Text(message, _messageTime);
-                if (_sent < Day.Replies)
+                if (_sent < (Scanning ? 2 : Day.Replies))
                 {
                     _messenger.ShowReply(ReplyText(), false);
                     return;
@@ -149,7 +158,7 @@ namespace EyeMaze
                 _desktop.Open(-1);
                 return;
             }
-            _messenger.AppendReply(Day.Answers[_sent], cue: ClockCue.Answer(_sent));
+            _messenger.AppendReply(Reply, cue: ClockCue.Answer(_sent));
             _sent++;
             GameSound.Play(SoundCue.ChatSend);
             ReceivePage();

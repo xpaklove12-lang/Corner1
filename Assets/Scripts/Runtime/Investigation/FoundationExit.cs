@@ -2,6 +2,7 @@ using System.Collections;
 
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.Localization;
 using UnityEngine.UI;
 
@@ -18,21 +19,34 @@ namespace EyeMaze
         private readonly Button[] _buttons;
         private readonly TMP_Text[] _labels;
         private readonly float[] _buttonY;
+        private readonly FoundationJournalView _view;
+        private readonly FoundationJournal _journal;
         private int _first;
         private int _choice = NO_CHOICE;
 
-        /// <summary>기록 창의 title과 body, 위에서 아래 순서의 파일 단추 buttons와 글 labels를 퇴실 신청서에 연결한다.</summary>
-        internal FoundationExit(TMP_Text title, TMP_Text body, Button[] buttons, TMP_Text[] labels)
+        internal int Choice => _choice;
+
+        /// <summary>기록 창의 title, body와 파일 단추 buttons, labels에 수첩 view와 판독한 days를 연결한다.</summary>
+        internal FoundationExit(TMP_Text title, TMP_Text body, Button[] buttons, TMP_Text[] labels,
+            FoundationJournalView view, CaseDay[] days)
         {
             _title = title;
             _body = body;
             _buttons = buttons;
             _labels = labels;
+            _view = view;
+            _journal = new FoundationJournal(this, view, days);
             _buttonY = System.Array.ConvertAll(buttons, button => ((RectTransform)button.transform).anchoredPosition.y);
         }
 
         /// <summary>사고 기록과 퇴실 문구 key를 현재 언어의 게임 표에서 읽어 반환한다.</summary>
-        private static string Text(string key) => new LocalizedString("Game", "foundation.exit." + key).GetLocalizedString();
+        internal static string Text(string key) => new LocalizedString("Game", "foundation.exit." + key).GetLocalizedString();
+
+        /// <summary>확정한 사건의 수첩으로 흰 복도를 통과해 다음 기록 렌즈를 회수한다.</summary>
+        internal IEnumerator NextLens() => _journal.NextLens();
+
+        /// <summary>기록 창을 사용한 장면이 끝나면 복도 표시 재질을 해제한다.</summary>
+        internal void Release() => _view.Release();
 
         /// <summary>제목 heading과 단서 clues, 질문 question으로 문항을 연다. choices의 선택지에 오답 근거가 있으면 이를 표시하고 다시 묻는다.</summary>
         private IEnumerator Solve(string heading, string clues, string question, params (string label, string error)[] choices)
@@ -50,43 +64,58 @@ namespace EyeMaze
             GameSound.Play(SoundCue.LookupDone);
         }
 
-        /// <summary>기록 렌즈 number에 따라 해당 시신의 사인을 묻고, 오답이면 증거를 다시 대조할 수 있게 한다.</summary>
+        /// <summary>현장 단서 evidence와 재단 기록 records를 대조하고 괴이 index의 사진과 대응 수칙을 보며 메모를 남긴다.</summary>
+        private IEnumerator IdentifyEntity(string evidence, int index, params (string label, string error)[] records)
+        {
+            yield return Solve("entity", evidence, "entityQuestion", records);
+            yield return _journal.Write(index);
+        }
+
+        /// <summary>기록 렌즈 number의 괴이를 식별해 도감에 등록하고 폐쇄 계단에서는 고립된 이유를 밝힌다.</summary>
         internal IEnumerator ReconstructIncident(string number)
         {
             switch (number)
             {
                 case "F-01":
-                    yield return Solve("gaze", "gazeClues", "gazeQuestion",
-                        ("trapped", "noTrap"), ("attack", "noAttack"), ("eyeContact", null));
+                    yield return IdentifyEntity("gazeEvidence", 0,
+                        ("glassEye", "noGlassEye"), ("watcher", null), ("railGhost", "noRailGhost"));
                     break;
                 case "F-02":
-                    yield return Solve("song", "songClues", "songQuestion",
-                        ("shock", "noShock"), ("lure", null), ("dragged", "noDrag"));
+                    yield return IdentifyEntity("songEvidence", 1,
+                        ("singer", null), ("pumpBird", "noPumpBird"), ("echo", "noEcho"));
                     break;
                 case "F-03":
-                    yield return Solve("film", "filmClues", "filmQuestion",
-                        ("liveFeed", null), ("intruder", "noEntry"), ("press", "noPress"));
+                    yield return IdentifyEntity("filmEvidence", 2,
+                        ("afterimage", "noAfterimage"), ("mirrorHand", "noMirrorHand"), ("handsBehind", null));
                     break;
                 case "F-04":
+                    // 기존 번역 키를 유지한다. 두 번째 선택지가 폐쇄 계단에 갇힌 뒤의 아사다.
                     yield return Solve("ceiling", "ceilingClues", "ceilingQuestion",
                         ("shelf", "noShelf"), ("inversion", null), ("lift", "noLift"));
                     break;
             }
         }
 
-        /// <summary>조직도 chart에서 확정한 이름이 틀리면 사망 기록을 연다. 맞으면 발신함을 열고 인증 방식에 따른 결말을 표시한다.</summary>
-        internal IEnumerator Run(FoundationChart chart)
+        /// <summary>마지막 기록 day를 도감에 반영하고 선택에 따라 조직도 chart의 신원 추리 또는 대피로로 이어 간다.</summary>
+        internal IEnumerator Run(FoundationChart chart, CaseDay day)
         {
-            if (chart.Mismatch != null)
+            yield return _journal.FinishFloor();
+            if (_choice == 1)
             {
-                GameSound.Play(SoundCue.LookupFail);
-                yield return Ask("identity", string.Format(Text("wrongName"), chart.ChosenName, Text(chart.Mismatch)), "title");
-                yield break;
+                yield return chart.Reveal(day);
+                if (chart.Mismatch != null)
+                {
+                    GameSound.Play(SoundCue.LookupFail);
+                    yield return Ask("identity", string.Format(Text("wrongName"), chart.ChosenName, Text(chart.Mismatch)), "title");
+                    yield break;
+                }
+                GameSound.Play(SoundCue.LookupDone);
+                yield return Ask("personnel", Text("personnelRecord"), "openOutbox");
+                yield return Ask("outbox", Text("warning"), "recover");
+                yield return Ask("incident", Text("rescue"), "next");
+                yield return Ask("incident", Text("survivor"), "unlock");
             }
-            GameSound.Play(SoundCue.LookupDone);
-            yield return Ask("outbox", Text("warning"), "recover");
-            yield return Ask("incident", Text("rescue"), "next");
-            yield return Ask("incident", Text("survivor"), "unlock");
+            yield return _journal.Escape();
 
             string prompt = Text("identified") + "\n\n" + Text("standby") + "\n\n" + Text("method");
             yield return Ask("verification", prompt, "liveCamera", "idRecord");
@@ -105,7 +134,7 @@ namespace EyeMaze
         }
 
         /// <summary>heading과 내용 body 아래에 actions를 표시한다. 다음 프레임부터 클릭이나 숫자 키, 단일 동작은 Enter를 받아 선택 번호를 남긴다.</summary>
-        private IEnumerator Ask(string heading, string body, params string[] actions)
+        internal IEnumerator Ask(string heading, string body, params string[] actions)
         {
             _title.text = Text(heading);
             _body.text = body;
@@ -118,14 +147,19 @@ namespace EyeMaze
                 int slot = _first + i;
                 _buttons[slot].gameObject.SetActive(true);
                 string key = single ? "Enter" : (i + 1).ToString();
-                _labels[slot].text = $"[{key}]    {Text(actions[i])}";
+                _labels[slot].text = _view.Editing ? Text(actions[i]) : $"[{key}]    {Text(actions[i])}";
             }
             FitChoices(actions.Length);
 
             while (_choice == NO_CHOICE)
             {
                 yield return null;
-                if (single && GameInputManager.TryConsumeConfirm()) Select(_first);
+                _view.Animate();
+                if (_view.Editing)
+                {
+                    if (Keyboard.current?.ctrlKey.isPressed == true && GameInputManager.TryConsumeConfirm()) Select(_first);
+                }
+                else if (single && GameInputManager.TryConsumeConfirm()) Select(_first);
                 else if (!single && GameInputManager.TryReadDigit(out int digit) && digit >= 1 && digit <= actions.Length)
                     Select(_first + digit - 1);
             }
@@ -136,10 +170,11 @@ namespace EyeMaze
         /// <summary>현재 언어의 본문이 긴 경우 선택지 count개의 간격은 유지하며 마지막 줄 아래로 내린다.</summary>
         private void FitChoices(int count)
         {
+            float minimum = _view.Arrange();
             RectTransform body = _body.rectTransform;
             RectTransform first = (RectTransform)_buttons[_first].transform;
             RectTransform window = (RectTransform)first.parent;
-            float height = _body.GetPreferredValues(_body.text, body.rect.width, Mathf.Infinity).y;
+            float height = Mathf.Max(minimum, _body.GetPreferredValues(_body.text, body.rect.width, Mathf.Infinity).y);
             Vector3 bottom = body.TransformPoint(0f, body.rect.yMax - height, 0f);
             float top = window.InverseTransformPoint(bottom).y - window.rect.yMax - 16f;
             float shift = Mathf.Min(0f, top - first.rect.yMax - _buttonY[_first]);

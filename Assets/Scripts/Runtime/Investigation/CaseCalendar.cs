@@ -13,6 +13,7 @@ namespace EyeMaze
         private const int NOT_STARTED = -1;
 
         private static readonly HashSet<int> _inspectedStaff = new HashSet<int>();
+        private static string[] _notes = Array.Empty<string>();
         // 씬을 다시 불러도 남는 오늘의 번호. 제목 화면을 거치지 않았으면 정해지지 않은 상태다.
         private static int _today = NOT_STARTED;
         // 오늘 맡은 눈 가운데 지금 보는 눈의 번호.
@@ -42,20 +43,22 @@ namespace EyeMaze
         /// <summary>지금 보는 사건이 바뀌면 알린다.</summary>
         internal event Action CaseChanged;
 
-        /// <summary>재생을 시작할 때마다 날짜와 사건 번호, 조직도 조사 기록을 초기화한다.</summary>
+        /// <summary>재생을 시작할 때마다 날짜와 사건 번호, 조직도 조사 기록과 수첩을 초기화한다.</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
         {
             _today = NOT_STARTED;
             _case = 0;
             _inspectedStaff.Clear();
+            _notes = Array.Empty<string>();
         }
 
-        /// <summary>새 게임을 시작할 때 1일차 첫 사건으로 돌아가고 조직도 조사 기록을 비운다.</summary>
+        /// <summary>새 게임을 시작할 때 1일차 첫 사건으로 돌아가고 조직도 조사 기록과 수첩을 비운다.</summary>
         internal static void ResetForNewGame()
         {
             _today = _case = 0;
             _inspectedStaff.Clear();
+            _notes = Array.Empty<string>();
         }
 
         /// <summary>조직도 직원 배열의 0부터 시작하는 순번 index를 조사 기록에 한 번만 추가한다.</summary>
@@ -68,25 +71,39 @@ namespace EyeMaze
         internal static bool HasInspectedStaff(int index) => _inspectedStaff.Contains(index);
 
         /// <summary>
-        /// 저장 파일에서 해당 날짜의 첫 사건과 그날 시작 시점의 조직도 조사 기록을 복원한다.
+        /// 저장 파일에서 해당 날짜의 첫 사건과 조직도 조사 기록, 수첩을 복원한다.
         /// 저장이 없으면 아무것도 바꾸지 않는다.
         /// </summary>
         internal static void ContinueSaved()
         {
-            if (!CaseSave.TryLoad(out int day, out int[] inspectedStaff)) return;
+            if (!CaseSave.TryLoad(out int day, out int[] inspectedStaff, out string[] notes)) return;
+            _notes = notes;
             _today = day;
             _case = 0;
             _inspectedStaff.Clear();
             foreach (int index in inspectedStaff) InspectStaff(index);
         }
 
-        /// <summary>다음 날 첫 사건으로 넘어가며 날짜와 조사한 직원 순번을 저장한다. 시험 삼아 연 날은 저장하지 않는다.</summary>
+        internal static int NoteCount => _notes.Length;
+
+        /// <summary>괴이 순번 index에 남긴 개인 메모를 반환한다. 수첩이 없는 이전 저장은 빈 글로 연다.</summary>
+        internal static string Note(int index) => index < _notes.Length ? _notes[index] ?? "" : "";
+
+        /// <summary>괴이 순번 index에 note를 기록하고 타이틀에서 시작한 게임은 현재 사건을 이어 할 수 있게 저장한다.</summary>
+        internal static void WriteNote(int index, string note)
+        {
+            if (index >= _notes.Length) Array.Resize(ref _notes, index + 1);
+            _notes[index] = note;
+            if (_today != NOT_STARTED) CaseSave.Store(_today, _inspectedStaff.ToArray(), _notes);
+        }
+
+        /// <summary>다음 날 첫 사건으로 넘어가며 날짜와 조사한 직원 순번, 수첩을 저장한다. 시험 삼아 연 날은 저장하지 않는다.</summary>
         internal void Advance()
         {
             bool trial = OnTrial;
             _today = trial ? 0 : Index + 1;
             _case = 0;
-            if (!trial) CaseSave.Store(_today, _inspectedStaff.ToArray());
+            if (!trial) CaseSave.Store(_today, _inspectedStaff.ToArray(), _notes);
         }
 
         /// <summary>오늘 맡은 순서 index의 사건을 반환한다.</summary>

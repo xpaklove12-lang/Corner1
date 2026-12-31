@@ -671,11 +671,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000003
-    m_Localized: "Reading guide.txt"
+    m_Localized: "Staff Manual.txt"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000004
-    m_Localized: "Record lenses\nAlign the light with the Optographer rings to restore three stills per eye. Earlier memories carry no location data.\nClick a wing on the overview to zoom in. Match doors and stairs to the plan, choose a room and send the recovery unit.<page>Identification\nTurn both items over and check the issue log. Find the staff member whose unit and post match.\nIdentify the deceased and the cause of death to uncover a clue about yourself on the org chart."
+    m_Localized: "B4 survival guide\nThe north window looks outside. Reading Room 2 is in the northwest. Scan for a body on the emergency network, then isolate its eye signal. Align the optographer rings to recover three views.<page>Map sightings\nOrange outlines mark the current clue. Blue rooms match all clues. Send the recovery unit to the right room for automatic staff identification. Match the evidence to an entity and write down how to avoid it.<page>Escape\nRed numbers mark danger. Your guide and notes survive the white corridor. Take a detour to activate each relay and locate the next body. Avoid the blocked stairs on your way out."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000005
@@ -707,7 +707,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001000
-    m_Localized: "Recovery terminal online.\nOne vital signal on site. Unit unknown."
+    m_Localized: "Foundation underground complex. Reading Room 2 online.\nOne vital signal. User unidentified."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001001
@@ -715,7 +715,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001002
-    m_Localized: "No other vital signals.\nThe last person to request rescue is dead."
+    m_Localized: "No other vital signals underground.\nThe last person to request rescue is dead."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001003
@@ -723,15 +723,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001004
-    m_Localized: "Wristband damaged. Exit locked pending identification.\nNo recorded survivors after an ID mismatch."
+    m_Localized: "Band damaged. Emergency lockdown. Only verified staff may exit.\nNo survivors after an identity mismatch."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001005
-    m_Localized: "Everyone who knew my ID is dead. Anything left on file?"
+    m_Localized: "How do I find my name? What can I do in here?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001006
-    m_Localized: "Four eyes readable.\nThree memory images detected in the first eye."
+    m_Localized: "Sending Memory Lab manual. Four eyes available for reading.\nThree memory images detected in the first eye."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001007
@@ -747,11 +747,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001010
-    m_Localized: "Automated notice · Sealed sector"
+    m_Localized: "Lockdown · Reading Room 2 duties"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001011
-    m_Localized: "Night lockdown log\nStaff who crossed the white corridor forgot their own names first. If your wristband is damaged, restore the death records and find yourself on the org chart.\n\nOne identification attempt permitted at the exit.\n\nThe terminal will remain online after the last staff member dies."
+    m_Localized: "From Reading Room 2, by the northwest window.\n\nThe white corridor makes you forget even the rules you just read. Locate the bodies on B4 and recover their last memories. Record each sighting and how you can avoid it.\n\nYour notes remain when your memory fades."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001012

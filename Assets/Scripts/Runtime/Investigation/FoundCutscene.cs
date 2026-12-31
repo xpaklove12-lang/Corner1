@@ -230,7 +230,7 @@ namespace EyeMaze
                 _feed.SetVector("_Security", Channels(equipment, MultipleScreens, SingleScreen, ReadingFeed, Live));
                 _feed.SetVector("_Barrier", Channels(equipment, MeshDoor, GlassDoor, ColdStorage, Tanks));
                 _feed.SetVector("_Archive", Channels(equipment, Archive, ThreeStacks, FreightLift, ExitSign));
-                _feed.SetVector("_Placement", Channels(equipment, BlockedBridge, RightTanks, LeftExit, None));
+                _feed.SetVector("_Placement", Channels(equipment, BlockedBridge, RightTanks, LeftExit, ClosedStairs));
                 _feed.SetFloat("_Progress", 0f);
                 _hint.Show();
             }

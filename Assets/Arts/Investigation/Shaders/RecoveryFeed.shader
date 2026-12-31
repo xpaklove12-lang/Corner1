@@ -12,7 +12,7 @@ Shader "Investigation/RecoveryFeed"
         _Security ("Monitor bank, single monitor, reading room, live", Vector) = (0,0,0,0)
         _Barrier ("Mesh, glass, cold storage, tanks", Vector) = (0,0,0,0)
         _Archive ("Archive, three stacks, freight lift, exit sign", Vector) = (0,0,0,0)
-        _Placement ("Blocked bridge, right tanks, left exit", Vector) = (0,0,0,0)
+        _Placement ("Blocked bridge, right tanks, left exit, closed stairs", Vector) = (0,0,0,0)
     }
     SubShader
     {
@@ -291,7 +291,15 @@ Shader "Investigation/RecoveryFeed"
                 return light;
             }
 
-            // 열린 문 너머에는 승강기 격자문이 보인다. 중력이 뒤집힌 방에서만 유도등이 위를 향한다.
+            // 유도등의 화살표는 출구를 향한 채 고정된다.
+            float3 exitSign(float2 p)
+            {
+                float tip = stroke(float2(p.x,abs(p.y)),float2(.03,.16),float2(.19,0),.044);
+                float stem = panel(p+float2(.03,0),float2(.20,.044));
+                return float3(.01,.85,.30)*(panel(p,float2(.285,.285))+.27*exp(-5*dot(p,p))) + max(stem,tip);
+            }
+
+            // 열린 문 너머에는 승강기 격자문이 보인다.
             float archiveWall(float2 p, inout float3 emission)
             {
                 float2 door = p-float2(1.07,1.2);
@@ -313,41 +321,142 @@ Shader "Investigation/RecoveryFeed"
                 {
                     float2 signPos = door-float2(_Placement.z>.5? -1.33:1.33,1.02);
                     light *= 1-panel(signPos,float2(.33,.34));
-                    float angle = _Contact*smoothstep(.15,.32,_Progress)*1.570796;
-                    float2 axis = float2(cos(angle),sin(angle));
-                    float2 arrow = float2(dot(signPos,axis),dot(signPos,float2(-axis.y,axis.x)));
-                    float tip = stroke(float2(arrow.x,abs(arrow.y)),float2(.03,.16),float2(.19,0),.044);
-                    float stem = panel(arrow+float2(.03,0),float2(.20,.044));
-                    emission = float3(.01,.85,.30)*(panel(signPos,float2(.285,.285))+.27*exp(-5*dot(signPos,signPos)));
-                    emission += max(stem,tip);
+                    emission = exitSign(signPos);
                 }
                 return light;
             }
 
-            // 천장에 붙은 종이와 몸은 평면에 비추고 의자는 좌판 아래로 뻗은 네 다리까지 투영한다.
-            float ceilingDebris(float3 eye, float3 ray, float2 p, inout float target)
+            // 계단참 벽에 등을 기댄 채 고개를 떨구고 한쪽 무릎을 세운 직원의 윤곽이다.
+            float seatedWorker(float3 eye, float3 ray, inout float light)
             {
-                float2 page = p*1.42;
-                float seed = noiseAt(floor(page));
-                float2 axis = float2(cos(seed*6.28),sin(seed*6.28));
-                float2 local = frac(page)-.5;
-                float2 sheet = float2(dot(local,axis),dot(local,float2(axis.y,-axis.x)));
-                float paper = panel(sheet,float2(.152,.215))*step(.32,seed);
-                float light = .32+.05*seed+.54*paper;
-                light -= .21*paper*step(.76,frac(sheet.y*18))*step(abs(sheet.x),.12);
-                float2 body = p-float2(.31,5.4);
-                float shape = silhouette(float2(body.y,-body.x));
-                target = shape*smoothstep(.46,.81,_Progress);
-                light *= 1-.91*shape;
-                float3 origin = float3(-1.12,3.10,5.72);
-                float2 seat = eye.xz+ray.xz*((origin.y-eye.y)/ray.y)-origin.xz;
-                light = lerp(light,.09,panel(seat,float2(.31,.30)));
-                float3 dir = normalize(ray);
-                [unroll] for (int n=0;n<4;n++)
+                float3 hip = float3(-.40,.16,5.47);
+                float3 shoulder = float3(-.51,.62,5.30);
+                float3 elbow = float3(-.33,.46,5.06);
+                float3 knee = float3(-.02,.42,5.12);
+                float d = limb(eye,ray,hip,shoulder,.153);
+                d = min(d,limb(eye,ray,shoulder,float3(-.30,.71,5.17),.065));
+                d = min(d,limb(eye,ray,float3(-.26,.73,5.13),float3(-.19,.65,5.09),.115));
+                d = min(d,limb(eye,ray,hip,float3(.08,.15,5.48),.106));
+                d = min(d,limb(eye,ray,float3(.08,.15,5.48),float3(.52,.08,5.39),.078));
+                d = min(d,limb(eye,ray,float3(.52,.08,5.39),float3(.63,.18,5.38),.067));
+                d = min(d,limb(eye,ray,hip,knee,.103));
+                d = min(d,limb(eye,ray,knee,float3(.21,.08,4.86),.077));
+                d = min(d,limb(eye,ray,float3(.21,.08,4.86),float3(.37,.06,4.84),.060));
+                d = min(d,limb(eye,ray,shoulder,float3(-.70,.36,5.35),.074));
+                d = min(d,limb(eye,ray,float3(-.70,.36,5.35),float3(-.72,.06,5.21),.057));
+                float arm = min(limb(eye,ray,shoulder,elbow,.072),limb(eye,ray,elbow,float3(-.16,.13,4.94),.055));
+                d = min(d,arm);
+                light *= 1-.95*(1-smoothstep(0,.08,d));
+                return (1-smoothstep(-.012,.012,d))*(.72+.28*smoothstep(-.01,.018,arm));
+            }
+
+            // 방화문과 잠금 표시, 층수 표지와 닷새씩 긁은 빗금을 계단참 벽에 새긴다.
+            float landingWall(float2 p, float light, inout float3 emission)
+            {
+                float2 door = p-float2(1.10,1.10);
+                light *= 1-.88*panel(door,float2(.76,1.16));
+                float steel = panel(door,float2(.69,1.08));
+                light += steel*(.28+.08*door.y+.04*noiseAt(floor(p*32)));
+                light -= .14*panel(door,float2(.57,.95));
+                light += .10*panel(door,float2(.54,.92));
+                light += .42*panel(float2(door.x-.69,abs(door.y)-.76),float2(.036,.108));
+                light -= .26*panel(door+float2(0,.12),float2(.64,.102));
+                light += .57*panel(door+float2(0,.10),float2(.54,.038));
+                float2 lockPos = door-float2(-.54,.12);
+                light *= 1-panel(lockPos,float2(.088,.136));
+                float shackle = step(abs(length(lockPos-float2(0,.023))-.035),.013)*step(.018,lockPos.y);
+                emission.r += max(shackle,panel(lockPos+float2(0,.021),float2(.054,.046)));
+                float2 signPos = (door-float2(0,1.43))*1.55;
+                light *= 1-panel(signPos,float2(.34,.34));
+                emission += exitSign(signPos.yx);
+
+                float2 plate = p-float2(-.29,1.93);
+                light *= 1-.93*panel(plate,float2(.42,.30));
+                float2 b = float2(plate.x+.158,abs(plate.y)-.09);
+                float letter = panel(b+float2(.09,0),float2(.026,.116));
+                letter = max(letter,panel(float2(b.x+.034,abs(b.y)-.09),float2(.062,.026)));
+                letter = max(letter,step(.025,b.x)*step(abs(length(b-float2(.025,0))-.09),.026));
+                float four = max(panel(plate-float2(.203,0),float2(.026,.205)),
+                    panel(plate-float2(.148,-.052),float2(.137,.025)));
+                four = max(four,stroke(plate,float2(.043,-.041),float2(.155,.18),.027));
+                light += .98*max(letter,four);
+
+                float2 marks = (p-float2(-.29,1.29))/float2(.35,.242);
+                if (abs(marks.x)<1.5 && abs(marks.y)<1)
                 {
-                    float3 foot = origin+float3(n<2?-.27:.27,0,n%2==0?-.26:.26);
-                    float d = limb(eye,dir,foot,foot-float3(0,.52,0),.026);
-                    light = lerp(light,.08,1-smoothstep(0,.015,d));
+                    float2 group = frac(marks+float2(.5,0))-.5;
+                    float cut = abs(frac((group.x-.12*group.y)*5)-.5);
+                    float days = step(cut,.13)*step(abs(group.x),.39)*step(abs(group.y),.34);
+                    light += .58*max(days,stroke(group,float2(-.39,-.24),float2(.39,.25),.04));
+                }
+                // 배관의 이음매에서 물방울이 떨어진다.
+                float2 pipe = p-float2(2.01,.75);
+                if (pipe.y>0)
+                {
+                    light = lerp(light,.12+.47*exp(-33*abs(pipe.x+.034)),step(abs(pipe.x),.097));
+                    light += .30*panel(float2(pipe.x,frac(pipe.y)-.061),float2(.13,.046));
+                }
+                else light += .68*panel(pipe+float2(0,.75*frac(_Progress*5)),float2(.015,.032));
+                return light;
+            }
+
+            // 바닥에 나뒹구는 물병과 뜯긴 포장지, 손 옆의 열쇠와 직인함이다.
+            float landingFloor(float2 p, float light, inout float3 emission)
+            {
+                float2 shadow = (p-float2(-.21,5.38))*float2(1.12,2.14);
+                light *= .18+.82*smoothstep(.48,1.16,length(shadow));
+                float puddle = length(p-float2(2.01,5.64));
+                light += .33*(1-smoothstep(.014,.039,abs(puddle-.23*frac(_Progress*5))));
+                float2 bottle = p-float2(.79,4.76);
+                bottle = mul(float2x2(.94,.34,-.34,.94),bottle);
+                float glass = stroke(bottle,float2(-.135,0),float2(.08,0),.067);
+                light += .62*glass-.46*stroke(bottle,float2(-.135,0),float2(.08,0),.046);
+                light += .45*panel(bottle-float2(.171,0),float2(.044,.032));
+                emission.b += .54*panel(bottle,float2(.052,.060));
+                float2 wrap = p-float2(-.17,4.70);
+                wrap.x += .37*wrap.y;
+                wrap.y += .014*abs(frac(wrap.x*32)-.5);
+                light += panel(wrap,float2(.126,.12))*(.49+.19*noiseAt(floor(wrap*38)));
+                light -= .42*panel(wrap,float2(.086,.064));
+                float2 box = p-float2(-.73,4.78);
+                emission += float3(.84,.48,.08)*(panel(box,float2(.11,.096))-.56*panel(box,float2(.086,.065)));
+                emission += float3(.46,.23,.04)*panel(box+float2(0,.133),float2(.11,.032));
+                light += .78*panel(box+float2(0,.104),float2(.023,.03));
+                float2 key = p-float2(-.61,5.02);
+                emission += float3(.07,.46,1)*step(abs(key.x),.65*(.09-key.y))*step(-.075,key.y);
+                light += .66*panel(key-float2(.11,-.053),float2(.079,.018));
+                return light;
+            }
+
+            // 왼쪽 계단의 앞면, 디딤판과 옆면 중 광선이 처음 닿는 면을 찾는다.
+            float stairFlight(float3 eye, float3 ray, inout float3 p, float light, inout float3 emission)
+            {
+                if (p.x>-.89) return light;
+                float side = (-.89-eye.x)/ray.x;
+                [loop] for (int k=0;k<8;k++)
+                {
+                    float height = .18*(k+1);
+                    float frontZ = 3.83+.24*k;
+                    float front = (frontZ-eye.z)/ray.z;
+                    float top = ray.y<0 ? (height-eye.y)/ray.y : 0;
+                    float3 hit = eye+ray*max(side,max(front,top));
+                    if (hit.z>=min(p.z,frontZ+.24) || hit.y>height+.001) continue;
+                    p = hit;
+                    light = top>front ? .41 : .16;
+                    if (side>max(top,front)) light = .095;
+                    else light += .43*step(height-.028,hit.y)*step(top,front);
+                    emission = 0;
+                    break;
+                }
+                float2 rail = eye.zy+ray.zy*side;
+                float rise = .75*(rail.x-3.83);
+                float post = abs(frac((rail.x-3.83)/.84+.5)-.5);
+                if (rail.x>=3.83 && rail.y<rise+1.04 && rail.y>rise)
+                {
+                    float bar = min(abs(rail.y-rise-1),abs(rail.y-rise-.56));
+                    float mask = step(min(post,bar),.032);
+                    light *= 1-mask;
+                    emission = lerp(emission,float3(.79,.54,.12),mask);
                 }
                 return light;
             }
@@ -363,6 +472,7 @@ Shader "Investigation/RecoveryFeed"
                 bool pool = _Reservoir.x > .5;
                 bool control = _Security.x + _Security.y > .5;
                 bool archive = _Archive.x > .5;
+                bool stairs = _Placement.w > .5;
                 float2 grip = control ? float2(1.4,.93) : float2(-.71,.64);
                 float travel = smoothstep(0, .85, t);
                 float3 eye = float3(.38*sin(t*4 + seed)*(1-travel), 1.1 + .014*sin(t*35), 2.65*travel);
@@ -373,21 +483,42 @@ Shader "Investigation/RecoveryFeed"
                     eye.z *= .80;
                     ray.y -= .15;
                 }
-                if (archive)
+                if (stairs)
+                {
+                    eye.y += .31*(1-travel);
+                    ray.y = v.y-.10-.025*travel;
+                }
+                else if (archive)
                 {
                     eye.y += .35;
-                    ray.y = v.y-.06+.89*_Contact*smoothstep(.24,.87,t);
+                    ray.y = v.y-.06;
                 }
-                float side = (2.75 - sign(ray.x)*eye.x) / max(abs(ray.x), .001);
+                float side = ((stairs ? 2.25 : 2.75) - sign(ray.x)*eye.x) / max(abs(ray.x), .001);
                 float level = (ray.y > 0 ? 3.2-eye.y : eye.y) / max(abs(ray.y), .001);
-                float end = (8.5-eye.z)/ray.z;
+                float end = ((stairs ? 5.75 : 8.5)-eye.z)/ray.z;
                 float distanceToWall = min(end, min(side, level));
                 float3 p = eye + ray * distanceToWall;
                 float2 tiles = abs(frac(p.xz) - .5);
                 float light = .3;
                 float target = 0;
                 float3 emission = 0;
-                if (level < min(end,side))
+                if (stairs)
+                {
+                    float2 concrete = side<end ? p.zy : p.xy;
+                    if (level < min(side,end)) concrete = p.xz;
+                    float2 joints = abs(frac(concrete*float2(.8,1.5))-.5);
+                    light = .28+.075*noiseAt(floor(concrete*36))-.09*step(.492,max(joints.x,joints.y));
+                    if (level < min(side,end) && ray.y<0)
+                        light = landingFloor(p.xz,.68*light,emission);
+                    else if (end < min(side,level))
+                        light = landingWall(p.xy,light,emission);
+                    else light *= .58;
+                    light = stairFlight(eye,ray,p,light,emission);
+                    distanceToWall = (p.z-eye.z)/ray.z;
+                    if (_Contact > .5)
+                        target = seatedWorker(eye,normalize(ray),light)*smoothstep(.28,.77,t);
+                }
+                else if (level < min(end,side))
                 {
                     light = .24 + .04*noiseAt(floor(p.xz)) - .13*step(.487,max(tiles.x, tiles.y));
                     if (ray.y < 0)
@@ -395,7 +526,6 @@ Shader "Investigation/RecoveryFeed"
                         if (pool) light = reservoirFloor(p.xz,t,emission,target);
                         else light += .17*step(abs(p.x),.02)*step(.5,frac(p.z));
                     }
-                    else if (archive && _Contact>.5) light = ceilingDebris(eye,ray,p.xz,target);
                     else light += 1.45 * panel(float2(p.x,frac(p.z*.4)-.5),float2(.7,.037));
                 }
                 else if (side < end)
@@ -499,7 +629,7 @@ Shader "Investigation/RecoveryFeed"
                     emission = lerp(emission,float3(.98,.72,.10),bars);
                     target *= 1-bars;
                 }
-                else if (_Contact > .5 && !control && !archive)
+                else if (_Contact > .5 && !control && !archive && !stairs)
                 {
                     float d = heat(eye,normalize(ray),grip,1);
                     light *= 1 - .92*(1-smoothstep(0,.12,d));

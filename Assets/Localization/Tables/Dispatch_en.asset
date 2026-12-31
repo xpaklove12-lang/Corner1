@@ -23,7 +23,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049860
-    m_Localized: "I have {1} restored photos. The last one looks like {0}."
+    m_Localized: "I checked all {1} photos against the plan. I think it’s {0}."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049863
@@ -59,7 +59,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049892
-    m_Localized: "Wrong room. Let me check the photos against the plan again."
+    m_Localized: "Wrong place. Let me check the photos against the plan again."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049893
@@ -83,7 +83,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220874870784
-    m_Localized: "Wait. It might be another room."
+    m_Localized: "Wait. It might be somewhere else."
     m_Metadata:
       m_Items: []
   - m_Id: 403502126231552

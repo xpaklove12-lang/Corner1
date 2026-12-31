@@ -37,7 +37,8 @@ namespace EyeMaze
         ExitSign = 1048576,
         BlockedBridge = 2097152,
         RightTanks = 4194304,
-        LeftExit = 8388608
+        LeftExit = 8388608,
+        ClosedStairs = 16777216
     }
 
     /// <summary>눈 하나로 시작하는 사건의 정답 장소와 출동 횟수, 실종자 명단과 검색 항목.</summary>
@@ -92,28 +93,35 @@ namespace EyeMaze
             internal int Gender => _gender;
         }
 
-        /// <summary>수색할 수 있는 시설 하나의 문구 key와 구역</summary>
+        /// <summary>도면과 파견 보고, 회수기에서 같은 장소를 가리키는 이름과 기록, 설비.</summary>
         [Serializable]
-        private sealed class Candidate
+        internal class Facility
         {
             [Tooltip("시설 이름 문구 key. 뒤에 .record를 붙인 key가 시설 기록이다")]
             [SerializeField] private LocalizedString _key;
             [SerializeField] private LocalizedString _note;
+            [Tooltip("도면과 회수기 화면에 함께 표시할 설비")]
+            [SerializeField] private FacilityEquipment _equipment;
+
+            internal LocalizedString Key => _key;
+            internal LocalizedString Note => _note;
+            internal FacilityEquipment Equipment => _equipment;
+        }
+
+        /// <summary>현행 시설과 두 도면이 공유하는 방의 좌표와 출입구.</summary>
+        [Serializable]
+        private sealed class Candidate : Facility
+        {
             [Tooltip("관할도 구역. 예: B7")]
             [SerializeField] private string _block;
             [Tooltip("평면도 왼쪽 위를 기준으로 한 방의 위치와 크기 (720 × 432)")]
             [SerializeField] private RectInt _room;
             [Tooltip("방 안에서 복도로 나가는 방향")]
             [SerializeField] private DoorSide _door;
-            [Tooltip("도면과 회수기 화면에 함께 표시할 설비")]
-            [SerializeField] private FacilityEquipment _equipment;
 
-            internal LocalizedString Key => _key;
-            internal LocalizedString Note => _note;
             internal string Block => _block;
             internal RectInt Room => _room;
             internal DoorSide Door => _door;
-            internal FacilityEquipment Equipment => _equipment;
         }
 
         /// <summary>사진이 가리키는 범위 한 조각. 원, 부채꼴 또는 강처럼 길게 이어진 띠다. 자리는 관할도의 왼쪽 위가 0이고 구역 한 칸이 1이다.</summary>
@@ -164,10 +172,16 @@ namespace EyeMaze
 
             [Tooltip("사고 전의 기억처럼 장소를 추리할 때 제외할 사진")]
             [SerializeField] private bool _memoryOnly;
+            [Tooltip("사진에서 찾은 설비 중 하나라도 있는 방을 표시한다. 비워 두면 후보를 더 좁히지 않는다.")]
+            [SerializeField] private FacilityEquipment _equipment;
+            [Tooltip("평면도에서 사진과 대조할 방향과 설비")]
+            [SerializeField] private LocalizedString _hint;
             [Tooltip("지리 지도에서 위에서부터 차례로 칠하는 조각")]
             [SerializeField] private Area[] _areas = new Area[0];
 
             internal bool MemoryOnly => _memoryOnly;
+            internal FacilityEquipment Equipment => _equipment;
+            internal string Hint => _hint.GetLocalizedString();
 
             /// <summary>점 point가 조각 가운데 하나에 들어온 깊이를 반환한다. 모두 밖이면 음수다. 칠하는 차례는 order에, 지우는 차례는 erase에 0에서 1로 담는다.</summary>
             internal float Depth(Vector2 point, out float order, out float erase)
@@ -202,6 +216,8 @@ namespace EyeMaze
         [SerializeField] private PlanStructure[] _structures = Array.Empty<PlanStructure>();
         [Tooltip("시신이 있는 관할도 구역. 예: H6")]
         [SerializeField] private string _site;
+        [Tooltip("구도면에서만 수색할 수 있는 발견 장소. 설비가 없으면 현행 도면을 사용한다.")]
+        [SerializeField] private Facility _oldSite = new Facility();
         [Tooltip("시신이 없는 곳에 수사팀을 보낼 수 있는 횟수. 이만큼 틀리면 게임오버다")]
         [SerializeField, Min(1)] private int _attempts = 2;
         [Tooltip("건물 평면도에서는 해당 구역의 모든 방, 지리 지도에서는 모든 범위에 드는 곳이 후보다.")]
@@ -231,10 +247,13 @@ namespace EyeMaze
         internal int Attempts => _attempts;
         internal int JobCount => JobOptions().Length;
         internal int PeopleCount => _people.Length;
+        internal int OwnerIndex => _owner;
         internal string OwnerName => NameOf(_owner);
         internal string OwnerAssignment => $"{JobOf(_owner)}  /  {WorkplaceOf(_owner)}";
         internal LocalizedString[] BodyFacts => _bodyFacts;
         internal string Site => _site;
+        internal bool HasOldPlan => _oldSite.Equipment != FacilityEquipment.None;
+        internal LocalizedString SiteName => FacilityAt(_site);
         internal bool IsFacility => _isFacility;
         internal string PlanTitle => _planTitle.GetLocalizedString();
         internal IReadOnlyList<RectInt> Halls => _halls;
@@ -250,14 +269,18 @@ namespace EyeMaze
                 Debug.LogWarning($"[신원 확인] {name}의 직업이 {jobs}가지다. 버튼은 {JOB_SLOTS}개라 나머지 직업은 고를 수 없다.", this);
         }
 
-        /// <summary>후보 번호 candidate의 시설 이름 문구 key를 반환한다.</summary>
-        internal LocalizedString CandidateKey(int candidate) => _candidates[candidate].Key;
+        /// <summary>구도면 여부 oldPlan과 후보 번호 candidate로 해당 도면에서 수색할 시설을 반환한다.</summary>
+        internal Facility RoomAt(int candidate, bool oldPlan) =>
+            oldPlan && HasOldPlan && BlockOf(candidate) == _site ? _oldSite : _candidates[candidate];
 
-        /// <summary>지도 좌표 block으로 지정한 출동 장소의 시설 이름 문구를 반환한다.</summary>
-        internal LocalizedString FacilityAt(string block) => Array.Find(_candidates, candidate => candidate.Block == block).Key;
+        /// <summary>방 코드 block과 도면 선택 oldPlan에 해당하는 시설을 반환한다.</summary>
+        internal Facility RoomIn(string block, bool oldPlan) => RoomAt(IndexOfRoom(block), oldPlan);
 
-        /// <summary>후보 번호 candidate에 해당하는 시설 기록을 반환한다.</summary>
-        internal LocalizedString CandidateRecord(int candidate) => _candidates[candidate].Note;
+        /// <summary>검안 기록에 넣을 방 코드 block의 실제 발견 장소 이름을 반환한다.</summary>
+        internal LocalizedString FacilityAt(string block) => RoomIn(block, HasOldPlan).Key;
+
+        /// <summary>파견한 방 코드 block과 시설 room이 실제 발견 장소에 해당하는지 반환한다.</summary>
+        internal bool IsSite(string block, Facility room) => block == _site && (!HasOldPlan || room == _oldSite);
 
         /// <summary>후보 번호 candidate의 구역을 반환한다.</summary>
         internal string BlockOf(int candidate) => _candidates[candidate].Block;
@@ -270,18 +293,32 @@ namespace EyeMaze
             return -1;
         }
 
-        /// <summary>후보 번호 candidate에 등록된 실제 설비를 반환한다.</summary>
-        internal FacilityEquipment EquipmentAt(int candidate) => _candidates[candidate].Equipment;
-
-        /// <summary>회수기를 보낸 방 block의 설비를 반환한다. 지리 지도에서는 설비를 사용하지 않는다.</summary>
-        internal FacilityEquipment EquipmentIn(string block) =>
-            _isFacility ? Array.Find(_candidates, candidate => candidate.Block == block).Equipment : FacilityEquipment.None;
-
         /// <summary>후보 번호 candidate의 크기와 문 방향으로 방 안에서 출구를 보는 좌표계를 반환한다.</summary>
         internal PlanSpace SpaceAt(int candidate) => new PlanSpace(_candidates[candidate].Room, _candidates[candidate].Door);
 
         /// <summary>사진 번호 photo가 수색 시점 이전에 기록된 기억이면 참을 반환한다.</summary>
         internal bool MemoryOnly(int photo) => _ranges[photo].MemoryOnly;
+
+        /// <summary>현재 사진 photo에서 살펴볼 방향과 설비를 현재 언어로 반환한다.</summary>
+        internal string PlanHint(int photo) => _ranges[photo].Hint;
+
+        /// <summary>도면 plan에서 받은 사진 photos의 공통 후보와 보고 있는 사진 selected의 범위를 방별 비트로 반환한다. oldPlan이면 구도면 설비를 사용한다.</summary>
+        internal (int Common, int Current) MatchRooms(IdentityCase plan, bool oldPlan, int[] photos, int selected)
+        {
+            int common = -1;
+            int current = 0;
+            foreach (int photo in photos)
+            {
+                FacilityEquipment equipment = _ranges[photo].Equipment;
+                if (equipment == FacilityEquipment.None) continue;
+                int rooms = 0;
+                for (int i = 0; i < plan.CandidateCount; i++)
+                    if ((plan.RoomAt(i, oldPlan).Equipment & equipment) != 0) rooms |= 1 << i;
+                common &= rooms;
+                if (photo == selected) current = rooms;
+            }
+            return (common == -1 ? 0 : common, current);
+        }
 
         /// <summary>사진 번호 photo의 범위에서 관할도의 점 point가 안쪽으로 들어온 깊이를 반환한다. 밖이면 음수다. 칠하는 차례는 order에, 지우는 차례는 erase에 담는다.</summary>
         internal float RangeDepth(int photo, Vector2 point, out float order, out float erase) => _ranges[photo].Depth(point, out order, out erase);

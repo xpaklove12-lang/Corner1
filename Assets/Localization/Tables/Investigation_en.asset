@@ -681,6 +681,90 @@ MonoBehaviour:
     m_Localized: "Search candidate"
     m_Metadata:
       m_Items: []
+  - m_Id: 719890090000129
+    m_Localized: "Old plan"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000130
+    m_Localized: "Current plan"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000131
+    m_Localized: "Closed Stairs"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000132
+    m_Localized: "Behind the B4 archive. Green exit light and water pipe. Both fire doors sealed."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000133
+    m_Localized: "Old plan   /   {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000134
+    m_Localized: "West transfer wing · window"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000135
+    m_Localized: "West · stairs facing a door"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000136
+    m_Localized: "West · across from red rails"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000137
+    m_Localized: "East water wing · pool"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000138
+    m_Localized: "East · walkway over water"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000139
+    m_Localized: "East · submerged steps"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000140
+    m_Localized: "Central control · screens"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000141
+    m_Localized: "Central · mesh gate"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000142
+    m_Localized: "Central · live feed"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000143
+    m_Localized: "South records · exit sign"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000144
+    m_Localized: "South · pipe near exit sign"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000145
+    m_Localized: "South · doors on old plan"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000146
+    m_Localized: "Photo {0}   /   {1}   ·   {2} matches"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000147
+    m_Localized: "Orange outline  Photo     Blue  Matches     Select a wing to list rooms"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000148
+    m_Localized: "Show all"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000149
+    m_Localized: "Matches"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

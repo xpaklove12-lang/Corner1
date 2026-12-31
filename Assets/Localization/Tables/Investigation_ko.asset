@@ -696,6 +696,90 @@ MonoBehaviour:
     m_Localized: "수색 후보"
     m_Metadata:
       m_Items: []
+  - m_Id: 719890090000129
+    m_Localized: "구도면"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000130
+    m_Localized: "현행 도면"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000131
+    m_Localized: "폐쇄 계단"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000132
+    m_Localized: "B4 보존 서고 뒤. 녹색 유도등과 급수 배관. 위아래 방화문 폐쇄."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000133
+    m_Localized: "구도면   /   {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000134
+    m_Localized: "서쪽 이송동 · 관찰창"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000135
+    m_Localized: "서쪽 · 문 맞은편 계단"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000136
+    m_Localized: "서쪽 · 붉은 난간 맞은편"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000137
+    m_Localized: "동쪽 수처리동 · 수조"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000138
+    m_Localized: "동쪽 · 수조 위 보행교"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000139
+    m_Localized: "동쪽 · 물속으로 난 계단"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000140
+    m_Localized: "중앙 관제동 · 모니터 여러 대"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000141
+    m_Localized: "중앙 · 철망 차단문"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000142
+    m_Localized: "중앙 · 실시간 수신"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000143
+    m_Localized: "남쪽 기록동 · 녹색 유도등"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000144
+    m_Localized: "남쪽 · 유도등과 급수 배관"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000145
+    m_Localized: "남쪽 · 구도면의 방화문"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000146
+    m_Localized: "사진 {0}   /   {1}   ·   공통 {2}곳"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000147
+    m_Localized: "주황 테두리  현재 사진    파란 방  공통 후보    구역을 눌러 목록 보기"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000148
+    m_Localized: "전체 보기"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000149
+    m_Localized: "후보만"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

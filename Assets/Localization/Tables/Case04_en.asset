@@ -711,7 +711,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003011
-    m_Localized: "Reader working. Only the night worker in Reading Room 2 failed the scan.\n\nLong scratch on the band. ID ends in 17. Replacement requested. I’ll fit it in the morning."
+    m_Localized: "Reader working. Only one night worker from Reading Room 2 failed the scan.\n\nLong scratch on the band. ID ends in 17. Replacement requested.\n“I’ll fit the new one tomorrow morning.” I promised."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003012
@@ -843,11 +843,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003049
-    m_Localized: "The night controller’s red seal shows faintly through the paper. The dispatch log says Reading Room 2 sent originals only to each unit’s night chief."
+    m_Localized: "A red seal shows through the paper. The signature is smeared. The log shows Reading Room 2 sent originals only to each unit’s night chief."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003050
-    m_Localized: "Access log · Reading Room 2\nScan failed. Manual override. One person entered. No further traffic before the notice.\nSeal used inside. Only the night controller or their deputy has access.<page>Last transmission · After notice receipt\n“Gate shut. Feet on the screen. Behind me… Kill the camera. I can see my back.”\nJust before the live feed cut out, subject depth locked at 1 mm."
+    m_Localized: "Access log · Reading Room 2\nBand scan failed. Door opened manually. One person entered. No further traffic before the notice.\nSeal used at this terminal. Only the night controller or acting night controller may issue notices, regardless of unit.<page>Last transmission · After notice receipt\n“Gate shut. Feet on the screen. Behind me… Kill the camera. I can see my back.”\nJust before the live feed cut out, subject depth locked at 1 mm."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003051
@@ -907,7 +907,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004002
-    m_Localized: "Two employees match the available records.\nWristband scan failed. Unable to distinguish them."
+    m_Localized: "Reading Room 2. ID ending in 17. Authority to seal notices.\nTwo staff members match all three records."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004003
@@ -915,15 +915,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004004
-    m_Localized: "One vital signal in the Foundation.\nEye record F-04 restored from the other employee."
+    m_Localized: "One vital signal underground. Eye record F-04 recovered from the other employee.\nReported missing weeks before the incident."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004005
-    m_Localized: "I’ll see what they saw when they died? Is the camera off?"
+    m_Localized: "Weeks ago? Can you show me where they were last seen?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004006
-    m_Localized: "Live camera off. Only still images can be recovered.\nNo recorded injuries from viewing stills."
+    m_Localized: "Last location unknown. Layout differs from the current plan.\nRestore three photos to compare with the old plan."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004007
@@ -947,55 +947,55 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004012
-    m_Localized: "Shelving and exit signs\nEach long rectangle is one row of shelves. An X-braced gate marks a freight lift.\n\nRecord the green exit sign’s side as seen from inside the room facing the door."
+    m_Localized: "South Archives · Plan comparison\nThe owner of F-04 went missing weeks before the incident while checking an old plan. The date on the lens is when it was read.\n\nRestore all three photos and open the old plan in the south wing. Match the floor sign and fire doors. Send the unit to the passage missing from the current plan."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004013
-    m_Localized: "Bodies on the ceiling"
+    m_Localized: "A light on B4"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004014
-    m_Localized: "I run between three rows of shelves.\nTwo staff lie on the ceiling, flanking the light."
+    m_Localized: "A narrow, dark concrete stairwell.\nA B4 sign beside a green exit light."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004015
-    m_Localized: "I run between three parallel rows of shelves. Two colleagues lie on the ceiling. One is curled up, the other has both arms spread wide."
+    m_Localized: "The emergency stairs from the old plan. It’s cramped and dark. B4 on the concrete wall. Only the green exit light is on."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004016
-    m_Localized: "Parallel shelves"
+    m_Localized: "B4 floor sign"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004017
-    m_Localized: "Shoes above the door"
+    m_Localized: "Between two doors"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004018
-    m_Localized: "An X-braced freight lift faces the doorway.\nTwo black shoes stand on the ceiling above the door."
+    m_Localized: "Both steel fire doors are locked.\nDozens of tally marks. A leaking pipe."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004019
-    m_Localized: "An X-braced freight lift faces the door across the hall. The green sign on the right wall and the toes of both shoes on the ceiling point right."
+    m_Localized: "The steel fire doors above and below are still locked. One mark on the wall each day. Dozens now. I catch the drips from the pipe and drink."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004020
-    m_Localized: "X-braced gate"
+    m_Localized: "Days on the wall"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004021
-    m_Localized: "Upside-down face"
+    m_Localized: "Out of reach"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004022
-    m_Localized: "The white arrow turns up. From the ceiling,\na face with no eyes, nose or mouth leans in."
+    m_Localized: "A limp hand reaches for the lower door.\nAn empty bottle and empty ration wrappers."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004023
-    m_Localized: "I look up into a smooth white face, upside down. The arrow turns up. A chair, the papers and my body fall toward the ceiling."
+    m_Localized: "I slump on the bottom steps. My water bottle is empty. Only the empty ration wrappers are left. I reach out to knock. My arm won’t lift."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004024
-    m_Localized: "Exit arrow"
+    m_Localized: "Outstretched hand"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004025
@@ -1047,11 +1047,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004037
-    m_Localized: "No match for eye F-04 on the floor of {0}.\nScan redirected. Owner located on ceiling."
+    m_Localized: "Owner of eye F-04 located during search of {0}.\nFound dead, slumped on the lower steps."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004038
-    m_Localized: "Papers, a chair and a man lie together on the ceiling. The white arrow on the green exit sign points to the spot where all three struck."
+    m_Localized: "B4, behind the Preservation Archive in the south wing. Both fire doors on the closed stairwell are locked. A man sits slumped on the lower steps, a blue triangular key in his hand. Brass seal case recovered beside him."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004044
@@ -1059,7 +1059,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004045
-    m_Localized: "Navy paint has chipped off the triangular grip. The tip is triangular too."
+    m_Localized: "A blue key found in the man’s hand. Both the grip and the tip are triangular."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004046
@@ -1067,19 +1067,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004047
-    m_Localized: "Brass seal case"
+    m_Localized: "Personal brass seal case"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004048
-    m_Localized: "The brass lid is worn at the corners. Red seal ink stains the central clasp."
+    m_Localized: "A worn brass case with an individual issue number inside the lid. The seal is still inside."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004049
-    m_Localized: "A square seal with a double red border marks the back below the hinge. Only the night controller and acting controller hold these cases."
+    m_Localized: "A red square with a double border is stamped below the hinge. The night controller and the acting night controller are each issued a case."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004050
-    m_Localized: "Handover notebook · Checking originals\nA passage we erased is back on the copied plan. Going to the archive to check the original. The acting controller will issue notices in my absence.<page>Night seal log\nOriginal opened in the Preservation Archive.\nBefore the file was returned, the acting controller’s seal was used in Reading Room 2.\nNotice issued prohibiting live capture."
+    m_Localized: "Handover notebook · Weeks before the incident\nGoing to the Preservation Archive in the south wing to check a stairwell shown only on the old plan. I’m taking my seal case. The acting night controller will use their own seal for notices while I’m away.<page>Seal log · Night of the incident\nNight controller missing for weeks. No use of the controller’s seal since the disappearance.\nThe acting controller used a separately issued seal in Reading Room 2.\nNotice   Live capture prohibited. Verify identity using employee ID records only."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004051
@@ -1103,7 +1103,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004056
-    m_Localized: "Files memory readings. Takes custody of a seal case when the night controller is absent."
+    m_Localized: "Memory Lab. Reads the memories of the dead and reviews incidents. Own seal case."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004057
@@ -1127,7 +1127,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004062
-    m_Localized: "Revises site plans and issues night notices. Holds a seal case."
+    m_Localized: "Site Control. Updates plans and issues night notices. Unit key and personal seal case."
     m_Metadata:
       m_Items: []
   references:

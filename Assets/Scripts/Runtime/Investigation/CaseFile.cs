@@ -8,10 +8,12 @@ namespace EyeMaze
         internal const string BELONGINGS = "case.belongings";
         internal const string MESSAGES = "case.messages";
         internal const string WANTED = "case.wanted";
+        internal const string JOURNAL = "case.journal";
 
         private readonly bool _numbered;
 
-        private string FileText => (Id == PROFILE ? Case.DocumentOf(Id).Title : Case.DocumentOf(Id).File).GetLocalizedString();
+        private string FileText => Id == JOURNAL ? FoundationExit.Text("journalFile") :
+            (Id == PROFILE ? Case.DocumentOf(Id).Title : Case.DocumentOf(Id).File).GetLocalizedString();
 
         internal CaseDay Case { get; }
         internal string Id { get; }
@@ -42,6 +44,7 @@ namespace EyeMaze
         {
             get
             {
+                if (Id == JOURNAL) return FoundationJournal.Summary(Case);
                 string text = Case.Text(Case.DocumentOf(Id).Body, Id == AUTOPSY ? CaseStage.Discovery : CaseStage.Start);
                 return Id == AUTOPSY ? text.Replace("[facility]", Case.Identity.FacilityAt(Case.Identity.Site).GetLocalizedString()) : text;
             }

@@ -185,10 +185,40 @@ MonoBehaviour:
     _equipment: 4
   _ranges:
   - _memoryOnly: 0
+    _equipment: 1
+    _hint:
+      m_TableReference:
+        m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
+      m_TableEntryReference:
+        m_KeyId: 719890090000134
+        m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     _areas: []
   - _memoryOnly: 0
+    _equipment: 2
+    _hint:
+      m_TableReference:
+        m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
+      m_TableEntryReference:
+        m_KeyId: 719890090000135
+        m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     _areas: []
   - _memoryOnly: 0
+    _equipment: 2
+    _hint:
+      m_TableReference:
+        m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
+      m_TableEntryReference:
+        m_KeyId: 719890090000136
+        m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     _areas: []
   _ages:
   - m_TableReference:

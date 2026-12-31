@@ -604,7 +604,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002000
-    m_Localized: "F-01 closed.\nOne person passed through. The man holding the door went into cardiac arrest upon eye contact."
+    m_Localized: "F-01 closed. Door held open for 46 seconds. One person passed.\nThe man at the door died on eye contact."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002001
@@ -620,7 +620,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002004
-    m_Localized: "One night worker from Reading Room 2.\nSame band in a pre-incident record from F-02. Scene audio quarantined."
+    m_Localized: "One night worker from Reading Room 2. Same band in an earlier photo from F-02.\nScene audio quarantined."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002005
@@ -648,7 +648,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002011
-    m_Localized: "Faulty band on the night shift in Reading Room 2. Open the door manually.\n\nIt shuts the instant you let go of the handle. Hold it until they’re through."
+    m_Localized: "Faulty band on the night shift in Reading Room 2. Open the door manually.\nIt shuts the instant you let go. Hold it until they’re through.\n\nPassage sensor   Manual override, 46 seconds. One person passed."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002012
@@ -784,7 +784,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002050
-    m_Localized: "Duty log · Before drainage pump check\nReader working. Only the night worker in Reading Room 2 failed the scan.\nLong scratch on the band. ID ends in 17. Replacement requested. I’ll fit it in the morning.<page>Inspection transcript · Singing removed\n“Pump power off. …Why can I still hear it when I run?”\nRunning footsteps stop.\n“Just one more line.”\nSteps descend in time with the song."
+    m_Localized: "Duty log · Before drainage pump check\nReader working. Only one night worker from Reading Room 2 failed the scan.\nLong scratch on the band. ID ends in 17. Replacement requested.\n“I’ll fit the new one tomorrow morning.” I promised.<page>Inspection transcript · Singing removed\n“Pump power off. …Why can I still hear it when I run?”\nRunning footsteps stop.\n“Just one more line.”\nSteps descend in time with the song."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002051

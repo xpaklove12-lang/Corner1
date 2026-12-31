@@ -402,7 +402,11 @@ namespace EyeMaze
                     for (int i = 0; i < _reader.CaseCount; i++)
                         CompleteTransfer(_threads[lab], FileOf(_reader.CaseAt(i), CaseFile.AUTOPSY));
                 }
-                else CompleteTransfer(_threads[lab], FileOf(day, CaseFile.AUTOPSY));
+                else
+                {
+                    CompleteTransfer(_threads[lab], FileOf(day, CaseFile.AUTOPSY));
+                    if (day.Identity.IsFacility) _identity.IdentifyRecoveredStaff();
+                }
             }, cue: ClockCue.Offer(CaseFile.AUTOPSY));
             SelectContact(lab);
         }

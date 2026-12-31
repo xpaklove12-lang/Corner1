@@ -392,11 +392,25 @@ namespace EyeMaze
         private bool CanSubmit => Usable && Now.Person != NONE && !IsClosed(Now.Person)
             && !Now.Excluded.Contains(Now.Person) && _messenger.AutopsyReceived && ItemsReady;
 
-        /// <summary>고른 사람의 신원을 판정하고 정답은 기록에 추가한다. 오답은 한 번만 차감하고 제출한 이름을 결과창에 넘긴다.</summary>
+        /// <summary>재단에서 회수한 시신의 등록 정보를 읽어 신원을 확정하고 현장 기록을 연다.</summary>
+        internal void IdentifyRecoveredStaff()
+        {
+            if (Confirmed) return;
+            Now.Person = Case.OwnerIndex;
+            _desktop.InspectStaff(_calendar.Current, Now.Person);
+            SubmitPerson(Now.Person);
+        }
+
+        /// <summary>조회를 마치고 제출할 수 있는 후보를 골랐을 때 그 사람의 신원을 판정한다.</summary>
         public void Submit()
         {
             if (!CanSubmit) return;
-            int person = Now.Person;
+            SubmitPerson(Now.Person);
+        }
+
+        /// <summary>person을 회수 기록과 비교하고 일치하면 등록하며, 다르면 남은 기회를 차감해 판정 창에 전달한다.</summary>
+        private void SubmitPerson(int person)
+        {
             GameSound.Play(SoundCue.IdentityPress);
             Now.Confirmed = Case.IsOwner(person);
             Now.Message = Confirmed ? _textIdentityDone : _textIdentityWrong;
@@ -404,7 +418,7 @@ namespace EyeMaze
             {
                 _identified.Add(Case.KeyOf(person));
                 _desktop.UpdateDocument();
-                Refresh();
+                if (isActiveAndEnabled) Refresh();
             }
             else
             {

@@ -53,7 +53,7 @@ namespace EyeMaze
         [SerializeField] private RemovalCutscene _removalScene;
         [SerializeField] private GameOverWindow _gameOver;
         private string _district;
-        private LocalizedString _facility;
+        private IdentityCase.Facility _destination;
         private LocalizedString _replyKey;
         private LocalizedString _actionKey;
         private Step _step;
@@ -116,15 +116,15 @@ namespace EyeMaze
         /// <summary>화면 좌표 point와 카메라 camera로 대화 스크롤을 제외한 영역만 보고 창이 입력을 막도록 판정한다.</summary>
         public bool IsRaycastLocationValid(Vector2 point, Camera camera) => !_log.Contains(point, camera);
 
-        /// <summary>지도에서 확정한 district의 시설을 보고하고 강연수가 출동 여부를 묻게 한다.</summary>
+        /// <summary>지도에서 확정한 district의 시설을 보관하고 그 이름으로 출동 여부를 묻는다.</summary>
         internal void Begin(string district)
         {
             _district = district;
-            _facility = _reader.PlanFor(district).FacilityAt(district);
+            _destination = _reader.FacilityIn(district);
             _step = Step.Deploy;
             gameObject.SetActive(true);
             _reader.KeepReportTime();
-            _messenger.AppendReply(_textOperationReport, _facility, ClockCue.REPORT,
+            _messenger.AppendReply(_textOperationReport, _destination.Key, ClockCue.REPORT,
                 _reader.MapCase.Identity.IsFacility ? _reader.MapCase.Identity.SpatialPhotoCount : _reader.MapPhotoCount);
             AskDeploy();
         }
@@ -137,7 +137,7 @@ namespace EyeMaze
         {
             if (_handledFrame == Time.frameCount || _step != Step.Deploy || Time.unscaledTime < _next) return;
             _handledFrame = Time.frameCount;
-            _messenger.AppendReply(_textOperationReconsider, _facility, ClockCue.RECONSIDER);
+            _messenger.AppendReply(_textOperationReconsider, _destination.Key, ClockCue.RECONSIDER);
             // 답장을 보내는 소리를 낸다.
             GameSound.Play(SoundCue.ChatSend);
             _messenger.EndReport();
@@ -150,7 +150,7 @@ namespace EyeMaze
             CaseDay day = _reader.Day;
             var time = _reader.ClockOf(day);
             if (key == _replyKey) time = day.ClockAt(ReplyCue, time);
-            return string.Format(day.Text(key, time), _facility.GetLocalizedString());
+            return string.Format(day.Text(key, time), _destination.Key.GetLocalizedString());
         }
 
         private string ReplyCue => _step switch
@@ -168,7 +168,7 @@ namespace EyeMaze
             _next = float.PositiveInfinity;
             _replyKey = null;
             RefreshLanguage();
-            _messenger.ReceiveLines(key, complete, _facility, cue);
+            _messenger.ReceiveLines(key, complete, _destination.Key, cue);
         }
 
         /// <summary>단계 step에 맞는 답장 reply와 버튼 action을 설정하고 연속 입력을 잠시 막는다.</summary>
@@ -190,7 +190,7 @@ namespace EyeMaze
             if (_handledFrame == Time.frameCount || _step == Step.Search || _step == Step.Depart || Time.unscaledTime < _next) return;
             _handledFrame = Time.frameCount;
             _log.Latest();
-            _messenger.AppendReply(_replyKey, _facility, ReplyCue);
+            _messenger.AppendReply(_replyKey, _destination.Key, ReplyCue);
             // 답장을 보내는 소리를 낸다.
             GameSound.Play(SoundCue.ChatSend);
             switch (_step)
@@ -228,12 +228,10 @@ namespace EyeMaze
         {
             _reader.ApplyCue(_reader.Day, ClockCue.SEARCH);
             _caseNumber = _reader.Day.Number;
-            _found = _reader.Search();
-            if (_found) _district = _reader.Site;
+            _found = _reader.Search(_district, _destination);
             _messenger.BringToFront();
             // 화면이 다 가려진 뒤에 시계를 옮기고 창을 닫아 바뀌는 모습이 보이지 않게 한다.
-            FacilityEquipment equipment = _reader.PlanFor(_district).EquipmentIn(_district);
-            (_found ? _foundScene : _emptyScene).PlayRoom(_district, equipment, _reader.FinishTrip);
+            (_found ? _foundScene : _emptyScene).PlayRoom(_district, _destination.Equipment, _reader.FinishTrip);
             _step = Step.Search;
         }
 
@@ -262,7 +260,7 @@ namespace EyeMaze
         private void RetryFromMap()
         {
             _messenger.RevealIncoming();
-            _messenger.AppendReply(_textOperationRetry, _facility, ClockCue.RETRY);
+            _messenger.AppendReply(_textOperationRetry, _destination.Key, ClockCue.RETRY);
             GameSound.Play(SoundCue.ChatSend);
             _messenger.EndReport();
         }

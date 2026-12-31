@@ -67,6 +67,7 @@ namespace EyeMaze
         private bool _back;
         private bool _listHidden;
 
+        internal RawImage Picture => _picture;
         internal CaseDay Case => _file.Case;
         internal string ShortName => _file.ShortName;
         internal DesktopWindow Window => GetComponent<DesktopWindow>();

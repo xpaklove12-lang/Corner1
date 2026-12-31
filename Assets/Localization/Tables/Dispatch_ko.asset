@@ -23,7 +23,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049860
-    m_Localized: "복원한 사진 {1}장이야. 마지막 장면은 {0} 같아."
+    m_Localized: "사진 {1}장을 도면과 대조했어. 마지막 장소는 {0} 같아."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049863
@@ -59,7 +59,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049892
-    m_Localized: "다른 방이었나 봐. 사진이랑 평면도를 다시 볼게."
+    m_Localized: "다른 곳인가 봐. 사진이랑 도면을 다시 볼게."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049893
@@ -71,7 +71,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220874870784
-    m_Localized: "잠깐. 다른 방일지도 몰라."
+    m_Localized: "잠깐. 다른 곳일지도 몰라."
     m_Metadata:
       m_Items: []
   - m_Id: 4095050000

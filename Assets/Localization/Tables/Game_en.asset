@@ -219,11 +219,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000002
-    m_Localized: "Foundation  /  1 vital signal"
+    m_Localized: "Underground  /  1 vital signal"
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000003
-    m_Localized: "Find my name in four records. A false name will kill me."
+    m_Localized: "The night controller is dead. Who used the acting controller’s seal in Room 2?"
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000004
@@ -251,7 +251,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000010
-    m_Localized: "<b>ALL STAFF    /    LAST TRANSMISSION</b>\nHan Jae-yeong    Memory Lab · Acting night controller\n\nLive capture prohibited. Verify identity using employee ID records only.\nIf the camera shows the back of your head first, it is already too late.\n\nMy seal is at the bottom. I wrote this warning."
+    m_Localized: "<b>ALL STAFF    /    LAST TRANSMISSION</b>\nHan Jae-yeong    Memory Lab · Acting night controller\n\nLive capture prohibited. Verify identity using employee ID records only.\nIf you face the camera and see your own back first, it’s already too late.\n\nThat’s my seal as acting controller. I sent this warning from this very terminal."
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000011
@@ -263,15 +263,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000013
-    m_Localized: "I sent the notice, then crossed the white hall back to Reading Room 2.\n\n<b>Lee Do-yun</b>    He held the door for 46 seconds so I could pass. His heart stopped when he met the gaze of the thing coming down the stairs with the red rail.\n\n<b>Seo Yu-jin</b>    She meant to replace my band in the morning. She ran past her floating coworkers, then followed the song down the steps.\n\n<b>Kang Tae-o</b>    The thing on his back reached around him with both hands. His body, pressed into the screen, was 1 mm thick.\n\n<b>Lee Su-hyeon</b>    He left me the seal and went to the archive. A creature stood upside down on the ceiling. The arrow turned up and he fell beside his coworkers."
+    m_Localized: "<b>Lee Do-yun</b>    He held the door for me for 46 seconds. His heart stopped when he met that single eye.\n\n<b>Seo Yu-jin</b>    She promised to replace my band in the morning. She followed the song down the steps into the water.\n\n<b>Kang Tae-o</b>    “Kill the camera. I can see my back.” His last radio call. They found him pressed against the screen, 1 mm thick.\n\n<b>Lee Su-hyeon</b>    He left me in charge of notices and went to check the old plan. Trapped between two doors for weeks, he starved."
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000014
-    m_Localized: "Check all Foundation life signs"
+    m_Localized: "Check underground status"
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000015
-    m_Localized: "<b>AUTOMATED RECOVERY TERMINAL    /    ALL SECTORS</b>\nAlive    Han Jae-yeong, 1\nAll other staff    Deceased\n\nRecord lenses restored    4\nEligible for exit    1\n\n<b>Surface arrivals    0</b>"
+    m_Localized: "After I sent the warning, a dark shape chased me down the white corridor. I ran back into Reading Room 2 and shut the door. When I came to, I’d forgotten my name and the warning I’d sent.\n\n<b>RECOVERY TERMINAL    /    UNDERGROUND ROSTER</b>\nOn duty 29    Dead 28    Alive 1\nSurvivor    Han Jae-yeong\n\n<b>Surface arrivals    0</b>"
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000016
@@ -307,7 +307,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000024
-    m_Localized: "I lined up my face with the camera.\n\nThe back of my head appeared first. Something flat behind me laid two long hands on my shoulders.\nI hit the glass. My face spread to the edges of the screen.\n\nAUTOMATED RECOVERY TERMINAL    /    CAPTURE COMPLETE\nHuman tissue detected on display surface. Thickness 1 mm.\n\n<b>Han Jae-yeong deceased    /    Survivors    0</b>"
+    m_Localized: "I lined up my face with the camera.\n\nThe back of my head appeared first. Something flat behind me laid two long hands on my shoulders.\nI hit the glass. My face spread to the edges of the screen.\n\nAUTOMATED RECOVERY TERMINAL    /    CAPTURE COMPLETE\nHuman tissue detected on display surface. Thickness 1 mm.\n\n<b>Han Jae-yeong deceased    /    Underground survivors    0</b>"
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000025
@@ -315,7 +315,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000026
-    m_Localized: "EMPLOYEE ID MATCHED    /    NO IMAGE CAPTURED\n\nThe camera light stayed dark. The passage to the surface opened.\n\nI wrote my name in the empty shelter register. Han Jae-yeong.\nBefore I put the pen down, I added four names beneath mine.\nLee Do-yun. Seo Yu-jin. Kang Tae-o. Lee Su-hyeon.\n\n<b>Surface arrivals    1    /    Han Jae-yeong</b>"
+    m_Localized: "EMPLOYEE ID MATCHED    /    NO IMAGE CAPTURED\nThe camera light stayed dark. The door to the surface opened.\n\nAt the shelter I wrote my name on the first line of the empty arrivals register. Han Jae-yeong.\nBefore I put the pen down, I added four names in the space below mine.\nLee Do-yun. Seo Yu-jin. Kang Tae-o. Lee Su-hyeon.\n\n<b>On duty 29    Dead 28    Alive 1    Surface arrivals 1</b>"
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000027
@@ -427,7 +427,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000018
-    m_Localized: "<b>EXIT REQUEST    /    {0}</b>\n{1}\n\nAutomated recovery terminal    /    Identity mismatch. Observation shutter raised.\n\nThe black shutter slid up. One eye was staring straight at me.\nThe instant our eyes met, my heart stopped.\n\n<b>Last vital signal lost    /    Survivors    0</b>"
+    m_Localized: "<b>EXIT REQUEST    /    {0}</b>\n{1}\n\nAutomated recovery terminal    /    Identity mismatch. Observation shutter raised.\n\nThe black shutter slid up. One eye was staring straight at me.\nThe instant our eyes met, my heart stopped.\n\n<b>Last vital signal lost    /    Underground survivors    0</b>"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000019
@@ -455,15 +455,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000025
-    m_Localized: "Cardiac arrest on eye contact"
+    m_Localized: "Met gaze, heart stopped\nEntity   The Watcher"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000026
-    m_Localized: "Lured by song, drowned"
+    m_Localized: "Lured by song, drowned\nEntity   The Singer Below"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000027
-    m_Localized: "Pressed into the live screen"
+    m_Localized: "Crushed on live video\nEntity   The Hands Behind You"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000028
@@ -515,7 +515,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000040
-    m_Localized: "Acting controller"
+    m_Localized: "Acting night controller"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000041
@@ -535,7 +535,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000045
-    m_Localized: "Next lens"
+    m_Localized: "Cross the corridor"
     m_Metadata:
       m_Items: []
   - m_Id: 672670300000046
@@ -783,15 +783,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 673010000000056
-    m_Localized: "Replaced the exit sign. Another report says the arrow points at the wall in the dark."
+    m_Localized: "Checked fire doors during the drill. Unmapped passages were off the list."
     m_Metadata:
       m_Items: []
   - m_Id: 673010000000057
-    m_Localized: "Put the prints in order. Slipped a sheet of paper between repeats of the same scene."
+    m_Localized: "Memory Lab reader. Interprets and sorts memory images. Cannot issue notices."
     m_Metadata:
       m_Items: []
   - m_Id: 673010000000058
-    m_Localized: "Filed the pump inspection recording. Every footfall down the steps falls in time with the song."
+    m_Localized: "Memory Lab. Reads the memories of the dead and reviews incidents. Own seal case."
     m_Metadata:
       m_Items: []
   - m_Id: 673010000000059
@@ -799,7 +799,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 673010000000060
-    m_Localized: "Issued revised plans. One copy came back with the blocked passage pencilled in again."
+    m_Localized: "Site Control. Updates plans and issues night notices. Unit key and personal seal case."
     m_Metadata:
       m_Items: []
   - m_Id: 673010000000061
@@ -819,43 +819,535 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890100000002
-    m_Localized: "<b>SCENE</b>    Coworkers cling to the ceiling above three rows of shelves. X-braced lift doors ahead. The arrow on the right wall pointed sideways.\n<b>LAST SIGHT</b>    Two shoes hung upside down. He looked up at a creature standing on the ceiling. The arrow turned upward.\n<b>EXAM</b>    Head wound matches ceiling dent. No impact on the floor."
+    m_Localized: "<b>Scene</b>    Both fire doors locked. Dozens of marks on the wall, one per day.\n<b>Last view</b>    A hand reaching for the door. An empty bottle and ration wrappers.\n<b>Exam</b>    No injuries or signs of attack. Severe malnutrition. He drank from a leaking pipe."
     m_Metadata:
       m_Items: []
   - m_Id: 719890100000003
-    m_Localized: "<b>Which way did Lee Su-hyeon fall?</b>"
+    m_Localized: "<b>What killed Lee Su-hyeon?</b>"
     m_Metadata:
       m_Items: []
   - m_Id: 719890100000004
-    m_Localized: "He fell from a shelf to the floor."
+    m_Localized: "He fell down the stairs and struck his head."
     m_Metadata:
       m_Items: []
   - m_Id: 719890100000005
-    m_Localized: "Gravity reversed in the room. He fell onto the ceiling."
+    m_Localized: "Trapped in the stairwell for weeks, he starved."
     m_Metadata:
       m_Items: []
   - m_Id: 719890100000006
-    m_Localized: "He fell down the freight lift shaft."
+    m_Localized: "He died of thirst without a drop to drink."
     m_Metadata:
       m_Items: []
   - m_Id: 719890100000007
-    m_Localized: "<b>CHECK</b>    No impact marks on the floor. Where were the others already stuck?"
+    m_Localized: "<b>Check again</b>    No head injury. How many days do the marks account for?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890100000008
-    m_Localized: "<b>CHECK</b>    The lift is across the hall. What matches his head injury?"
+    m_Localized: "<b>Check again</b>    He drank from the pipe. What ran out first?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890100000009
-    m_Localized: "Fell onto the archive ceiling"
+    m_Localized: "Starved in the stairwell"
     m_Metadata:
       m_Items: []
   - m_Id: 719890100000010
-    m_Localized: "Archive victim\nController Lee"
+    m_Localized: "Controller Lee died\nDeputy sealed the notice"
     m_Metadata:
       m_Items: []
   - m_Id: 719890100000011
-    m_Localized: "Two staff match the ID and seal. One of their eyes remains."
+    m_Localized: "Two people match the room, ID and seal. Whose eye is left?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890100000012
+    m_Localized: "Identity confirmed   /   Personnel file"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890100000013
+    m_Localized: "<b>Han Jae-yeong</b>    Employee ID ending in 17\n\nUnit    Foundation, Research Division, Memory Lab\nStation    Reading Room 2, underground complex\nDuties    Read memories of the dead and analyze incident records.\n\n<b>Night assignment</b>\nNamed acting night controller after Lee Su-hyeon of Site Control went missing. Remains with the Memory Lab. Issued a separate seal."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890100000014
+    m_Localized: "Open the Reading Room 2 outbox"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000000
+    m_Localized: "Entity identification   /   Foundation files"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000001
+    m_Localized: "<b>Which entity matches both clues?</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000002
+    m_Localized: "Entity identified   /   Safety protocol"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000003
+    m_Localized: "Reconstruct cause of death"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000004
+    m_Localized: "<b>Lee Do-yun   /   Memory image</b>\nThrough the open doorway, long claws grip a step. Two hands clutch the red rails.\n<b>Examination</b>\nBoth retinas bear the same single eye. It matches neither of Do-yun’s eyes.\n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000005
+    m_Localized: "Glass Eye   /   Marks both eyes alike. A single eye with no hands or feet."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000006
+    m_Localized: "The Watcher   /   Grips stairs with its claws. Marks both eyes alike."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000007
+    m_Localized: "Rail Wraith   /   Grips stairs with its claws. Marks only one eye."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000008
+    m_Localized: "<b>Check again</b>    The Glass Eye has no limbs. What gripped the step and the rails?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000009
+    m_Localized: "<b>Check again</b>    The Rail Wraith marks one eye. How many retinas bore the imprint?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000010
+    m_Localized: "<b>The Watcher</b>\nThe claws gripping the step and the identical imprints on both retinas identify it.\n\n<b>Hazard</b>    Direct eye contact. If the door is open, it can meet your gaze from across the hall.\n\n<b>Response</b>    If you see claws on the stairs, keep your head down. Cover your eyes and move out of sight."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000011
+    m_Localized: "<b>Seo Yu-jin   /   Memory image</b>\nTwo white feet climb the steps out of the water. Skin stretches between the long claws.\n<b>Inspection transcript</b>\n“Pump power off. …Why can I still hear it when I run?” The footsteps stop. The song continues.\n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000012
+    m_Localized: "The Singer Below   /   Webbed feet. Sings even when the pump stops."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000013
+    m_Localized: "Pump Bird   /   Webbed feet. Sings only while the pump runs."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000014
+    m_Localized: "Reservoir Echo   /   No feet. Sings even when the pump stops."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000015
+    m_Localized: "<b>Check again</b>    The Pump Bird falls silent without power. What did Yu-jin hear after shutdown?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000016
+    m_Localized: "<b>Check again</b>    The Echo has no feet. Look between the claws on the two feet coming up the steps."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000017
+    m_Localized: "<b>The Singer Below</b>\nThe feet were webbed. The song continued after the pump stopped.\n\n<b>Hazard</b>    Listening to its underwater song draws you toward the source.\n\n<b>Response</b>    Cover your ears and move away from the water. Keep the audio muted and read the transcript."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000018
+    m_Localized: "<b>Kang Tae-o   /   Memory image</b>\nThe handheld screen shows a red LIVE indicator. The feed and the terminal show the same time.\n<b>Camera log and radio</b>\nTae-o was facing the lens. “Kill the camera. I can see my back.”\n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000019
+    m_Localized: "Afterimage   /   Face the lens and it shows your back. One minute behind."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000020
+    m_Localized: "Mirror Hand   /   Face the lens and it shows your face. No delay."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000021
+    m_Localized: "The Hands Behind You   /   Face the lens and it shows your back. No delay."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000022
+    m_Localized: "<b>Check again</b>    An Afterimage would be a minute behind the terminal. Compare the clocks."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000023
+    m_Localized: "<b>Check again</b>    The Mirror Hand would have shown Tae-o’s face. What did he see on the screen?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000024
+    m_Localized: "<b>The Hands Behind You</b>\nThe feed was live. It showed the back of someone facing the lens.\n\n<b>Hazard</b>    When a live camera captures you, two hands appear behind you. By the time you see your own back, it’s too late.\n\n<b>Response</b>    Switch off the camera before stepping in front of it. Verify identity using employee ID records only."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000000
+    m_Localized: "B4 field guide.txt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000001
+    m_Localized: "B4 field guide   /   Sightings and notes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000002
+    m_Localized: "B4 field guide   /   Record a sighting"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000003
+    m_Localized: "Choose the matching red number to read the photo and notes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000004
+    m_Localized: "My note"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000005
+    m_Localized: "I have not written anything here yet."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000006
+    m_Localized: "<b>My note</b>    Write down the signs and what to do. I can read this in the corridor.  (160 characters)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000007
+    m_Localized: "<b>Blank note.</b> Type a reminder or copy the suggested action below."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000008
+    m_Localized: "Save note    [Ctrl+Enter]"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000009
+    m_Localized: "Fill with suggested action"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000010
+    m_Localized: "Discard changes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000011
+    m_Localized: "Return to corridor"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000012
+    m_Localized: "Edit note"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000013
+    m_Localized: "Read another entry"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000014
+    m_Localized: "Open floor guide and notes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000015
+    m_Localized: "The Watcher"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000016
+    m_Localized: "The Singer Below"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000017
+    m_Localized: "The Hands Behind You"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000018
+    m_Localized: "Claws on the red rail. Keep my head down, cover my eyes and follow the wall out of sight."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000019
+    m_Localized: "Singing after the pump stops. Block my ears at once and take the dry passage away from the water."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000020
+    m_Localized: "A live camera ahead. Cut the feed before stepping into view. Use the staff ID record instead of a face scan."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000021
+    m_Localized: "White corridor   /   Sensor relay"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000022
+    m_Localized: "White corridor   /   Route to shelter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000023
+    m_Localized: "<b>Something is ahead.</b>\nI have forgotten the safety rules. My field guide is still here."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000024
+    m_Localized: "<b>The white corridor leads to the shelter.</b>\nMy memories fade with every step. I still have the notes I wrote before I forgot."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000025
+    m_Localized: "<b>Back at the same door. I still have my notes.</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000026
+    m_Localized: "Everything went white as I looked up."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000027
+    m_Localized: "My shoes are soaked. I do not remember getting wet."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000028
+    m_Localized: "My back appeared on the monitor. The corridor vanished."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000029
+    m_Localized: "White corridor   /   Clear"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000030
+    m_Localized: "Activate the relay and return to Reading Room 2"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000031
+    m_Localized: "Follow the evacuation route"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000032
+    m_Localized: "The red rail creaks. Black claws curl around a step. Someone above calls my name."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000033
+    m_Localized: "Look up to see who called."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000034
+    m_Localized: "Cover my eyes and follow the wall around the corner."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000035
+    m_Localized: "Keep my eyes on the top of the rail as I back away."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000036
+    m_Localized: "The scratching fades. My fingers find the cold relay switch."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000037
+    m_Localized: "Ripples spread across the floor. The pump has stopped. A voice in the pipe repeats the same tune."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000038
+    m_Localized: "Press my ear to the pipe and listen for a human voice."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000039
+    m_Localized: "Shut my eyes and walk toward the song."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000040
+    m_Localized: "Block both ears and take the dry passage."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000041
+    m_Localized: "Silence when I uncover my ears. The relay is at the end of the dry passage."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000042
+    m_Localized: "A camera waits beyond the corner. A red light glows. The on-screen clock moves in sync with my watch."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000043
+    m_Localized: "Cut power to the camera from its blind spot."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000044
+    m_Localized: "Switch off just the monitor and walk past the camera."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000045
+    m_Localized: "Hide my face with my hands and dash past the lens."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000046
+    m_Localized: "I cross after the red light goes out. The last relay is within reach."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000047
+    m_Localized: "<b>01   /   Drain</b>\nThe PA cuts out. A lilting evacuation call continues beneath me. My feet turn toward the wet steps."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000048
+    m_Localized: "Put in earplugs and take the dry emergency route."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000049
+    m_Localized: "Turn off the speaker and keep walking with my ears uncovered."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000050
+    m_Localized: "Listen closely until the directions end."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000051
+    m_Localized: "On dry ground I can finally stop walking. The next fire door opens."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000052
+    m_Localized: "<b>02   /   Landing</b>\nMetal scrapes. Fingers reach through the rail. The evacuation sign is just above them."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000053
+    m_Localized: "Read the sign with one eye open."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000054
+    m_Localized: "Block my ears and look up at the sign."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000055
+    m_Localized: "Keep my head down and follow the floor markings."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000056
+    m_Localized: "A long shadow passes the corner. I never look up."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000057
+    m_Localized: "<b>03   /   Exit hall</b>\nA camera sweeps the exit. Black hands appear on a distant monitor. A feed cutoff is within reach."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000058
+    m_Localized: "Pass under the camera facing away."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000059
+    m_Localized: "Cut the feed. Move only once the light is off."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000060
+    m_Localized: "Cover the monitor with cloth and step into the hall."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000061
+    m_Localized: "The hands disappear. One door remains. My name appears on the exit terminal."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000000
+    m_Localized: "B4 · Reading Room 2 online. The terminal below the north window can trace the last vital signs on this floor. Map the threats before entering the white corridor."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000001
+    m_Localized: "Scan this floor for lost vital signs."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000002
+    m_Localized: "One body detected. West transfer wing, a room with an observation window. Repeated scraping near the stairs."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000003
+    m_Localized: "One body detected in a pool in the east water wing. A submerged microphone picks up singing after the pump stops. Audio isolated."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000004
+    m_Localized: "One body detected near a screen in central control. The camera faces an empty room, but the monitor shows a back. Live feed cut."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000005
+    m_Localized: "One older body signal beyond a wall in the south records wing. No room is marked there. Find out whether that escape route is open."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000006
+    m_Localized: "Isolate the eye signal and retrieve the last view."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000007
+    m_Localized: "Eye signal locked. Open the lens and recover three photos. Compare the plan and send the recovery unit to the exact room for automatic identification."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000008
+    m_Localized: "B4   /   West · Handover Room stairs"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000009
+    m_Localized: "B4   /   East · Emergency Reservoir"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000010
+    m_Localized: "B4   /   Central · Security Control Room"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000011
+    m_Localized: "×   South records · Stairwell blocked"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000012
+    m_Localized: "B4   /   Field guide complete"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000013
+    m_Localized: "Three threats and a blocked stairwell logged.\nStart at the northwest window of Reading Room 2. The map and notes stay with you when the corridor takes your memory."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000014
+    m_Localized: "Take the guide and head for the exit."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000015
+    m_Localized: "Find my name in the staff chart before leaving."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000016
+    m_Localized: "<b>B4   /   Choose a route</b>\nRed numbers mark sightings. Check your entries and notes before choosing."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000017
+    m_Localized: "Reach the relay to scan the next wing. Avoid the numbered danger zones."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000018
+    m_Localized: "<b>West transfer wing</b>    A red handrail comes into view at the fork."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000019
+    m_Localized: "<b>East water wing</b>    A low vibration travels through the wall."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000020
+    m_Localized: "<b>Central control</b>    Both passages end at monitors."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000021
+    m_Localized: "Pass the stairs by the Handover Room."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000022
+    m_Localized: "Cross the Emergency Reservoir walkway."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000023
+    m_Localized: "Pass the Security Control Room."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000024
+    m_Localized: "Take the passage beside Equipment Wash."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000025
+    m_Localized: "Use the filter room service passage."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000026
+    m_Localized: "Head toward Video Archives."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000027
+    m_Localized: "Go around the freight platform."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000028
+    m_Localized: "Take the dry maintenance path by the circulation pumps."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000029
+    m_Localized: "Go through Video Archives, playing yesterday’s tapes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000030
+    m_Localized: "The red rail vanishes from sight. Claws scrape once behind me."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000031
+    m_Localized: "The song fades as I leave the reservoir behind. My shoes stay dry."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000032
+    m_Localized: "The monitors show yesterday’s date. My back never appears on screen."
     m_Metadata:
       m_Items: []
   references:

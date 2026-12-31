@@ -147,7 +147,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004039
-    m_Localized: "F-04・[date]発見\n発見場所   [facility]\n身体   男性・30代と推定\n頭と肩に強い衝撃。傷口から天井の仕上げ材を検出。\n床に衝突痕なし。三列の書架の上、天井で同僚の遺体とともに発見。\n死因   天井への衝突による頭部損傷"
+    m_Localized: "F-04・[date]発見\n発見場所   南の記録棟B4・[facility]\n身体   男性・30代と推定\n外傷や襲撃の痕跡なし。極度の栄養失調。\n閉鎖階段に食料の残りなし。配管から漏れた水を飲んだ形跡あり。\n失踪時期   今回の事故の数週間前"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004040
@@ -155,15 +155,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004041
-    m_Localized: "床に衝突痕なし"
+    m_Localized: "外傷・襲撃の痕跡なし"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004042
-    m_Localized: "頭部と肩に打撲"
+    m_Localized: "極度の栄養失調・食料なし"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004043
-    m_Localized: "傷口から天井の仕上げ材"
+    m_Localized: "配管の漏れ水を飲んだ形跡"
     m_Metadata:
       m_Items: []
   references:

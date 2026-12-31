@@ -17,6 +17,7 @@ namespace EyeMaze
         [SerializeField] private CrtDocumentField _document;
 
         internal DesktopWindow Window => _window;
+        internal CrtDocumentField Document => _document;
         internal CaseFile File { get; private set; }
 
         /// <summary>파일 file의 제목과 본문을 메모장에 표시하고 접수기록에는 추가 내용 suffix를 붙인다.</summary>
@@ -25,6 +26,11 @@ namespace EyeMaze
             File = file;
             _window.RefreshTitle(file.ShortName);
             _title.text = file.Name;
+            if (file.Id == CaseFile.JOURNAL)
+            {
+                _document.ShowText(file.Body, false);
+                return;
+            }
 
             string[] sections = (file.Body + suffix).Split(new[] { "<page>" }, StringSplitOptions.None);
             for (int i = 0; i < sections.Length; i++)

@@ -26,21 +26,19 @@ namespace EyeMaze
             for (int y = 0; y < HEIGHT; y += 16) Fill(0, y, WIDTH, 1, grid);
 
             Passageways(wings[0], wings[1], wings[2], wings[3]);
+            ReadingRoom();
             Isolation();
             Cooling();
             Loading();
             Generators();
 
-            // 중앙 회랑 남북의 작은 방과 판독실 사이에 출입구를 남긴다.
+            // 중앙 회랑 남북의 부속실은 세로 통로를 비워 두고 배치한다.
             Offices(826, 800, 223, 91, 3, false);
             Offices(1112, 800, 180, 113, 2, false);
             Offices(1358, 800, 197, 90, 3, false);
             Offices(945, 595, 141, 143, 2, true);
+            Offices(1085, 595, 190, 143, 2, true);
             Offices(1334, 595, 220, 143, 3, true);
-            Frame(1086, 613, 190, 126, 7, Ink, new Color32(249, 246, 224, 255));
-            Fill(1178, 731, 44, 13, Hall);
-            Fill(1103, 629, 55, 14, Detail);
-            Fill(1164, 629, 15, 14, Detail);
             return _pixels;
         }
 
@@ -58,7 +56,7 @@ namespace EyeMaze
                 new RectInt(882, 535, 62, middle - 535),
                 new RectInt(south.x + 208, middle, 58, south.y - middle),
                 new RectInt(south.x + 452, middle, 58, south.y - middle),
-                new RectInt(62, top - 33, central.x - 62, 66),
+                new RectInt(24, top - 33, central.x - 24, 66),
                 new RectInt(central.xMax, top - 33, WIDTH - central.xMax, 66),
                 new RectInt(0, bottom - 33, south.x, 66),
                 new RectInt(south.xMax, bottom - 33, 770, 66),
@@ -90,26 +88,39 @@ namespace EyeMaze
             }
         }
 
+        /// <summary>북서쪽 외벽에 제2판독실과 북향 유리창을 그리고 남쪽 문을 격리 회랑에 연결한다.</summary>
+        private void ReadingRoom()
+        {
+            Frame(24, 16, 432, 222, 8, Ink, new Color32(249, 246, 224, 255));
+            Fill(72, 10, 336, 20, Ink);
+            Fill(78, 13, 324, 14, new Color32(53, 145, 158, 255));
+            Fill(78, 18, 324, 4, Floor);
+            for (int x = 128; x < 408; x += 56) Fill(x - 3, 10, 6, 20, Ink);
+
+            // 회랑 이름표의 왼쪽에 출입구가 보이도록 한다.
+            Fill(38, 230, 40, 17, Hall);
+            Fill(38, 208, 5, 22, Ink);
+        }
+
         /// <summary>북서쪽 격리 승강장의 분리된 승강로와 양쪽 계단, 대기실을 그린다.</summary>
         private void Isolation()
         {
-            Offices(74, 97, 211, 141, 2, true);
             Offices(75, 304, 314, 123, 4, false);
             Offices(583, 304, 209, 90, 3, false);
-            Frame(285, 34, 398, 204, 6, Wall, Metal);
+            Frame(456, 34, 258, 204, 6, Wall, Metal);
             for (int i = 0; i < 3; i++)
             {
-                int x = 303 + 124 * i;
-                Frame(x, 54, 110, 126, 6, Wall, Floor);
+                int x = 468 + 82 * i;
+                Frame(x, 54, 70, 126, 6, Wall, Floor);
                 for (int j = 0; j < 100; j++)
                 {
-                    Fill(x + 10 + j * 86 / 100, 65 + j, 4, 4, Detail);
-                    Fill(x + 96 - j * 86 / 100, 65 + j, 4, 4, Detail);
+                    Fill(x + 10 + j * 46 / 100, 65 + j, 4, 4, Detail);
+                    Fill(x + 56 - j * 46 / 100, 65 + j, 4, 4, Detail);
                 }
-                Fill(x + 26, 173, 58, 10, Metal);
-                Fill(x + 38, 229, 34, 14, Hall);
+                Fill(x + 14, 173, 42, 10, Metal);
+                Fill(x + 18, 229, 34, 14, Hall);
             }
-            Stairwell(683, 57, 181);
+            Stairwell(714, 57, 181);
             Stairwell(389, 304, 153);
         }
 

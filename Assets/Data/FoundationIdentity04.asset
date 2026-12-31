@@ -55,6 +55,26 @@ MonoBehaviour:
     _bounds: {x: 370, y: 370, width: 82, height: 40}
     _door: 1
   _site: B2
+  _oldSite:
+    _key:
+      m_TableReference:
+        m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
+      m_TableEntryReference:
+        m_KeyId: 719890090000131
+        m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _note:
+      m_TableReference:
+        m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
+      m_TableEntryReference:
+        m_KeyId: 719890090000132
+        m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _equipment: 16777216
   _attempts: 2
   _candidates:
   - _key:
@@ -191,10 +211,40 @@ MonoBehaviour:
     _equipment: 1179648
   _ranges:
   - _memoryOnly: 0
+    _equipment: 26214400
+    _hint:
+      m_TableReference:
+        m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
+      m_TableEntryReference:
+        m_KeyId: 719890090000143
+        m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     _areas: []
   - _memoryOnly: 0
+    _equipment: 16779264
+    _hint:
+      m_TableReference:
+        m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
+      m_TableEntryReference:
+        m_KeyId: 719890090000144
+        m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     _areas: []
   - _memoryOnly: 0
+    _equipment: 16777216
+    _hint:
+      m_TableReference:
+        m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
+      m_TableEntryReference:
+        m_KeyId: 719890090000145
+        m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     _areas: []
   _ages:
   - m_TableReference:

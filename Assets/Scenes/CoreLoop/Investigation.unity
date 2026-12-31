@@ -25714,6 +25714,7 @@ MonoBehaviour:
   _mapWindow: {fileID: 8106700000000000117}
   _identityWindow: {fileID: 6814652162629258362}
   _documentWindow: {fileID: 6814652162629258361}
+  _corridorShader: {fileID: 4800000, guid: f091725fb22540acbe485daf17d26621, type: 3}
   _mail: {fileID: 2011769743}
   _belongings:
   - {fileID: 6814652162629258368}

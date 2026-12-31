@@ -96,6 +96,7 @@ namespace EyeMaze
         private MapWindowLayout _mapLayout;
 
         [Header("사고 기록과 퇴실 신청서")]
+        [SerializeField] private Shader _corridorShader;
         private FoundationExit _exit;
         private FoundationChart _chart;
 
@@ -161,6 +162,8 @@ namespace EyeMaze
         {
             Loc.LanguageChanged += RefreshDesktopLabels;
         }
+
+        void OnDestroy() => _exit?.Release();
 
         void OnDisable()
         {
@@ -565,6 +568,7 @@ namespace EyeMaze
         {
             List<CaseFile> files = _messenger.ReceivedDocuments();
             if (_handover.ProfileReceived && _reader.Today.SendsProfile) files.Insert(0, Profile);
+            if (FoundationJournal.Available(Day) > 0) files.Add(new CaseFile(Day, CaseFile.JOURNAL, false));
             return files;
         }
 
@@ -701,7 +705,8 @@ namespace EyeMaze
             RefreshReceived();
             CaseDay.Document document = DocumentFor(key);
             _title.text = document.Title.GetLocalizedString();
-            _body.text = key == "case.files" && _handover.ProfileReceived ? "" : _reader.Today.Text(document.Body);
+            bool hasFiles = _handover.ProfileReceived || FoundationJournal.Available(Day) > 0;
+            _body.text = key == "case.files" && hasFiles ? "" : _reader.Today.Text(document.Body);
         }
 
         /// <summary>맨 앞 창을 진행 상태 그대로 작업 표시줄로 내린다.</summary>
@@ -756,13 +761,13 @@ namespace EyeMaze
             {
                 OpenFoundationRecord(day.Number);
                 yield return _exit.ReconstructIncident(day.Number);
-                yield return _chart.Reveal(day);
-                if (_chart.AllRecovered)
+                if (day.Number == "F-04")
                 {
-                    yield return _exit.Run(_chart);
+                    yield return _exit.Run(_chart, day);
                     transition.Begin(returnToTitle: true);
                     yield break;
                 }
+                yield return _exit.NextLens();
             }
             _messenger.OfferWanted();
             _identity.TryFinishDay();
@@ -771,7 +776,9 @@ namespace EyeMaze
         /// <summary>기록 창을 title 제목으로 최대화하고 사고 경위나 퇴실 신청에 쓰는 파일 단추에만 입력을 받는다.</summary>
         private void OpenFoundationRecord(string title)
         {
-            _exit = new FoundationExit(_title, _body, _fileButtons, _fileLabels);
+            var view = new FoundationJournalView(_body, _belongings[0].Picture, _notepads[0].Document, _corridorShader,
+                _terminal.GetComponentInChildren<FacilityAtlas>(true));
+            _exit = new FoundationExit(_title, _body, _fileButtons, _fileLabels, view, _reader.DaysSoFar.ToArray());
             _alert.Hide();
             _title.GetComponent<LocalizeStringEvent>().enabled = false;
             ShowWindow(_documentWindow, title);

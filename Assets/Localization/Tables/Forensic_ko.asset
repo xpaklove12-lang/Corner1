@@ -166,7 +166,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004039
-    m_Localized: "F-04 · [date] 발견\n발견 장소   [facility]\n신체   남성 · 30대 추정\n머리와 어깨에 강한 충격. 상처에서 천장 마감재 검출.\n바닥에는 충돌 흔적 없음. 서가 세 줄 위 천장에서 동료들의 시신과 함께 발견.\n사인   천장과 충돌해 입은 두부 손상"
+    m_Localized: "F-04 · [date] 발견\n발견 장소   남쪽 기록동 B4 · [facility]\n신체   남성 · 30대 추정\n외상이나 공격 흔적 없음. 극심한 영양실조.\n폐쇄 계단에 남은 식량 없음. 배관에서 새는 물을 받아 마신 흔적.\n실종 시점   이번 사고 수 주 전"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004040
@@ -174,15 +174,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004041
-    m_Localized: "바닥에 충돌 흔적 없음"
+    m_Localized: "외상·공격 흔적 없음"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004042
-    m_Localized: "머리와 어깨에 충격"
+    m_Localized: "극심한 영양실조 · 식량 소진"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004043
-    m_Localized: "상처에서 천장 마감재 검출"
+    m_Localized: "배관에서 새는 물을 마신 흔적"
     m_Metadata:
       m_Items: []
   references:

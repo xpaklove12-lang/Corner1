@@ -672,6 +672,90 @@ MonoBehaviour:
     m_Key: foundation.campus.overviewMark
     m_Metadata:
       m_Items: []
+  - m_Id: 719890090000129
+    m_Key: foundation.campus.oldPlan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000130
+    m_Key: foundation.campus.currentPlan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000131
+    m_Key: foundation.campus.closedStairs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000132
+    m_Key: foundation.campus.closedStairs.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000133
+    m_Key: foundation.campus.oldTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000134
+    m_Key: foundation.campus.west.window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000135
+    m_Key: foundation.campus.west.stairs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000136
+    m_Key: foundation.campus.west.rail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000137
+    m_Key: foundation.campus.east.pool
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000138
+    m_Key: foundation.campus.east.bridge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000139
+    m_Key: foundation.campus.east.steps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000140
+    m_Key: foundation.campus.central.screens
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000141
+    m_Key: foundation.campus.central.mesh
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000142
+    m_Key: foundation.campus.central.live
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000143
+    m_Key: foundation.campus.south.sign
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000144
+    m_Key: foundation.campus.south.pipe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000145
+    m_Key: foundation.campus.south.doors
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000146
+    m_Key: foundation.campus.clue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000147
+    m_Key: foundation.campus.legend
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000148
+    m_Key: foundation.campus.allRooms
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890090000149
+    m_Key: foundation.campus.onlyMatches
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

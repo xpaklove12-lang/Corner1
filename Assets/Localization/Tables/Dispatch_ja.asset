@@ -23,7 +23,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049860
-    m_Localized: "復元した写真は{1}枚。最後の一枚は{0}だと思う。"
+    m_Localized: "写真{1}枚を図面と照合した。最後にいた場所は{0}だと思う。"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049863
@@ -59,7 +59,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049892
-    m_Localized: "別の部屋だったみたい。写真と平面図をもう一度見る。"
+    m_Localized: "別の場所みたい。写真と図面をもう一度見てみる。"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049893
@@ -83,7 +83,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220874870784
-    m_Localized: "待って。別の部屋かもしれない。"
+    m_Localized: "待って。違う場所かもしれない。"
     m_Metadata:
       m_Items: []
   - m_Id: 403502126231552

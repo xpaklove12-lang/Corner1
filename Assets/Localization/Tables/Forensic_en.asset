@@ -165,7 +165,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004039
-    m_Localized: "F-04 · Found [date]\nLocation   [facility]\nBody   Male, estimated 30s\nHead and shoulder trauma. Ceiling material in wounds.\nNo impact on floor. Found with other bodies on the ceiling above three rows of shelves.\nCause   Head injury from impact with ceiling"
+    m_Localized: "F-04 · Found [date]\nLocation   South wing, B4 · [facility]\nBody   Male, estimated 30s\nNo injuries or signs of attack. Severe malnutrition.\nNo food left on the closed stairs. Evidence of drinking water from a leaking pipe.\nLast seen   Weeks before the incident"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004040
@@ -173,15 +173,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004041
-    m_Localized: "No impact marks on floor"
+    m_Localized: "No injuries or signs of attack"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004042
-    m_Localized: "Head and shoulder trauma"
+    m_Localized: "Severe malnutrition · No food left"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004043
-    m_Localized: "Ceiling material in wounds"
+    m_Localized: "Drank from a leaking pipe"
     m_Metadata:
       m_Items: []
   references:

@@ -858,6 +858,498 @@ MonoBehaviour:
     m_Key: foundation.chart.third
     m_Metadata:
       m_Items: []
+  - m_Id: 719890100000012
+    m_Key: foundation.exit.personnel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890100000013
+    m_Key: foundation.exit.personnelRecord
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890100000014
+    m_Key: foundation.exit.openOutbox
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000000
+    m_Key: foundation.exit.entity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000001
+    m_Key: foundation.exit.entityQuestion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000002
+    m_Key: foundation.exit.protocol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000003
+    m_Key: foundation.exit.reconstruct
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000004
+    m_Key: foundation.exit.gazeEvidence
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000005
+    m_Key: foundation.exit.glassEye
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000006
+    m_Key: foundation.exit.watcher
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000007
+    m_Key: foundation.exit.railGhost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000008
+    m_Key: foundation.exit.noGlassEye
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000009
+    m_Key: foundation.exit.noRailGhost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000010
+    m_Key: foundation.exit.gazeProtocol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000011
+    m_Key: foundation.exit.songEvidence
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000012
+    m_Key: foundation.exit.singer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000013
+    m_Key: foundation.exit.pumpBird
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000014
+    m_Key: foundation.exit.echo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000015
+    m_Key: foundation.exit.noPumpBird
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000016
+    m_Key: foundation.exit.noEcho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000017
+    m_Key: foundation.exit.songProtocol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000018
+    m_Key: foundation.exit.filmEvidence
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000019
+    m_Key: foundation.exit.afterimage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000020
+    m_Key: foundation.exit.mirrorHand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000021
+    m_Key: foundation.exit.handsBehind
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000022
+    m_Key: foundation.exit.noAfterimage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000023
+    m_Key: foundation.exit.noMirrorHand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891000000024
+    m_Key: foundation.exit.filmProtocol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000000
+    m_Key: foundation.exit.journalFile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000001
+    m_Key: foundation.exit.journalTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000002
+    m_Key: foundation.exit.journalWrite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000003
+    m_Key: foundation.exit.journalIntro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000004
+    m_Key: foundation.exit.myNote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000005
+    m_Key: foundation.exit.emptyNote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000006
+    m_Key: foundation.exit.writeHint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000007
+    m_Key: foundation.exit.writeEmpty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000008
+    m_Key: foundation.exit.saveNote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000009
+    m_Key: foundation.exit.copyGuide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000010
+    m_Key: foundation.exit.cancelEdit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000011
+    m_Key: foundation.exit.backToHall
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000012
+    m_Key: foundation.exit.editNote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000013
+    m_Key: foundation.exit.journalIndex
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000014
+    m_Key: foundation.exit.openJournal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000015
+    m_Key: foundation.exit.gazeName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000016
+    m_Key: foundation.exit.songName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000017
+    m_Key: foundation.exit.filmName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000018
+    m_Key: foundation.exit.gazeGuide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000019
+    m_Key: foundation.exit.songGuide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000020
+    m_Key: foundation.exit.filmGuide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000021
+    m_Key: foundation.exit.hallTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000022
+    m_Key: foundation.exit.escapeTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000023
+    m_Key: foundation.exit.hallHint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000024
+    m_Key: foundation.exit.escapeHint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000025
+    m_Key: foundation.exit.lostAgain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000026
+    m_Key: foundation.exit.gazeWarning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000027
+    m_Key: foundation.exit.songWarning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000028
+    m_Key: foundation.exit.filmWarning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000029
+    m_Key: foundation.exit.passed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000030
+    m_Key: foundation.exit.takeLens
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000031
+    m_Key: foundation.exit.keepWalking
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000032
+    m_Key: foundation.exit.gazeHall
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000033
+    m_Key: foundation.exit.gazeHallA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000034
+    m_Key: foundation.exit.gazeHallB
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000035
+    m_Key: foundation.exit.gazeHallC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000036
+    m_Key: foundation.exit.gazeHallSafe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000037
+    m_Key: foundation.exit.songHall
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000038
+    m_Key: foundation.exit.songHallA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000039
+    m_Key: foundation.exit.songHallB
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000040
+    m_Key: foundation.exit.songHallC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000041
+    m_Key: foundation.exit.songHallSafe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000042
+    m_Key: foundation.exit.filmHall
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000043
+    m_Key: foundation.exit.filmHallA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000044
+    m_Key: foundation.exit.filmHallB
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000045
+    m_Key: foundation.exit.filmHallC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000046
+    m_Key: foundation.exit.filmHallSafe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000047
+    m_Key: foundation.exit.songExit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000048
+    m_Key: foundation.exit.songExitA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000049
+    m_Key: foundation.exit.songExitB
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000050
+    m_Key: foundation.exit.songExitC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000051
+    m_Key: foundation.exit.songExitSafe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000052
+    m_Key: foundation.exit.gazeExit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000053
+    m_Key: foundation.exit.gazeExitA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000054
+    m_Key: foundation.exit.gazeExitB
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000055
+    m_Key: foundation.exit.gazeExitC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000056
+    m_Key: foundation.exit.gazeExitSafe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000057
+    m_Key: foundation.exit.filmExit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000058
+    m_Key: foundation.exit.filmExitA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000059
+    m_Key: foundation.exit.filmExitB
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000060
+    m_Key: foundation.exit.filmExitC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891100000061
+    m_Key: foundation.exit.filmExitSafe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000000
+    m_Key: foundation.exit.scanStart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000001
+    m_Key: foundation.exit.detectBody
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000002
+    m_Key: foundation.exit.signalF-01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000003
+    m_Key: foundation.exit.signalF-02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000004
+    m_Key: foundation.exit.signalF-03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000005
+    m_Key: foundation.exit.signalF-04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000006
+    m_Key: foundation.exit.detectEye
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000007
+    m_Key: foundation.exit.eyeReady
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000008
+    m_Key: foundation.exit.gazeZone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000009
+    m_Key: foundation.exit.songZone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000010
+    m_Key: foundation.exit.filmZone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000011
+    m_Key: foundation.exit.sealed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000012
+    m_Key: foundation.exit.guideReady
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000013
+    m_Key: foundation.exit.guideComplete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000014
+    m_Key: foundation.exit.leaveFloor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000015
+    m_Key: foundation.exit.readIdentity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000016
+    m_Key: foundation.exit.leaveHint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000017
+    m_Key: foundation.exit.sweepHint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000018
+    m_Key: foundation.exit.gazeFork
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000019
+    m_Key: foundation.exit.songFork
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000020
+    m_Key: foundation.exit.filmFork
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000021
+    m_Key: foundation.exit.gazeDirect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000022
+    m_Key: foundation.exit.songDirect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000023
+    m_Key: foundation.exit.filmDirect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000024
+    m_Key: foundation.exit.gazeHallDetour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000025
+    m_Key: foundation.exit.songHallDetour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000026
+    m_Key: foundation.exit.filmHallDetour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000027
+    m_Key: foundation.exit.gazeExitDetour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000028
+    m_Key: foundation.exit.songExitDetour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000029
+    m_Key: foundation.exit.filmExitDetour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000030
+    m_Key: foundation.exit.gazeAvoided
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000031
+    m_Key: foundation.exit.songAvoided
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891200000032
+    m_Key: foundation.exit.filmAvoided
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

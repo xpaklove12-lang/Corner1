@@ -7,15 +7,15 @@ using TMPro;
 
 namespace EyeMaze
 {
-    /// <summary>곡면 모니터에서 읽기 전용 문서의 텍스트를 선택하고 복사한다.</summary>
+    /// <summary>곡면 모니터에서 문서를 선택하고 복사하거나 수첩을 편집한다.</summary>
     public sealed class CrtDocumentField : TMP_InputField
     {
         private readonly Event _key = new Event();
 
-        /// <summary>읽기 전용 본문 body를 표시하고 선택과 스크롤을 처음으로 돌린다.</summary>
-        internal void ShowText(string body)
+        /// <summary>본문 body에 서식 허용 여부 formatted를 적용하고 선택과 스크롤을 처음으로 돌린다.</summary>
+        internal void ShowText(string body, bool formatted = true)
         {
-            richText = true;
+            richText = formatted;
             SetTextWithoutNotify(body);
             caretPosition = 0;
             textComponent.rectTransform.anchoredPosition = Vector2.zero;
@@ -47,6 +47,11 @@ namespace EyeMaze
         /// <summary>선택된 문서의 키 이벤트를 읽고 복사는 서식 없이 처리하며 이동과 선택은 입력란의 기본 동작에 맡긴다.</summary>
         public override void OnUpdateSelected(BaseEventData eventData)
         {
+            if (!readOnly)
+            {
+                base.OnUpdateSelected(eventData);
+                return;
+            }
             if (!isFocused) return;
             while (Event.PopEvent(_key))
             {

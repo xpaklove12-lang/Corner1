@@ -88,8 +88,8 @@ namespace EyeMaze
         internal int CaseCount => _calendar.CaseCount;
         internal string Site => MapCase.Identity.Site;
 
-        /// <summary>파견 지점 block에 대응하는 구역의 이름과 시설 자료를 반환한다.</summary>
-        internal IdentityCase PlanFor(string block) => _search.PlanFor(block);
+        /// <summary>파견 지점 block에 대응하는 현재 도면의 시설 자료를 반환한다.</summary>
+        internal IdentityCase.Facility FacilityIn(string block) => _search.FacilityIn(block);
         internal int AttemptsLeft => MapCase.Identity.Attempts - Trip.Misses;
         internal bool Browsing => _browser.IsOpen;
         internal bool ShowingGlimpse => _glimpse.IsPlaying;
@@ -351,10 +351,10 @@ namespace EyeMaze
         /// <summary>판 번호 stage에 해당하는 기록을 표시한다.</summary>
         internal void SelectGroup(int stage) => _browser.SelectFile(stage);
 
-        /// <summary>고른 후보에 시신이 있는지 확인한다. 맞으면 출동 기록을 추가하고 틀리면 남은 기회를 줄이며, 시신을 찾았는지 반환한다.</summary>
-        internal bool Search()
+        /// <summary>파견한 방 코드 block과 시설 room을 대조해 발견 또는 헛걸음을 기록하고 시신을 찾았는지 반환한다.</summary>
+        internal bool Search(string block, IdentityCase.Facility room)
         {
-            bool found = _search.Covers(Site);
+            bool found = MapCase.Identity.IsSite(block, room);
             if (found)
             {
                 Trip.Found = true;
@@ -366,7 +366,7 @@ namespace EyeMaze
             else
             {
                 Trip.Misses++;
-                _search.MarkSearched();
+                _search.MarkSearched(room);
             }
             _search.Reload();
             return found;
