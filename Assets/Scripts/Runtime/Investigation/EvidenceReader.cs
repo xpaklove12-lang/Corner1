@@ -32,6 +32,8 @@ namespace EyeMaze
             internal int KeptCount { get; set; }
             internal int KeptFile { get; set; }
             internal int KeptSlot { get; set; }
+            // 사진 속 사람의 키를 쟀는지
+            internal bool Measured { get; set; }
         }
 
         [Header("현지화 문구")]
@@ -245,6 +247,12 @@ namespace EyeMaze
 
         /// <summary>사건 day의 사진을 모두 받았으면 참을 반환한다.</summary>
         internal bool HasAllPhotos(CaseDay day) => _cases.Of(day).Photos >= day.Plates;
+
+        /// <summary>사건 day의 사진 속 사람의 키를 쟀으면 참을 반환한다.</summary>
+        internal bool HasMeasured(CaseDay day) => _cases.Of(day).Measured;
+
+        /// <summary>지금 보는 눈의 사진 속 사람의 키를 잰 것으로 남긴다.</summary>
+        internal void MarkMeasured() => Now.Measured = true;
 
         /// <summary>사건 day에서 받은 사진 수를 반환한다.</summary>
         internal int PhotosOf(CaseDay day) => _cases.Of(day).Photos;

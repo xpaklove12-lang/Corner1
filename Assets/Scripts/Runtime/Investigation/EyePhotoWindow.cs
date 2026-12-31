@@ -67,6 +67,8 @@ namespace EyeMaze
         [SerializeField] private GameObject _viewer;
         [SerializeField] private RawImage _picture;
         [SerializeField] private TMP_Text _caption;
+        [Tooltip("사진 속 사람의 키를 쟀으면 그 결과를 적는 글")]
+        [SerializeField] private TMP_Text _note;
         [SerializeField] private Button _previous;
         [SerializeField] private Button _next;
         [SerializeField] private Button _back;
@@ -124,11 +126,13 @@ namespace EyeMaze
             return entries.ToArray();
         }
 
+        /// <summary>사건 day가 오늘 맡은 사건인지 반환한다.</summary>
+        private bool IsToday(CaseDay day) => day == _calendar.Today || _calendar.Today.Others.Contains(day);
+
         /// <summary>사진 entry를 받았는지 반환한다. 지난 날의 사진은 모두 받은 것으로 본다.</summary>
         private bool IsReceived(Entry entry)
         {
-            bool today = entry.Day == _calendar.Today || _calendar.Today.Others.Contains(entry.Day);
-            return !today || entry.Number <= _reader.PhotosOf(entry.Day);
+            return !IsToday(entry.Day) || entry.Number <= _reader.PhotosOf(entry.Day);
         }
 
         /// <summary>이제까지 받은 눈 사진의 수를 반환한다.</summary>
@@ -154,13 +158,15 @@ namespace EyeMaze
             if (_viewer.activeSelf) ShowViewed();
         }
 
-        /// <summary>_viewed 번호의 사진을 크게 보이고 눈의 이름과 그 눈에서의 순서를 적는다.</summary>
+        /// <summary>_viewed 번호의 사진을 크게 보이고 눈의 이름과 그 눈에서의 순서, 잰 키를 적는다. 지난 날의 키는 모두 잰 것으로 본다.</summary>
         private void ShowViewed()
         {
             Entry entry = All[_viewed];
             _picture.texture = PicturePrinter.Of(entry.Shot.Photo);
             _picture.color = new Color(entry.Shot.Center.x, entry.Shot.Center.y, 1f / entry.Shot.Zoom, 1f);
             _caption.text = $"{string.Format(_textEye.GetLocalizedString(), entry.Eye)}   {entry.Number} / {entry.Day.PhotoTotal}";
+            CaseDay.Figure figure = entry.Shot.Figure;
+            _note.text = figure.Exists && (!IsToday(entry.Day) || _reader.HasMeasured(entry.Day)) ? figure.Result.GetLocalizedString() : "";
         }
 
         /// <summary>크게 보는 사진을 받은 사진 안에서 step만큼 넘기고, 끝을 넘으면 반대쪽 끝으로 잇는다.</summary>

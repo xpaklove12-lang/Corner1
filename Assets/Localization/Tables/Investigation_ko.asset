@@ -559,6 +559,24 @@ MonoBehaviour:
     m_Localized: "\uD655\uC778"
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000002600
+    m_Localized: "\uC2E0\uC7A5 \uC7AC\uAE30"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002601
+    m_Localized: "\uB450 \uC120\uC744 \uBA38\uB9AC\uB05D\uACFC \uBC1C\uB05D\uC5D0
+      \uB9DE\uCD94\uC2ED\uC2DC\uC624."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002602
+    m_Localized: "\uC0AC\uC9C4 \uC18D \uC0AC\uB78C\uC758 \uD0A4\uB97C \uBA3C\uC800
+      \uC7AC\uC2ED\uC2DC\uC624."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002603
+    m_Localized: "\uB4DC\uB7FC\uD1B5 \uB192\uC774 90cm. \uC2E0\uC7A5 \uC57D 184cm."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

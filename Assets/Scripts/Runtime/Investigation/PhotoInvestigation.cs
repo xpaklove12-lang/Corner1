@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 
 using UnityEngine;
 using UnityEngine.Localization;
@@ -36,6 +37,10 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _textNeedOther;
         [Tooltip("위와 같은 때에 다른 눈의 옵토그래퍼로 가는 단추")]
         [SerializeField] private LocalizedString _textNeedOtherAction;
+        [Tooltip("지도로 넘어가기 전에 키를 잴 사진이 남았을 때의 안내")]
+        [SerializeField] private LocalizedString _textNeedHeight;
+        [Tooltip("위와 같은 때에 그 사진을 크게 여는 단추")]
+        [SerializeField] private LocalizedString _textMeasure;
 
         [Header("지도 대조")]
         [SerializeField] private EvidenceReader _reader;
@@ -64,6 +69,8 @@ namespace EyeMaze
         [SerializeField] private Button _zoom;
         [SerializeField] private Button _zoomClose;
         [SerializeField] private RawImage _enlarged;
+        [Tooltip("확대 사진 위에서 사람의 키를 재는 화면")]
+        [SerializeField] private HeightRuler _ruler;
 
         private readonly List<int> _received = new();
         private int _selectedPhoto = -1;
@@ -88,6 +95,10 @@ namespace EyeMaze
         internal int MapReceived => SumMap(day => Mathf.Min(_reader.PhotosOf(day), day.PhotoTotal));
         private bool CanShowCandidates => _candidates.HasResult && !Searching && MapReady && !_reader.SiteFound;
         private bool CanSearch => MapReady && !_candidates.HasResult && !Searching && !_reader.SiteFound && (Mapping || _reader.Reading);
+        /// <summary>지금 보는 눈에서 키를 잴 사람이 찍힌 사진의 번호. 없으면 음수다</summary>
+        private int FigurePhoto => System.Array.FindIndex(_reader.Day.Frames.SelectMany(frame => frame.Photos).ToArray(), shot => shot.Figure.Exists);
+        /// <summary>지도에 대조하기 전에 키를 재야 하는지</summary>
+        private bool NeedsHeight => CanSearch && FigurePhoto >= 0 && !_reader.HasMeasured(_reader.Day);
         /// <summary>이 눈의 사진은 모두 대조했지만 함께 쓰는 지도에 다른 눈의 사진이 더 필요한지</summary>
         internal bool NeedsOther => UsesMap && _reader.Reading && AllReceived && !MapReady && !_candidates.Searching;
         internal int Received => Mathf.Min(_reader.PhotoCount, PhotoCount);
@@ -108,13 +119,32 @@ namespace EyeMaze
             Loc.LanguageChanged += Refresh;
         }
 
-        /// <summary>현재 원본의 판독 재질과 표시 영역을 확대 사진에 적용하고 확대 화면을 연다.</summary>
+        /// <summary>현재 원본의 판독 재질과 표시 영역을 확대 사진에 적용하고 확대 화면을 연다. 키를 잴 사람이 찍힌 사진이면 재는 선도 함께 보인다.</summary>
         private void Enlarge()
         {
             RawImage photo = _route.PhotoArea.GetComponent<RawImage>();
             _enlarged.material = photo.material;
             _enlarged.texture = photo.texture;
             _enlarged.color = photo.color;
+            _enlarged.gameObject.SetActive(true);
+            CaseDay owner = _comparedDay ?? _reader.Day;
+            _ruler.Show(ShotAt(owner, _index * owner.PhotosPerGroup + _route.CurrentSlot).Figure, _reader.HasMeasured(owner), FinishHeight);
+        }
+
+        /// <summary>키를 잴 사진을 찾아 크게 연다.</summary>
+        private void OpenHeight()
+        {
+            // 이미 재는 중이면 맞춰 둔 선을 되돌리지 않는다.
+            if (_ruler.isActiveAndEnabled) return;
+            SelectSite(FigurePhoto);
+            Enlarge();
+        }
+
+        /// <summary>키를 잰 것을 남기고, 확대한 사진은 열어 둔 채 조사 글과 진행 단추를 갱신한다.</summary>
+        private void FinishHeight()
+        {
+            _reader.MarkMeasured();
+            Refresh();
             _enlarged.gameObject.SetActive(true);
         }
 
@@ -208,9 +238,14 @@ namespace EyeMaze
         /// <summary>사진 묶음 group에서 지금까지 받은 사진 수를 반환한다.</summary>
         internal int ReceivedIn(int group) => Mathf.Clamp(_reader.PhotoCount - group * PerGroup, 0, PerGroup);
 
-        /// <summary>사진의 지도 링크나 미리보기를 누르면 선택을 보존한 채 지도와 후보 목록을 연다.</summary>
+        /// <summary>사진의 지도 링크나 미리보기를 누르면 선택을 보존한 채 지도와 후보 목록을 연다. 키를 잴 사진이 남았으면 그 사진을 먼저 연다.</summary>
         public void ToggleMap()
         {
+            if (NeedsHeight)
+            {
+                OpenHeight();
+                return;
+            }
             if (CanSearch)
             {
                 CollectReceived();
@@ -258,6 +293,7 @@ namespace EyeMaze
                 CaseDay.Shot shot = ShotAt(owner, photo);
                 _recordTitle.text = shot.ReportTitle.IsEmpty ? _title.text : shot.ReportTitle.GetLocalizedString();
                 _survey.text = (shot.ReportBody.IsEmpty ? shot.Survey : shot.ReportBody).GetLocalizedString();
+                if (shot.Figure.Exists && _reader.HasMeasured(owner)) _survey.text += "\n\n" + shot.Figure.Result.GetLocalizedString();
             }
         }
 
@@ -267,6 +303,7 @@ namespace EyeMaze
             if (!UsesMap) return "";
             if (_candidates.Searching)
                 return _candidates.Photo >= 0 ? ShotAt(MapDayOf(_candidates.Photo, out int photo), photo).Range.GetLocalizedString() : _textMatchRunning.GetLocalizedString();
+            if (NeedsHeight) return _textNeedHeight.GetLocalizedString();
             if (CanSearch) return string.Format(_textMatchReady.GetLocalizedString(), MapPhotoCount);
             if (AllReceived && !MapReady) return _textNeedOther.GetLocalizedString();
             if (_candidates.HasResult && MapReady && !_reader.SiteFound) return _textCandidates.GetLocalizedString();
@@ -297,7 +334,7 @@ namespace EyeMaze
             _route.OpenPhoto(index / PerGroup, index % PerGroup);
         }
 
-        /// <summary>대조하지 않은 사진이 있으면 큰 지도에서 후보 검색을 시작한다. 사진을 다 받기 전에는 다음 판으로 진행하고, 지도에 필요한 사진을 모두 대조한 뒤 후보를 골라야 파견을 허용한다. 지도를 쓰지 않는 날에는 사진을 다 받으면 창을 닫게 한다.</summary>
+        /// <summary>키를 잴 사진이 남았으면 그 사진을 열고, 대조하지 않은 사진이 있으면 큰 지도에서 후보 검색을 시작한다. 사진을 다 받기 전에는 다음 판으로 진행하고, 지도에 필요한 사진을 모두 대조한 뒤 후보를 골라야 파견을 허용한다. 지도를 쓰지 않는 날에는 사진을 다 받으면 창을 닫게 한다.</summary>
         internal bool CanContinue()
         {
             if (_candidates.Searching) return false;
@@ -397,6 +434,7 @@ namespace EyeMaze
                 _confirm.interactable = false;
                 _reader.ShowSearch(_candidates.Progress);
             }
+            else if (NeedsHeight) _reader.ShowAction(_textMeasure);
             else if (CanSearch) _reader.ShowAction(_reader.MapVisible ? _textSearch : _textMapCompare);
             else if (_reader.HasPlates || (_reader.Reading && !AllReceived)) _reader.ShowAction(_textNextGroup);
             else if (!UsesMap || !_reader.Reading) _reader.RestoreAction();

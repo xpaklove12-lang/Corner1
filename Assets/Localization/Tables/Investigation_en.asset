@@ -544,6 +544,22 @@ MonoBehaviour:
     m_Localized: VERIFIED
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000002600
+    m_Localized: Measure height
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002601
+    m_Localized: Move the lines to the top of the head and the feet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002602
+    m_Localized: Measure the person in the photo first.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002603
+    m_Localized: 'Drum: 90 cm. Height: about 184 cm.'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

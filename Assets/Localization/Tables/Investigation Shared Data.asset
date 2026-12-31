@@ -532,6 +532,22 @@ MonoBehaviour:
     m_Key: case.card.stamp
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000002600
+    m_Key: case.photo.height.measure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002601
+    m_Key: case.photo.height.guide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002602
+    m_Key: case.photo.height.need
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002603
+    m_Key: case.photo.height.result
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

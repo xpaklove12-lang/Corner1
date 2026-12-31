@@ -63,7 +63,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800203
-    m_Localized: A boat hangs from a crane. The ground below is wet.
+    m_Localized: A boat hangs from a crane, and the floor beneath it is wet. Someone
+      stands beside it, facing away.
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800204
@@ -498,10 +499,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619524
-    m_Localized: 'A boat hangs from a crane.
+    m_Localized: 'Water runs off a boat hanging from a crane.
 
-      Water runs down from the bottom
-      of the hull.'
+      Someone stands
+      beside it, facing away.'
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619523

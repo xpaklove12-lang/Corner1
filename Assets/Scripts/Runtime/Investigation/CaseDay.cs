@@ -58,6 +58,8 @@ namespace EyeMaze
             [SerializeField] private Look[] _looks = Array.Empty<Look>();
             [Tooltip("켜면 까마귀가 찍힌 사진이다. 경찰 자료 검색에서 이 눈의 칸에 맞는 사진이 된다")]
             [SerializeField] private bool _showsCrow;
+            [Tooltip("키를 잴 사람. 결과 글을 비우면 재지 않는 사진이다")]
+            [SerializeField] private Figure _figure = new Figure();
 
             internal LocalizedString Survey => _survey;
             internal LocalizedString ReportTitle => _reportTitle;
@@ -68,6 +70,27 @@ namespace EyeMaze
             internal float Zoom => _zoom;
             internal Look[] Looks => _looks;
             internal bool ShowsCrow => _showsCrow;
+            internal Figure Figure => _figure;
+        }
+
+        /// <summary>사진에서 키를 잴 사람과 옆에 놓인 높이를 아는 물건의 자리. 사진의 왼쪽 아래가 (0, 0), 오른쪽 위가 (1, 1)이다</summary>
+        [Serializable]
+        internal sealed class Figure
+        {
+            [Tooltip("머리끝의 높이")]
+            [SerializeField, Range(0f, 1f)] private float _head;
+            [Tooltip("발끝의 높이")]
+            [SerializeField, Range(0f, 1f)] private float _feet;
+            [Tooltip("높이를 아는 물건의 자리")]
+            [SerializeField] private Rect _marker;
+            [Tooltip("다 재면 적히는 글")]
+            [SerializeField] private LocalizedString _result = new LocalizedString();
+
+            internal bool Exists => !_result.IsEmpty;
+            internal float Head => _head;
+            internal float Feet => _feet;
+            internal Rect Marker => _marker;
+            internal LocalizedString Result => _result;
         }
 
         /// <summary>기록 하나에 묶인 사진들과 지도 위의 자리</summary>

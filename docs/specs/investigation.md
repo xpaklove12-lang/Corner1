@@ -1,6 +1,6 @@
 # 옵토그래퍼와 수사 단말
 
-접두어 `CASE` · 다음 번호 `CASE-82`
+접두어 `CASE` · 다음 번호 `CASE-84`
 
 왼쪽 옵토그래퍼로 눈 퍼즐을 풀면 오른쪽 컴퓨터가 사진을 받는다. 사진으로 시신이 있는 곳을 찾고, 눈과 시신의 단서를 합쳐 눈 주인의 신원을 밝힌다. 메신저와 사진, 지도, 신원 확인은 컴퓨터에서만 한다.
 
@@ -145,6 +145,30 @@ flowchart TD
 - 사진과 지도를 오가도 고른 후보는 유지된다. 3일차에 현재 눈의 사진이 한 장뿐이면 다른 눈의 사진이 모두 있어도 다음 판독으로 이어진다.
 - 검색이 끝나면 지도 아래에 시설 기록과 파견 단추가 나타난다(CASE-21).
 - 시신을 찾은 구역의 빨간 표시는 찾은 뒤에만 보인다.
+
+### 뒷모습으로 키 재기 (CASE-82)
+
+1일차의 배가 매달린 작업장 사진에는 후드를 쓴 까마귀가 등을 돌리고 드럼통 옆에 서 있다. 수사관은 이 사진에서 까마귀의 키를 재야 지도에서 후보를 검색할 수 있다.
+
+- 사진 세 장을 다 받으면 진행 단추가 "신장 재기"가 된다. 단추나 지도를 누르면 그 사진이 크게 열린다. 사진을 직접 눌러 크게 봐도 잴 수 있고, 사진을 다 받기 전에도 된다.
+- 위쪽 선을 머리끝에, 아래쪽 선을 발끝에 끌어다 놓는다. 가까워지면 달라붙어 멈춘다. 틀려서 잃는 것은 없고, 다 재기 전에 사진을 닫으면 선이 처음 자리로 돌아간다.
+- 두 선이 맞으면 드럼통 위로 같은 크기의 테두리가 쌓이고 "드럼통 높이 90cm. 신장 약 184cm."가 한 글자씩 적힌다. 진행 단추는 후보 검색으로 바뀐다.
+- 잰 키는 그 사진의 조사 글 아래와, 눈 사진 폴더에서 크게 본 사진 아래에 남는다. 다음 날부터는 폴더에 늘 나온다.
+
+### 까마귀의 흔적 (CASE-83)
+
+1~5일차에는 눈마다 까마귀의 흔적이 하나씩 찍혀 있다. 키를 빼면 조사 글과 대화는 흔적을 짚어 주지 않는다. 5일차에 신문의 단체 사진에서 사람을 고르는 근거가 된다(CASE-67).
+
+| 눈 | 찍힌 모습 | 알 수 있는 것 |
+|---|---|---|
+| 제1호 | 드럼통 옆에 등을 돌리고 선 사람 | 키가 크다 |
+| 제2호 | 녹슨 버스에서 왼손으로 캠코더를 든 사람 | 왼손잡이다 |
+| 제3호 | 회전목마 앞의 여자 옆에 서 있고, 허리춤에서 경찰 뱃지가 빛나는 사람 | 경찰이다 |
+| 제4호 | 강가의 다리 위에 선 경찰차 | 경찰차를 탄다 |
+| 제5호 | 줄만 남은 피아노 사이에 후드를 쓰고 선 사람 | 얼굴 생김새 |
+| 제6호 | 링거 거치대 옆에 후드를 쓰고 선 사람 | 제5호와 같은 얼굴 |
+
+- 단체 사진의 여섯 사람은 모두 모자를 썼다. 두 번째 사람만 뱃지가 없다.
 
 ### 후보 고르기 (CASE-21)
 
@@ -666,7 +690,9 @@ flowchart TD
 - 경찰 자료 검색 창의 사진 칸은 눈마다 받은 순서에 맞춰 놓여 있다. 눈의 수나 사진 수를 바꾸면 프리팹에서 자리도 함께 바꾼다.
 - 특이사항에 위치가 없는 실종자는 시신의 특징과 비교해도 제외되지 않는 후보다. 위치를 새로 적으면 답이 쉬워지거나 달라질 수 있다. 신고자와 위치를 적은 특징은 `Investigation` 표의 `case.roster.reporter`, `case.roster.trait` 항목을 여러 사람이 함께 쓴다.
 - 명단을 고치면 단서대로 조건을 모두 골랐을 때 정답을 포함해 다섯 명 이하가 남는지, 신고 단서로 한 명을 가릴 수 있는지 확인한다. 여섯 명 이상이면 이름이 나오지 않는다.
-- 단체 사진에서 정답은 경찰 모자, 왼손, 큰 키, 턱, 경찰차가 모두 맞는 한 사람이다. 나머지는 하나씩만 어긋난다. 1~5일차 눈 사진에 찍힌 까마귀의 흔적과 짝이므로 한쪽을 바꾸면 다른 쪽도 맞춘다.
+- `CASE-82` 머리끝, 발끝, 드럼통의 자리는 1일차 자료에 사진의 비율로 적혀 있다. `BoatHoist.jpg`를 다시 그리면 함께 고친다.
+- `CASE-83` 눈 사진은 가로 216개의 점으로 표시된다. 흔적은 원본에서 너비 100픽셀(가로 1440 기준) 이상으로 단순하게 그려야 알아볼 수 있다.
+- 단체 사진에서 정답은 경찰 뱃지, 왼손, 큰 키, 턱, 경찰차가 모두 맞는 한 사람이다. 나머지는 하나씩만 어긋난다. 1~5일차 눈 사진에 찍힌 까마귀의 흔적과 짝이므로 한쪽을 바꾸면 다른 쪽도 맞춘다.
 - 망막 파일을 보내는 사람은 `CaseDay`의 Reading Line이 비었는지로 정한다. 비면 강연수가 보낸다.
 - TV 속보와 신문(`CaseBulletins`)은 씬에 남아 있지만 지금 사건에서는 재생하지 않는다.
 - 수사관 컴퓨터의 출동 보도에서 장면별 유지 시간, 위치, 기울기, 확대율과 겹침 시간을 설정한다. `BulletinPrint.shader`와 News 계열 머티리얼에서 디더링, 종이와 TV 질감을 조절한다.
@@ -689,6 +715,8 @@ flowchart TD
 | CASE-79 | `SubmissionWindow`, `DoorPressure`, `ArchiveCase`의 Press Lines, Knock Lines, Pound Lines, `CaseDesktop.BeginSubmission`, `CaseMessenger.Press`, `MessageAlert.Piling`, `DayTransition.Shade`, `증거 제출 창.prefab` |
 | CASE-80 | `EyePhotoWindow`, `EyePhotoFile`, `CaseDesktop.OpenEyePhotos`, `눈 사진 창.prefab` |
 | CASE-81 | `FaceLineup`, `ArchiveWindow.Refresh`, `ArchiveFace1.jpg`부터 `ArchiveFace6.jpg` |
+| CASE-82 | `HeightRuler`, `HeightLine`, `CaseDay.Figure`, `PhotoInvestigation.OpenHeight`, `EvidenceReader.HasMeasured`, `수사 사진 뷰어.prefab`의 신장 재기 |
+| CASE-83 | `CaseDay.Shot.ShowsCrow`, `BoatHoist.jpg`, `BenchCarousel.jpg`, `ArchiveGroup.jpg` |
 | CASE-77 | `WantedList.NoMatch`, `WantedWindow.FinishLookup`, `CaseMessenger.FinishWithoutMatch`, `CaseDay.FindsCrow`, `ArchiveCase.Montage` |
 | CASE-76 | `ArchiveWindow.TurnArticle`, `ArchiveWindow.ShowPlainArticle` |
 | CASE-75 | `CaseDay04.asset`, `IdentityCase04.asset`, `EyeRecord05.asset`, `CasePiano` 문구 표 |
