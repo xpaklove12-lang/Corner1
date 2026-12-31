@@ -590,7 +590,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000183
-    m_Localized: "<nobr>\u4ECA\u3042\u306A\u305F\u304C</nobr><zwsp><nobr>\u5EA7\u3063\u3066\u3044\u308B\u306E\u306F\u3001</nobr><zwsp><nobr>\u79C1\u304C\u5EA7\u3063\u3066\u3044\u305F\u5E2D\u3067\u3059\u3002</nobr>\n\u3055\u3042\u3001\u79C1\u306E\u9854\u3092\u898B\u3066\u304F\u3060\u3055\u3044\u3002"
+    m_Localized: "<nobr>\u4eca\u3042\u306a\u305f\u304c</nobr><zwsp><nobr>\u5ea7\u3063\u3066\u3044\u308b\u306e\u306f\u3001</nobr><zwsp><nobr>\u79c1\u304c\u5ea7\u3063\u3066\u3044\u305f\u5e2d\u3067\u3059\u3002</nobr>\n\u79c1\u306e\u9854\u3092\u3054\u89a7\u306b\u306a\u308a\u307e\u3057\u305f\u304b\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000190

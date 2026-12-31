@@ -672,9 +672,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000183
-    m_Localized: 'You are sitting where I used to sit.
-
-      Now look at my face.'
+    m_Localized: "You are sitting where I used to sit.\nDid you see my face?"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000190

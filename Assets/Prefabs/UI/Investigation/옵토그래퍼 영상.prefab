@@ -5174,10 +5174,20 @@ MonoBehaviour:
   _puzzle: {fileID: 0}
   _maxWidthFraction: 1
   _prismRadius: 0.092
+  _marbleRadius: 0.064
+  _coreRadius: 0.095
   _beamWidth: 0.005
   _pulseSpeed: 0.34
   _contactRadius: 0.061
   _beamIntensity: 0.67
+  _missIntensity: 0.75
+  _hitWidth: 1.8
+  _mintSeconds: 0.45
+  _gather:
+    _holdSeconds: 0.28
+    _gatherSeconds: 0.64
+    _rimAlpha: 0.55
+    _whiten: 0.3
 --- !u!114 &2560385374343873183
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5232,11 +5242,15 @@ MonoBehaviour:
   _route: {fileID: 7857586762607985348}
   _photos: {fileID: 1958964431345808017}
   _glimpse: {fileID: 0}
+  _message: {fileID: 0}
   _status: {fileID: 1338654690888491927}
   _repeat: 0.24
   _turnGlideSeconds: 0.28
   _turnEasePower: 3
   _passDelay: 0.72
+  _memoryDelay: 0.68
+  _litSpeedLimit: 5
+  _heldChimeVolume: 0.6
   references:
     version: 2
     RefIds: []
@@ -6273,6 +6287,7 @@ MonoBehaviour:
   _fusion: {fileID: 2975739274367768276}
   _browser: {fileID: 2605283641306002139}
   _glimpse: {fileID: 0}
+  _message: {fileID: 0}
   _calendar: {fileID: 11400000, guid: 94246ed8f85f4279aab55341854d2c7e, type: 2}
   _switch: {fileID: 0}
   _desktop: {fileID: 0}
@@ -6506,10 +6521,11 @@ MonoBehaviour:
   _map: {fileID: 0}
   _largeMap: {fileID: 0}
   _search: {fileID: 1958964431345808017}
-  _travelAt: 0.08
-  _lockSeconds: {x: 0.5, y: 0.62}
-  _settleSeconds: 0.12
-  _slideStrength: 0.7
+  _digits:
+    _spreadSeconds: 0.6
+    _stagger: 0.08
+    _holdSeconds: 0.3
+    _sinkSeconds: 0.35
   _traceSeconds: 0.65
 --- !u!114 &1958964431345808017
 MonoBehaviour:
@@ -6725,7 +6741,6 @@ MonoBehaviour:
   _notes: {fileID: 0}
   _area: {fileID: 0}
   _survey: {fileID: 0}
-  _voice: {fileID: 0}
   _recordTitle: {fileID: 0}
   _page: {fileID: 0}
   _previous: {fileID: 0}

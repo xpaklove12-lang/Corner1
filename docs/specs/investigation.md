@@ -17,8 +17,8 @@ flowchart TD
     C -->|떠오르는 기억 CASE-19| P[새 사진과 지도 열람 CASE-04]
     P <-->|사진을 모두 모아 대조| G[후보 고르기 CASE-21]
     P -->|다음 판독| C
-    C -->|눈의 마지막 판을 맞춤| K[눈 안의 붉은 글 CASE-70]
-    K -->|떠오르는 기억 CASE-19| P
+    C -->|눈의 마지막 판, 떠오르는 기억 CASE-19| K[눈 안의 붉은 글 CASE-70]
+    K --> P
     P -->|Esc| A
     G -->|후보를 골라 파견| R[강연수와 출동 협의 CASE-07]
     R -->|위치 다시 정하기 CASE-18| G
@@ -176,12 +176,13 @@ flowchart TD
 
 ### 눈 안의 붉은 글 (CASE-70)
 
-눈 하나의 마지막 판을 다 맞추면 퍼즐이 사라지고, 눈만 남은 렌즈 안에 붉은 글이 한 글자씩 크게 떠오른다. 글이 번지듯 사라지면 마지막 사진이 떠오른다. 플레이어의 방과 어제 한 일을 아는 듯이 말한다.
+눈 하나의 마지막 사진을 보고 넘기면 렌즈 안의 광경이 0과 1로 흩어지고, 퍼즐 없이 눈만 남은 렌즈가 다시 밝아지며 붉은 글이 한 글자씩 크게 떠오른다. 글이 번지듯 사라지면 카메라가 컴퓨터로 옮겨 가고 사진이 생겨난다. 플레이어의 방과 어제 한 일을 아는 듯이 말한다.
 
+- 맨 끝 글자의 자리에서 기호가 여덟 번 빠르게 바뀐 뒤 제 글자가 밝게 나타나 붉은색으로 가라앉고 다음 글자로 넘어간다. 같은 줄의 뒤 두 자리에서도 기호가 옅게 들끓는다. 기호는 바뀔 때마다 크기, 기울기, 위치와 밝기가 튀고 한 번에 같은 기호가 겹치지 않는다. 띄어쓰기와 문장 부호는 뒤섞지 않는다. 이미 나온 글자는 흔들리지 않는다.
 - 눈마다 다른 글이 한 번만 나온다. 앞의 판을 맞췄을 때나 다시 판독할 때는 나오지 않고 기록에도 남지 않는다.
 - 3일차의 두 번째 눈은 전날 헛걸음한 횟수를 말하고, 헛걸음이 없었으면 다른 글이 나온다. 이어하기로 들어와도 횟수가 같다.
-- 글이 나오기 전에 깔리던 소리가 거의 들리지 않게 가라앉는다.
-- 확인 키를 누르거나 렌즈를 클릭하면 글이 한 번에 나오고, 한 번 더 누르면 사라진다. 글이 끝날 때까지 렌즈를 떠날 수 없다.
+- 사진을 거두는 동안 깔리던 소리가 거의 들리지 않게 가라앉고, 글이 끝나면 되돌아온다.
+- 확인 키를 누르거나 렌즈를 클릭하면 글이 한 번에 나오고, 한 번 더 누르면 사라진다. 사진을 Esc로 넘겨도 글은 나오고, 글이 끝날 때까지 렌즈를 떠날 수 없다.
 
 ### 경찰 자료 검색 (CASE-67)
 
@@ -438,12 +439,13 @@ flowchart TD
 
 ### 떠오르는 기억 (CASE-19)
 
-판을 풀면 렌즈가 어두워지고 받은 사진의 광경이 둥근 렌즈 안에 떠오른다. 눈을 깜빡이며 볼 곳을 차례로 본 뒤 광경 아래에 조사 글이 적힌다.
+판을 풀면 옵토그래퍼를 보는 채로 렌즈 안이 어두워지고, 받은 사진의 광경이 렌즈의 유리 안에 떠오른다. 눈을 깜빡이며 볼 곳을 차례로 본 뒤 렌즈 아래쪽에 조사 글이 적힌다.
 
-- 사진 위에는 글이 뜨지 않는다. 광경은 흔들리지 않는다.
+- 렌즈의 테두리와 눈금은 계속 보이고 그 밖의 방은 어두워진다. 광경은 렌즈에 꼭 맞고 화면의 비율이 달라도 렌즈를 따라 커진다. 가장자리에는 뒤의 눈이 점 사이로 비친다.
+- 볼 곳을 보는 동안에는 글이 뜨지 않는다. 조사 글이 적힐 때 광경의 아래쪽이 어두워진다. 광경은 흔들리지 않는다.
 - 볼 곳은 사진마다 정한다. 정하지 않은 사진은 눈을 한 번 떠 전체를 보여 준다.
 - 첫 사진은 조사 글이 완성된 뒤 1.5초가 지나면 자동으로 단말에 열린다. 다음 사진은 입력을 기다린다. Enter나 클릭 한 번에 남은 조사 글이 모두 보이고, 다시 누르면 넘어간다. Esc와 Tab은 바로 넘어간다. 글이 다 나오면 아래 안내의 "모두 보기"가 "사진 열기"로 바뀐다.
-- 넘어갈 때 본 곳에서 0과 1이 번져 광경을 덮고 어둠에 잠긴다. 이어서 컴퓨터의 사진 칸에서 어긋난 숫자 줄들이 맞물리며 사진이 된다.
+- 넘어갈 때 본 곳에서 0과 1이 번져 광경을 덮고, 숫자가 흩어져 렌즈에 눈만 남는다. 눈의 마지막 사진은 여기에서 붉은 글이 나온다(CASE-70). 이어서 화면을 가리지 않고 카메라가 컴퓨터로 옮겨 가고, 비어 있던 사진 칸에서 같은 연출이 거꾸로 돌아 숫자가 모이며 사진이 생겨난다. 사진이 다 생겨날 때까지 확인을 눌러도 넘어가지 않는다.
 - 사진을 받고 기억을 다 보기 전에 컴퓨터로 가면 남은 기억을 건너뛰고 사진 창에서 이어서 읽는다.
 - 끝난 뒤 다시 푸는 판에서는 나오지 않는다.
 
@@ -588,7 +590,7 @@ flowchart TD
 | CASE-04 | `CaseDay.Shot.ReportTitle`, `CaseDay.Shot.ReportBody`, `PhotoInvestigation.ShowSurvey`, `PhotoInvestigation.Turn`, `PhotoInvestigation.Enlarge`, `EvidenceRoute.SelectPhoto`, `EvidenceRoute.ShowPhoto`, `PhotoInvestigation.ToggleMap` |
 | CASE-05 | `GameInputManager.PreviousChatPressed`, `CaseHandover.ReceivePage`, `CaseHandover.Advance` |
 | CASE-68 | `CaseHandover.Advance`, `CaseMessenger.AnnounceReadingRoom`, `CaseDay`의 Reading Talk |
-| CASE-70 | `RedMessage`, `EvidencePuzzle`, `CaseSave` |
+| CASE-70 | `RedMessage.ShowSymbol`, `EvidencePuzzle.ShowMessage`, `MemoryGlimpse.ReturnToLens`, `CaseSave` |
 | CASE-67 | `ArchiveWindow.Confirm`, `ArchiveCase.Matches`, `WantedTalk`, `CaseMessenger.CallArchive`, `경찰 자료 검색 창.prefab` |
 | CASE-66 | `ClosingCase`, `CaseMessenger.MeetOwner`, `CaseDay.PartnerAbsent` |
 | CASE-71 | `EyeRecordWindow`, `EyeRecordWindow.Rewrite`, `RecordPhoto`, `EyeRecord.ReportOf`, `CaseDesktop.BeginRecords`, `안구 기록 창.prefab` |
@@ -604,7 +606,7 @@ flowchart TD
 | CASE-13 | `IdentityWindow.Search`, `IdentityWindow.TickSearch`, `IdentityWindow.ApplyFilter`, `IdentityWindow.ResetFilters`, `IdentityWindow.FilterPeople`, `IdentityWindow.ScrollTo`, `IdentityWindowLayout.ArrangeFilters`, `IdentityCase.Matches`, `IdentityCase.TraitsOf`, `CaseDesktop.OpenIdentity`, `CaseDesktop.IdentityFileReceived` |
 | CASE-14 | `CaseNotepad.Read`, `CrtDocumentField.ShowText`, `CrtDocumentField.CopySelection`, `Scrollbar.prefab` |
 | CASE-18 | `DispatchReport.Reconsider`, `EvidenceReader.Resume` |
-| CASE-19 | `MemoryGlimpse.Play`, `MemoryGlimpse.Land`, `EvidencePuzzle.Glimpse`, `EvidencePuzzle.PassToComputer` |
+| CASE-19 | `MemoryGlimpse.Play`, `MemoryGlimpse.DarkenLens`, `MemoryGlimpse.ReturnToLens`, `PhotoDigits.Show`, `EvidenceRoute.ShowDecoding`, 셰이더 `Investigation/GlimpseDark`와 `Investigation/Optogram`, `EvidencePuzzle.Glimpse`, `EvidencePuzzle.PassToComputer` |
 | CASE-21 | `MapWindowLayout.ShowCandidates`, `MapCandidates.FitMap`, `MapCandidates.RevealSelection`, `CandidateWindowLayout.Place`, `Scrollbar.prefab` |
 | CASE-22 | `CaseDesktop.ToggleDesktop`, `DesktopTaskbar.RefreshLabels`, `TaskbarHint.SetAction`, `작업 표시줄.prefab`, `CaseDesktop.OpenSearchWindows`, `DesktopComparison.PlaceInitialMap`, `DesktopComparison.Arrange`, `DesktopWindow.Bind`, `DesktopWindow.SetFront`, `DesktopTitleBar.Bind` |
 | CASE-23 | `DesktopIcon.OnEndDrag`, `DesktopIcon.BringInside` |

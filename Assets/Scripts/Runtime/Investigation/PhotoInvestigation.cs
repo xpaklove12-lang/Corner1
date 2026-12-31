@@ -278,6 +278,9 @@ namespace EyeMaze
         /// <summary>받은 순서 index의 사진에 붙은 조사 글을 반환한다.</summary>
         internal string SurveyOf(int index) => ShotAt(_reader.Day, index).Survey.GetLocalizedString();
 
+        /// <summary>새로 받은 사진이 사진 창에서 숫자로부터 생겨나는 중인지</summary>
+        internal bool PhotoForming => _route.Forming;
+
         /// <summary>받은 순서 index의 사진을 떠올릴 때 차례로 볼 곳을 반환한다.</summary>
         internal CaseDay.Look[] LooksOf(int index) => ShotAt(_reader.Day, index).Looks;
 

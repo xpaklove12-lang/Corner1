@@ -53,23 +53,6 @@ namespace EyeMaze
             return false;
         }
 
-        /// <summary>단말의 월드 위치 point를 유리 위에 투영해 수사관 카메라에서 보이는 화면 위치를 반환한다.</summary>
-        internal Vector2 ScreenPoint(Vector3 point)
-        {
-            Vector2 uv = _capture.WorldToViewportPoint(point);
-            uv = new Vector2(Mathf.Clamp01(uv.x), Mathf.Clamp01(uv.y));
-            for (int i = 0; i < _glass.Length; i += 3)
-            {
-                int a = _glass[i];
-                int b = _glass[i + 1];
-                int c = _glass[i + 2];
-                if (!Weights(uv, _uv[a], _uv[b], _uv[c], out Vector3 w)) continue;
-                Vector3 local = _vertices[a] * w.x + _vertices[b] * w.y + _vertices[c] * w.z;
-                return _viewer.WorldToScreenPoint(_monitor.transform.TransformPoint(local));
-            }
-            return _viewer.WorldToScreenPoint(_monitor.transform.TransformPoint(_vertices[_glass[0]]));
-        }
-
         /// <summary>삼각형 a, b, c에 대한 점 p의 보간 가중치 w를 구하고 안쪽인지 반환한다.</summary>
         private static bool Weights(Vector2 p, Vector2 a, Vector2 b, Vector2 c, out Vector3 w)
         {

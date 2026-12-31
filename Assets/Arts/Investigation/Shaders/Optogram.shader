@@ -13,8 +13,8 @@ Shader "Investigation/Optogram"
         _Glare ("Glare",Range(0,2)) = 0
         _Digits ("Digits mode, clock, sink and rest",Vector) = (0,0,0,0)
         _Heat ("Brightness of the spreading edge",Range(0,1)) = 0
-        _Slide ("Seconds, strength, first and last lock",Vector) = (0,0,0,0)
-        _Snap ("Travel start, settle seconds",Vector) = (0.08,0.12,0,0)
+        [Toggle] _Round ("Round picture",Float) = 0
+        _Foot ("Shade under the caption: start, end, strength",Vector) = (0,0,0,0)
     }
     SubShader
     {
@@ -40,8 +40,8 @@ Shader "Investigation/Optogram"
             float _Lid, _Blur, _Glare;
             float4 _Digits;
             float _Heat;
-            float4 _Slide;
-            float4 _Snap;
+            float _Round;
+            float4 _Foot;
             // 본 곳마다 xy는 사진에서의 자리, z는 번진 거리, w는 그 둘레의 숫자가 빛나는 정도다.
             float4 _Spots[3];
             struct Varyings { float4 pos:SV_POSITION;float2 uv:TEXCOORD0;float4 scan:COLOR;float2 place:TEXCOORD1; };
@@ -127,21 +127,6 @@ Shader "Investigation/Optogram"
             {
                 float2 grid=round(float2(_Density,_Density/_Aspect));
                 float2 p=floor(i.uv*grid);
-                float slip=0;
-                float lit=0;
-                if(_Digits.x>1.5)
-                {
-                    // 글자 한 줄 높이마다 번갈아 옆으로 어긋나 있다가 부드럽게 미끄러져 와서 멈춘다. 위의 줄부터 아래로 차례로 맞물린다.
-                    float row=floor(p.y/6);
-                    float stop=lerp(_Slide.z,_Slide.w,saturate(1-(row+.5)*6/grid.y));
-                    float away=1-smoothstep(_Snap.x,stop,_Slide.x);
-                    slip=round((fmod(row,2)*2-1)*(.26+.35*noise(float2(row,3)))*away*_Slide.y*grid.x);
-                    // 맞물린 줄은 옅게 밝았다가 가라앉는다.
-                    lit=.4*step(stop,_Slide.x)*pow(1-saturate((_Slide.x-stop)/_Snap.y),2)*_Slide.y;
-                    // 나머지 계산의 오차로 옆 칸의 획을 읽지 않게 정수로 맞춘다.
-                    p.x=round(fmod(p.x+slip+grid.x*4,grid.x));
-                    p.x-=grid.x*step(grid.x-.5,p.x);
-                }
                 float2 sampleUV=(p+0.5)/grid;
                 float3 frame=i.scan.rgb;
                 #if !defined(UNITY_COLORSPACE_GAMMA)
@@ -169,9 +154,11 @@ Shader "Investigation/Optogram"
                 tone=saturate((tone-.4)*1.09+.43);
                 float seen=_Lid>0?eyelid(sampleUV):1;
                 tone=saturate(tone*(1+_Glare)+_Glare*.1)*seen;
+                // 글이 적히는 아래쪽을 어둡게 한다.
+                tone*=1-_Foot.z*(1-smoothstep(_Foot.x,_Foot.y,sampleUV.y));
                 float intervals=round(_Steps)-1;
                 float level=floor(tone*intervals+lerp(.5,threshold,_Dither))/intervals;
-                // 광경에서는 본 곳에서 거리가 닿은 칸부터 숫자가 되고, 사진 창에서는 제자리에 가까워진 줄부터 사진이 된다. 숫자의 밝기는 그 칸의 사진을 따른다.
+                // 본 곳에서 거리가 닿은 칸부터 숫자가 된다. 숫자의 밝기는 그 칸의 사진을 따른다.
                 float data=0;
                 float hot=0;
                 if(_Digits.x>.5)
@@ -189,7 +176,7 @@ Shader "Investigation/Optogram"
                         glow=max(glow,exp(-away*away*44)*(_Spots[n].w-_Digits.w));
                     }
                     front-=turn*.06;
-                    data=_Digits.x<1.5?step(0,front):step(.13*_Slide.y*grid.x,abs(slip));
+                    data=step(0,front);
                     if(data>.5)
                     {
                         float3 mean=tex2Dlod(_MainTex,float4(center,0,max(0,log2(_MainTex_TexelSize.z*range.x*4/grid.x)))).rgb;
@@ -199,9 +186,8 @@ Shader "Investigation/Optogram"
                         float bright=saturate((dot(mean,float3(.27,.61,.12))-.4)*1.09+.43);
                         float flips=floor(noise(cell+31)*2)+floor(_Digits.y*8*noise(cell+57)+turn);
                         float on=digit(p-cell*float2(4,6),fmod(flips,2));
-                        level=on*(.16+.84*bright)*saturate(_Digits.x<1.5?_Digits.w+glow:_Digits.w);
-                        hot=_Digits.x<1.5?on*saturate(exp(-abs(front)/.055)*_Heat+glow*.3):0;
-                        lit=0;
+                        level=on*(.16+.84*bright)*saturate(_Digits.w+glow);
+                        hot=on*saturate(exp(-abs(front)/.055)*_Heat+glow*.3);
                         // 눈을 감는 도중에 넘겨도 숫자는 눈꺼풀에 가리지 않는다.
                         seen=1;
                     }
@@ -212,7 +198,6 @@ Shader "Investigation/Optogram"
                 float3 col=lerp(dark,middle,saturate(level*2));
                 col=lerp(col,light,saturate(level*2-1));
                 col=lerp(col,float3(.93,1,.88),hot);
-                col+=max(0,1.05-col)*lit*.3;
                 col*=.975+.025*fmod(p.y,2);
                 float pos=1-sampleUV.y;
                 float sweep=i.scan.a*1.1;
@@ -221,6 +206,14 @@ Shader "Investigation/Optogram"
                     col=GammaToLinearSpace(col);
                 #endif
                 float alpha=step(.004,seen)*(1-_Digits.z);
+                if(_Round>.5)
+                {
+                    // 가장자리로 갈수록 점을 엇갈려 비워 뒤의 눈이 비치게 한다.
+                    float edge=grid.y*.5-1-length(p+.5-grid*.5);
+                    float2 odd=fmod(p,2);
+                    float hole=edge<0||(edge<4&&abs(odd.x-odd.y)<.5)||(edge<10&&odd.x+odd.y<.5)?1:0;
+                    alpha*=1-hole;
+                }
                 // 창 밖으로 밀려 나간 부분은 그리지 않는다.
                 #ifdef UNITY_UI_CLIP_RECT
                     alpha*=UnityGet2DClipping(i.place,_ClipRect);

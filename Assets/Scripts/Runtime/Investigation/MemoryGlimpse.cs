@@ -7,16 +7,18 @@ using TMPro;
 
 namespace EyeMaze
 {
-    /// <summary>눈을 깜빡이며 광경에서 볼 곳을 차례로 보여 주고 조사 글을 적은 뒤, 본 곳부터 광경을 0과 1로 바꾸고 어둠을 거쳐 사진 창으로 넘긴다.</summary>
+    /// <summary>장비의 렌즈 안에 광경을 띄우고, 눈을 깜빡이며 광경에서 볼 곳을 차례로 보여 주고 조사 글을 적은 뒤, 본 곳부터 광경을 0과 1로 바꿔 사라지게 하고 렌즈로 돌아간다.</summary>
     public sealed class MemoryGlimpse : MonoBehaviour, IPointerClickHandler
     {
         private static readonly int View = Shader.PropertyToID("_View");
-        private static readonly int Window = Shader.PropertyToID("_Window");
-        private static readonly int Light = Shader.PropertyToID("_Light");
         private static readonly int Aspect = Shader.PropertyToID("_Aspect");
         private static readonly int Lid = Shader.PropertyToID("_Lid");
         private static readonly int Blur = Shader.PropertyToID("_Blur");
         private static readonly int Glare = Shader.PropertyToID("_Glare");
+        private static readonly int Lens = Shader.PropertyToID("_Lens");
+        private static readonly int Room = Shader.PropertyToID("_Room");
+        private static readonly int Round = Shader.PropertyToID("_Round");
+        private static readonly int Foot = Shader.PropertyToID("_Foot");
         private const float LONGEST_STEP = .05f;
         private const int NO_LINE = -1;
 
@@ -27,10 +29,25 @@ namespace EyeMaze
         [Header("광경")]
         [SerializeField] private Image _dark;
         [SerializeField] private RawImage _photo;
-        [Tooltip("광경을 둥글게 가리는 칸. 광경의 자식으로 두고 크기를 따라가게 한다")]
-        [SerializeField] private RawImage _rim;
-        [Tooltip("둥근 가장자리를 그리는 점의 수")]
-        [SerializeField] private Vector2Int _rimPixels = new Vector2Int(248, 186);
+
+        [Header("렌즈")]
+        [Tooltip("화면의 높이에 대한 렌즈 유리의 반지름")]
+        [SerializeField, Range(.1f, .5f)] private float _lensRadius = .39f;
+        [Tooltip("렌즈 유리의 가장자리에서 어둠이 바뀌는 폭. 화면의 높이에 대한 비율이다")]
+        [SerializeField, Range(.0005f, .05f)] private float _lensEdge = .004f;
+        [Tooltip("화면의 높이에 대한 렌즈 테두리의 바깥 반지름")]
+        [SerializeField, Range(.1f, 1f)] private float _ringRadius = .5f;
+        [Tooltip("테두리에서 방으로 어둠이 바뀌는 폭. 화면의 높이에 대한 비율이다")]
+        [SerializeField, Range(.0005f, .2f)] private float _ringEdge = .02f;
+        [Tooltip("광경을 보는 동안 렌즈 테두리가 어두워지는 정도")]
+        [SerializeField, Range(0f, 1f)] private float _ringDark = .35f;
+        [Tooltip("광경을 보는 동안 테두리 밖의 방이 어두워지는 정도")]
+        [SerializeField, Range(0f, 1f)] private float _roomDark = .94f;
+        [Tooltip("광경을 보는 동안 렌즈 안의 눈이 어두워지는 정도")]
+        [SerializeField, Range(0f, 1f)] private float _insideDark = .93f;
+        [Tooltip("화면의 비율이 달라 렌즈가 커지면 광경도 같은 비율로 키운다")]
+        [SerializeField] private bool _followLens;
+        private CanvasScaler _scaler;
 
         // 광경의 볼 곳을 차례로 보여 주는 시선 추가
         [Header("시선과 눈 깜빡임")]
@@ -39,6 +56,11 @@ namespace EyeMaze
         [Header("글")]
         [SerializeField] private TMP_Text _survey;
         [SerializeField] private TMP_Text _hint;
+        [Tooltip("조사 글 뒤로 광경의 아래쪽이 어두워지는 정도")]
+        [SerializeField, Range(0f, 1f)] private float _footDark = .85f;
+        [Tooltip("다 어두운 높이와 어두워지기 시작하는 높이. 광경의 높이에 대한 비율이다")]
+        [SerializeField] private Vector2 _footRange = new Vector2(.2f, .36f);
+        [SerializeField, Min(.01f)] private float _footSeconds = .5f;
         [Tooltip("사진을 열 수 있게 되면 안내 글이 이 색과 원래 색 사이를 천천히 오간다")]
         [SerializeField] private Color _hintReady = new Color32(226, 240, 232, 255);
         [Tooltip("안내의 앞말이 통째로 옅어져 사라지는 시간(초)")]
@@ -62,30 +84,16 @@ namespace EyeMaze
         [Tooltip("조사 글의 한 줄이 끝나고 다음 줄이 나오기까지 쉬는 시간")]
         [SerializeField, Min(0f)] private float _surveyLinePause = 0.3f;
 
-        // 광경을 숫자로 바꿔 사진 창으로 넘기는 시간 추가
-        [Header("사진 창으로 넘기는 시간")]
-        [Tooltip("차례로 본 곳에서 0과 1이 번져 광경을 덮는 시간(초)")]
-        [SerializeField, Min(.01f)] private float _digitSeconds = .36f;
-        [Tooltip("본 곳마다 번지기 시작하는 시각의 차이(초)")]
-        [SerializeField, Min(0f)] private float _digitStagger = .05f;
-        [Tooltip("나머지가 어두워지고 본 곳의 숫자만 남아 머무는 시간(초)")]
-        [SerializeField, Min(0f)] private float _digitHoldSeconds = .1f;
+        [Header("렌즈로 돌아가는 시간")]
+        [Tooltip("본 곳부터 0과 1로 바뀌며 사라지는 시간")]
+        [SerializeField] private PhotoDigits _digits = new PhotoDigits();
         [Tooltip("넘길 때 글이 사라지는 시간(초)")]
         [SerializeField, Min(.01f)] private float _textLeaveSeconds = .2f;
-        [Tooltip("숫자가 어둠에 잠기는 시간(초)")]
-        [SerializeField, Min(.01f)] private float _sinkSeconds = .15f;
-        [Tooltip("어둠에 머무는 시간(초). 카메라가 모니터에 거의 다가간 뒤에 걷히게 맞춘다")]
-        [SerializeField, Min(0f)] private float _blackSeconds = .05f;
-        [Tooltip("어둠 속에서 모니터의 사진 칸이 먼저 드러나는 시간(초). 둘레는 사진이 되살아나는 박자에 맞춰 밝아진다")]
-        [SerializeField, Min(.01f)] private float _windowSeconds = .1f;
-        [Tooltip("먼저 드러나는 사진 칸의 가장자리가 어둠에 섞이는 폭. 어둠 칸의 높이에 대한 비율이다")]
-        [SerializeField, Range(.0005f, .05f)] private float _windowEdge = .003f;
-        private readonly PhotoDigits _digits = new PhotoDigits();
-        private EvidenceRoute _route;
-        private CrtDisplay _display;
+        [Tooltip("숫자가 흩어지기 시작한 뒤 어둠이 걷히며 빈 렌즈가 드러나는 시간(초)")]
+        [SerializeField, Min(.01f)] private float _returnSeconds = .5f;
+        private bool _messageNext;
         private Material _material;
         private Material _darkMaterial;
-        private Texture2D _rimTexture;
         private Vector2 _hintPosition;
         private float _surveyAt;
         private float _surveySeconds;
@@ -105,11 +113,9 @@ namespace EyeMaze
 
         internal bool IsPlaying => gameObject.activeSelf;
         internal bool Holding { get; private set; }
-        private float SinkAt => _digitSeconds + _digitHoldSeconds;
-        private float RevealAt => SinkAt + _sinkSeconds + _blackSeconds;
-        /// <summary>어둠 속에서 모니터의 사진 칸이 드러나는 중인지</summary>
-        internal bool Revealing => IsPlaying && _leaving && _left >= RevealAt;
         internal RawImage Photo => _photo;
+        /// <summary>광경을 숫자로 거두며 렌즈로 돌아가는 중인지</summary>
+        internal bool Returning => IsPlaying && _leaving;
 
         void Awake()
         {
@@ -119,20 +125,20 @@ namespace EyeMaze
             _photo.material = _material;
             _darkMaterial = new Material(_dark.material);
             _dark.material = _darkMaterial;
-            DrawRim();
+            _material.SetFloat(Round, 1f);
+            _scaler = _dark.canvas.rootCanvas.GetComponent<CanvasScaler>();
         }
 
         void OnDestroy()
         {
             Destroy(_material);
             Destroy(_darkMaterial);
-            Destroy(_rimTexture);
         }
 
         // 어떻게 닫히든 바탕 소리가 작은 채로, 적는 소리가 켜진 채로 남지 않게 한다.
         void OnDisable()
         {
-            GameSound.HushLoops(1f, _soundReturnSeconds);
+            if (!_messageNext) RestoreSound();
             SoundWriting(NO_LINE);
         }
 
@@ -153,9 +159,10 @@ namespace EyeMaze
 
         public void OnPointerClick(PointerEventData eventData) => Continue();
 
-        /// <summary>조사 글 survey와 차례로 볼 곳 looks로 연출을 처음부터 시작한다. 볼 곳을 다 본 뒤에 조사 글을 적는다. 바탕 소리를 가라앉히고 장면이 떠오르는 소리를 낸다. 광경은 미리 Photo에 넣어 둔다.</summary>
-        internal void Play(string survey, CaseDay.Look[] looks, bool firstPhoto)
+        /// <summary>조사 글 survey와 차례로 볼 곳 looks로 연출을 처음부터 시작한다. 볼 곳을 다 본 뒤에 조사 글을 적는다. 바탕 소리를 가라앉히고 장면이 떠오르는 소리를 낸다. 광경은 미리 Photo에 넣어 둔다. messageNext면 붉은 글이 이어지므로 광경을 거둬도 소리를 되돌리지 않는다.</summary>
+        internal void Play(string survey, CaseDay.Look[] looks, bool firstPhoto, bool messageNext)
         {
+            _messageNext = messageNext;
             _firstPhoto = firstPhoto;
             // 켜져야 광경의 재질이 만들어지므로 시선을 준비하기 전에 켠다.
             gameObject.SetActive(true);
@@ -164,8 +171,9 @@ namespace EyeMaze
             _surveyAt = _gaze.EndsAt;
             _leaving = false;
             PhotoDigits.Clear(_material);
+            FitLens();
+            DarkenLens();
             _digits.Find(looks, new Vector2(_photo.color.r, _photo.color.g));
-            _darkMaterial.SetVector(Light, Vector4.zero);
             _elapsed = 0f;
             Holding = true;
             _surveySeconds = SoakSurvey(0f);
@@ -189,18 +197,16 @@ namespace EyeMaze
             else Release();
         }
 
-        /// <summary>광경을 붙잡아 두는 단계를 끝내 사진 창을 열어도 되게 하고, 가라앉힌 바탕 소리를 되돌린다.</summary>
+        /// <summary>광경을 붙잡아 두는 단계를 끝내 다음으로 넘겨도 되게 한다. 붉은 글이 이어지지 않으면 가라앉힌 바탕 소리를 되돌린다.</summary>
         internal void Release()
         {
             Holding = false;
-            GameSound.HushLoops(1f, _soundReturnSeconds);
+            if (!_messageNext) RestoreSound();
         }
 
-        /// <summary>보이던 광경을 숫자로 바꿔 route의 사진 칸으로 넘기기 시작한다. 지금의 어둠을 기억해 거기서 이어 간다.</summary>
-        internal void Leave(EvidenceRoute route)
+        /// <summary>보이던 광경을 숫자로 바꿔 사라지게 하며 빈 렌즈로 돌아가기 시작한다. 지금의 어둠과 나온 글자를 기억해 거기서 이어 간다.</summary>
+        internal void ReturnToLens()
         {
-            _route = route;
-            _display = route.PhotoArea.GetComponentInParent<CrtDisplay>(true);
             _leaving = true;
             _left = 0f;
             _leftDark = _dark.color.a;
@@ -224,6 +230,7 @@ namespace EyeMaze
             _photo.gameObject.SetActive(_elapsed > _darkSeconds);
             _gaze.Move(_elapsed);
             ShowGaze();
+            _material.SetVector(Foot, new Vector4(_footRange.x, _footRange.y, _footDark * PhotoDigits.Rise(_surveyAt - _footSeconds, _surveyAt, _elapsed), 0f));
             _survey.alpha = 1f;
             SoakSurvey(_elapsed - _surveyAt);
             SoundWriting(_surveyLine);
@@ -232,74 +239,38 @@ namespace EyeMaze
             ShowHint();
         }
 
-        /// <summary>지난 시간에 맞춰 본 곳부터 광경을 0과 1로 덮고 어둠에 잠기게 한 뒤, 모니터의 사진 칸부터 드러낸다. 사진이 다 되살아나면 끝낸다.</summary>
+        /// <summary>지난 시간에 맞춰 본 곳부터 광경을 0과 1로 덮고 흩어지게 하면서 어둠을 걷는다. 숫자와 어둠이 모두 사라지면 끝낸다.</summary>
         private void ShowLeaving()
         {
-            // 사진 창을 여는 프레임이 길어져도 숫자로 바뀌는 모습을 건너뛰지 않게 한다.
+            // 한 프레임이 길어져도 숫자로 바뀌는 모습을 건너뛰지 않게 한다.
             _left += Mathf.Min(Time.unscaledDeltaTime, LONGEST_STEP);
-            float revealed = _left - RevealAt;
-            if (revealed >= 0f)
+            float clearedAt = _digits.SinkAt + _returnSeconds;
+            if (_left >= Mathf.Max(_digits.Seconds, clearedAt))
             {
-                if (revealed >= _route.DecodeSeconds)
-                {
-                    Stop();
-                    return;
-                }
-                _photo.gameObject.SetActive(false);
-                SetAlpha(_dark, 1f);
-                ShowWindow(revealed);
+                Stop();
+                return;
             }
-            else ShowDigits();
-            float left = 1f - PhotoDigits.Rise(0f, _textLeaveSeconds, _left);
-            _survey.alpha = _hint.alpha = Mathf.GammaToLinearSpace(left);
+            _digits.Show(_material, _left);
+            if (_left >= _digits.Seconds) _photo.gameObject.SetActive(false);
+            float dark = Mathf.Lerp(_leftDark, 1f, PhotoDigits.Rise(0f, _digits.CoveredAt, _left));
+            SetAlpha(_dark, dark * (1f - PhotoDigits.Rise(_digits.SinkAt, clearedAt, _left)));
+            _survey.alpha = _hint.alpha = Mathf.GammaToLinearSpace(1f - PhotoDigits.Rise(0f, _textLeaveSeconds, _left));
             // 안내가 바뀌는 도중에 넘겨도 사라지던 글자가 되살아나지 않게 한다.
             ShowHint();
         }
 
-        /// <summary>
-        /// 넘기기 시작한 뒤 지난 시간으로 본 곳마다 숫자가 번진 넓이를 구해 광경의 재질에 넘긴다. 다 덮이면 나머지가 먼저 어두워지고 본 곳의 숫자만 남았다가 잠긴다.
-        /// </summary>
-        private void ShowDigits()
+        /// <summary>정해 둔 렌즈의 크기와 렌즈 안, 테두리, 방의 어두운 정도를 어둠의 재질에 넘긴다.</summary>
+        private void DarkenLens()
         {
-            float rest = 1f - PhotoDigits.Rise(_digitSeconds * .75f, _digitSeconds + _digitHoldSeconds * .8f, _left);
-            float glow = 1f - PhotoDigits.Rise(SinkAt, SinkAt + _sinkSeconds * .95f, _left);
-            for (int i = 0; i < _digits.Count; i++)
-            {
-                float progress = Mathf.Clamp((_left - i * _digitStagger) / _digitSeconds, 0f, 1.2f);
-                _digits.Set(i, progress > 0f ? 1.45f * Mathf.Pow(progress, 1.5f) : -9f, glow);
-            }
-            float heat = .85f * (1f - PhotoDigits.Rise(_digitSeconds * .7f, _digitSeconds * 1.1f, _left));
-            float sunk = PhotoDigits.Rise(SinkAt, SinkAt + _sinkSeconds, _left);
-            // 밝기가 고르게 바뀌어 보이도록 불투명도를 선형 색 공간에 맞춘다.
-            _digits.Spread(_material, rest, heat, 1f - Mathf.GammaToLinearSpace(1f - sunk));
-            // 광경이 다 잠기면 둥근 가장자리까지 함께 꺼서 어둠만 남긴다.
-            if (sunk >= 1f) _photo.gameObject.SetActive(false);
-            SetAlpha(_dark, Mathf.Lerp(_leftDark, 1f, PhotoDigits.Rise(0f, _digitSeconds, _left)));
+            _darkMaterial.SetVector(Lens, new Vector4(_lensRadius, _lensEdge, _ringDark, _insideDark));
+            _darkMaterial.SetVector(Room, new Vector4(_ringRadius, _ringEdge, _roomDark, 0f));
         }
 
-        /// <summary>
-        /// 드러나기 시작한 뒤 revealed초에 어둠에서 걷어 낼 사진 칸의 자리와 밝기, 둘레의 밝기를 어둠의 재질에 넘긴다.
-        /// </summary>
-        private void ShowWindow(float revealed)
+        /// <summary>따라가기를 켰으면 렌즈가 화면의 높이를 따라 커진 만큼 광경의 배율을 바꾼다.</summary>
+        private void FitLens()
         {
-            RectTransform area = _route.PhotoArea;
-            Vector2 low = DarkPoint(area.TransformPoint(area.rect.min));
-            Vector2 high = DarkPoint(area.TransformPoint(area.rect.max));
-            Vector2 center = (low + high) * .5f;
-            Rect dark = _dark.rectTransform.rect;
-            float aspect = dark.width / dark.height;
-            // 사진 칸을 두른 밝은 테두리가 먼저 드러나지 않게 섞이는 폭의 두 배만큼 안쪽에서 걷는다.
-            Vector2 half = (high - low) * .5f - new Vector2(1f / aspect, 1f) * (_windowEdge * 2f);
-            _darkMaterial.SetVector(Window, new Vector4(center.x, center.y, half.x, half.y));
-            _darkMaterial.SetVector(Light, new Vector4(_route.LightAt(revealed), PhotoDigits.Rise(0f, _windowSeconds, revealed), _windowEdge, aspect));
-        }
-
-        /// <summary>모니터 안의 월드 위치 point가 화면을 덮은 어둠 칸의 어디인지 0에서 1로 반환한다.</summary>
-        private Vector2 DarkPoint(Vector3 point)
-        {
-            RectTransform dark = _dark.rectTransform;
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(dark, _display.ScreenPoint(point), null, out Vector2 local);
-            return Rect.PointToNormalized(dark.rect, local);
+            if (!_followLens) return;
+            _photo.rectTransform.localScale = Vector3.one * (Screen.height / (_scaler.referenceResolution.y * _dark.canvas.rootCanvas.scaleFactor));
         }
 
         /// <summary>시선과 눈꺼풀, 초점, 눈부심의 지금 값을 광경의 재질에 넘긴다.</summary>
@@ -408,28 +379,6 @@ namespace EyeMaze
             Color color = graphic.color;
             color.a = Mathf.Clamp01(alpha);
             graphic.color = color;
-        }
-
-        /// <summary>가운데 원만 비운 흰 텍스처를 만들어 광경 가장자리에 어둠의 색으로 씌운다.</summary>
-        private void DrawRim()
-        {
-            _rimTexture = new Texture2D(_rimPixels.x, _rimPixels.y, TextureFormat.RGBA32, false);
-            _rimTexture.filterMode = FilterMode.Point;
-            _rimTexture.wrapMode = TextureWrapMode.Clamp;
-            float radius = _rimPixels.y * 0.5f - 1f;
-            for (int y = 0; y < _rimPixels.y; y++)
-            for (int x = 0; x < _rimPixels.x; x++)
-            {
-                float edge = radius - new Vector2(x + 0.5f - _rimPixels.x * 0.5f, y + 0.5f - _rimPixels.y * 0.5f).magnitude;
-                // 가장자리 안쪽은 엇갈린 점으로 어두워지게 해 도트 화면과 맞춘다.
-                bool filled = edge < 0f || (edge < 4f && (x + y) % 2 == 0) || (edge < 10f && x % 2 == 0 && y % 2 == 0);
-                _rimTexture.SetPixel(x, y, filled ? Color.white : Color.clear);
-            }
-            _rimTexture.Apply(false);
-            _rim.texture = _rimTexture;
-            // 흰 텍스처에 어둠의 색을 입혀야 뒤의 어둠과 경계 없이 이어진다.
-            _rim.color = _dark.color;
-            SetAlpha(_rim, 1f);
         }
     }
 }
