@@ -30,10 +30,20 @@ Material:
     m_Ints: []
     m_Floats:
     - _Contrast: 1
+    - _DigitHaze: 0
+    - _DigitWhite: 0.5
+    - _FullScreen: 0
+    - _IrisPeak: 0.265
+    - _LitPeak: 1
     - _Pupil: 0.3
     - _Resolution: 144
     - _Steps: 7
     - _Strength: 0.82
-    m_Colors: []
+    - _TurnDots: 180
+    m_Colors:
+    - _DigitHot: {r: 0.66, g: 1, b: 1, a: 1}
+    - _DigitInk: {r: 0.34, g: 0.77, b: 0.96, a: 1}
+    - _LitTint: {r: 0.78, g: 0.93, b: 0.96999997, a: 1}
+    - _Turn: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

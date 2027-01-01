@@ -2678,6 +2678,58 @@ MonoBehaviour:
       Path: 
     _pitchSpread: 0
     _startSeconds: []
+  - _cue: 109
+    _event:
+      Guid:
+        Data1: 397424596
+        Data2: 1093623937
+        Data3: 360213380
+        Data4: -626361705
+      Path: event:/SFX/DispatchC7
+    _volume: 0.25
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+    _startSeconds: []
+  - _cue: 110
+    _event:
+      Guid:
+        Data1: -870490664
+        Data2: 1160908477
+        Data3: -1844101192
+        Data4: 420967917
+      Path: event:/SFX/EyeData
+    _volume: 0.2
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+    _startSeconds: []
   _loops:
   - _loop: 0
     _event:

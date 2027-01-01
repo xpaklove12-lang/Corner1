@@ -19,6 +19,7 @@ namespace EyeMaze
             internal bool Received { get; set; }
             internal bool Glimpsed { get; set; }
             internal bool Finished { get; set; }
+            internal bool EyeRead { get; set; }
             internal float NextAt { get; set; }
             internal LocalizedString Status { get; set; }
         }
@@ -72,6 +73,8 @@ namespace EyeMaze
         /// <summary>렌즈를 확대했거나 기억이 떠오르는 중이라 눈을 바꿀 수 없는지</summary>
         internal bool Busy => InScope || _scope.IsZooming || _glimpse.IsPlaying;
         public bool Finished => Now.Finished;
+        /// <summary>지금 눈이 퍼즐로 바뀌는 연출을 이미 보았는지</summary>
+        internal bool EyeRead => Now.EyeRead;
         /// <summary>판을 풀어 사진을 받았고 아직 기억이 시작되지 않았는지</summary>
         internal bool AwaitingMemory => Now.Solved && Now.Received && !Now.Glimpsed && !Now.Recovering;
 
@@ -111,6 +114,9 @@ namespace EyeMaze
             if (Now.Dial == null || Finished || (Now.Solved && Now.Index + 1 >= PlateCount)) Restart();
             else if (Now.Solved) AdvancePlate();
         }
+
+        /// <summary>지금 눈이 퍼즐로 바뀌는 연출을 끝까지 보았다고 적어 다시 나오지 않게 한다.</summary>
+        internal void MarkRead() => Now.EyeRead = true;
 
         /// <summary>확인한 사진의 판 번호를 넘기고 다음 판을 준비하거나 마지막 판의 종료 상태를 기록한다.</summary>
         private void AdvancePlate()
