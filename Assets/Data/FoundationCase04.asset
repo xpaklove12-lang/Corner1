@@ -428,7 +428,7 @@ MonoBehaviour:
   - m_TableReference:
       m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
     m_TableEntryReference:
-      m_KeyId: 4090855492
+      m_KeyId: 719891300000038
       m_Key:
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -436,7 +436,7 @@ MonoBehaviour:
   - m_TableReference:
       m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
     m_TableEntryReference:
-      m_KeyId: 4095049884
+      m_KeyId: 719891300000038
       m_Key:
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -444,7 +444,7 @@ MonoBehaviour:
   - m_TableReference:
       m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
     m_TableEntryReference:
-      m_KeyId: 4095049884
+      m_KeyId: 719891300000038
       m_Key:
     m_FallbackState: 0
     m_WaitForCompletion: 0

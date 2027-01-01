@@ -618,7 +618,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000113
-    m_Localized: "Sorted originals and copies go to separate archives."
+    m_Localized: "Look for red-banded boxes in Archives or three green chairs in Transfer. Select the stairwell on the Floors map."
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000114
@@ -681,26 +681,6 @@ MonoBehaviour:
     m_Localized: "Search candidate"
     m_Metadata:
       m_Items: []
-  - m_Id: 719890090000129
-    m_Localized: "Old plan"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 719890090000130
-    m_Localized: "Current plan"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 719890090000131
-    m_Localized: "Emergency Stairs"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 719890090000132
-    m_Localized: "Behind the 3F Preservation Archive. The wired window by the pipe faces the shelves of original records."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 719890090000133
-    m_Localized: "Old plan   /   {0}"
-    m_Metadata:
-      m_Items: []
   - m_Id: 719890090000134
     m_Localized: "3F Transfer · Window"
     m_Metadata:
@@ -738,15 +718,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000143
-    m_Localized: "3F Archives · Green lights"
+    m_Localized: "3F sign · 01 / 02 / 03"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000144
-    m_Localized: "3F Archives · Files and water pipe"
+    m_Localized: "Window and water pipe · 02 / 03 / 04"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000145
-    m_Localized: "3F Archives · Exit light and landing"
+    m_Localized: "Blue key · Identification only"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000146
@@ -763,10 +743,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 719890090000149
     m_Localized: "Matches"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 719891400000001
-    m_Localized: "No match. Open the old plan in Photos."
     m_Metadata:
       m_Items: []
   references:

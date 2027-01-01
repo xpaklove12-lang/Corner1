@@ -85,7 +85,7 @@ flowchart TD
 
 괴물에게 쫓겨 흰 복도를 지난 주인공은 모든 기억을 잃는다. 비상문이 열렸다는 것은 본관 근무자 29명 중 28명이 사망했다는 의미다. 신원을 복원해야 대피 통로와 휴대 감지기를 사용할 수 있다.
 
-- 첫 렌즈는 두 판, 둘째와 셋째는 한 판씩 직접 조작한다. 마지막 렌즈를 포함한 나머지 판은 자동 정렬된다. 각 렌즈의 사진 세 장과 배치도를 대조해 네 구역 24개 방 중 한 곳에 회수기를 보낸다.
+- 네 렌즈의 세 판씩, 열두 판 모두 직접 고리를 돌려 맞춘다. 첫 세 사건은 네 구역의 방 24곳에서, 넷째 사건은 전체도의 층간 계단 네 곳에서 수색할 곳을 고른다.
 - 행동을 선택해 기록하면 “괴이 수첩에 메모해 두었다.”가 잠시 보이고 자동으로 닫힌다. 실내 감시 결과 확인 절차는 없다.
 - 검안서와 소지품이 별도 창에 도착한다. 인사 조회에서 신원을 맞힌 뒤 근무 기록 원문을 읽고 사망 경위서를 작성한다. 회수기는 괴이의 영향을 받지 않는다.
 - 사망자 확인을 마치면 야간 명부에서 본인 신원을 반드시 확인한다. 다른 이름을 확정하면 사망한다. 한재영을 확정하면 복원한 인사 기록과 본인이 발령한 CCTV 전원 차단 공지를 확인한다.
@@ -145,7 +145,7 @@ N으로 확보한 괴이 수칙과 메모를 열고 N 또는 Esc로 닫는다. �
 - 수사 씬에서 F2를 한 번 누르면 다음 일차로 넘어가고 일반 전환과 같은 방식으로 저장한다. 다음 날이 없거나 옵션·화면 전환 중에는 무시한다. F1과 F2 모두 에디터 전용이며 개발 빌드와 배포 빌드에는 포함하지 않는다.
 - 컴퓨터에는 판독으로 바로 가는 아이콘이 없다. 책상의 장비로 가거나 메신저에서 수정체 파일을 연다.
 - 선택 키와 W/S로 고리를 고르고, 다이얼과 A/D로 회전한다. 민트색 고리가 선택 상태를 표시한다. 전자 광선은 표적에 닿으면 제 색 그대로 굵고 밝아지고 끝에서 빛이 일렁인다. 모든 표적을 맞춘 채 고리를 놓아 판이 풀리면 표적부터 민트색으로 바뀌고, 민트색이 빛을 거슬러 발사점까지 번진다. 방향키와 렌즈 드래그, 휠도 쓸 수 있다. R로 현재 판을 초기화한다. 마지막 판을 마친 뒤 다시 시작해도 수집 이력이 유지된다.
-- 재단 렌즈의 세 판은 두 광선, 세 광선, 삼각 프리즘의 순서다. 직접 조작과 자동 정렬의 구분은 CASE-66을 따른다.
+- F-01과 F-02의 첫 판은 고리 두 개, 나머지는 세 개를 조작한다. 벽에 가로막히지 않게 모든 표적에 빛을 보내고 색이 지정된 표적은 빛의 색까지 맞춘다.
 
 ### 수정체를 받기 전의 옵토그래퍼 (CASE-48)
 
@@ -218,21 +218,22 @@ N으로 확보한 괴이 수칙과 메모를 열고 N 또는 Esc로 닫는다. �
 - 인계실 관찰창 너머 의자 셋 옆에 직원들이 쓰러져 있다. 문을 열자 맞은편 붉은 난간 사이에서 발톱이 계단을 움켜쥔다. 고개를 들면 난간을 잡은 괴물의 외눈과 눈이 마주친다.
 - 비상 저수조에서 노래가 시작된 지 8초 뒤 보행교 왼쪽에 떠 있는 두 사람과 오른쪽 수면의 입을 본다. 다음 사진은 첫 소절로 돌아가 물갈퀴를 보여 준다. 마지막에 같은 계단을 내려가는 것은 자신의 작업화다.
 - 보안 관제실 왼쪽 창에 원통형 탱크가 있고 첫 화면 오른쪽 위 복도 끝에 형체가 있다. 철망 앞에서 차단문이 닫힌다. 마지막 CCTV 화면에 자기 등과 검은 두 손, 제2판독실의 빈 의자가 함께 찍힌다. 첫 열람은 사고 당시 관제 시각을 증거로 쓴다. 사진을 넘기거나 닫았다가 다시 보면 조사 글에 현재 단말 시각과 빈 의자가 나타난다.
-- 첫 사진에서는 깨진 3F 명판이 위아래로 반복된다. 둘째 사진의 철망 유리 너머 붉은 띠가 감긴 상자와 새는 배관을 보존 서고 기록과 구도면에 대조한다. 셋째에서는 난간 아래 황동 직인함과 손끝의 청색 열쇠가 보인다. 난간에 새긴 금은 2줄, 11줄, 28줄로 늘어난다.
+- 첫 사진에서는 깨진 3F 명판이 위아래로 반복된다. 둘째 사진의 철망 유리 너머 붉은 띠가 감긴 상자와 물이 새는 급수관을 전체도와 대조한다. 셋째에서는 난간 아래 황동 직인함과 손끝의 청색 열쇠가 보인다. 난간에 새긴 금은 2줄, 11줄, 28줄로 늘어난다.
 
 ### 기억 사진과 건물 평면도 대조 (CASE-06)
 
-전체도는 위부터 4층 판독실과 수처리동, 3층 기록동과 이송동, 2층 관제동, 1층 출구 순이다. 3층 두 계단은 같은 기호를 쓴다. 사진별 색칠과 구역 확대 후 방을 직접 선택한다. 대피 감지 중에는 현재 층 번호를 강조한다.
+전체도는 위부터 4층 판독실과 수처리동, 3층 기록동과 이송동, 2층 관제동, 1층 출구 순이다. 3층 두 계단은 같은 기호를 쓴다. 기록동의 보존 서고와 사본 서고, 열람실 등은 방으로 표시한다. 대피 감지 중에는 현재 층 번호를 강조한다.
 
 제2판독실은 북서쪽 외벽에 있다. 북쪽 창 아래에 현재 위치와 방 이름이 표시되며 남쪽 문에서 격리 회랑으로 이어진다.
 
-기억 사진을 얻거나 넘기면 해당 구역으로 확대되고 방과 후보 목록이 함께 열린다. 단서를 비교하는 동안 구역 탭과 전체도를 직접 선택할 수 있다. 전체도에서 구역을 누르거나 휠을 위로 굴리면 확대되고 휠을 아래로 굴리면 전체도로 돌아간다. 방을 가리키면 시야가 점선으로 표시된다.
+첫 세 사건에서 기억 사진을 얻거나 넘기면 해당 구역으로 확대되고 방과 후보 목록이 함께 열린다. 단서를 비교하는 동안 구역 탭과 전체도를 직접 선택할 수 있다. 전체도에서 구역을 누르거나 휠을 위로 굴리면 확대되고 휠을 아래로 굴리면 전체도로 돌아간다. 방을 가리키면 시야가 점선으로 보인다. 방을 선택하면 회수기가 복도를 따라 그 방의 출입문까지 가는 경로가 녹색으로 표시된다.
 
 - 서쪽 구역은 관찰창 너머 의자 세 개와 열린 문 바로 건너편 붉은 난간 계단을 찾는다.
 - 동쪽 구역은 중앙 보행교에서 수중 계단까지 막힘없이 걸을 수 있는 방을 찾는다. 야간에 닫힌 철문은 빨간 빗금으로 표시한다. 세 장을 복원하고 지도가 열린 상태에서 사진 창의 ‘사고 전 기억’을 누르면 출입띠를 따로 본다. 이 사진은 위치와 판독 순번이 없다. ‘기억 사진’이나 사진 넘김으로 원래 사진에 돌아오며 수색 후보와 남은 파견 횟수는 유지된다.
 - 중앙 구역은 모니터를 바라본 사람의 왼쪽 창으로 보인 탱크와 차단문 앞 철망을 확인한 뒤 격리 후 실시간 수신과 전날 녹화 재생을 구분한다.
-- 네 번째 눈의 둘째 사진은 서류 선반이 있는 방에도 표시한다. 셋째 사진이 오면 한 번 구도면으로 전환한다. 현행 도면을 다시 열어 보존 서고 뒤 계단이 사라진 것을 대조할 수 있다. 도면 전환에는 수색 기회를 쓰지 않는다.
-- 주황 테두리와 파란 바닥은 현재 사진에 맞는 방에만 표시한다. 사진을 바꾸면 앞선 사진의 표시를 지운다. 직접 선택한 방은 노란색으로 보인다. 위치가 없는 사진과 시신을 찾은 뒤에는 단서 표시가 없다.
+- 넷째 사건에서는 전체도에서 층과 층을 잇는 계단을 직접 고른다. 01(A4)은 4층 수처리동과 3층 이송동, 02(B4)는 3층 기록동과 2층 관제동, 03(B6)은 3층 이송동과 2층 관제동, 04(D8)는 2층 관제동과 1층 정문을 잇는다.
+- 첫 사진의 3F 명판은 01·02·03에, 둘째 사진의 창과 급수관은 02·03·04에 해당한다. 두 조건이 겹치는 02와 03 중 02에서는 보존 서고의 붉은 띠 상자가, 03에서는 이송동의 초록색 의자가 보인다. 셋째 사진의 청색 열쇠는 신원 확인에만 쓰며 수색 위치를 표시하지 않는다.
+- 주황 테두리와 파란 바닥은 현재 사진에 맞는 방이나 계단에만 표시한다. 사진을 바꾸면 앞선 사진의 표시를 지운다. 직접 선택한 곳은 노란색으로 보인다. 위치가 없는 사진과 시신을 찾은 뒤에는 단서 표시가 없다.
 
 #### 이전 경찰 사건의 지리 지도
 
@@ -245,11 +246,11 @@ N으로 확보한 괴이 수칙과 메모를 열고 N 또는 Esc로 닫는다. �
 
 ### 후보 고르기 (CASE-21)
 
-확대한 구역마다 방 여섯 곳의 이름과 운영 기록이 나온다. 현재 사건과 다른 구역의 방도 골라 수색할 수 있다. 다른 구역으로 옮기면 이전 방으로 바로 출발할 수 없고, 전체도에 남은 선택을 확인한 뒤 해당 구역으로 돌아가면 다시 파견할 수 있다. 방이나 목록을 우클릭해 스스로 후보를 제외하고, 다시 우클릭해 복원한다. 좌클릭하면 제외 표시를 풀고 수색할 방을 선택한다. 선택한 방을 제외하면 선택도 풀린다. 표시만으로는 파견하지 않으며 실제로 헛걸음한 곳은 다시 고를 수 없다.
+첫 세 사건에서는 확대한 구역마다 방 여섯 곳의 이름과 운영 기록이 나온다. 현재 사건과 다른 구역의 방도 골라 수색할 수 있다. 다른 구역으로 옮기면 이전 방으로 바로 출발할 수 없고, 전체도에 남은 선택을 확인한 뒤 해당 구역으로 돌아가면 다시 파견할 수 있다. 방이나 목록을 우클릭해 스스로 후보를 제외하고, 다시 우클릭해 복원한다. 좌클릭하면 제외 표시를 풀고 수색할 방을 선택한다. 선택한 방을 제외하면 선택도 풀린다. 표시만으로는 파견하지 않으며 실제로 헛걸음한 곳은 다시 고를 수 없다.
 
 확대한 구역에는 사진과 일치하지 않는 방을 포함해 여섯 방을 모두 표시한다. 모든 미수색 방을 선택할 수 있다. 사진을 넘겨도 선택과 직접 제외한 표시는 유지한다. 구역 탭은 구역 이동만 담당하며 교집합이나 공통 후보 수는 표시하지 않는다.
 
-네 번째 눈에서 도면을 전환하면 수색 대상이 바뀌는 자리만 선택이 풀린다. 보존 서고의 제외 표시나 수색 이력은 같은 자리에 표시되는 비상계단으로 넘어가지 않는다. 현행 도면에서 보존 서고를 먼저 수색해도 남은 기회로 구도면의 비상계단을 고를 수 있다.
+네 번째 눈에서는 전체도의 계단 네 곳을 각각 독립적으로 제외하거나 수색할 수 있다. 한 계단을 잘못 골라도 남은 기회로 다른 계단을 고른다.
 
 #### 이전 경찰 사건의 지리 지도
 
@@ -271,7 +272,7 @@ N으로 확보한 괴이 수칙과 메모를 열고 N 또는 Esc로 닫는다. �
 
 ### 무인 회수기 파견과 수색 결과 (CASE-07)
 
-선택한 방이 속한 구역의 시설명으로 단말이 파견을 확인하고 그 방의 설비를 회수기 화면에 표시한다. 어느 구역에 보내도 남은 횟수는 해당 사건 안에서 공유한다. 마지막 눈의 주인은 구도면의 비상계단에서 발견된다.
+첫 세 사건에서는 선택한 방이 속한 구역의 시설명으로 단말이 파견을 확인하고 그 방의 설비를 회수기 화면에 표시한다. 어느 구역에 보내도 남은 횟수는 해당 사건 안에서 공유한다. 마지막 눈의 주인은 3층 기록동과 2층 관제동을 잇는 02번 계단(B4)에서 발견된다.
 
 - 출발 전에 위치를 바꿀 수 있다. 회수기 영상이 끝나면 수색 결과가 도착한다.
 - 시신을 찾으면 선택이 잠긴다. 무인 회수기는 영상과 관측값, 이동 경로만 보낸다. 검안서는 재단 검안실에서 받고, 뒤집어 본 소지품의 지급 기록과 근무 기록은 재단 내부망에서 대조한다.
@@ -640,7 +641,7 @@ N으로 확보한 괴이 수칙과 메모를 열고 N 또는 Esc로 닫는다. �
 
 | 기능 | 찾을 곳 |
 |---|---|
-| CASE-66 | `EvidencePuzzle.ManualPlates`, `IrisDial.Align`, `CaseDesktop.CloseIdentityAfterResult`, `CaseDesktop.IdentityFileReceived`, `FoundationExit.ShowNoteSaved`, `CaseDesktop.ShowEscapeNotes`, `DesktopResizer.PlaceBeside`, `FoundationExit.Run`, `FoundationExit.VerifyExit` |
+| CASE-66 | `EvidencePuzzle.Begin`, `IrisDial.Complete`, `CaseDesktop.CloseIdentityAfterResult`, `CaseDesktop.IdentityFileReceived`, `FoundationExit.ShowNoteSaved`, `CaseDesktop.ShowEscapeNotes`, `DesktopResizer.PlaceBeside`, `FoundationExit.Run`, `FoundationExit.VerifyExit` |
 | CASE-67 | `FoundationChart.Reveal`, `FoundationChart.ToggleHypothesis`, `FoundationEmployee.Mismatch`, `CaseCalendar.ToggleHypothesis`, `CaseSave.Store` |
 | CASE-68 | `FoundationExit.ReconstructIncident`, `FoundationJournal.Write`, `StairReport.Draw`, `StairReport.Pick` |
 | CASE-69 | `FoundationJournal.ToggleQuickView`, `FoundationJournal.Write`, `FoundationJournal.EscapeNotes`, `FoundationExit.FocusNotes`, `FoundationExit.AskNotebook`, `FoundationJournal.Browse`, `FoundationJournal.Cross`, `FoundationJournalView.Animate`, `FoundationJournalView.SafeToCross`, `CaseCalendar.WriteNote` |
@@ -650,7 +651,7 @@ N으로 확보한 괴이 수칙과 메모를 열고 N 또는 Esc로 닫는다. �
 | CASE-03 | `GameInputManager.PreviousRecordPressed`, `GameInputManager.NextRecordPressed`, `EvidenceReader.Receive`, `EvidenceReader.Confirm`, `CaseDesktop.Close`, `CaseDesktop.OpenScope`, `OptographerStation.Resume` |
 | CASE-04 | `CaseDay.Shot.ReportTitle`, `CaseDay.Shot.ReportBody`, `PhotoInvestigation.ShowSurvey`, `PhotoInvestigation.Turn`, `PhotoInvestigation.Enlarge`, `EvidenceRoute.SelectPhoto`, `EvidenceRoute.ShowPhoto`, `PhotoInvestigation.ToggleMap`, `CaseDay.EarlierPhoto`, `PhotoInvestigation.OpenReference`, `EvidenceRoute.ShowReference` |
 | CASE-05 | `GameInputManager.PreviousChatPressed`, `CaseHandover.LoadLocalLens`, `CaseDesktop.RefreshShiftLog`, `CaseHandover.ReceivePage` |
-| CASE-06 | `PhotoInvestigation.RefreshSearch`, `FacilityAtlas.FocusPhoto`, `FacilityAtlas.Refresh`, `IdentityCase.MatchRooms`, `FacilityOverlay.TraceRoom`, `MapCandidates.TogglePlan` |
+| CASE-06 | `PhotoInvestigation.RefreshSearch`, `FacilityOverlay.DispatchPath`, `FacilityAtlas.FocusPhoto`, `FacilityAtlas.Refresh`, `IdentityCase.MatchRooms`, `FacilityOverlay.TraceRoom`, `MapPin.FitStair`, `IdentityCase.Stairs` |
 | CASE-07 | `SkipIndicator.ReadHold`, `DispatchReport.Advance`, `DispatchReport.Depart`, `EvidenceReader.Search`, `EvidenceReader.FinishTrip`, `CaseDesktop.CloseEvidence`, `FoundCutscene.Play` |
 | CASE-08 | `IrisBeamStage.TraceBranch`, `IrisBeamStage.TraceExit`, `EvidencePuzzle.GuideRefraction` |
 | CASE-09 | `DispatchReport.Conclude`, `DispatchReport.RetryFromMap`, `EvidenceReader.PrepareRetry`, `EvidenceReader.Reopen` |

@@ -672,26 +672,6 @@ MonoBehaviour:
     m_Key: foundation.campus.overviewMark
     m_Metadata:
       m_Items: []
-  - m_Id: 719890090000129
-    m_Key: foundation.campus.oldPlan
-    m_Metadata:
-      m_Items: []
-  - m_Id: 719890090000130
-    m_Key: foundation.campus.currentPlan
-    m_Metadata:
-      m_Items: []
-  - m_Id: 719890090000131
-    m_Key: foundation.campus.closedStairs
-    m_Metadata:
-      m_Items: []
-  - m_Id: 719890090000132
-    m_Key: foundation.campus.closedStairs.record
-    m_Metadata:
-      m_Items: []
-  - m_Id: 719890090000133
-    m_Key: foundation.campus.oldTitle
-    m_Metadata:
-      m_Items: []
   - m_Id: 719890090000134
     m_Key: foundation.campus.west.window
     m_Metadata:
@@ -754,10 +734,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 719890090000149
     m_Key: foundation.campus.onlyMatches
-    m_Metadata:
-      m_Items: []
-  - m_Id: 719891400000001
-    m_Key: foundation.campus.compareOldPlan
     m_Metadata:
       m_Items: []
   m_Metadata:

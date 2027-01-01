@@ -69,7 +69,6 @@ namespace EyeMaze
         [SerializeField, Min(0f)] private float _zoomSeconds = .25f;
         private Texture2D _texture;
         private readonly FacilityOverlay _renderer = new();
-        private bool _oldPlan;
         private string _hint;
         private int _current = OVERVIEW;
         private int _hot = OVERVIEW;
@@ -81,12 +80,13 @@ namespace EyeMaze
         private bool _zooming;
         private int _focusedPhoto = OVERVIEW;
 
+        private bool _stairSearch;
+        private bool ShowDescription => IsOverview && !_stairSearch;
         internal bool IsOverview => _current == OVERVIEW;
         internal IdentityCase Focus => IsOverview ? null : _wings[_current].Plan;
         internal int Hints => IsOverview ? 0 : _wings[_current].Hints;
         internal string Hint => _hint;
-        internal string Title => _oldPlan ? string.Format(Text("oldTitle"), IsOverview ? Text("overview") : _wings[_current].Title)
-            : IsOverview ? Text("title") : Focus.PlanTitle;
+        internal string Title => IsOverview ? Text("title") : Focus.PlanTitle;
         internal event Action ViewChanged;
 
         /// <summary>전체도 문구 key에 해당하는 현재 언어의 문자열을 반환한다.</summary>
@@ -118,15 +118,20 @@ namespace EyeMaze
             texture.filterMode = FilterMode.Trilinear;
             texture.SetPixels32(pixels);
             foreach (Wing wing in _wings)
-                _renderer.Stamp(texture, wing.Plan, wing.Bounds, records?.Length == 4 && wing.Plan.HasOldPlan, default);
+                _renderer.Stamp(texture, wing.Plan, wing.Bounds, default);
             if (records != null)
             {
                 for (int index = 0; index < records.Length; index++)
                 {
                     IdentityCase plan = records[index].Identity;
-                    Wing wing = Array.Find(_wings, item => item.Plan == plan);
-                    int room = plan.IndexOfRoom(plan.Site);
-                    Vector2 point = wing.Bounds.position + plan.SpaceAt(room).Bounds.center;
+                    Vector2 point;
+                    if (plan.SearchesStairs)
+                        point = Array.Find(plan.Stairs, stair => stair.Block == plan.Site).Room.center;
+                    else
+                    {
+                        Wing wing = Array.Find(_wings, item => item.Plan == plan);
+                        point = wing.Bounds.position + plan.SpaceAt(plan.IndexOfRoom(plan.Site)).Bounds.center;
+                    }
                     GuideMarker(texture, point, index);
                 }
             }
@@ -184,28 +189,28 @@ namespace EyeMaze
             throw new ArgumentException("등록되지 않은 재단 시설 " + block, nameof(block));
         }
 
-        /// <summary>사건 source의 현재 사진 selected만 oldPlan에 대조하고 선택한 방 choice와 사진의 표시 영역을 갱신한다.</summary>
-        internal void Refresh(IdentityCase source, int selected, string choice, bool oldPlan)
+        /// <summary>사건 source의 현재 사진 selected만 도면에 대조하고 선택한 방 choice와 사진의 표시 영역을 갱신한다.</summary>
+        internal void Refresh(IdentityCase source, int selected, string choice)
         {
+            _stairSearch = source.SearchesStairs;
             _choice = choice;
-            _overviewText.text = Text("overview");
+            _overviewText.text = _stairSearch ? FoundationExit.Text("stairsTab") : Text("overview");
             _overview.image.color = IsOverview ? new Color32(16, 57, 126, 255) : Color.white;
             _overviewText.color = IsOverview ? Color.white : Color.black;
             bool redraw = false;
             for (int i = 0; i < _wings.Length; i++)
             {
                 Wing wing = _wings[i];
-                int hints = source.MatchRooms(wing.Plan, oldPlan, selected);
-                if (wing.Hints != hints || (_oldPlan != oldPlan && wing.Plan.HasOldPlan))
+                int hints = _stairSearch ? 0 : source.MatchRooms(wing.Plan.Rooms, selected);
+                if (wing.Hints != hints)
                 {
                     wing.Hints = hints;
-                    _renderer.Stamp(_texture, wing.Plan, wing.Bounds, oldPlan, hints);
+                    _renderer.Stamp(_texture, wing.Plan, wing.Bounds, hints);
                     redraw = true;
                 }
                 wing.Refresh(i == _current, choice != null && wing.Plan.IndexOfRoom(choice) >= 0);
             }
             if (redraw) _texture.Apply();
-            _oldPlan = oldPlan;
             _hint = selected < 0 ? null : string.Format(Text("clue"), selected + 1, source.PlanHint(selected));
             _landmarks[0].text = Text("home");
             _landmarks[1].text = Text("here");
@@ -213,7 +218,7 @@ namespace EyeMaze
             _landmarks[3].text = Text("cooling");
             _landmarks[4].text = Text("loading");
             _landmarks[5].text = Text("plant");
-            _description.gameObject.SetActive(IsOverview);
+            _description.gameObject.SetActive(ShowDescription);
             if (!_zooming) FinishZoom();
             Describe();
         }
@@ -227,7 +232,7 @@ namespace EyeMaze
             ResponsiveWindowLayout.SetRect((RectTransform)_overview.transform, 0f, 0f, main - 2f, NAV_HEIGHT - 3f);
             for (int i = 0; i < _wings.Length; i++)
                 ResponsiveWindowLayout.SetRect((RectTransform)_wings[_floorOrder[i]].Tab.transform, main + i * cell, 0f, cell - 1f, NAV_HEIGHT - 3f);
-            float mapHeight = Mathf.Max(1f, height - NAV_HEIGHT - (IsOverview ? INFO_HEIGHT : MapCandidates.PLAN_STRIP));
+            float mapHeight = Mathf.Max(1f, height - NAV_HEIGHT - (ShowDescription ? INFO_HEIGHT : MapCandidates.PLAN_STRIP));
             ResponsiveWindowLayout.SetRect(_sheet.rectTransform, 0f, NAV_HEIGHT, width, mapHeight);
             ResponsiveWindowLayout.SetRect(_description, 0f, NAV_HEIGHT + mapHeight, width, INFO_HEIGHT);
         }
@@ -250,11 +255,16 @@ namespace EyeMaze
         }
 
         /// <summary>새로 본 공간 사진 photo의 구역 source로 이동한다. 같은 사진의 창 갱신이나 수동 확대는 그대로 둔다.</summary>
-        internal void FocusPhoto(IdentityCase source, int photo, bool force = false)
+        internal void FocusPhoto(IdentityCase source, int photo)
         {
-            if (!force && photo == _focusedPhoto) return;
+            if (photo == _focusedPhoto) return;
             _focusedPhoto = photo;
             if (photo < 0 || source.MemoryOnly(photo)) return;
+            if (source.SearchesStairs)
+            {
+                if (!IsOverview) MoveTo(OVERVIEW);
+                return;
+            }
             int target = Array.FindIndex(_wings, wing => wing.Plan == source);
             if (target == OVERVIEW) return;
             MoveTo(target);
@@ -283,7 +293,7 @@ namespace EyeMaze
             _hot = _pointedRoom = OVERVIEW;
             _to = Region(index);
             _started = Time.unscaledTime;
-            _zooming = _zoomSeconds > 0f;
+            _zooming = !_stairSearch && _zoomSeconds > 0f;
             _sheet.gameObject.SetActive(true);
             _labels.SetActive(false);
             _sheet.uvRect = _from;
@@ -346,18 +356,18 @@ namespace EyeMaze
         /// <summary>가리킨 구역이나 방의 용도를 표시하고, 커서가 벗어나면 선택한 방과 전체도 안내를 복원한다.</summary>
         private void Describe()
         {
-            if (!IsOverview) return;
+            if (!ShowDescription) return;
             if (_hot < 0)
             {
                 _stripe.color = new Color32(16, 57, 126, 255);
                 _heading.text = _choice == null ? _hint ?? Text("overviewHelp") :
-                    string.Format(Text("selected"), PlanFor(_choice).RoomIn(_choice, _oldPlan).Key.GetLocalizedString());
+                    string.Format(Text("selected"), PlanFor(_choice).RoomIn(_choice).Key.GetLocalizedString());
                 _body.text = _hint == null ? Text("browse") : Text("legend");
                 return;
             }
             Wing item = _wings[_hot];
             _stripe.color = item.Color;
-            IdentityCase.Facility room = _pointedRoom < 0 ? null : item.Plan.RoomAt(_pointedRoom, _oldPlan);
+            IdentityCase.Facility room = _pointedRoom < 0 ? null : item.Plan.RoomAt(_pointedRoom);
             _heading.text = item.Title + "   /   " + (room == null ? Text("rooms") : room.Key.GetLocalizedString());
             _body.text = room == null ? item.Info : room.Note.GetLocalizedString();
         }

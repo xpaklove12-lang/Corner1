@@ -74,6 +74,34 @@ namespace EyeMaze
             _image.rectTransform.anchoredPosition = new Vector2(x, y - _image.rectTransform.rect.height - _number.rectTransform.anchoredPosition.y);
         }
 
+        /// <summary>전체도 계단 bounds를 지도 크기 width와 height에 맞춰 클릭 영역으로 만들고 중앙에 번호를 둔다.</summary>
+        internal void FitStair(RectInt bounds, float width, float height)
+        {
+            RectTransform target = (RectTransform)transform;
+            float sx = width / FacilityCampusPlan.WIDTH;
+            float sy = height / FacilityCampusPlan.HEIGHT;
+            float w = Mathf.Max(32f, bounds.width * sx);
+            float h = Mathf.Max(28f, bounds.height * sy);
+            float bottom = Mathf.Min(height, bounds.center.y * sy + h * .5f);
+            target.sizeDelta = new Vector2(w / target.localScale.x, h / target.localScale.y);
+            target.anchoredPosition = new Vector2(bounds.center.x * sx, -bottom);
+            _image.rectTransform.anchoredPosition = Vector2.up * (target.rect.height * .5f -
+                _image.rectTransform.rect.height - _number.rectTransform.anchoredPosition.y);
+        }
+
+        /// <summary>현재 사진의 일치 여부 match와 제외 excluded, 가리킨 상태 hover, 발견 found를 계단의 색과 번호로 표시한다.</summary>
+        internal void MarkStair(bool match, bool excluded, bool hover, bool found)
+        {
+            bool crossed = excluded || _state == State.Searched;
+            _button.targetGraphic.color = found || _state == State.Picked ? new Color32(255, 182, 45, 190)
+                : crossed ? new Color32(83, 83, 83, 155) : hover ? new Color32(66, 181, 227, 184)
+                : match ? new Color32(0, 153, 237, 133) : Color.clear;
+            _number.fontStyle = crossed ? FontStyles.Bold | FontStyles.Strikethrough : FontStyles.Bold;
+        }
+
+        /// <summary>계단을 벗어나면 클릭 영역에 입힌 색을 지워 구역 확대 화면을 가리지 않게 한다.</summary>
+        internal void ClearStair() => _button.targetGraphic.color = Color.clear;
+
         /// <summary>평면도 상태 state와 번호 number를 방에 표시하고 usable인 미수색 방만 선택할 수 있게 한다.</summary>
         internal void ShowRoom(State state, string number, bool usable)
         {

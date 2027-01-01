@@ -31,6 +31,7 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  _recoveryEntry: {x: 694, y: 212}
   _halls:
   - {x: 208, y: 12, width: 58, height: 408}
   - {x: 452, y: 12, width: 58, height: 408}
@@ -54,27 +55,7 @@ MonoBehaviour:
   - _kind: 3
     _bounds: {x: 370, y: 370, width: 82, height: 40}
     _door: 1
-  _site: B2
-  _oldSite:
-    _key:
-      m_TableReference:
-        m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
-      m_TableEntryReference:
-        m_KeyId: 719890090000131
-        m_Key:
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _note:
-      m_TableReference:
-        m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
-      m_TableEntryReference:
-        m_KeyId: 719890090000132
-        m_Key:
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _equipment: 16777216
+  _site: B4
   _attempts: 2
   _candidates:
   - _key:
@@ -96,8 +77,8 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _block: B3
-    _room: {x: 14, y: 242, width: 194, height: 158}
-    _door: 0
+    _room: {x: 14, y: 26, width: 194, height: 156}
+    _door: 1
     _equipment: 1441792
   - _key:
       m_TableReference:
@@ -162,9 +143,9 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _block: B2
-    _room: {x: 14, y: 26, width: 194, height: 156}
+    _room: {x: 14, y: 242, width: 194, height: 158}
     _door: 1
-    _equipment: 1966080
+    _equipment: 136183808
   - _key:
       m_TableReference:
         m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
@@ -209,9 +190,98 @@ MonoBehaviour:
     _room: {x: 266, y: 242, width: 104, height: 170}
     _door: 3
     _equipment: 1179648
+  _stairs:
+  - _key:
+      m_TableReference:
+        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableEntryReference:
+        m_KeyId: 719894100000010
+        m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _note:
+      m_TableReference:
+        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableEntryReference:
+        m_KeyId: 719894100000011
+        m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _block: A4
+    _room: {x: 2110, y: 176, width: 160, height: 606}
+    _door: 0
+    _equipment: 50331648
+  - _key:
+      m_TableReference:
+        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableEntryReference:
+        m_KeyId: 719894100000012
+        m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _note:
+      m_TableReference:
+        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableEntryReference:
+        m_KeyId: 719894100000013
+        m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _block: B4
+    _room: {x: 497, y: 888, width: 160, height: 251}
+    _door: 0
+    _equipment: 117440512
+  - _key:
+      m_TableReference:
+        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableEntryReference:
+        m_KeyId: 719894100000014
+        m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _note:
+      m_TableReference:
+        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableEntryReference:
+        m_KeyId: 719894100000015
+        m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _block: B6
+    _room: {x: 1708, y: 888, width: 160, height: 251}
+    _door: 0
+    _equipment: 117440512
+  - _key:
+      m_TableReference:
+        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableEntryReference:
+        m_KeyId: 719894100000016
+        m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _note:
+      m_TableReference:
+        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableEntryReference:
+        m_KeyId: 719894100000017
+        m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _block: D8
+    _room: {x: 1243, y: 1336, width: 160, height: 104}
+    _door: 0
+    _equipment: 83886080
   _ranges:
   - _memoryOnly: 0
-    _equipment: 26214400
+    _equipment: 33554432
     _hint:
       m_TableReference:
         m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
@@ -223,7 +293,7 @@ MonoBehaviour:
       m_LocalVariables: []
     _areas: []
   - _memoryOnly: 0
-    _equipment: 17039360
+    _equipment: 67108864
     _hint:
       m_TableReference:
         m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
@@ -235,7 +305,7 @@ MonoBehaviour:
       m_LocalVariables: []
     _areas: []
   - _memoryOnly: 0
-    _equipment: 17825792
+    _equipment: 0
     _hint:
       m_TableReference:
         m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a

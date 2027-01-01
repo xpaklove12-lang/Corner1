@@ -14,7 +14,6 @@ namespace EyeMaze
         {
             internal IrisDial Dial { get; set; }
             internal int Index { get; set; }
-            internal bool Automatic { get; set; }
             internal bool Solved { get; set; }
             internal bool Recovering { get; set; }
             internal bool Received { get; set; }
@@ -42,7 +41,6 @@ namespace EyeMaze
         [Header("조작과 연출 시간")]
         [SerializeField, Min(0.05f)] private float _repeat = 0.24f;
         [SerializeField, Min(0.05f)] private float _turnGlideSeconds = 0.28f;
-        [SerializeField, Min(0.05f)] private float _autoAlignSeconds = 0.85f;
         [SerializeField, Min(1f)] private float _turnEasePower = 3f;
         [SerializeField, Min(0.1f)] private float _passDelay = 1.4f;
         // 사진을 받는 판이 풀린 뒤 기억이 시작되기까지의 시간. 빛이 동공으로 들어갈 때 화면이 어두워지게 맞춘다
@@ -150,25 +148,14 @@ namespace EyeMaze
             _status.text = key.GetLocalizedString();
         }
 
-        /// <summary>재단 기록 day에서 직접 조작할 판 수를 반환한다. 다른 사건은 모든 판을 직접 조작한다.</summary>
-        private static int ManualPlates(CaseDay day) => day.Number switch
-        {
-            "F-01" => 2,
-            "F-02" or "F-03" => 1,
-            "F-04" => 0,
-            _ => day.Plates
-        };
-
-        /// <summary>현재 판의 배치를 읽어 조작 상태와 안내 문구를 되돌리고 자동 판독할 고리의 목표를 정한다.</summary>
+        /// <summary>현재 판의 배치와 안내 문구를 읽어 고리와 조작 상태를 초기화하고 화면을 갱신한다.</summary>
         private void Begin()
         {
             Now.Dial = new IrisDial(_reader.Day.Stages[Now.Index]);
-            Now.Automatic = Now.Index >= ManualPlates(_reader.Day);
-            if (Now.Automatic) Now.Dial.Align();
             _held = 0;
             _untilRepeat = 0f;
             _dragging = Now.Solved = Now.Glimpsed = false;
-            SetStatus(Now.Automatic ? new LocalizedString("Game", "foundation.autoRead") : _reader.Day.Instructions[Now.Index]);
+            SetStatus(_reader.Day.Instructions[Now.Index]);
             _overlay.Show(Now.Dial);
         }
 
@@ -289,22 +276,17 @@ namespace EyeMaze
                 return;
             }
 #endif
-            if (!Now.Automatic) ReadInput();
+            ReadInput();
             if (Now.Dial.Turning)
             {
-                float duration = Now.Automatic ? _autoAlignSeconds : _turnGlideSeconds;
-                Now.Dial.Advance(Time.deltaTime, duration, _turnEasePower, _litSpeedLimit);
+                Now.Dial.Advance(Time.deltaTime, _turnGlideSeconds, _turnEasePower, _litSpeedLimit);
                 _overlay.Show(Now.Dial);
             }
             // 고리를 잡고 있는 동안에는 빛이 표적에 닿는 순간마다 확인음만 내고 완성은 놓은 뒤에 판정한다.
             if (_dragging) Now.Dial.Touch(_heldChimeVolume);
             if (_dragging || Now.Dial.Turning) return;
             Now.Dial.Settle(true);
-            if (Now.Dial.Complete || Now.Automatic)
-            {
-                CompletePlate();
-                return;
-            }
+            if (Now.Dial.Complete) CompletePlate();
         }
 
         /// <summary>현재 판을 완료하고 사진 수신 여부와 대기 시간에 따라 안내 문구와 다음 진행 시점을 설정한다.</summary>
@@ -393,7 +375,6 @@ namespace EyeMaze
             if (!Now.Solved && !_dragging && !_scope.IsZooming)
             {
                 EnterScope();
-                if (Now.Automatic) return;
                 Select((Now.Dial.Selected + 1) % Now.Dial.Stage.Layout.RingCount);
             }
         }
@@ -403,7 +384,6 @@ namespace EyeMaze
         {
             if (Now.Solved || _dragging || _scope.IsZooming || direction == 0) return;
             EnterScope();
-            if (Now.Automatic) return;
             Rotate(direction, SoundCue.ScopeRingStep);
         }
 

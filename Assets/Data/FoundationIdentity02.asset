@@ -31,6 +31,7 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  _recoveryEntry: {x: 20, y: 284}
   _halls:
   - {x: 10, y: 256, width: 486, height: 57}
   - {x: 430, y: 10, width: 66, height: 408}

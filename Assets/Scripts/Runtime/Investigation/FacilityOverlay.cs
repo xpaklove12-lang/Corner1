@@ -20,13 +20,13 @@ namespace EyeMaze
         private static readonly Color32 Rail = new Color32(171, 53, 34, 255);
         private static readonly Color32 Yellow = new Color32(255, 202, 54, 255);
         private static readonly Color32 Metal = new Color32(192, 208, 206, 255);
+        private static readonly Color32 Route = new Color32(0, 104, 85, 255);
         private static readonly Color32 Sight = new Color32(8, 75, 145, 255);
         private static readonly Color32 Match = new Color32(142, 206, 252, 255);
         private static readonly Color32 PhotoEdge = new Color32(221, 101, 12, 255);
         private static readonly RectInt Sheet = new RectInt(0, 0, WIDTH, HEIGHT);
         private readonly Color32[] _pixels = new Color32[WIDTH * HEIGHT];
         private IdentityCase _plan;
-        private bool _oldPlan;
         private PlanSpace _local;
         private int _selected;
         private int _hover;
@@ -34,10 +34,10 @@ namespace EyeMaze
         private int _excluded;
         private int _hints;
 
-        /// <summary>도면 plan과 oldPlan에 사진 단서 hints를 표시하고 복도를 연결해 전체도 atlas의 area만 갱신한다.</summary>
-        internal void Stamp(Texture2D atlas, IdentityCase plan, RectInt area, bool oldPlan, int hints)
+        /// <summary>도면 plan에 사진 단서 hints를 표시하고 복도를 연결해 전체도 atlas의 area만 갱신한다.</summary>
+        internal void Stamp(Texture2D atlas, IdentityCase plan, RectInt area, int hints)
         {
-            Draw(null, plan, oldPlan, -1, -1, -1, 0, hints);
+            Draw(null, plan, -1, -1, -1, 0, hints);
             _local = new PlanSpace(Sheet, DoorSide.North);
             foreach (RectInt hall in plan.Halls)
             {
@@ -49,14 +49,13 @@ namespace EyeMaze
             atlas.SetPixels32(area.x, FacilityCampusPlan.HEIGHT - area.yMax, WIDTH, HEIGHT, _pixels);
         }
 
-        /// <summary>도면 plan과 oldPlan에 사진 단서 hints, 선택 selected, 커서 hover, 발견 found와 제외 excluded를 그려 texture를 갱신한다.</summary>
-        internal void Draw(Texture2D texture, IdentityCase plan, bool oldPlan, int selected, int hover, int found, int excluded,
+        /// <summary>도면 plan에 사진 단서 hints, 선택 selected, 커서 hover, 발견 found와 제외 excluded를 그려 texture를 갱신한다.</summary>
+        internal void Draw(Texture2D texture, IdentityCase plan, int selected, int hover, int found, int excluded,
             int hints)
         {
-            if (_plan == plan && _oldPlan == oldPlan && _selected == selected && _hover == hover && _found == found &&
+            if (_plan == plan && _selected == selected && _hover == hover && _found == found &&
                 _excluded == excluded && _hints == hints) return;
             _plan = plan;
-            _oldPlan = oldPlan;
             _selected = selected;
             _hover = hover;
             _found = found;
@@ -66,6 +65,7 @@ namespace EyeMaze
             _local = new PlanSpace(Sheet, DoorSide.North);
             Corridors(plan.Halls);
             foreach (PlanStructure feature in plan.Structures) Structure(feature);
+            if (found < 0 && selected >= 0) DispatchPath(plan, selected);
             for (int i = 0; i < plan.CandidateCount; i++)
             {
                 _local = plan.SpaceAt(i);
@@ -76,7 +76,7 @@ namespace EyeMaze
                     i == hover ? new Color32(199, 228, 247, 255) :
                     crossed ? new Color32(210, 211, 202, 255) :
                     marked ? Match : Paper;
-                Room(plan.RoomAt(i, oldPlan).Equipment, floor);
+                Room(plan.RoomAt(i).Equipment, floor);
                 if (!crossed && marked) TraceRoom();
                 if (crossed) Strike();
             }
@@ -178,8 +178,7 @@ namespace EyeMaze
                 Fill(x, h - 10, 10, 10, Ink);
             }
 
-            if ((equipment & ClosedStairs) != 0) Stairwell();
-            else if ((equipment & Archive) != 0) Stacks(equipment);
+            if ((equipment & Archive) != 0) Stacks(equipment);
             else if ((equipment & Pool) != 0) Reservoir(equipment);
             else if ((equipment & (SingleScreen | MultipleScreens)) != 0) Surveillance(equipment);
             else if ((equipment & Tanks) != 0)
@@ -204,7 +203,7 @@ namespace EyeMaze
                 {
                     int x = w / 2 + i * Mathf.Min(36, (w - 16) / 3);
                     int y = (h + divider) / 2 - 10;
-                    Frame(x - 10, y, 20, 18, 3, Ink, Metal);
+                    Frame(x - 10, y, 20, 18, 3, Ink, new Color32(68, 149, 104, 255));
                     Fill(x - 11, y + 16, 22, 5, Ink);
                 }
                 Fill(4, divider, w - 8, 5, Glass);
@@ -299,41 +298,6 @@ namespace EyeMaze
             else if ((equipment & GlassDoor) != 0) Frame(9, 14, 32, 23, 3, Glass, Paper);
         }
 
-        /// <summary>구도면의 방 경계를 기준으로 기록동 계단과 3F 표지, 녹색 유도등과 급수 배관을 그린다.</summary>
-        private void Stairwell()
-        {
-            // 출입구 방향과 관계없이 층수 표지는 똑바로 읽히도록 놓는다.
-            _local = new PlanSpace(_local.Bounds, DoorSide.North);
-            int h = _local.Depth;
-            int mid = _local.Width / 3;
-            Frame(14, 14, 2 * mid - 28, h - 28, 4, Ink, Metal);
-            for (int y = 36; y <= h - 36; y += 10) Fill(18, y, 2 * mid - 36, 3, Detail);
-            Fill(mid - 3, 32, 6, h - 64, Ink);
-            Fill(mid - 39, 13, 32, 7, Rail);
-            Fill(mid + 7, h - 20, 32, 7, Rail);
-            for (int side = -1; side <= 1; side += 2)
-            {
-                int x = mid + 23 * side;
-                Fill(x - 2, 47, 4, h - 94, Ink);
-                for (int i = 0; i < 10; i++) Fill(x - i, (side < 0 ? 40 : h - 40) - side * i, 2 * i + 1, 2, Ink);
-            }
-
-            int pipe = 2 * mid - 4;
-            Fill(pipe, 51, 7, h - 62, Glass);
-            Fill(pipe, 51, 28, 7, Glass);
-            for (int y = 64; y < h - 16; y += 32) Fill(pipe - 3, y, 13, 5, Ink);
-            Frame(pipe + 26, 12, 34, 26, 3, Ink, new Color32(10, 120, 68, 255));
-            Fill(pipe + 33, 22, 20, 6, Paper);
-
-            int left = pipe - 6;
-            Fill(left, 12, 34, 26, Ink);
-            for (int y = 16; y <= 30; y += 7) Fill(left + 3, y, 10, 4, Paper);
-            Fill(left + 11, 17, 4, 16, Paper);
-            Fill(left + 19, 16, 4, 18, Paper);
-            Fill(left + 19, 16, 12, 4, Paper);
-            Fill(left + 19, 23, 10, 4, Paper);
-        }
-
         /// <summary>서가의 줄 수와 문을 바라볼 때의 비상구 표지 위치를 equipment에 맞춘다.</summary>
         private void Stacks(FacilityEquipment equipment)
         {
@@ -345,7 +309,9 @@ namespace EyeMaze
             {
                 int x = 9 + i * pitch + pitch / 2 - 9;
                 Frame(x, 50, 18, h - 66, 3, Ink, new Color32(201, 176, 135, 255));
-                for (int y = 63; y < h - 19; y += 14) Fill(x + 2, y, 14, 2, Detail);
+                bool banded = (equipment & RedBands) != 0;
+                for (int y = 63; y < h - 19; y += 14)
+                    Fill(x + 2, y, 14, banded ? 5 : 2, banded ? Rail : Detail);
             }
             if ((equipment & ExitSign) == 0) return;
             int left = (equipment & LeftExit) != 0 ? 12 : w - 44;
@@ -353,6 +319,65 @@ namespace EyeMaze
             // 도면에는 유도등의 위치만 표시해 사고 당시 바뀐 화살표와 구별한다.
             Fill(left + 6, 18, 20, 8, Paper);
             Fill(left + 10, 20, 12, 4, Glass);
+        }
+
+        /// <summary>선택한 방 selected의 출입문과 구역 plan의 회수기 진입점을 연결하고 출발 표식을 그린다.</summary>
+        private void DispatchPath(IdentityCase plan, int selected)
+        {
+            _local = new PlanSpace(Sheet, DoorSide.North);
+            PlanSpace room = plan.SpaceAt(selected);
+            Vector2Int door = room.Point(room.Width / 2, -7);
+            Vector2Int entry = plan.RecoveryEntry;
+            for (int i = 0; i < plan.Halls.Count; i++)
+            {
+                if (!plan.Halls[i].Contains(entry)) continue;
+                if (!Connect(plan.Halls, i, entry, door, 0)) continue;
+                Frame(entry.x - 8, entry.y - 8, 17, 17, 4, Route, Paper);
+                Frame(door.x - 6, door.y - 6, 13, 13, 3, Route, Yellow);
+                return;
+            }
+        }
+
+        /// <summary>복도 halls 중 index에서 교차점을 거쳐 door로 갈 수 있으면 start부터 경로를 그려 참을 반환한다. visited는 이미 지난 구간이다.</summary>
+        private bool Connect(IReadOnlyList<RectInt> halls, int index, Vector2Int start, Vector2Int door, int visited)
+        {
+            RectInt hall = halls[index];
+            visited |= 1 << index;
+            if (hall.Contains(door))
+            {
+                RunAlong(hall, start, door);
+                return true;
+            }
+            for (int i = 0; i < halls.Count; i++)
+            {
+                RectInt next = halls[i];
+                if ((visited & (1 << i)) != 0 || !hall.Overlaps(next)) continue;
+                Vector2Int junction = (Vector2Int.Max(hall.min, next.min) + Vector2Int.Min(hall.max, next.max)) / 2;
+                if (!Connect(halls, i, junction, door, visited)) continue;
+                RunAlong(hall, start, junction);
+                return true;
+            }
+            return false;
+        }
+
+        /// <summary>복도 hall의 긴 축을 따라 두 점 a와 b 사이에 벽을 통과하지 않는 유도선을 그린다.</summary>
+        private void RunAlong(RectInt hall, Vector2Int a, Vector2Int b)
+        {
+            bool horizontal = hall.width >= hall.height;
+            Vector2Int center = Vector2Int.RoundToInt(hall.center);
+            Vector2Int first = horizontal ? new Vector2Int(a.x, center.y) : new Vector2Int(center.x, a.y);
+            Vector2Int last = horizontal ? new Vector2Int(b.x, center.y) : new Vector2Int(center.x, b.y);
+            RouteLine(a, first);
+            RouteLine(first, last);
+            RouteLine(last, b);
+        }
+
+        /// <summary>같은 축에 놓인 a와 b를 모서리에서도 이어지는 녹색 선으로 표시한다.</summary>
+        private void RouteLine(Vector2Int a, Vector2Int b)
+        {
+            Vector2Int min = Vector2Int.Min(a, b);
+            Vector2Int span = Vector2Int.Max(a, b) - min;
+            Fill(min.x - 3, min.y - 3, span.x + 7, span.y + 7, Route);
         }
 
         /// <summary>커서가 가리킨 방 room의 문 중앙에서 복도 halls의 맞은편 첫 벽까지 직선 시야를 표시한다.</summary>

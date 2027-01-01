@@ -38,7 +38,10 @@ namespace EyeMaze
         BlockedBridge = 2097152,
         RightTanks = 4194304,
         LeftExit = 8388608,
-        ClosedStairs = 16777216
+        ClosedStairs = 16777216,
+        ThirdFloorLanding = 33554432,
+        LandingWindow = 67108864,
+        RedBands = 134217728
     }
 
     /// <summary>눈 하나로 시작하는 사건의 정답 장소와 출동 횟수, 실종자 명단과 검색 항목.</summary>
@@ -108,9 +111,9 @@ namespace EyeMaze
             internal FacilityEquipment Equipment => _equipment;
         }
 
-        /// <summary>현행 시설과 두 도면이 공유하는 방의 좌표와 출입구.</summary>
+        /// <summary>수색할 시설의 지도 좌표와 출입구.</summary>
         [Serializable]
-        private sealed class Candidate : Facility
+        internal sealed class Candidate : Facility
         {
             [Tooltip("관할도 구역. 예: B7")]
             [SerializeField] private string _block;
@@ -210,18 +213,20 @@ namespace EyeMaze
         [Tooltip("건물 평면도에서 방을 직접 고른다. 끄면 지리 지도의 범위 조각을 쓴다.")]
         [SerializeField] private bool _isFacility;
         [SerializeField] private LocalizedString _planTitle;
+        [Tooltip("구역 도면에서 회수기가 진입하는 복도 안의 좌표")]
+        [SerializeField] private Vector2Int _recoveryEntry;
         [Tooltip("평면도 왼쪽 위를 원점으로 하는 복도 구간. 겹치는 구간은 이어진다.")]
         [SerializeField] private RectInt[] _halls = Array.Empty<RectInt>();
         [Tooltip("계단실과 승강기, 탱크실 등 수색 대상 밖의 공간")]
         [SerializeField] private PlanStructure[] _structures = Array.Empty<PlanStructure>();
         [Tooltip("시신이 있는 관할도 구역. 예: H6")]
         [SerializeField] private string _site;
-        [Tooltip("구도면에서만 수색할 수 있는 발견 장소. 설비가 없으면 현행 도면을 사용한다.")]
-        [SerializeField] private Facility _oldSite = new Facility();
         [Tooltip("시신이 없는 곳에 수사팀을 보낼 수 있는 횟수. 이만큼 틀리면 게임오버다")]
         [SerializeField, Min(1)] private int _attempts = 2;
         [Tooltip("건물 평면도에서는 해당 구역의 모든 방, 지리 지도에서는 모든 범위에 드는 곳이 후보다.")]
         [SerializeField] private Candidate[] _candidates = new Candidate[0];
+        [Tooltip("전체도에서 수색할 층간 계단. 영역은 2400×1440 전체도 좌상단 기준이다.")]
+        [SerializeField] private Candidate[] _stairs = Array.Empty<Candidate>();
         [Tooltip("받는 순서대로 사진마다 하나씩 두는 범위. 구역의 가운데가 범위를 벗어난 시설은 후보에서 빠진다")]
         [SerializeField] private SearchRange[] _ranges = new SearchRange[0];
 
@@ -252,14 +257,17 @@ namespace EyeMaze
         internal string OwnerAssignment => $"{JobOf(_owner)}  /  {WorkplaceOf(_owner)}";
         internal LocalizedString[] BodyFacts => _bodyFacts;
         internal string Site => _site;
-        internal bool HasOldPlan => _oldSite.Equipment != FacilityEquipment.None;
         internal LocalizedString SiteName => FacilityAt(_site);
         internal bool IsFacility => _isFacility;
         internal string PlanTitle => _planTitle.GetLocalizedString();
+        internal Vector2Int RecoveryEntry => _recoveryEntry;
         internal IReadOnlyList<RectInt> Halls => _halls;
         internal IReadOnlyList<PlanStructure> Structures => _structures;
         internal int SpatialPhotoCount => _isFacility ? _ranges.Count(range => !range.MemoryOnly) : RangeCount;
         internal int RangeCount => _ranges.Length;
+        internal bool SearchesStairs => _stairs.Length > 0;
+        internal Candidate[] Stairs => _stairs;
+        internal Candidate[] Rooms => _candidates;
         internal int CandidateCount => _candidates.Length;
 
         void OnValidate()
@@ -269,18 +277,25 @@ namespace EyeMaze
                 Debug.LogWarning($"[신원 확인] {name}의 직업이 {jobs}가지다. 버튼은 {JOB_SLOTS}개라 나머지 직업은 고를 수 없다.", this);
         }
 
-        /// <summary>구도면 여부 oldPlan과 후보 번호 candidate로 해당 도면에서 수색할 시설을 반환한다.</summary>
-        internal Facility RoomAt(int candidate, bool oldPlan) =>
-            oldPlan && HasOldPlan && BlockOf(candidate) == _site ? _oldSite : _candidates[candidate];
+        /// <summary>후보 번호 candidate의 수색 시설을 반환한다.</summary>
+        internal Facility RoomAt(int candidate) => _candidates[candidate];
 
-        /// <summary>방 코드 block과 도면 선택 oldPlan에 해당하는 시설을 반환한다.</summary>
-        internal Facility RoomIn(string block, bool oldPlan) => RoomAt(IndexOfRoom(block), oldPlan);
+        /// <summary>이 구역의 방 코드 block으로 수색 시설을 반환한다.</summary>
+        internal Facility RoomIn(string block)
+        {
+            if (SearchesStairs)
+            {
+                Candidate stair = Array.Find(_stairs, item => item.Block == block);
+                if (stair != null) return stair;
+            }
+            return RoomAt(IndexOfRoom(block));
+        }
 
-        /// <summary>검안 기록에 넣을 방 코드 block의 실제 발견 장소 이름을 반환한다.</summary>
-        internal LocalizedString FacilityAt(string block) => RoomIn(block, HasOldPlan).Key;
+        /// <summary>검안 기록에 넣을 방 코드 block의 발견 장소 이름을 반환한다.</summary>
+        internal LocalizedString FacilityAt(string block) => RoomIn(block).Key;
 
         /// <summary>파견한 방 코드 block과 시설 room이 실제 발견 장소에 해당하는지 반환한다.</summary>
-        internal bool IsSite(string block, Facility room) => block == _site && (!HasOldPlan || room == _oldSite);
+        internal bool IsSite(string block, Facility room) => block == _site && (!_isFacility || room == RoomIn(block));
 
         /// <summary>후보 번호 candidate의 구역을 반환한다.</summary>
         internal string BlockOf(int candidate) => _candidates[candidate].Block;
@@ -302,15 +317,15 @@ namespace EyeMaze
         /// <summary>현재 사진 photo에서 살펴볼 방향과 설비를 현재 언어로 반환한다.</summary>
         internal string PlanHint(int photo) => _ranges[photo].Hint;
 
-        /// <summary>현재 사진 selected의 설비와 일치하는 방을 도면 plan의 비트로 반환한다. oldPlan이면 구도면을 사용한다.</summary>
-        internal int MatchRooms(IdentityCase plan, bool oldPlan, int selected)
+        /// <summary>현재 사진 selected의 설비와 일치하는 방을 수색 대상 rooms의 비트로 반환한다.</summary>
+        internal int MatchRooms(Candidate[] rooms, int selected)
         {
             if (selected < 0 || _ranges[selected].MemoryOnly) return 0;
             FacilityEquipment equipment = _ranges[selected].Equipment;
-            int rooms = 0;
-            for (int i = 0; i < plan.CandidateCount; i++)
-                if ((plan.RoomAt(i, oldPlan).Equipment & equipment) != 0) rooms |= 1 << i;
-            return rooms;
+            int matches = 0;
+            for (int i = 0; i < rooms.Length; i++)
+                if ((rooms[i].Equipment & equipment) != 0) matches |= 1 << i;
+            return matches;
         }
 
         /// <summary>사진 번호 photo의 범위에서 관할도의 점 point가 안쪽으로 들어온 깊이를 반환한다. 밖이면 음수다. 칠하는 차례는 order에, 지우는 차례는 erase에 담는다.</summary>

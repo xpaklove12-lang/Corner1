@@ -263,7 +263,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000013
-    m_Localized: "<b>イ・ドユン</b>　私が通るまで46秒間、扉を押さえてくれた。一つ目と目が合った瞬間、心臓が止まった。\n\n<b>ソ・ユジン</b>　朝になったら私のバンドを替えると約束した。歌に誘われ、自分の足で階段を下りて水に沈んだ。\n\n<b>カン・テオ</b>　「CCTVを切れ。俺の背中が見える」最後の無線の後、画面に押しつけられた体は厚さ1ミリになった。\n\n<b>イ・スヒョン</b>　夜間通達を私に任せ、旧図面を確かめに行った。何週間も上り下りしては同じ踊り場に戻り、やがて餓死した。"
+    m_Localized: "<b>イ・ドユン</b>　私が通るまで46秒間、扉を押さえてくれた。一つ目と目が合った瞬間、心臓が止まった。\n\n<b>ソ・ユジン</b>　朝になったら私のバンドを替えると約束した。歌に誘われ、自分の足で階段を下りて水に沈んだ。\n\n<b>カン・テオ</b>　「CCTVを切れ。俺の背中が見える」最後の無線の後、画面に押しつけられた体は厚さ1ミリになった。\n\n<b>イ・スヒョン</b>　夜間通達を私に任せ、階段を点検しに行った。何週間も上り下りしては同じ踊り場に戻り、やがて餓死した。"
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000014
@@ -1071,7 +1071,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719891200000005
-    m_Localized: "F-04.opt　／　3階記録棟\n逃走中にガラス越しに見た遺体。現行図面にない空間。"
+    m_Localized: "F-04.opt　／　3階記録棟\n四つの階段のうち、同じ階を繰り返すのはどこか。"
     m_Metadata:
       m_Items: []
   - m_Id: 719891200000008
@@ -1235,7 +1235,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719891300000038
-    m_Localized: "リングを自動調整中"
+    m_Localized: "全ての標的に光を当て、色付きの標的は色も合わせる。"
     m_Metadata:
       m_Items: []
   - m_Id: 719891300000040
@@ -1898,6 +1898,47 @@ MonoBehaviour:
     m_Localized: "調査資料"
     m_Metadata:
       m_Items: []
+  - m_Id: 719894100000010
+    m_Localized: "4階 → 3階　水処理棟階段"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719894100000011
+    m_Localized: "水処理棟と移送棟を結ぶ。窓のないコンクリート壁。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719894100000012
+    m_Localized: "3階 → 2階　記録棟階段"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719894100000013
+    m_Localized: "保存書庫の裏から管制棟西側へ下りる。窓際に給水管。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719894100000014
+    m_Localized: "3階 → 2階　移送棟階段"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719894100000015
+    m_Localized: "引継室前から管制棟東側へ下りる。窓際に給水管。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719894100000016
+    m_Localized: "2階 → 1階　正門階段"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719894100000017
+    m_Localized: "管制棟と正門ロビーを結ぶ。窓際の給水管はロビーまで続く。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719894100000018
+    m_Localized: "連絡階段"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719894100000019
+    m_Localized: "区画を調べたら［連絡階段］で派遣先を選ぶ。"
+    m_Metadata:
+      m_Items: []
+
   references:
     version: 2
     RefIds: []

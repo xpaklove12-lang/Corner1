@@ -72,8 +72,6 @@ namespace EyeMaze
         private CaseDay _comparedDay;
         private bool _readingEarlier;
         private readonly LocalizedString _backToPhotos = new("Desktop", "scene.screen.Photos");
-        private readonly LocalizedString _oldPlan = new("Investigation", "foundation.campus.oldPlan");
-        private readonly LocalizedString _currentPlan = new("Investigation", "foundation.campus.currentPlan");
         private int _index;
         private System.Action _onRetryPick;
 
@@ -104,7 +102,6 @@ namespace EyeMaze
         internal bool NeedsOther => _reader.Reading && AllReceived && !MapReady && !_candidates.Searching;
         internal int Received => Mathf.Min(_reader.PhotoCount, PhotoCount);
         internal string District => _candidates.Block;
-        private bool CanComparePlans => _index >= 0 && AllReceived && !Locked && _reader.MapCase.Identity.HasOldPlan;
         private string Facility => (_reader.SiteFound ? _reader.MapCase.Identity.SiteName : FacilityIn(District).Key).GetLocalizedString();
         internal bool Searching => _candidates.Searching;
         internal bool Mapping => _workspace.activeSelf;
@@ -255,18 +252,12 @@ namespace EyeMaze
         /// <summary>사진 묶음 group에서 지금까지 받은 사진 수를 반환한다.</summary>
         internal int ReceivedIn(int group) => Mathf.Clamp(_reader.PhotoCount - group * PerGroup, 0, PerGroup);
 
-        /// <summary>지도를 다시 열거나 사건의 참고 자료에 따라 도면을 바꾸거나 사고 전 기억을 전환한다.</summary>
+        /// <summary>지도를 다시 열거나 사고 전 기억을 전환한다.</summary>
         private void OpenReference()
         {
             if (!_readingEarlier && !_reader.MapVisible)
             {
                 ToggleMap();
-                return;
-            }
-            if (CanComparePlans)
-            {
-                _candidates.TogglePlan();
-                GameSound.Play(SoundCue.PhotoTurn);
                 return;
             }
             if (_reader.Day.EarlierPhoto?.Photo == null) return;
@@ -419,10 +410,10 @@ namespace EyeMaze
         {
             CaseDay.Shot earlier = _reader.Day.EarlierPhoto;
             bool hasReference = _index >= 0 && AllReceived && earlier?.Photo != null;
-            _mapLink.gameObject.SetActive(CanComparePlans || hasReference || !mapVisible && !CanSearch);
+            _mapLink.gameObject.SetActive(hasReference || !mapVisible && !CanSearch);
             if (_mapLink.gameObject.activeSelf)
                 ((TMP_Text)_mapLink.targetGraphic).text = _readingEarlier ? _backToPhotos.GetLocalizedString()
-                    : mapVisible && CanComparePlans ? (_candidates.OldPlan ? _currentPlan : _oldPlan).GetLocalizedString()
+
                     : mapVisible && hasReference ? earlier.Range.GetLocalizedString() : _reader.MapTitle;
 
             _advance.gameObject.SetActive(!_choosing && !(candidatesVisible && _candidates.Picked && _reader.Reading && AllReceived));
@@ -437,7 +428,7 @@ namespace EyeMaze
             if (!Searching) CollectReceived();
             bool hasPhoto = !string.IsNullOrEmpty(_shown) && _index >= 0;
             if (hasPhoto && Mapping && !_reader.SiteFound && _reader.MapCase.Identity.IsFacility)
-                _candidates.FocusPhoto(_readingEarlier ? -1 : _selectedPhoto, AllReceived);
+                _candidates.FocusPhoto(_readingEarlier ? -1 : _selectedPhoto);
             bool listed = hasPhoto && CanShowCandidates;
             _reader.ShowCandidates(listed);
             _candidates.Show(listed, !Locked, _reader.SiteFound ? _reader.Site : null, _received, _readingEarlier ? -1 : _selectedPhoto);

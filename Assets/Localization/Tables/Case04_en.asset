@@ -923,7 +923,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004006
-    m_Localized: "Last location unknown. Layout differs from the current plan.\nRestore three photos to compare with the old plan."
+    m_Localized: "Last inspection site: a stairwell. Check all four stairwells on the Floors map."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004007
@@ -947,7 +947,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004012
-    m_Localized: "3F Archives · Plan comparison\nThe owner of F-04 went missing weeks before the incident while checking an old plan. The date on the lens is the reading date.\n\nRestore all three images and examine the old Archives plan. Match the floor sign and water pipe. Send the unit to the passage missing from the current plan."
+    m_Localized: "Stairwell inspection log\n01  4F Waterworks → 3F Transfer\n02  3F Archives → 2F Control\n03  3F Transfer → 2F Control\n04  2F Control → 1F Main exit\n\n3F signs: 01, 02, 03\nWindows and water pipes: 02, 03, 04\nThe Archives window overlooks red-banded boxes in the Preservation Archive. The Transfer window overlooks three green chairs.\nSelect the matching stairwell on the Floors map."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004013
@@ -995,7 +995,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004024
-    m_Localized: "Hand on the floor"
+    m_Localized: "Blue key · Identity clue"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004025
@@ -1127,7 +1127,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004062
-    m_Localized: "Two upper left gold crowns. Inspects old plans for Facility Control and issues night notices. Personal seal case issued."
+    m_Localized: "Two gold crowns, upper left. Inspects stairwells and issues night notices for Facility Control. Issued a personal seal case."
     m_Metadata:
       m_Items: []
   references:

@@ -263,7 +263,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000013
-    m_Localized: "<b>Lee Do-yun</b>    He held the door for me for 46 seconds. His heart stopped when he met that single eye.\n\n<b>Seo Yu-jin</b>    She promised to replace my band in the morning. She followed the song down the steps into the water.\n\n<b>Kang Tae-o</b>    “Kill the CCTV. I can see my back.” His last radio call. They found him pressed against the screen, 1 mm thick.\n\n<b>Lee Su-hyeon</b>    He left me in charge of notices and went to check the old plan. For weeks, every flight brought him back to the same landing. He starved."
+    m_Localized: "<b>Lee Do-yun</b>    He held the door for me for 46 seconds. His heart stopped when he met that single eye.\n\n<b>Seo Yu-jin</b>    She promised to replace my band in the morning. She followed the song down the steps into the water.\n\n<b>Kang Tae-o</b>    “Kill the CCTV. I can see my back.” His last radio call. They found him pressed against the screen, 1 mm thick.\n\n<b>Lee Su-hyeon</b>    He left me in charge of notices and went to inspect the stairs. For weeks, every flight brought him back to the same landing. He starved."
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000014
@@ -1071,7 +1071,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719891200000005
-    m_Localized: "F-04.opt   /   3F Archives\nBody seen through glass during escape. Space missing from current plan."
+    m_Localized: "F-04.opt   /   3F Archives\nWhich of the four stairwells repeats the same floor?"
     m_Metadata:
       m_Items: []
   - m_Id: 719891200000008
@@ -1235,7 +1235,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719891300000038
-    m_Localized: "Aligning rings automatically"
+    m_Localized: "Light every target. Match the colors where shown."
     m_Metadata:
       m_Items: []
   - m_Id: 719891300000040
@@ -1898,6 +1898,47 @@ MonoBehaviour:
     m_Localized: "Evidence"
     m_Metadata:
       m_Items: []
+  - m_Id: 719894100000010
+    m_Localized: "4F → 3F Water stairs"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719894100000011
+    m_Localized: "Water to Transfer. Solid concrete walls, no windows."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719894100000012
+    m_Localized: "3F → 2F Archives stairs"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719894100000013
+    m_Localized: "Behind Preservation, down to west Control. Water pipe by the window."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719894100000014
+    m_Localized: "3F → 2F Transfer stairs"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719894100000015
+    m_Localized: "From Handover to east Control. Water pipe by the window."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719894100000016
+    m_Localized: "2F → 1F Gate stairs"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719894100000017
+    m_Localized: "Control to the main lobby. The pipe by the window continues to the lobby."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719894100000018
+    m_Localized: "Stairs"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719894100000019
+    m_Localized: "Inspect the wing, then select a route under [Stairs]."
+    m_Metadata:
+      m_Items: []
+
   references:
     version: 2
     RefIds: []

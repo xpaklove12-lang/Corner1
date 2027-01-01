@@ -19,17 +19,17 @@ MonoBehaviour:
     m_Key: verb.previous
     m_Metadata:
       m_Items:
-      - rid: 5720552795593244790
+      - rid: -2
   - m_Id: 4090855439
     m_Key: verb.next
     m_Metadata:
       m_Items:
-      - rid: 5720552795593244791
+      - rid: -2
   - m_Id: 4090855449
     m_Key: label.gameover_retry
     m_Metadata:
       m_Items:
-      - rid: 5720552795593244801
+      - rid: -2
   - m_Id: 4090855488
     m_Key: case.link
     m_Metadata:
@@ -1235,7 +1235,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719891300000038
-    m_Key: foundation.autoRead
+    m_Key: foundation.alignTargets
     m_Metadata:
       m_Items: []
   - m_Id: 719891300000039
@@ -1898,30 +1898,56 @@ MonoBehaviour:
     m_Key: foundation.exit.noteSaved
     m_Metadata:
       m_Items: []
+  - m_Id: 719894100000010
+    m_Key: foundation.stairs.water
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719894100000011
+    m_Key: foundation.stairs.water.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719894100000012
+    m_Key: foundation.stairs.archive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719894100000013
+    m_Key: foundation.stairs.archive.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719894100000014
+    m_Key: foundation.stairs.transfer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719894100000015
+    m_Key: foundation.stairs.transfer.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719894100000016
+    m_Key: foundation.stairs.gate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719894100000017
+    m_Key: foundation.stairs.gate.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719894100000018
+    m_Key: foundation.exit.stairsTab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719894100000019
+    m_Key: foundation.exit.stairsReturn
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
-    rid: 90704756410417426
+    rid: 3817444582336757971
   references:
     version: 2
     RefIds:
-    - rid: 90704756410417426
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 3817444582336757971
       type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
       data:
-        m_CustomEpoch: 1798126640519
-    - rid: 5720552795593244790
-      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
-      data:
-        m_CommentText: "note=\uD310\uB3C5\uAE30 \uC67C\uCABD \uB2E8\uCD94 \uC704\uC5D0
-          \uB728\uB294 \uD589\uB3D9 \uC774\uB984\n"
-    - rid: 5720552795593244791
-      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
-      data:
-        m_CommentText: "note=\uD310\uB3C5\uAE30 \uC624\uB978\uCABD \uB2E8\uCD94 \uC704\uC5D0
-          \uB728\uB294 \uD589\uB3D9 \uC774\uB984\n"
-    - rid: 5720552795593244801
-      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
-      data:
-        m_CommentText: "note=\uAC8C\uC784\uC624\uBC84 \uCC3D \uBC84\uD2BC. \uC774
-          \uC0C1\uB2F4\uC744 \uCC98\uC74C\uBD80\uD130 \uB2E4\uC2DC \uD55C\uB2E4 (\uC784\uC2DC
-          \uBB38\uAD6C)\n"
+        m_CustomEpoch: 1798790534460

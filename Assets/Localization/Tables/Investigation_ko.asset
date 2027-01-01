@@ -633,7 +633,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000113
-    m_Localized: "분류실을 거친 원본과 사본을 별도 서고에 보관한다."
+    m_Localized: "보존 서고의 붉은 띠 상자와 이송동의 초록 의자 셋을 구분해 전체도에서 계단을 고른다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000114
@@ -696,26 +696,6 @@ MonoBehaviour:
     m_Localized: "수색 후보"
     m_Metadata:
       m_Items: []
-  - m_Id: 719890090000129
-    m_Localized: "구도면"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 719890090000130
-    m_Localized: "현행 도면"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 719890090000131
-    m_Localized: "비상계단"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 719890090000132
-    m_Localized: "3층 기록동 보존 서고 뒤. 급수 배관 옆 철망 유리창으로 원본 보관 선반이 보인다."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 719890090000133
-    m_Localized: "구도면   /   {0}"
-    m_Metadata:
-      m_Items: []
   - m_Id: 719890090000134
     m_Localized: "3층 이송동 · 관찰창"
     m_Metadata:
@@ -753,15 +733,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000143
-    m_Localized: "3층 기록동 · 녹색 조명"
+    m_Localized: "3F 명판 · 01 / 02 / 03"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000144
-    m_Localized: "3층 기록동 · 서류 선반과 급수 배관"
+    m_Localized: "창과 급수관 · 02 / 03 / 04"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000145
-    m_Localized: "3층 기록동 · 유도등과 계단참"
+    m_Localized: "청색 열쇠 · 신원 확인용"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000146
@@ -778,10 +758,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 719890090000149
     m_Localized: "후보만"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 719891400000001
-    m_Localized: "현행 도면에 일치하는 방 없음 · 사진 창에서 구도면 열기"
     m_Metadata:
       m_Items: []
   references:

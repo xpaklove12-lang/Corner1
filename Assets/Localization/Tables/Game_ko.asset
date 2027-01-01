@@ -268,7 +268,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000013
-    m_Localized: "<b>이도윤</b>    내가 지나갈 때까지 46초 동안 문을 잡아 줬다. 외눈과 눈이 마주친 순간 심장이 멎었다.\n\n<b>서유진</b>    아침에 내 출입띠를 갈아 주겠다고 약속했다. 노래에 홀려 스스로 물속 계단을 내려갔다.\n\n<b>강태오</b>    “CCTV 꺼. 내 등이 보여.” 마지막 무전 뒤 화면에 눌린 몸은 두께가 1 mm였다.\n\n<b>이수현</b>    내게 야간 공지를 맡기고 구도면을 확인하러 갔다. 몇 주를 오르내려도 같은 계단참으로 돌아왔다. 결국 굶어 죽었다."
+    m_Localized: "<b>이도윤</b>    내가 지나갈 때까지 46초 동안 문을 잡아 줬다. 외눈과 눈이 마주친 순간 심장이 멎었다.\n\n<b>서유진</b>    아침에 내 출입띠를 갈아 주겠다고 약속했다. 노래에 홀려 스스로 물속 계단을 내려갔다.\n\n<b>강태오</b>    “CCTV 꺼. 내 등이 보여.” 마지막 무전 뒤 화면에 눌린 몸은 두께가 1 mm였다.\n\n<b>이수현</b>    내게 야간 공지를 맡기고 계단을 점검하러 갔다. 몇 주를 오르내려도 같은 계단참으로 돌아왔다. 결국 굶어 죽었다."
     m_Metadata:
       m_Items: []
   - m_Id: 672660300000014
@@ -1076,7 +1076,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719891200000005
-    m_Localized: "F-04.opt   /   3층 기록동\n도주 중 유리 너머로 본 시신. 현행 도면에 없는 공간."
+    m_Localized: "F-04.opt   /   3층 기록동\n계단 네 곳 중 어디에서 같은 층이 반복되는가?"
     m_Metadata:
       m_Items: []
   - m_Id: 719891200000008
@@ -1240,7 +1240,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719891300000038
-    m_Localized: "고리 자동 정렬 중"
+    m_Localized: "모든 표적에 빛을 맞추세요. 색 표적은 같은 색으로."
     m_Metadata:
       m_Items: []
   - m_Id: 719891300000040
@@ -1903,6 +1903,47 @@ MonoBehaviour:
     m_Localized: "조사 자료"
     m_Metadata:
       m_Items: []
+  - m_Id: 719894100000010
+    m_Localized: "4층 → 3층 수처리동 계단"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719894100000011
+    m_Localized: "수처리동과 이송동을 잇는다. 창 없이 콘크리트 벽으로 막혀 있다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719894100000012
+    m_Localized: "3층 → 2층 기록동 계단"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719894100000013
+    m_Localized: "보존 서고 뒤에서 관제동 서쪽으로 내려간다. 창가에 급수관이 있다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719894100000014
+    m_Localized: "3층 → 2층 이송동 계단"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719894100000015
+    m_Localized: "인계실 앞에서 관제동 동쪽으로 내려간다. 창가에 급수관이 있다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719894100000016
+    m_Localized: "2층 → 1층 정문 계단"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719894100000017
+    m_Localized: "관제동과 정문 로비를 잇는다. 창가 급수관은 로비까지 이어진다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719894100000018
+    m_Localized: "층간 계단"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719894100000019
+    m_Localized: "구역을 살핀 뒤 [층간 계단]에서 파견할 계단을 고르세요."
+    m_Metadata:
+      m_Items: []
+
   references:
     version: 2
     RefIds: []

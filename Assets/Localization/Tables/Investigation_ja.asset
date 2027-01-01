@@ -607,7 +607,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000113
-    m_Localized: "分類室を通った原本と写しを別々の書庫に保管する。"
+    m_Localized: "保存書庫の赤い帯の箱と移送棟の緑の椅子3脚を見分け、全体図で階段を選ぶ。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000114
@@ -670,26 +670,6 @@ MonoBehaviour:
     m_Localized: "捜索候補"
     m_Metadata:
       m_Items: []
-  - m_Id: 719890090000129
-    m_Localized: "旧図面"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 719890090000130
-    m_Localized: "現行図面"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 719890090000131
-    m_Localized: "非常階段"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 719890090000132
-    m_Localized: "3階保存書庫の裏。給水管の横の網入りガラスから原本の棚が見える。"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 719890090000133
-    m_Localized: "旧図面   /   {0}"
-    m_Metadata:
-      m_Items: []
   - m_Id: 719890090000134
     m_Localized: "3階移送棟・観察窓"
     m_Metadata:
@@ -727,15 +707,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000143
-    m_Localized: "3階記録棟・緑の照明"
+    m_Localized: "3Fの階数表示・01 / 02 / 03"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000144
-    m_Localized: "3階記録棟・書類棚と給水管"
+    m_Localized: "窓と給水管・02 / 03 / 04"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000145
-    m_Localized: "3階記録棟・誘導灯と踊り場"
+    m_Localized: "青い鍵・身元確認用"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000146
@@ -752,10 +732,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 719890090000149
     m_Localized: "候補のみ"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 719891400000001
-    m_Localized: "該当なし。写真の画面から旧図面を開く。"
     m_Metadata:
       m_Items: []
   references:

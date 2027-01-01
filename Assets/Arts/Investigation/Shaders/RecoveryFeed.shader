@@ -13,6 +13,8 @@ Shader "Investigation/RecoveryFeed"
         _Barrier ("Mesh, glass, cold storage, tanks", Vector) = (0,0,0,0)
         _Archive ("Archive, three stacks, freight lift, exit sign", Vector) = (0,0,0,0)
         _Placement ("Blocked bridge, right tanks, left exit, closed stairs", Vector) = (0,0,0,0)
+        _StairPipe ("Stairwell water supply", Float) = 0
+        _ThirdFloor ("Third floor landing", Float) = 0
     }
     SubShader
     {
@@ -30,6 +32,7 @@ Shader "Investigation/RecoveryFeed"
             #include "UnityCG.cginc"
 
             float _Progress, _Contact, _Column, _Row;
+            float _StairPipe, _ThirdFloor;
             float4 _Observation, _Reservoir, _Security, _Barrier, _Archive, _Placement;
             struct Capture { float4 position:SV_POSITION; float2 uv:TEXCOORD0; float alpha:COLOR; };
             Capture vert(appdata_full vertex)
@@ -365,24 +368,22 @@ Shader "Investigation/RecoveryFeed"
                 float2 lockPos = door-float2(-.54,.12);
                 light *= 1-panel(lockPos,float2(.088,.136));
                 float shackle = step(abs(length(lockPos-float2(0,.023))-.035),.013)*step(.018,lockPos.y);
-                emission.r += max(shackle,panel(lockPos+float2(0,.021),float2(.054,.046)));
+                emission += float3(.78,.73,.64)
+                    * max(shackle,panel(lockPos+float2(0,.021),float2(.054,.046)));
                 float2 signPos = (door-float2(0,1.43))*1.55;
                 light *= 1-panel(signPos,float2(.34,.34));
                 emission += exitSign(signPos.yx);
 
                 float2 plate = p-float2(-.29,1.93);
                 light *= 1-.93*panel(plate,float2(.42,.30));
-                float2 b = float2(plate.x+.158,abs(plate.y)-.09);
-                float letter = panel(b+float2(.09,0),float2(.026,.116));
-                letter = max(letter,panel(float2(b.x+.034,abs(b.y)-.09),float2(.062,.026)));
-                letter = max(letter,step(.025,b.x)*step(abs(length(b-float2(.025,0))-.09),.026));
-                float four = max(panel(plate-float2(.203,0),float2(.026,.205)),
-                    panel(plate-float2(.148,-.052),float2(.137,.025)));
-                four = max(four,stroke(plate,float2(.043,-.041),float2(.155,.18),.027));
-                light += .98*max(letter,four);
+                float three = max(panel(plate+float2(.06,0),float2(.026,.205)),
+                    panel(float2(plate.x+.17,abs(abs(plate.y)-.09)-.09),float2(.13,.026)));
+                float letter = max(panel(plate-float2(.085,0),float2(.026,.205)),
+                    panel(float2(plate.x-.19,abs(plate.y-.09)-.09),float2(.13,.026)));
+                light += .98*_ThirdFloor*max(three,letter);
 
                 float2 marks = (p-float2(-.29,1.29))/float2(.35,.242);
-                if (abs(marks.x)<1.5 && abs(marks.y)<1)
+                if (_Contact > .5 && abs(marks.x)<1.5 && abs(marks.y)<1)
                 {
                     float2 group = frac(marks+float2(.5,0))-.5;
                     float cut = abs(frac((group.x-.12*group.y)*5)-.5);
@@ -390,6 +391,7 @@ Shader "Investigation/RecoveryFeed"
                     light += .58*max(days,stroke(group,float2(-.39,-.24),float2(.39,.25),.04));
                 }
                 // 배관의 이음매에서 물방울이 떨어진다.
+                if (_StairPipe < .5) return light;
                 float2 pipe = p-float2(2.01,.75);
                 if (pipe.y>0)
                 {
@@ -403,6 +405,7 @@ Shader "Investigation/RecoveryFeed"
             // 바닥에 나뒹구는 물병과 뜯긴 포장지, 손 옆의 열쇠와 직인함이다.
             float landingFloor(float2 p, float light, inout float3 emission)
             {
+                if (_Contact < .5) return light;
                 float2 shadow = (p-float2(-.21,5.38))*float2(1.12,2.14);
                 light *= .18+.82*smoothstep(.48,1.16,length(shadow));
                 float puddle = length(p-float2(2.01,5.64));
