@@ -197,9 +197,15 @@ namespace EyeMaze
         {
             [SerializeField] private LocalizedString _message;
             [SerializeField] private LocalizedString _answer;
+            [Tooltip("답장하려면 내야 하는 소지품의 번호. 첫 물건이 1이고, 0이면 바로 답장한다")]
+            [SerializeField, Min(0)] private int _proof;
+            [Tooltip("다른 소지품을 냈을 때 상대가 하는 말")]
+            [SerializeField] private LocalizedString _wrongProof;
 
             internal LocalizedString Message => _message;
             internal LocalizedString Answer => _answer;
+            internal int Proof => _proof;
+            internal LocalizedString WrongProof => _wrongProof;
         }
 
         [Serializable]
@@ -391,6 +397,8 @@ namespace EyeMaze
         internal bool FindsArticle => _archive && _archive.OnePhoto;
         /// <summary>안구 기록을 모두 쓴 뒤 이제까지의 눈 사진으로 까마귀를 찾는 날인지</summary>
         internal bool FindsCrow => _archive && !_archive.OnePhoto;
+        /// <summary>신원을 확인한 뒤 수배자나 까마귀를 찾는 일이 남아 안구 기록을 하루의 끝에 쓰는 날인지</summary>
+        internal bool WritesRecordLast => UsesWanted || FindsCrow;
         internal EyeRecord EyeRecord => _eyeRecord;
         internal ClosingCase Closing => _closing;
         /// <summary>사진을 지도에 대조해 수사팀을 보내는 날인지. 산 사람을 찾는 날에는 지도를 쓰지 않는다</summary>

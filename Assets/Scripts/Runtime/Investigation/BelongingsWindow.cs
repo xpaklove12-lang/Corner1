@@ -69,6 +69,7 @@ namespace EyeMaze
 
         internal CaseDay Case => _file.Case;
         internal string ShortName => _file.ShortName;
+        internal int Picked => _picked;
         internal DesktopWindow Window => GetComponent<DesktopWindow>();
 
         void OnEnable()

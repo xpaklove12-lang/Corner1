@@ -1341,6 +1341,11 @@ MonoBehaviour:
     m_Localized: "{0} \uC77C\uCE58\n\n\uB2E8\uC11C {2}\uAC1C \uAC00\uC6B4\uB370 {1}\uAC1C\uAC00\n\uB9DE\uC2B5\uB2C8\uB2E4."
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000002760
+    m_Localized: "\uC99D\uAC70\uAC00 \uB420 \uC18C\uC9C0\uD488\uC744 \uC5EC\uAE30\uB85C
+      \uB04C\uC5B4\uB2E4 \uB193\uC73C\uC2ED\uC2DC\uC624."
+    m_Metadata:
+      m_Items: []
   - m_Id: 613300000002761
     m_Localized: "\uB2E8\uC11C \uCC3E\uAE30"
     m_Metadata:

@@ -37,7 +37,6 @@ namespace EyeMaze
         [Header("사건")]
         [SerializeField] private CaseCalendar _calendar;
         [SerializeField] private CaseMessenger _messenger;
-        [SerializeField] private IdentityWindow _identity;
 
         [Header("용의자가 찍힌 사진")]
         [SerializeField] private WantedPhoto _photo;
@@ -171,7 +170,7 @@ namespace EyeMaze
             Refresh();
         }
 
-        /// <summary>용의자 suspect에 대한 답을 다 받으면 정답일 때 업무 종료를 확인한다. 오답은 도장을 찍고 기회를 모두 썼으면 수사에서 제외된다.</summary>
+        /// <summary>용의자 suspect에 대한 답을 다 받으면 정답일 때 안구 기록을 쓰고 업무 종료를 확인하게 한다. 오답은 도장을 찍고 기회를 모두 썼으면 수사에서 제외된다.</summary>
         private void ReceiveAnswer(int suspect)
         {
             Solved = List.Matches(suspect);
@@ -179,7 +178,7 @@ namespace EyeMaze
             _waiting = !Solved && _cleared.Count >= List.Chances;
             if (isActiveAndEnabled) Refresh();
             if (_waiting) _messenger.Dismiss(Restart);
-            else if (Solved) _identity.TryFinishDay();
+            else if (Solved) _messenger.FinishWithRecord();
         }
 
         /// <summary>몽타주와 조회 결과, 도장, 스캔 띠를 처음으로 되돌려 몽타주부터 다시 맞추게 한다.</summary>

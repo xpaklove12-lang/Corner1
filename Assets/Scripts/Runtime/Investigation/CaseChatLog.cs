@@ -15,6 +15,7 @@ namespace EyeMaze
     {
         private const int NO_FILE = -1;
         private const string STAMP_LINK = "time";
+        private const string PHOTO_LINK = "photo";
 
         [Header("대화 기록")]
         [SerializeField] private ScrollRect _scroll;
@@ -24,6 +25,12 @@ namespace EyeMaze
         [SerializeField] private RectTransform _openArea;
         [SerializeField, Min(1f)] private float _cardHeight = 60f;
         [SerializeField, Min(0f)] private float _nameInset = 60f;
+        [Header("대화 안의 사진")]
+        [Tooltip("내가 보낸 소지품 사진. 소지품 순서대로 하나씩 쓰고, 같은 사진은 여러 번 보내도 한 그림이 되풀이해 그린다")]
+        [SerializeField] private ChatCardLayer[] _photoLayers = Array.Empty<ChatCardLayer>();
+        [SerializeField, Min(1f), Tooltip("사진이 차지하는 줄의 높이. 사진보다 커야 위아래 글과 떨어진다")] private float _photoSpace = 130f;
+        [Header("이어서 보낸 내 글")]
+        [SerializeField, Min(1f), Tooltip("내가 이어서 보낸 글이나 사진 사이에 넣는 빈 줄의 글자 크기")] private float _replyGap = 12f;
         // 대화 위에 적는 시각의 모양을 정하는 설정 추가
         [Header("대화 시각")]
         [SerializeField] private ChatCardLayer _stampLine;
@@ -143,6 +150,9 @@ namespace EyeMaze
         internal static string Outgoing(string line) =>
             $"<align=right><b><color=#006064>{line.Replace("<", "<\u200B")}</color></b></align>";
 
+        /// <summary>이어서 보낸 내 글 line의 위에 _replyGap 크기의 빈 줄을 더해 반환한다.</summary>
+        internal string Spaced(string line) => $"<size={Mathf.RoundToInt(_replyGap)}>\u200B</size>\n{line}";
+
         /// <summary>파일 번호 file, 이름 name과 열기 문구 open을 받아 카드 한 장의 본문과 위아래 여백을 반환한다.</summary>
         internal string FileCard(int file, string name, string open)
         {
@@ -152,6 +162,14 @@ namespace EyeMaze
             float available = button - _openArea.rect.width * .5f - _nameInset - 8f;
             string separator = _text.GetPreferredValues(name, Mathf.Infinity, Mathf.Infinity).x > available ? "\n" : "";
             return $"\u200B\n<link=\"{file}\"><indent={Mathf.RoundToInt(_nameInset)}><color=#081D38>{name}</color></indent>{separator}<nobr><pos={left}>{open}</nobr></link>\n\u200B";
+        }
+
+        /// <summary>번호 index의 사진 자리에 picture를 넣고, 그 사진을 오른쪽에 보일 만큼 비운 대화 한 줄을 반환한다.</summary>
+        internal string Photo(int index, Texture picture)
+        {
+            _photoLayers[index].GetComponent<RawImage>().texture = picture;
+            int size = Mathf.RoundToInt(_photoSpace * _text.font.faceInfo.pointSize / _text.font.faceInfo.lineHeight);
+            return $"<align=right><link=\"{PHOTO_LINK}{index}\"><size={size}>\u00A0</size></link></align>";
         }
 
         /// <summary>모니터 좌표 pixel과 카메라 camera로 누를 수 있는 첨부 카드인지 반환한다.</summary>
@@ -176,6 +194,7 @@ namespace EyeMaze
             _rows.Clear();
             _files.Clear();
             _stamps.Clear();
+            List<Vector2>[] photos = Array.ConvertAll(_photoLayers, _ => new List<Vector2>());
             if (_cardLayers.Length == 0) return;
             _text.ForceMeshUpdate(true);
             TMP_TextInfo info = _text.textInfo;
@@ -189,12 +208,14 @@ namespace EyeMaze
                 Vector2 row = new Vector2(top - (first.ascender + first.descender) * .5f, top - (last.ascender + last.descender) * .5f);
                 string id = link.GetLinkID();
                 if (id == STAMP_LINK) _stamps.Add(row);
+                if (id.StartsWith(PHOTO_LINK)) photos[int.Parse(id.Substring(PHOTO_LINK.Length))].Add(row);
                 if (!int.TryParse(id, out int file)) continue;
                 _rows.Add(row);
                 _files.Add(file);
             }
             _stampLine.Place(_stamps);
             foreach (ChatCardLayer layer in _cardLayers) layer.Place(_rows);
+            for (int i = 0; i < photos.Length; i++) _photoLayers[i].Place(photos[i]);
         }
 
         /// <summary>대화 lines와 첨부 높이 footer에 맞춰 스크롤을 갱신한다. 새로 수신한 끝의 incoming 글자만 duration 동안 표시한다.</summary>

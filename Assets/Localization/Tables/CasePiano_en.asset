@@ -588,9 +588,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002200
-    m_Localized: 'You wrote Shin Jaehong on No. 5.
+    m_Localized: 'I hear No. 5 belonged to Shin Jaehong.
 
-      Still no sign of the Crow?'
+      Still no sign of
+      the Crow?'
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002201

@@ -237,21 +237,33 @@ namespace EyeMaze
             Line("한서진  ·  마지막 말", CHAT + "FinishRecord", _closing.FindProperty("_lastLine"));
         }
 
-        /// <summary>기사로 눈 주인을 찾는 날에 자료 search를 알리는 오세림의 말과, 신원을 밝힌 뒤 한서진과 주고받는 말을 순서대로 추가한다.</summary>
+        /// <summary>기사로 눈 주인을 찾는 날에 자료 search를 알리는 오세림의 말과, 신원을 밝힌 뒤 강연수의 물음, 한서진의 자료 도착, 소지품으로 반박하는 말을 순서대로 추가한다.</summary>
         private void OwnerSearch(SerializedObject search)
         {
             Line("오세림  ·  기사 검색 안내", CHAT + "OfferOwnerSearch", search.FindProperty("_callLine"));
             Line("기사의 문신 대조  ·  신원 확정", "TattooMatch.Begin");
-            var talk = _day.FindProperty("_ownerTalk");
-            for (int i = 0; i < talk.arraySize; i++)
-            {
-                Line($"한서진  ·  수신 {i + 1}", CHAT + "OfferOwnerFiles", talk.GetArrayElementAtIndex(i).FindPropertyRelative("_message"));
-                Line($"수사관  ·  답장 전송 {i + 1}", CHAT + "OfferOwnerFiles", talk.GetArrayElementAtIndex(i).FindPropertyRelative("_answer"));
-            }
+            var crow = new SerializedObject(_day.FindProperty("_archive").objectReferenceValue);
+            Exchanges("강연수", "ContinueAfterIdentity", crow.FindProperty("_partnerTalk"));
+            Line("강연수  ·  증거가 있는지 물음", CHAT + "ContinueAfterIdentity", crow.FindProperty("_partnerLine"));
+            Exchanges("한서진", "OfferOwnerFiles", _day.FindProperty("_ownerTalk"));
             Line("감식반  ·  검안 정보와 소지품 도착", CHAT + "OfferOwnerFiles", Document("case.autopsy", "_message"));
             _stage = CaseStage.AutopsyReceived;
             TimeNode();
             Line("검안 정보 열기", "CaseDesktop.OpenNotepad", Document("case.autopsy", "_body"), stage: CaseStage.Discovery);
+            Line("소지품을 메신저에 놓기", CHAT + "OnDrop");
+            Exchanges("강연수", "OfferOwnerFiles", crow.FindProperty("_proofTalk"));
+            Line("강연수  ·  마지막 말", CHAT + "OfferOwnerFiles", crow.FindProperty("_proofLine"));
+        }
+
+        /// <summary>상대 speaker와 주고받는 말 talk를 실행 메서드 method와 함께 차례로 추가한다. 비어 있는 연락은 건너뛴다.</summary>
+        private void Exchanges(string speaker, string method, SerializedProperty talk)
+        {
+            for (int i = 0; i < talk.arraySize; i++)
+            {
+                SerializedProperty message = talk.GetArrayElementAtIndex(i).FindPropertyRelative("_message");
+                if (HasText(message)) Line($"{speaker}  ·  수신 {i + 1}", CHAT + method, message);
+                Line($"수사관  ·  답장 전송 {i + 1}", CHAT + method, talk.GetArrayElementAtIndex(i).FindPropertyRelative("_answer"));
+            }
         }
 
         /// <summary>시신을 찾은 뒤 검안 정보와 소지품을 받는 순서를 추가한다.</summary>

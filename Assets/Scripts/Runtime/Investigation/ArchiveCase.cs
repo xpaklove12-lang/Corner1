@@ -41,10 +41,14 @@ namespace EyeMaze
         }
 
         [Header("검색에 앞선 대화 (강연수)")]
-        [Tooltip("안구 기록을 모두 쓴 뒤 강연수와 주고받는 말. 오늘의 눈으로 기사를 찾는 날에는 쓰지 않는다")]
+        [Tooltip("눈 주인의 이름을 밝힌 뒤 강연수와 주고받는 말. 오늘의 눈으로 기사를 찾는 날에는 쓰지 않는다")]
         [SerializeField] private CaseDay.Exchange[] _partnerTalk = new CaseDay.Exchange[0];
-        [Tooltip("답장을 모두 보낸 뒤 오는 강연수의 마지막 말. 이어서 오세림이 연락한다")]
+        [Tooltip("답장을 모두 보낸 뒤 증거가 있는지 묻는 강연수의 말. 이어서 한서진이 눈 주인의 검안 정보와 소지품을 보낸다")]
         [SerializeField] private LocalizedString _partnerLine = new LocalizedString();
+        [Tooltip("소지품을 받은 뒤 강연수에게 반박하며 주고받는 말. 첫 연락을 비우면 바로 소지품을 기다린다")]
+        [SerializeField] private CaseDay.Exchange[] _proofTalk = new CaseDay.Exchange[0];
+        [Tooltip("반박을 모두 마친 뒤 오는 강연수의 마지막 말. 이어서 오세림이 연락한다")]
+        [SerializeField] private LocalizedString _proofLine = new LocalizedString();
 
         [Header("검색을 알려 주는 대화")]
         [Tooltip("검색을 쓰기 전에 오세림과 주고받는 말")]
@@ -76,11 +80,13 @@ namespace EyeMaze
         [Header("강연수가 체포된 뒤의 대화 (한서진)")]
         [Tooltip("증거를 모두 제출하고 강연수의 이름이 흐려진 뒤 주고받는 말")]
         [SerializeField] private CaseDay.Exchange[] _arrestTalk = new CaseDay.Exchange[0];
-        [Tooltip("답장을 모두 보낸 뒤 오는 마지막 말. 다 읽으면 하루를 마친다")]
+        [Tooltip("답장을 모두 보낸 뒤 오는 마지막 말. 다 읽으면 안구 기록을 쓰고 하루를 마친다")]
         [SerializeField] private LocalizedString _arrestLine = new LocalizedString();
 
         internal CaseDay.Exchange[] PartnerTalk => _partnerTalk;
         internal LocalizedString PartnerLine => _partnerLine;
+        internal CaseDay.Exchange[] ProofTalk => _proofTalk;
+        internal LocalizedString ProofLine => _proofLine;
         internal CaseDay.Exchange[] CallTalk => _callTalk;
         internal LocalizedString CallLine => _callLine;
         internal CaseDay.Exchange[] FoundTalk => _foundTalk;

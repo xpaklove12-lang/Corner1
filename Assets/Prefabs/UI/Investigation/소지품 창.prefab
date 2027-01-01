@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 959599403917093312}
   - component: {fileID: 4231287163500061629}
   - component: {fileID: 5131536160383776892}
+  - component: {fileID: 4046394971483278482}
   m_Layer: 5
   m_Name: "\uBB3C\uAC74 3"
   m_TagString: Untagged
@@ -342,6 +343,7 @@ GameObject:
   - component: {fileID: 2078815863122748055}
   - component: {fileID: 2435154719248628654}
   - component: {fileID: 8818082670914420473}
+  - component: {fileID: 3213114170190364969}
   m_Layer: 5
   m_Name: "\uBB3C\uAC74 4"
   m_TagString: Untagged
@@ -639,6 +641,7 @@ GameObject:
   - component: {fileID: 2784515074037066943}
   - component: {fileID: 2810326475472761733}
   - component: {fileID: 3163438068960779582}
+  - component: {fileID: 3442579303524184330}
   m_Layer: 5
   m_Name: "\uBB3C\uAC74 2"
   m_TagString: Untagged
@@ -1225,6 +1228,7 @@ GameObject:
   - component: {fileID: 3147179949844202136}
   - component: {fileID: 3710704555517081859}
   - component: {fileID: 5895637224242670769}
+  - component: {fileID: 1722565623718613605}
   m_Layer: 5
   m_Name: "\uBB3C\uAC74 1"
   m_TagString: Untagged
@@ -1497,6 +1501,7 @@ GameObject:
   - component: {fileID: 6282193267013086473}
   - component: {fileID: 7183358564497760249}
   - component: {fileID: 721317961267762353}
+  - component: {fileID: 7414100614509084761}
   m_Layer: 5
   m_Name: "\uD070 \uADF8\uB9BC"
   m_TagString: Untagged
@@ -1545,7 +1550,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
+  m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -2902,6 +2907,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.DesktopWindow
   _titleBar: {fileID: 6649970566903002901}
+  _caption: {fileID: 0}
   _task: {fileID: 0}
   _taskFrame: {fileID: 0}
   _taskName: {fileID: 0}
@@ -2990,7 +2996,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 149698901e22434b95449ea78c63750c, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CompactWindowLayout
   _compactBelow: {x: 760, y: 510}
   _hide:
@@ -3339,10 +3345,14 @@ MonoBehaviour:
   _desktop: {fileID: 0}
   _taskbar: {fileID: 0}
   _window: {fileID: 7020559407441706628}
+  _responsive: {fileID: 0}
   _minimumSize: {x: 600, y: 430}
   _content: {fileID: 0}
+  _keepAspect: 0
+  _forReading: 0
   _inside: 5
   _corner: 18
+  _grip: 22
 --- !u!1 &4491882271723629582
 GameObject:
   m_ObjectHideFlags: 0
@@ -3472,14 +3482,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7020559407441706628}
     m_Modifications:
-    - target: {fileID: 4068552010008953676, guid: 7602f704f588eb74fa55e514779f1013, type: 3}
-      propertyPath: _window
-      value:
-      objectReference: {fileID: 7020559407441706628}
     - target: {fileID: 1735268784189407084, guid: 7602f704f588eb74fa55e514779f1013, type: 3}
       propertyPath: m_text
       value: "\uC18C\uC9C0\uD488"
       objectReference: {fileID: 0}
+    - target: {fileID: 4068552010008953676, guid: 7602f704f588eb74fa55e514779f1013, type: 3}
+      propertyPath: _window
+      value: 
+      objectReference: {fileID: 7020559407441706628}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3499,7 +3509,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!114 &6061011310224866100 stripped
 MonoBehaviour:
@@ -3510,5 +3520,90 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &4046394971483278482
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9178072240943176}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d04e32fb6393bc644990054bc4ff613b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.BelongingItem
+  _window: {fileID: 8043628569078429959}
+  _picture: {fileID: 7714804518577579089}
+  _slot: 3
+  _messenger: {fileID: 0}
+  _copy: {fileID: 0}
+--- !u!114 &3213114170190364969
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1103328541088517833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d04e32fb6393bc644990054bc4ff613b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.BelongingItem
+  _window: {fileID: 8043628569078429959}
+  _picture: {fileID: 7673717740619069628}
+  _slot: 4
+  _messenger: {fileID: 0}
+  _copy: {fileID: 0}
+--- !u!114 &3442579303524184330
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2228304420817039152}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d04e32fb6393bc644990054bc4ff613b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.BelongingItem
+  _window: {fileID: 8043628569078429959}
+  _picture: {fileID: 567219112031749566}
+  _slot: 2
+  _messenger: {fileID: 0}
+  _copy: {fileID: 0}
+--- !u!114 &1722565623718613605
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4758176907536117454}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d04e32fb6393bc644990054bc4ff613b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.BelongingItem
+  _window: {fileID: 8043628569078429959}
+  _picture: {fileID: 5608975285973154693}
+  _slot: 1
+  _messenger: {fileID: 0}
+  _copy: {fileID: 0}
+--- !u!114 &7414100614509084761
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4879666487467789194}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d04e32fb6393bc644990054bc4ff613b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.BelongingItem
+  _window: {fileID: 8043628569078429959}
+  _picture: {fileID: 7183358564497760249}
+  _slot: 0
+  _messenger: {fileID: 0}
+  _copy: {fileID: 0}

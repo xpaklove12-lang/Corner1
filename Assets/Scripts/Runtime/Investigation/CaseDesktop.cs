@@ -677,7 +677,9 @@ namespace EyeMaze
                 OpenNotepad(file);
                 return;
             }
-            OpenBelongings(file);
+            // 상대가 소지품을 기다리면 바로 낼 수 있게 그 대화와 나란히 연다.
+            if (_messenger.ReturnToProof()) OpenProof(file);
+            else OpenBelongings(file);
         }
 
         /// <summary>눈 day의 안구 기록 파일을 반환한다.</summary>
@@ -718,14 +720,6 @@ namespace EyeMaze
             if (_record.Window.IsOpen) Hide(_record.Window, true);
         }
 
-        /// <summary>신원을 모두 확정하고 안구 기록도 채운 뒤, 수배 전단이나 까마귀를 찾는 검색이 남은 날이면 기록 창을 닫고 강연수의 연락으로 잇는다. 남은 업무가 없으면 하루를 마친다.</summary>
-        private void LeaveRecords()
-        {
-            if (_reader.Today.UsesWanted || _reader.Today.FindsCrow) CloseRecord();
-            _messenger.ContinueAfterIdentity();
-            _identity.TryFinishDay();
-        }
-
         /// <summary>file을 맡은 소지품 창을 우선 사용하고 표시한 창을 반환한다.</summary>
         private DesktopWindow OpenBelongings(CaseFile file)
         {
@@ -735,6 +729,9 @@ namespace EyeMaze
             ShowWindow(belongings.Window, file.ShortName);
             return belongings.Window;
         }
+
+        /// <summary>소지품 file의 창을 열고, 이 일로 처음 열 때만 메신저와 나란히 놓는다.</summary>
+        internal void OpenProof(CaseFile file) => _comparison.PlaceProof(OpenBelongings(file), _messengerWindow);
 
         /// <summary>수신 문서 file을 표시한 창을 반환한다. 이미 열린 문서는 스크롤 위치를 유지하고 빈 창이 없으면 가장 뒤의 창을 쓴다.</summary>
         private DesktopWindow OpenNotepad(CaseFile file)
@@ -882,24 +879,9 @@ namespace EyeMaze
             if (!allConfirmed) yield break;
             if (_identityWindow.IsOpen) Hide(_identityWindow, true);
             if (_wanted.Window.IsOpen) Hide(_wanted.Window, true);
-            if (!_reader.Today.NamedByArticle)
-            {
-                OpenRecords();
-                yield break;
-            }
-            if (_archive.Window.IsOpen) Hide(_archive.Window, true);
-            _messenger.OfferOwnerFiles(() =>
-            {
-                OpenRecords();
-                // 새로 알게 된 사실을 먼저 읽게 검안서를 기록 앞에 놓는다.
-                OpenNotepad(_messenger.ReceivedDocuments().First(file => file.Id == CaseFile.AUTOPSY));
-            });
-        }
-
-        /// <summary>오늘 채울 안구 기록이 있으면 첫 기록을 열고, 없으면 바로 다음 업무로 잇는다.</summary>
-        private void OpenRecords()
-        {
-            if (BeginRecords(LeaveRecords)) OpenRecord(_reader.CaseAt(0));
+            if (_reader.Today.NamedByArticle && _archive.Window.IsOpen) Hide(_archive.Window, true);
+            if (_reader.Today.WritesRecordLast) _messenger.ContinueAfterIdentity();
+            else if (BeginRecords(_identity.TryFinishDay)) OpenRecord(_reader.CaseAt(0));
         }
 
         /// <summary>창 window를 화면에서 내리고 그다음 창을 맨 앞으로 삼는다. close가 참이면 작업 단추도 없앤다.</summary>

@@ -33,6 +33,12 @@ namespace EyeMaze
         [SerializeField] private Rect _autopsyFrame;
         [Tooltip("소지품을 처음 대조할 때의 왼쪽 아래 좌표와 크기. 폭이나 높이가 0이면 배치하지 않는다.")]
         [SerializeField] private Rect _belongingsFrame;
+
+        [Header("소지품을 낼 때의 배치")]
+        [Tooltip("낼 소지품을 고르는 창의 왼쪽 아래 좌표와 크기")]
+        [SerializeField] private Rect _proofFrame;
+        [Tooltip("소지품을 받을 메신저의 왼쪽 아래 좌표와 크기")]
+        [SerializeField] private Rect _proofChatFrame;
         private readonly HashSet<DesktopWindow> _placedReferences = new();
         private readonly List<(DesktopWindow window, DesktopResizer resizer)> _windows = new();
         private (DesktopResizer photo, DesktopResizer map) _evidence;
@@ -127,6 +133,23 @@ namespace EyeMaze
             if (resizer.Maximized || resizer.Kept || _compared.Contains(resizer)) return;
             resizer.RememberFrame();
             FitWindow(resizer, cell);
+        }
+
+        /// <summary>대화 상대에게 낼 소지품의 창 items와 메신저 chat을 처음 한 번만 나란히 놓는다. 사용자가 정한 크기도 가려지지 않게 맞추되 저장된 값은 바꾸지 않는다.</summary>
+        internal void PlaceProof(DesktopWindow items, DesktopWindow chat)
+        {
+            if (!_placedReferences.Add(items)) return;
+            Place(items, _proofFrame);
+            Place(chat, _proofChatFrame);
+
+            void Place(DesktopWindow window, Rect cell)
+            {
+                DesktopResizer resizer = _windows.First(entry => entry.window == window).resizer;
+                window.RestoreSize();
+                resizer.RememberFrame();
+                resizer.Release(true);
+                FitWindow(resizer, cell);
+            }
         }
 
         /// <summary>비교 요청 시 현재 보이는 창만 배치하고 다시 누르면 그때 배치한 창만 원래 자리나 사용자가 바꾼 크기로 돌린다.</summary>

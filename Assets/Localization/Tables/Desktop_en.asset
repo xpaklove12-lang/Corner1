@@ -1366,6 +1366,10 @@ MonoBehaviour:
       {1} of {2} clues match.'
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000002760
+    m_Localized: Drag an item here as proof.
+    m_Metadata:
+      m_Items: []
   - m_Id: 613300000002761
     m_Localized: Find Clue
     m_Metadata:

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 
+using UnityEngine.EventSystems;
 using UnityEngine.Localization;
 using UnityEngine.UI;
 using UnityEngine;
@@ -9,7 +10,7 @@ using TMPro;
 namespace EyeMaze
 {
     /// <summary>게임 안의 연락처마다 독립된 대화와 사건 첨부 파일을 관리한다.</summary>
-    public sealed class CaseMessenger : MonoBehaviour
+    public sealed class CaseMessenger : MonoBehaviour, IDropHandler
     {
         private const string FIELD = "case.field";
         private const string LAB = "case.lab";
@@ -30,6 +31,8 @@ namespace EyeMaze
             internal bool Opened { get; set; }
             internal Color NameColor { get; set; }
             internal int Pending { get; set; }
+            /// <summary>내가 마지막으로 보낸 글이나 사진</summary>
+            internal System.Func<string> Sent { get; set; }
             private readonly Dictionary<System.Func<string>, System.DateTime> _times = new();
 
             // 글마다 주고받은 시각을 함께 남기는 메서드 추가
@@ -107,6 +110,8 @@ namespace EyeMaze
         [Header("소지품 연락")]
         [Tooltip("조건을 갖춘 명단 검색이 끝난 뒤 다음 연락이 오기까지의 시간(초)")]
         [SerializeField, Min(0f)] private float _searchDelay = 2.5f;
+        [Tooltip("강연수가 증거가 있는지 묻고 대화가 끝난 뒤 한서진이 연락하기까지의 시간(초). 대화가 끝날 때 쉬는 1초가 앞에 더해진다")]
+        [SerializeField, Min(0f)] private float _proofDelay = 2f;
         private readonly CaseStates<BelongingsNotice> _notices = new CaseStates<BelongingsNotice>();
 
         [Header("수배 전단 대화")]
@@ -141,6 +146,9 @@ namespace EyeMaze
         private string Contact => _contacts[_contact];
 
         void Awake() => EnsureConversations();
+
+        /// <summary>보고 있는 대화에서 상대가 소지품을 내기를 기다리는지</summary>
+        internal bool AsksProof => TalkingWanted && _wantedTalk.AsksProof;
 
         /// <summary>메신저를 맨 앞에 두고 연락처 번호 index의 대화를 보고 있는지 반환한다.</summary>
         internal bool Viewing(int index) => InFront && _contact == index;
@@ -238,11 +246,11 @@ namespace EyeMaze
             _layout.InvalidateLayout();
         }
 
-        /// <summary>답장 draft와 대기 여부 waiting에 맞춰 입력란과 전송 단추를 갱신한다.</summary>
-        internal void ShowReply(string draft, bool waiting)
+        /// <summary>답장 draft와 대기 여부 waiting에 맞춰 입력란과 전송 단추를 갱신한다. ready가 거짓이면 단추를 누를 수 없게 한다.</summary>
+        internal void ShowReply(string draft, bool waiting, bool ready = true)
         {
             _input.SetTextWithoutNotify(draft);
-            _sendText.interactable = true;
+            _sendText.interactable = ready;
             _sendLabel.text = (waiting ? _textBriefNext : _textBriefSend).GetLocalizedString();
         }
 
@@ -478,16 +486,26 @@ namespace EyeMaze
         /// <summary>맞는 곳에 시신이 없어 신원 확인을 접으라는 보고를 받은 뒤, 눈 주인의 기사를 찾게 해 주는 오세림의 연락을 예약한다.</summary>
         internal void OfferOwnerSearch() => CallArchive(_reader.Today.OwnerSearch);
 
-        /// <summary>기사로 신원을 밝힌 뒤 한서진과의 대화를 예약하고, 끝나면 눈 주인의 검안 정보와 소지품을 받은 뒤 complete를 실행한다.</summary>
-        internal void OfferOwnerFiles(System.Action complete)
+        /// <summary>강연수가 증거가 있는지 물은 뒤 한서진과의 대화를 예약한다. 끝나면 눈 주인의 검안 정보와 소지품을 함께 받고, 강연수가 소지품을 기다리게 한다. 반박을 마치면 오세림의 연락으로 잇는다.</summary>
+        private void OfferOwnerFiles()
         {
             CaseDay today = _reader.Today;
+            ArchiveCase archive = today.Archive;
             _wantedTalk.Begin(Lab, _reader, today.OwnerTalk, today.DocumentOf(CaseFile.AUTOPSY).Message, () =>
             {
                 CompleteTransfer(_threads[Lab], FileOf(today, CaseFile.AUTOPSY));
                 CompleteTransfer(_threads[Lab], FileOf(today, CaseFile.BELONGINGS));
-                complete();
-            });
+                _wantedTalk.Begin(Partner, _reader, archive.ProofTalk, archive.ProofLine, () => CallArchive(archive), 0f);
+            }, _proofDelay);
+        }
+
+        /// <summary>상대가 소지품을 기다리는 중이면 그 대화로 돌아가고 참을 반환한다.</summary>
+        internal bool ReturnToProof()
+        {
+            if (!_wantedTalk.AsksProof) return false;
+            BringToFront();
+            SelectContact(_wantedTalk.Contact);
+            return true;
         }
 
         /// <summary>눈 searched의 값을 하나라도 고른 명단 검색을 시작했음을 받는다. 검안 정보를 받은 뒤면 소지품 연락을 예약한다.</summary>
@@ -552,12 +570,12 @@ namespace EyeMaze
             }, cue: ClockCue.Offer(id));
         }
 
-        /// <summary>신원을 모두 확정하면 보던 창을 그대로 둔 채, 수배 전단을 쓰거나 까마귀를 찾는 날에만 강연수와의 대화를 예약한다. 전단은 그 대화의 끝에 받고, 까마귀를 찾는 날에는 이어서 오세림이 검색을 열어 준다.</summary>
+        /// <summary>신원을 모두 확정하면 보던 창을 그대로 둔 채, 수배 전단을 쓰거나 까마귀를 찾는 날에만 강연수와의 대화를 예약한다. 전단은 그 대화의 끝에 받고, 까마귀를 찾는 날에는 이어서 한서진이 증거를 보낸다.</summary>
         internal void ContinueAfterIdentity()
         {
             CaseDay today = _reader.Today;
             if (today.UsesWanted) OfferWanted();
-            else if (today.FindsCrow) _wantedTalk.Begin(Partner, _reader, today.Archive.PartnerTalk, today.Archive.PartnerLine, () => CallArchive(today.Archive));
+            else if (today.FindsCrow) _wantedTalk.Begin(Partner, _reader, today.Archive.PartnerTalk, today.Archive.PartnerLine, OfferOwnerFiles);
         }
 
         /// <summary>강연수와의 대화를 예약하고 그 끝에 오늘의 수배 전단을 받게 한다.</summary>
@@ -570,6 +588,9 @@ namespace EyeMaze
             ClosingDone = true;
             _identity.TryFinishDay();
         }
+
+        /// <summary>오늘의 안구 기록을 쓰게 하고, 저장하면 하루를 마치게 한다.</summary>
+        internal void FinishWithRecord() => _desktop.WriteLastRecord(FinishClosing);
 
         /// <summary>경찰 자료 검색을 알려 주는 오세림과의 대화를 archive에서 읽어 예약하고, 끝나면 검색 창에 archive를 넘긴다. 오늘 처음이면 대화에 검색 프로그램을 남기고 _archiveSent를 바꾼다.</summary>
         private void CallArchive(ArchiveCase archive) =>
@@ -591,7 +612,7 @@ namespace EyeMaze
 
         /// <summary>맞는 수배자가 없다고 나온 뒤 강연수와 주고받을 말을 list에서 읽어 예약하고, 다 읽으면 안구 기록을 쓰고 하루를 마치게 한다.</summary>
         internal void FinishWithoutMatch(WantedList list) =>
-            _wantedTalk.Begin(Partner, _reader, list.MissingTalk, list.MissingLine, FinishClosing);
+            _wantedTalk.Begin(Partner, _reader, list.MissingTalk, list.MissingLine, FinishWithRecord);
 
         /// <summary>오늘의 눈으로 찾은 기사를 마지막까지 보면 판독 동안 깔리던 음악을 줄여 끄고, 눈 주인을 만났다는 한서진의 연락을 예약한다.</summary>
         internal void FinishArticle()
@@ -604,7 +625,7 @@ namespace EyeMaze
         internal void FinishArchive(ArchiveCase archive) =>
             _wantedTalk.Begin(ReadingRoom, _reader, archive.FoundTalk, archive.FoundLine, () =>
             {
-                _desktop.BeginSubmission(archive, () => _wantedTalk.Begin(Lab, _reader, archive.ArrestTalk, archive.ArrestLine, FinishClosing));
+                _desktop.BeginSubmission(archive, () => _wantedTalk.Begin(Lab, _reader, archive.ArrestTalk, archive.ArrestLine, FinishWithRecord));
                 SendProgram(SUBMISSION_LINK, () => _desktop.SubmissionProgram);
             });
 
@@ -686,6 +707,17 @@ namespace EyeMaze
             _revealFrame = Time.frameCount;
             _feed.Reveal(Contact, _log);
             return true;
+        }
+
+        /// <summary>오늘의 소지품 창을 메신저 옆에 연다.</summary>
+        internal void OpenProof() => _desktop.OpenProof(FileOf(_reader.Today, CaseFile.BELONGINGS));
+
+        /// <summary>메신저 위에 놓은 소지품을 포인터 data에서 찾아, 상대가 기다리는 중이면 메신저를 맨 앞으로 꺼내고 낸다.</summary>
+        public void OnDrop(PointerEventData data)
+        {
+            if (!AsksProof || !data.pointerDrag.TryGetComponent(out BelongingItem item) || !item.Dragging) return;
+            BringToFront();
+            _wantedTalk.Offer(item.Index);
         }
 
         /// <summary>보내기 단추를 누르면 인계나 수배 전단 대화에서 준비된 답장을 보내거나 다음 단계로 넘긴다.</summary>
@@ -814,18 +846,30 @@ namespace EyeMaze
         }
 
         // 보낸 글에도 시각 줄을 넣는 메서드 추가
-        /// <summary>사건 day의 시각 time에 보낸 글 reply를 현재 대화에 남긴다. 앞 글과 시간이 벌어졌으면 위에 시각을 적고, 남긴 표시 함수를 반환한다.</summary>
+        /// <summary>사건 day의 시각 time에 보낸 글 reply를 현재 대화에 남긴다. 바로 앞도 내가 보낸 것이면 사이를 띄우고, 앞 글과 시간이 벌어졌으면 위에 시각을 적는다. 남긴 표시 함수를 반환한다.</summary>
         private System.Func<string> AppendOutgoing(CaseDay day, System.DateTime time, System.Func<string> reply)
         {
             bool stamp = Current.Resumes(time, _stampMinutes);
+            bool follows = Current.Messages.Count > 0 && Current.Messages[^1] == Current.Sent;
             System.Func<string> message = () =>
             {
                 string shown = CaseChatLog.Outgoing(reply());
+                if (follows) shown = _log.Spaced(shown);
                 return stamp ? _log.Stamped(shown, day.TimeAt(time).Clock) : shown;
             };
             Current.Add(message, time);
+            Current.Sent = message;
             _log.Show(Current.Messages);
             return message;
+        }
+
+        /// <summary>오늘의 소지품 가운데 번호 index의 사진을 지금 보는 대화에 내가 보낸 것으로 남긴다. back이 참이면 뒷면을 보인다.</summary>
+        internal void AppendPhoto(int index, bool back)
+        {
+            Texture2D picture = _reader.Today.Belongings[index].Picture(back);
+            System.Func<string> message = () => _log.Photo(index, PicturePrinter.Of(picture));
+            Current.Sent = message;
+            Append(message);
         }
 
         /// <summary>현재 동료의 대화에 message 표시 함수를 추가하고 읽던 위치에 맞춰 기록을 갱신한다.</summary>

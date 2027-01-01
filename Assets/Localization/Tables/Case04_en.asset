@@ -59,7 +59,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000037
-    m_Localized: Both eyes missing, both wrists bound
+    m_Localized: Both eyes missing
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000089
@@ -70,8 +70,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613300000002700
     m_Localized: This is Oh Serim from the Reading Room. There's a way to find out
-      even without a body. I'm sending a program that searches old newspapers with
-      an eye photo. Don't tell headquarters.
+      even without a body. I'm sending a program that searches old articles in the
+      police database with an eye photo. Don't tell headquarters.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000033
@@ -248,11 +248,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000103
-    m_Localized: Torn receipt
+    m_Localized: Torn booking slip
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000104
-    m_Localized: '"ID photos, four"
+    m_Localized: '"Birthday photo, one"
 
       The top has been torn off.'
     m_Metadata:
@@ -260,7 +260,7 @@ MonoBehaviour:
   - m_Id: 613100000000105
     m_Localized: 'Written in pen.
 
-      "Customer picks up Feb 3"'
+      "Feb 3, bring Mom in"'
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000120
@@ -268,7 +268,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000121
-    m_Localized: ...If you find him, tell me first.
+    m_Localized: '...I''ll explain everything in person.
+
+      I''m coming to you
+      now.'
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000144
@@ -338,32 +341,35 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000160
-    m_Localized: 'You wrote Ju Hamin on No. 6.
+    m_Localized: 'I just got an alert that you accessed the police database.
 
-      Isn''t that a mistake?'
+      I
+      never gave you that permission.
+
+      Who authorized it?'
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000161
-    m_Localized: Last year's report says both his eyes were missing. The tattoo seen
-      by that eye is his, too.
+    m_Localized: 'The eye belonged to Ju Hamin.
+
+      The tattoo seen by that eye
+      is his.'
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000162
-    m_Localized: ...Then the Crow must have sent his own eye.
+    m_Localized: '...Then the Crow must have sent his own eye.
+
+      He even left
+      a note.
+
+      Do you have proof he didn''t mean to die?'
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000163
-    m_Localized: 'Both his wrists were bound.
+    m_Localized: 'Last year''s report says both his eyes were missing.
 
-      His eye arrived the day after
-      he died, and someone else is in it.
-
-      Ju Hamin wasn''t the Crow. He was
-      a victim.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000165
-    m_Localized: I don't know yet.
+      One
+      arrived the day after he died, and someone else is in it.'
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000166
@@ -411,14 +417,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000183
-    m_Localized: 'You searched the wanted list yesterday.
-
-      He is not on it.
-      Do not tell Kang Yeonsu.'
+    m_Localized: "If someone comes to your door, you must not open it."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000190
-    m_Localized: No one on the wanted list yesterday?
+    m_Localized: "This is Oh Serim from the Reading Room. If Ju Hamin was a victim, the real Crow is someone else. You checked the wanted list against your composite yesterday. Was there no match?"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000191
@@ -439,7 +442,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000196
-    m_Localized: Kang Yeonsu is in all six victims' eyes.
+    m_Localized: "Kang Yeonsu is the Crow. Kang is on the way here now."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000197
@@ -453,7 +456,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000198
-    m_Localized: Did you find out who the Crow is?
+    m_Localized: I'm almost there.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000199
@@ -495,39 +498,14 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001121
-    m_Localized: The victim, Ju Hamin, was checking his watch in a dark room when
-      he was killed.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001122
-    m_Localized: The victim, Ju Hamin, was killed in a room where an empty chair
-      stood before a cloth.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001123
-    m_Localized: The victim, Ju Hamin, was checking his watch in a dark room when
-      he was killed in a room where an empty chair stood before a cloth.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001124
-    m_Localized: The victim, Ju Hamin, was looking at a hooded figure when he was
-      killed.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001125
-    m_Localized: The victim, Ju Hamin, checked his watch in a dark room and was looking
-      at a hooded figure when he was killed.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001126
-    m_Localized: The victim, Ju Hamin, was looking at a hooded figure when he was
-      killed in a room where an empty chair stood before a cloth.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001127
-    m_Localized: The victim, Ju Hamin, checked his watch in a dark room and was looking
-      at a hooded figure when he was killed in a room where an empty chair stood
-      before a cloth.
+    m_Localized: 'Ju Hamin, a photographer, was killed by Kang Yeonsu in Saebit Photo
+      Studio, which he owned.
+
+      Kang removed both of Ju''s eyes, staged his
+      death as a suicide, and pinned his own crimes on him.
+
+      Ju Hamin was not
+      the Crow. He was a victim.'
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001713
@@ -553,21 +531,17 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001718
-    m_Localized: ID photos
+    m_Localized: Birthday photo
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001719
-    m_Localized: Four
+    m_Localized: One
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001720
-    m_Localized: 'Customer picks up
+    m_Localized: 'Feb 3
 
-      Feb 3'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000164
-    m_Localized: ...Then who is the Crow?
+      Bring Mom in'
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002410
@@ -575,7 +549,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002411
-    m_Localized: I asked you to tell me first.
+    m_Localized: I said I'd explain in person.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002412
@@ -676,6 +650,32 @@ MonoBehaviour:
       expect it to end only on the afternoon of the 3rd.
     m_Metadata:
       m_Items: []
+  - m_Id: 613100000000206
+    m_Localized: 'His mother''s birthday photo was set for February 3.
+
+      That''s
+      the day after he died.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000207
+    m_Localized: ...He may have forgotten.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000208
+    m_Localized: What does that have to do with it?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000209
+    m_Localized: I was looking for the owner of No. 6.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000210
+    m_Localized: 'That case closed last year.
+
+      What more are you trying to
+      check?'
+    m_Metadata:
+      m_Items: []
   - m_Id: 613300000002770
     m_Localized: Wednesday, November 10, 1999   Evening
     m_Metadata:
@@ -705,6 +705,13 @@ MonoBehaviour:
   - m_Id: 613300000002776
     m_Localized: The Hwabong Theater will close for a month to replace all its seats.
       Films will be free on the day it reopens.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002777
+    m_Localized: 'Ju Hamin wasn''t the Crow. He was a victim.
+
+      Was this case
+      ever properly investigated?'
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000400

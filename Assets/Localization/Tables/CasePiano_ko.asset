@@ -595,8 +595,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002200
-    m_Localized: "\uC81C5\uD638\uC5D0 \uC2E0\uC7AC\uD64D \uC528\uB97C \uC801\uC73C\uC168\uB354\uAD70\uC694.\n\uC774\uBC88\uC5D0\uB3C4
-      \uAE4C\uB9C8\uADC0\uB294 \uC548 \uBCF4\uC600\uC2B5\uB2C8\uAE4C?"
+    m_Localized: "\uC81C5\uD638\uC758 \uC8FC\uC778\uC774 \uC2E0\uC7AC\uD64D \uC528\uB77C\uACE0
+      \uB4E4\uC5C8\uC2B5\uB2C8\uB2E4.\n\uC774\uBC88\uC5D0\uB3C4 \uAE4C\uB9C8\uADC0\uB294
+      \uC548 \uBCF4\uC600\uC2B5\uB2C8\uAE4C?"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002201

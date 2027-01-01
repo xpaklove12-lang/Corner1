@@ -617,7 +617,6 @@ MonoBehaviour:
     m_LocalVariables: []
   _calendar: {fileID: 11400000, guid: 94246ed8f85f4279aab55341854d2c7e, type: 2}
   _messenger: {fileID: 0}
-  _identity: {fileID: 0}
   _photo: {fileID: 6506861582452299656}
   _band: {fileID: 6527729360109891699}
   _notes: {fileID: 2948680397459399184}
