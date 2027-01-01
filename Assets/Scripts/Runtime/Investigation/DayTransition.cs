@@ -25,6 +25,8 @@ namespace EyeMaze
         [SerializeField, Min(.01f)] private float _brightSeconds = 1.2f;
         [SerializeField, Range(0f, 1f)] private float _switchVolume = .55f;
 
+        internal bool Covered => _cover.blocksRaycasts;
+
         /// <summary>에디터에서 재생할 때마다 넘어온 표시를 끈다.</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics() => _arriving = false;
@@ -46,6 +48,10 @@ namespace EyeMaze
         void Update()
         {
             if (_cover.blocksRaycasts) OptionsWindow.ConsumeEscape();
+#if UNITY_EDITOR
+            else if (GameInputManager.NextInvestigationDayPressed && _calendar.HasNext && !OptionsWindow.BlocksInput)
+                Begin();
+#endif
         }
 
         /// <summary>전환 화면이 입력을 받게 하고 선택된 단추와 이번 프레임의 단축키를 해제한다.</summary>
@@ -97,6 +103,8 @@ namespace EyeMaze
         private IEnumerator Arrive(bool nextDay)
         {
             yield return null;
+            if (_calendar.Today.Number == "F-04" && CaseCalendar.Departure != CaseCalendar.DepartureState.None)
+                _board.Record(_calendar.Today);
             if (nextDay) GameSound.Play(SoundCue.ScopeReset, _switchVolume);
             yield return Fade(1f, 0f, nextDay ? _cutSeconds : _brightSeconds);
             _cover.blocksRaycasts = false;

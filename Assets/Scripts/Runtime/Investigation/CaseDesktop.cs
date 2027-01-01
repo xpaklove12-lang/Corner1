@@ -90,14 +90,19 @@ namespace EyeMaze
         private readonly List<DesktopWindow> _minimizedTogether = new();
         private readonly List<RaycastResult> _hits = new List<RaycastResult>();
         private int _documentIndex;
+        private bool _showingShiftLog;
         private int _closedFrame = -1;
         private int _openedFrame = -1;
         private CaseDay _identityDay;
         private MapWindowLayout _mapLayout;
 
         [Header("사고 기록과 퇴실 신청서")]
+        [SerializeField] private Vector2 _recordSize = new Vector2(920f, 640f);
         [SerializeField] private Shader _corridorShader;
+        [SerializeField] private FoundationExitTiming _exitTiming = new FoundationExitTiming();
+        [SerializeField, Min(340f)] private float _escapeNotesWidth = 398f;
         private FoundationExit _exit;
+        private CaseNotepad _escapeNotes;
         private FoundationChart _chart;
 
         private CaseFile Profile => new CaseFile(Day, CaseFile.PROFILE, false);
@@ -122,7 +127,8 @@ namespace EyeMaze
         private bool IsEvidence(DesktopWindow window) =>
             window == _photoWindow || window == _mapWindow;
 
-        void Awake()
+        /// <summary>단말에 연결된 창과 단추에서 창 목록, 비교 배치와 입력 동작을 구성한다.</summary>
+        private void BindDesktop()
         {
             _chart = _terminal.GetComponentInChildren<FoundationChart>(true);
             _chart.Bind(this, _reader.Today);
@@ -140,6 +146,7 @@ namespace EyeMaze
                 _fileButtons[i].onClick.AddListener(() =>
                 {
                     if (_exit != null) _exit.Select(slot);
+                    else if (_showingShiftLog) StartLocalLens();
                     else OpenReceived(Files()[slot]);
                 });
             }
@@ -160,6 +167,18 @@ namespace EyeMaze
 
         void OnEnable()
         {
+            // 재생 중 스크립트를 다시 읽으면 창 오브젝트는 남지만 목록과 런타임 단추 연결은 사라진다.
+            if (_windows.Count == 0)
+            {
+                BindDesktop();
+                if (didStart)
+                {
+                    _shown.Clear();
+                    _shown.AddRange(_windows.Where(window => window.IsShown).OrderBy(window => window.transform.GetSiblingIndex()));
+                    MarkFront();
+                    BindClickSounds();
+                }
+            }
             Loc.LanguageChanged += RefreshDesktopLabels;
         }
 
@@ -186,10 +205,21 @@ namespace EyeMaze
             foreach (AppIcon icon in _appIcons) icon.Show(_reader.Today.Apps & ready);
         }
 
-        void Start()
+        /// <summary>단말의 모든 단추에 클릭 효과음 재생 동작을 연결한다.</summary>
+        private void BindClickSounds()
         {
             // 컴퓨터 화면의 모든 단추는 눌릴 때 프로그램의 단추 소리를 낸다. 전용 소리가 있는 단추는 소리 설정에서 단추 소리를 끊는다.
             foreach (Button button in _terminal.GetComponentsInChildren<Button>(true)) button.onClick.AddListener(PlayClick);
+        }
+
+        void Start()
+        {
+            BindClickSounds();
+            if (Day.Number == "F-04" && CaseCalendar.Departure != CaseCalendar.DepartureState.None)
+            {
+                StartCoroutine(ResumeDeparture(CaseCalendar.Departure == CaseCalendar.DepartureState.Identified));
+                return;
+            }
             _messengerWindow.Open(_textNet.GetLocalizedString());
             _handover.Prepare();
             _mail.Receive(_reader.DaysSoFar);
@@ -200,15 +230,65 @@ namespace EyeMaze
             RefreshDesktopLabels();
         }
 
-        /// <summary>화면 보호기를 깨우면 메신저 창을 닫아 빈 바탕 화면을 보이고 첫 연락을 기다리기 시작한다.</summary>
+        /// <summary>저장된 신원 확인 여부 identified로 첫 연락 없이 문 앞에서 이어 하고 퇴실 결과를 본 뒤 제목으로 돌아간다.</summary>
+        private IEnumerator ResumeDeparture(bool identified)
+        {
+            _saver.Wake();
+            _handover.RestoreDesktop();
+            RefreshClock();
+            OpenFoundationRecord(FoundationExit.Text(identified ? "doorTitle" : "guideReady"));
+            _body.text = FoundationExit.Text(identified ? "doorReady" : "guideComplete");
+            DayTransition transition = _identity.Transition;
+            while (transition.Covered || !_station.DesktopReady) yield return null;
+            if (identified) yield return _exit.Depart();
+            else yield return _exit.Run(_chart, Day, CaseCalendar.DepartureTime ?? Day.StageTime(CaseStage.AutopsyReceived));
+            transition.Begin(returnToTitle: true);
+        }
+
+        /// <summary>화면 보호기를 깨우면 이전 근무자의 일지를 열거나 다음 사건의 연락을 기다린다.</summary>
         private void ShowDesktop()
         {
             Hide(_messengerWindow, true);
+            if (_handover.HasShiftLog)
+            {
+                _handover.LoadLocalLens();
+                _showingShiftLog = true;
+                ShowWindow(_documentWindow, Day.Mails[0].Subject.GetLocalizedString());
+                RefreshShiftLog();
+                _openedFrame = Time.frameCount;
+                return;
+            }
             _handover.AwaitContact();
+        }
+
+        /// <summary>첫 편지의 원문을 일지로 표시하고 마지막 파일 단추에 현재 언어의 판독 동작을 연결한다.</summary>
+        private void RefreshShiftLog()
+        {
+            CaseDay.Mail log = Day.Mails[0];
+            _title.text = log.Subject.GetLocalizedString();
+            _documentWindow.RefreshTitle(_title.text);
+            _body.text = Day.Text(log.Body);
+            for (int i = 0; i < _fileButtons.Length; i++)
+                _fileButtons[i].gameObject.SetActive(i == _fileButtons.Length - 1);
+            _fileLabels[^1].text = FoundationExit.Text("openLocalLens");
+        }
+
+        /// <summary>이전 근무자의 기록을 닫고 첫 렌즈를 판독할 수 있도록 장비로 이동한다.</summary>
+        private void StartLocalLens()
+        {
+            Hide(_documentWindow, true);
+            _reader.ApplyCue(Day, ClockCue.FINISH);
+            Open(-1);
         }
 
         void Update()
         {
+            if (GameInputManager.ToggleJournalPressed && Day.Identity.IsFacility && !_identity.Transition.Covered)
+            {
+                FoundationJournal.ToggleQuickView(Day);
+                return;
+            }
+            if (OptionsWindow.ReadingDocument) return;
             if (_chart.IsOpen)
             {
                 if (!OptionsWindow.BlocksInput) _chart.HandleInput();
@@ -268,7 +348,11 @@ namespace EyeMaze
             }
             if (_menu.activeSelf) return;
             // 인계 전에는 판독기가 꺼져 있어 빈 사진 창의 닫기 입력을 단말에서 받는다.
-            if (Front == _photoWindow && !_reader.isActiveAndEnabled)
+            if (_showingShiftLog && Front == _documentWindow)
+            {
+                if (GameInputManager.TryConsumeConfirm()) StartLocalLens();
+            }
+            else if (Front == _photoWindow && !_reader.isActiveAndEnabled)
             {
                 if (GameInputManager.TryConsumeConfirm()) _reader.Confirm();
             }
@@ -290,13 +374,12 @@ namespace EyeMaze
         private void RefreshDesktopLabels()
         {
             _chart.Refresh();
-            if (_exit != null) return;
             RefreshClock();
             _taskbar.RefreshLabels(_minimizedTogether.Count > 0);
             _alert.RefreshLanguage();
             _messengerWindow.RefreshTitle(_textNet.GetLocalizedString());
             _photoWindow.RefreshTitle(_textPhotos.GetLocalizedString());
-            _mapWindow.RefreshTitle(_textMap.GetLocalizedString());
+            _mapWindow.RefreshTitle(MapTitle);
             _identityWindow.RefreshTitle(_textIdentity.GetLocalizedString());
             _phoneBook.Window.RefreshTitle(_textPhoneBook.GetLocalizedString());
             _wanted.Window.RefreshTitle(_textWanted.GetLocalizedString());
@@ -306,7 +389,13 @@ namespace EyeMaze
             _mail.Refresh();
             // 화면 보호기의 날짜를 현재 언어로 적는다.
             _saver.ShowDate(_reader.Today.StartTime);
-            if (_documentWindow.IsOpen)
+            if (_exit != null)
+            {
+                if (_escapeNotes != null) ShowEscapeNotes();
+                return;
+            }
+            if (_showingShiftLog) RefreshShiftLog();
+            else if (_documentWindow.IsOpen)
             {
                 string key = _keys[_documentIndex];
                 _documentWindow.RefreshTitle(DocumentFor(key).Title.GetLocalizedString());
@@ -321,7 +410,10 @@ namespace EyeMaze
         /// </summary>
         internal void RefreshClock()
         {
-            string clock = Day.TimeAt(_reader.ClockOf(Day)).Clock;
+            var time = CaseCalendar.Departure == CaseCalendar.DepartureState.None
+                ? _reader.ClockOf(Day)
+                : CaseCalendar.DepartureTime ?? Day.StageTime(CaseStage.AutopsyReceived);
+            string clock = Day.TimeAt(time).Clock;
             _clock.text = clock;
             _monitorClock.text = clock;
         }
@@ -575,7 +667,7 @@ namespace EyeMaze
         /// <summary>내 문서가 열려 있으면 이번 플레이에서 수신이 끝난 파일 가운데 함께 쓰는 문서와 지금 보는 눈의 것만 단추에 표시한다.</summary>
         internal void RefreshReceived()
         {
-            if (_exit != null) return;
+            if (_exit != null || _showingShiftLog) return;
             bool visible = _documentWindow.IsOpen && _keys[_documentIndex] == "case.files";
             List<CaseFile> files = Files();
             for (int i = 0; i < _fileButtons.Length; i++)
@@ -644,6 +736,7 @@ namespace EyeMaze
         {
             EnterComputer();
             HideMenu();
+            if (window == _mapWindow && Day.Identity.IsFacility) _alert.Hide();
             window.Open(title);
             Raise(window);
         }
@@ -673,6 +766,7 @@ namespace EyeMaze
                 _mail.Read();
                 return;
             }
+            _showingShiftLog = false;
             _documentIndex = index;
             ShowWindow(_documentWindow, DocumentFor(key).Title.GetLocalizedString());
             WriteDocument(key);
@@ -693,7 +787,7 @@ namespace EyeMaze
                 if (following && _messenger.AutopsyReceived)
                     IdentityFileReceived(_messenger.ReceivedDocuments().First(file => file.Id == CaseFile.AUTOPSY));
             }
-            if (_documentWindow.IsOpen && _keys[_documentIndex] == "case.files") WriteDocument("case.files");
+            if (_exit == null && !_showingShiftLog && _documentWindow.IsOpen && _keys[_documentIndex] == "case.files") WriteDocument("case.files");
             foreach (CaseNotepad pad in _notepads)
                 if (pad.Window.IsOpen && pad.File.Id == CaseFile.PROFILE) ReadFile(pad, Profile);
         }
@@ -759,32 +853,67 @@ namespace EyeMaze
             if (_identityWindow.IsOpen) Hide(_identityWindow, true);
             if (day.Identity.IsFacility)
             {
+                _messenger.ReceiveDutyLog(day);
                 OpenFoundationRecord(day.Number);
-                yield return _exit.ReconstructIncident(day.Number);
+                yield return _exit.ReconstructIncident(day);
                 if (day.Number == "F-04")
                 {
-                    yield return _exit.Run(_chart, day);
+                    yield return _exit.Run(_chart, day, _reader.ClockOf(day));
                     transition.Begin(returnToTitle: true);
                     yield break;
                 }
-                yield return _exit.NextLens();
+                Hide(_documentWindow, true);
+                yield return _chart.Reveal(day);
             }
             _messenger.OfferWanted();
             _identity.TryFinishDay();
         }
 
-        /// <summary>기록 창을 title 제목으로 최대화하고 사고 경위나 퇴실 신청에 쓰는 파일 단추에만 입력을 받는다.</summary>
+        /// <summary>title 제목의 기록 창을 작업 영역 가운데 열고 조사와 퇴실에 쓰는 창에만 입력을 허용한다.</summary>
         private void OpenFoundationRecord(string title)
         {
+            foreach (DesktopWindow window in _shown.ToArray())
+                if (window != _documentWindow) Hide(window, true);
             var view = new FoundationJournalView(_body, _belongings[0].Picture, _notepads[0].Document, _corridorShader,
                 _terminal.GetComponentInChildren<FacilityAtlas>(true));
-            _exit = new FoundationExit(_title, _body, _fileButtons, _fileLabels, view, _reader.DaysSoFar.ToArray());
+            _exit = new FoundationExit(_title, _body, _fileButtons, _fileLabels, view, _reader.DaysSoFar.ToArray(), _exitTiming, ShowEscapeNotes);
             _alert.Hide();
             _title.GetComponent<LocalizeStringEvent>().enabled = false;
             ShowWindow(_documentWindow, title);
-            _documentWindow.GetComponentInChildren<DesktopResizer>(true).SetMaximized(true);
+            _documentWindow.RestoreSize();
+            DesktopResizer resizer = _documentWindow.GetComponentInChildren<DesktopResizer>(true);
+            resizer.PlaceDialog(_recordSize);
+            resizer.gameObject.SetActive(false);
+            _documentWindow.GetComponentInChildren<DesktopTitleBar>(true).enabled = false;
             foreach (Button button in _documentWindow.GetComponentsInChildren<Button>(true)) button.gameObject.SetActive(false);
-            foreach (Button button in _taskbar.GetComponentsInChildren<Button>(true)) button.interactable = false;
+            // 다음 장면으로 넘어갈 때까지 창 바깥에 드러나는 아이콘과 기존 창이 클릭을 받지 않게 한다.
+            foreach (Graphic graphic in _terminal.GetComponentsInChildren<Graphic>(true))
+                if (!graphic.transform.IsChildOf(_documentWindow.transform) && !graphic.transform.IsChildOf(_chart.transform)
+                    && !graphic.transform.IsChildOf(_notepads[1].Window.transform))
+                    graphic.raycastTarget = false;
+        }
+
+        /// <summary>탈출 시작 시 기록 창 왼쪽에 별도 수첩을 열고, 메모나 언어가 바뀌면 현재 사건의 자료를 갱신한다.</summary>
+        private void ShowEscapeNotes()
+        {
+            var file = new CaseFile(Day, CaseFile.JOURNAL, false);
+            if (_escapeNotes == null)
+            {
+                // 첫 메모장의 본문은 오른쪽 창에서 사진과 함께 사용한다.
+                _escapeNotes = _notepads[1];
+                DesktopWindow notes = _escapeNotes.Window;
+                ShowWindow(notes, file.ShortName);
+                notes.RestoreSize();
+                DesktopTitleBar bar = notes.GetComponentInChildren<DesktopTitleBar>(true);
+                bar.enabled = false;
+                foreach (Button button in bar.GetComponentsInChildren<Button>(true)) button.gameObject.SetActive(false);
+                DesktopResizer left = notes.GetComponentInChildren<DesktopResizer>(true);
+                DesktopResizer right = _documentWindow.GetComponentInChildren<DesktopResizer>(true);
+                left.PlaceBeside(right, _escapeNotesWidth, _recordSize);
+                left.gameObject.SetActive(false);
+                Raise(_documentWindow);
+            }
+            _escapeNotes.Read(file, "", _exit.NoteIndex);
         }
 
         /// <summary>창 window를 화면에서 내리고 그다음 창을 맨 앞으로 삼는다. close가 참이면 작업 단추도 없앤다.</summary>
@@ -793,6 +922,7 @@ namespace EyeMaze
             HideMenu();
             if (close)
             {
+                if (window == _documentWindow) _showingShiftLog = false;
                 _minimizedTogether.Remove(window);
                 window.Close();
                 if (IsEvidence(window) && !_photoWindow.IsOpen && !_mapWindow.IsOpen)
@@ -813,6 +943,7 @@ namespace EyeMaze
         /// <summary>인계가 남아 있으면 메신저를 앞으로 가져오고 수정체 파일을 받은 뒤라면 인계를 마치며 연다. 아니면 열람을 멈추고 판독 렌즈로 간다. 입력값은 없다.</summary>
         internal void OpenScope()
         {
+            if (_showingShiftLog) Hide(_documentWindow, true);
             if (_handover.Pending)
             {
                 // 인계는 메신저 창이 열려 있어야 진행된다. 인계를 마치면 이 메서드가 다시 불려 렌즈로 간다.

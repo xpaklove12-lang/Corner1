@@ -248,11 +248,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 250510000000001
-    m_Localized: RING   {0:00}
+    m_Localized: "고리   {0:00}"
     m_Metadata:
       m_Items: []
   - m_Id: 250510000000002
-    m_Localized: IRIS / 01     CH  {0:00}   -   {1:00}
+    m_Localized: "홍채 / 01     판독  {0:00} / {1:00}"
     m_Metadata:
       m_Items: []
   - m_Id: 250510000000005
@@ -557,15 +557,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000001
-    m_Localized: "재단 지하동   /   서쪽 구역 평면도"
+    m_Localized: "3층 이송동   /   평면도"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000002
-    m_Localized: "재단 지하동   /   동쪽 구역 평면도"
+    m_Localized: "4층 수처리동   /   평면도"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000003
-    m_Localized: "재단 지하동   /   중앙 구역 평면도"
+    m_Localized: "2층 관제동   /   평면도"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000004
@@ -573,7 +573,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000005
-    m_Localized: "재단 지하동   /   남쪽 구역 평면도"
+    m_Localized: "3층 기록동   /   평면도"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000006
@@ -585,7 +585,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000101
-    m_Localized: "재단 지하동   /   전체 배치도"
+    m_Localized: "재단   /   층별 배치도"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000102
@@ -593,19 +593,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000103
-    m_Localized: "서쪽 · 이송동"
+    m_Localized: "3층 이송동"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000104
-    m_Localized: "동쪽 · 수처리동"
+    m_Localized: "4층 수처리동"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000105
-    m_Localized: "중앙 · 관제동"
+    m_Localized: "2층 관제동"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000106
-    m_Localized: "남쪽 · 기록동"
+    m_Localized: "3층 기록동"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000107
@@ -673,23 +673,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000123
-    m_Localized: "격리 회랑"
+    m_Localized: "하행 출발"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000124
-    m_Localized: "화물 반입구"
+    m_Localized: "왼쪽 계단"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000125
-    m_Localized: "동력 설비"
+    m_Localized: "정문 출구"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000126
-    m_Localized: "지상 연결로"
+    m_Localized: "1층 출구"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000127
-    m_Localized: "냉각 설비"
+    m_Localized: "오른쪽 계단"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000128
@@ -705,11 +705,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000131
-    m_Localized: "폐쇄 계단"
+    m_Localized: "비상계단"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000132
-    m_Localized: "B4 보존 서고 뒤. 녹색 유도등과 급수 배관. 위아래 방화문 폐쇄."
+    m_Localized: "3층 기록동 보존 서고 뒤. 급수 배관 옆 철망 유리창으로 원본 보관 선반이 보인다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000133
@@ -717,59 +717,59 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000134
-    m_Localized: "서쪽 이송동 · 관찰창"
+    m_Localized: "3층 이송동 · 관찰창"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000135
-    m_Localized: "서쪽 · 문 맞은편 계단"
+    m_Localized: "3층 이송동 · 문 맞은편 계단"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000136
-    m_Localized: "서쪽 · 붉은 난간 맞은편"
+    m_Localized: "3층 이송동 · 붉은 난간 맞은편"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000137
-    m_Localized: "동쪽 수처리동 · 수조"
+    m_Localized: "4층 수처리동 · 수조"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000138
-    m_Localized: "동쪽 · 수조 위 보행교"
+    m_Localized: "4층 수처리동 · 수조 위 보행교"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000139
-    m_Localized: "동쪽 · 물속으로 난 계단"
+    m_Localized: "4층 수처리동 · 물속 계단"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000140
-    m_Localized: "중앙 관제동 · 모니터 여러 대"
+    m_Localized: "2층 관제동 · 모니터 여러 대"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000141
-    m_Localized: "중앙 · 철망 차단문"
+    m_Localized: "2층 관제동 · 철망 차단문"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000142
-    m_Localized: "중앙 · 실시간 수신"
+    m_Localized: "2층 관제동 · 실시간 CCTV"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000143
-    m_Localized: "남쪽 기록동 · 녹색 유도등"
+    m_Localized: "3층 기록동 · 녹색 조명"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000144
-    m_Localized: "남쪽 · 유도등과 급수 배관"
+    m_Localized: "3층 기록동 · 서류 선반과 급수 배관"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000145
-    m_Localized: "남쪽 · 구도면의 방화문"
+    m_Localized: "3층 기록동 · 유도등과 계단참"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000146
-    m_Localized: "사진 {0}   /   {1}   ·   공통 {2}곳"
+    m_Localized: "사진 {0}   /   {1}"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000147
-    m_Localized: "주황 테두리  현재 사진    파란 방  공통 후보    구역을 눌러 목록 보기"
+    m_Localized: "색이 칠해진 곳은 지금 보는 사진과 맞는 방입니다. 다른 방도 고를 수 있습니다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000148
@@ -778,6 +778,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 719890090000149
     m_Localized: "후보만"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891400000001
+    m_Localized: "현행 도면에 일치하는 방 없음 · 사진 창에서 구도면 열기"
     m_Metadata:
       m_Items: []
   references:

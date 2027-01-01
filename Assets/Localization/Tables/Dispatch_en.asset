@@ -19,19 +19,19 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 4095049847
-    m_Localized: "One body in {0} matches the eye being read. No vital signs."
+    m_Localized: "{0}   /   Eye matches   1   /   Vital signs   0"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049860
-    m_Localized: "I checked all {1} photos against the plan. I think it’s {0}."
+    m_Localized: "Matched {1} photos to the plan. Search site   {0}"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049863
-    m_Localized: "Search target set to {0}.\nDeploy recovery unit?"
+    m_Localized: "[UNIT]   STANDBY\nTarget   {0}"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049864
-    m_Localized: "Send it. Is the owner of this eye in {0}?"
+    m_Localized: "Begin search at {0}"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049874
@@ -47,19 +47,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049889
-    m_Localized: "One body in {0} matches the eye being read.\nReceiving examination data."
+    m_Localized: "[UNIT]   {0}\nEye matches   1   /   Vital signs   0"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049890
-    m_Localized: "What happened at the end? Open the examination report."
+    m_Localized: "Request the Foundation’s examination report"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049891
-    m_Localized: "Search of {0} complete. No body matches the eye being read.\nRecovery unit returning."
+    m_Localized: "[UNIT]   {0}\nEye matches   0   /   Returning"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049892
-    m_Localized: "Wrong place. Let me check the photos against the plan again."
+    m_Localized: "Wrong room. I’ll check the photos against the plan again."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049893
@@ -67,7 +67,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049894
-    m_Localized: "Recovery unit offline.\nLast motion recorded away from the return route."
+    m_Localized: "[UNIT]   SIGNAL LOST\nLast heading   /   Away from base"
     m_Metadata:
       m_Items: []
   - m_Id: 4095050000
@@ -83,11 +83,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220874870784
-    m_Localized: "Wait. It might be somewhere else."
+    m_Localized: "Cancel dispatch. I need another look at the plan."
     m_Metadata:
       m_Items: []
   - m_Id: 403502126231552
-    m_Localized: "Waiting for unit response…"
+    m_Localized: "Connecting to field camera…"
     m_Metadata:
       m_Items: []
   - m_Id: 403503439048704

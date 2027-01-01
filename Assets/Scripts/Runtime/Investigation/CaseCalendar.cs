@@ -12,8 +12,13 @@ namespace EyeMaze
     {
         private const int NOT_STARTED = -1;
 
+        internal enum DepartureState { None, Anonymous, Identified }
+
         private static readonly HashSet<int> _inspectedStaff = new HashSet<int>();
         private static string[] _notes = Array.Empty<string>();
+        internal static int Hypothesis { get; private set; } = -1;
+        internal static DepartureState Departure { get; private set; }
+        internal static DateTime? DepartureTime { get; private set; }
         // 씬을 다시 불러도 남는 오늘의 번호. 제목 화면을 거치지 않았으면 정해지지 않은 상태다.
         private static int _today = NOT_STARTED;
         // 오늘 맡은 눈 가운데 지금 보는 눈의 번호.
@@ -47,16 +52,17 @@ namespace EyeMaze
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
         {
+            ResetForNewGame();
             _today = NOT_STARTED;
-            _case = 0;
-            _inspectedStaff.Clear();
-            _notes = Array.Empty<string>();
         }
 
-        /// <summary>새 게임을 시작할 때 1일차 첫 사건으로 돌아가고 조직도 조사 기록과 수첩을 비운다.</summary>
+        /// <summary>새 게임을 시작할 때 1일차 첫 사건으로 돌아가고 퇴실 단계, 조직도 조사 기록과 수첩을 비운다.</summary>
         internal static void ResetForNewGame()
         {
             _today = _case = 0;
+            Departure = DepartureState.None;
+            DepartureTime = null;
+            Hypothesis = -1;
             _inspectedStaff.Clear();
             _notes = Array.Empty<string>();
         }
@@ -71,17 +77,41 @@ namespace EyeMaze
         internal static bool HasInspectedStaff(int index) => _inspectedStaff.Contains(index);
 
         /// <summary>
-        /// 저장 파일에서 해당 날짜의 첫 사건과 조직도 조사 기록, 수첩을 복원한다.
+        /// 저장 파일에서 해당 날짜의 첫 사건과 조직도 조사 기록, 수첩, 퇴실 단계를 복원한다.
         /// 저장이 없으면 아무것도 바꾸지 않는다.
         /// </summary>
         internal static void ContinueSaved()
         {
-            if (!CaseSave.TryLoad(out int day, out int[] inspectedStaff, out string[] notes)) return;
+            if (!CaseSave.TryLoad(out int day, out int[] inspectedStaff, out string[] notes, out int hypothesis, out var departure, out var time)) return;
             _notes = notes;
+            Departure = departure;
+            DepartureTime = time;
             _today = day;
             _case = 0;
             _inspectedStaff.Clear();
             foreach (int index in inspectedStaff) InspectStaff(index);
+            Hypothesis = HasInspectedStaff(hypothesis) ? hypothesis : -1;
+        }
+
+        /// <summary>직원 순번 index를 내 가설로 표시하고 같은 사람을 다시 고르면 표시를 지워 저장한다.</summary>
+        internal static void ToggleHypothesis(int index)
+        {
+            Hypothesis = Hypothesis == index ? -1 : index;
+            SaveProgress();
+        }
+
+        /// <summary>본인 확인이 끝난 문 앞의 단말 시각 time을 수첩과 함께 저장한다.</summary>
+        internal static void SaveDeparture(DateTime time)
+        {
+            Departure = DepartureState.Identified;
+            DepartureTime = time;
+            SaveProgress();
+        }
+
+        /// <summary>타이틀에서 시작한 게임의 날짜와 조사 기록, 메모, 가설, 퇴실 단계를 함께 저장한다.</summary>
+        private static void SaveProgress()
+        {
+            if (_today != NOT_STARTED) CaseSave.Store(_today, _inspectedStaff.ToArray(), _notes, Hypothesis, Departure, DepartureTime);
         }
 
         internal static int NoteCount => _notes.Length;
@@ -94,16 +124,18 @@ namespace EyeMaze
         {
             if (index >= _notes.Length) Array.Resize(ref _notes, index + 1);
             _notes[index] = note;
-            if (_today != NOT_STARTED) CaseSave.Store(_today, _inspectedStaff.ToArray(), _notes);
+            SaveProgress();
         }
 
         /// <summary>다음 날 첫 사건으로 넘어가며 날짜와 조사한 직원 순번, 수첩을 저장한다. 시험 삼아 연 날은 저장하지 않는다.</summary>
         internal void Advance()
         {
             bool trial = OnTrial;
+            Departure = DepartureState.None;
+            DepartureTime = null;
             _today = trial ? 0 : Index + 1;
             _case = 0;
-            if (!trial) CaseSave.Store(_today, _inspectedStaff.ToArray(), _notes);
+            if (!trial) SaveProgress();
         }
 
         /// <summary>오늘 맡은 순서 index의 사건을 반환한다.</summary>

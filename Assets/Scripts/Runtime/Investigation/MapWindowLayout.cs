@@ -22,7 +22,7 @@ namespace EyeMaze
         [SerializeField, Min(1f)] private float _candidateHeightRatio = 2f;
         [Tooltip("작은 비교 칸에서도 핀 번호가 겹치지 않도록 확보할 지도 높이")]
         [SerializeField, Min(0f)] private float _compactMapHeight = 144f;
-        [Tooltip("지하동 평면도가 목록과 파견 영역을 포함한 창에서 차지할 최대 비율")]
+        [Tooltip("본관 층별 지도가 목록과 파견 영역을 포함한 창에서 차지할 최대 비율")]
         [SerializeField, Range(.35f, .75f)] private float _planShare = .58f;
         [SerializeField, Min(0f)] private float _openSeconds = .26f;
         private float _openedAt;

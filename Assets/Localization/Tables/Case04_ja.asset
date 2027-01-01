@@ -586,27 +586,27 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003000
-    m_Localized: "入館バンド交換予約1件を取り消し。\n申請者ソ・ユジン死亡。"
+    m_Localized: "夜間点検終了。入館バンド交換票1件。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003001
-    m_Localized: "ユジンさんが替えようとしたのは私のバンド？"
+    m_Localized: "点検写真でバンドの持ち主が分かる？"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003002
-    m_Localized: "第２判読室の夜勤者用。\n末尾17が一致。残りの職員番号は判読不能。"
+    m_Localized: "交換票の氏名欄は空白。末尾17のみ判読可能。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003003
-    m_Localized: "カメラで顔を照合できない？"
+    m_Localized: "CCTVに私の顔が映った？"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003004
-    m_Localized: "撮影中止の通達1件。\n最後の被写体はレンズを直視。正面画像の保存は0枚。"
+    m_Localized: "CCTV電源遮断の通達が1件。\n最後の人物はCCTVに向いていたが、映っているのは背中だけ。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003005
-    m_Localized: "正面を向いたのに顔が写らなかった？ 誰が撮影を止めたの？"
+    m_Localized: "CCTVを切るよう命じたのは誰だ？"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003006
@@ -626,15 +626,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003010
-    m_Localized: "ソ・ユジンの当直日誌"
+    m_Localized: "電力班・設備点検票"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003011
-    m_Localized: "読み取り機は正常。第２判読室の夜勤者一名だけ認識できない。\n\n入館バンドに長い傷。職員番号の末尾は17。交換申請済み。\n「明日の朝、私が取り替えるね」と約束した。"
+    m_Localized: "ソ・ユジンの夜間点検票\n入館読取機　正常\n破損バンド　交換受付1件、氏名なし\n\n排水ポンプ　停止後も水中マイクに信号あり。音声出力の遮断を要請。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003012
-    m_Localized: "隔離中の映像受信記録\n隔離後も各室に受信記録が残る。赤いライブ表示が点灯すると撮影時刻と端末時刻が一致する。\n\n夜間通達には夜間統制官または代行者の公印が必要。"
+    m_Localized: "隔離中のCCTV記録\n赤いランプは生中継の印。当時の管制端末とCCTVの時刻が同じなら生中継だ。\n\n夜間通達には夜間統制官かその代行者の公印が必要。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003013
@@ -646,7 +646,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003015
-    m_Localized: "モニター左の窓に銀色の円筒形タンク。中央の二台の画面に制服の仲間が一人ずつ押しつけられている。出口へ走る。"
+    m_Localized: "窓の外に円筒形のタンク。中央の二つの画面に同僚の顔が押しつけられている。右上の廊下の奥にも、誰かが立っている。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003016
@@ -670,19 +670,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003021
-    m_Localized: "右肩の向こう"
+    m_Localized: "空の椅子"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003022
-    m_Localized: "赤いライブ表示。私の後ろ姿が映る。\n顔のない黒い頭が肩越しにのぞく。"
+    m_Localized: "CCTVの赤いランプが点灯。時刻は管制端末と同じ。\n左の画面に第2判読室の空席が映る。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003023
-    m_Localized: "生映像の時刻は端末と同じ。画面の中で真っ黒な顔が私の右肩越しにのぞく。両手で画面に押しつぶされる。"
+    m_Localized: "隔離後もCCTVは作動中。時刻は当時の管制端末と同じだ。右の画面に男の背中が映り、黒い両手が押さえつける。左の第2判読室の椅子は空だ。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003024
-    m_Localized: "ライブ映像"
+    m_Localized: "CCTV生中継"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003025
@@ -690,7 +690,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003026
-    m_Localized: "隔離後も生映像を受信。時刻同期正常。"
+    m_Localized: "隔離後もCCTV生中継。時刻一致。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003027
@@ -706,7 +706,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003030
-    m_Localized: "廊下の生映像を受信。夜間巡回記録を保管。"
+    m_Localized: "廊下のCCTV生中継。夜間巡回記録を保管。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003031
@@ -714,7 +714,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003032
-    m_Localized: "隔離後は前日の録画のみ再生。"
+    m_Localized: "隔離後は前日のCCTV録画のみ再生。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003033
@@ -722,7 +722,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003034
-    m_Localized: "隔離後も地上出口の生映像を受信。"
+    m_Localized: "隔離後も1階出口のCCTV生中継。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003035
@@ -730,15 +730,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003036
-    m_Localized: "廊下の生映像と火災警報を受信。"
+    m_Localized: "廊下のCCTV生中継と火災警報を受信。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003037
-    m_Localized: "{0}で眼球F-03の持ち主を確認。\n画面から遺体を回収。厚さ1 mm。"
+    m_Localized: "[F-03]　{0}\n眼球一致1件　／　生体反応なし\nモニター表面　人体組織の厚さ1 mm"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003038
-    m_Localized: "生映像に男の後ろ姿が映った。背後の黒い影が両手で男を画面に押しつけた。遺体の厚さは1 mmだった。"
+    m_Localized: "[F-03]　操作卓\nモニター表面　人体組織の厚さ1 mm\n金網の下　物品1点\n操作卓の横　物品1点"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003044
@@ -746,11 +746,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003045
-    m_Localized: "無線の記録が送信中に途切れている。最後の言葉は「カメラを切れ。俺の背中が見える」。"
+    m_Localized: "送信ボタンに黒い指印用インク。「CCTVを切れ。俺の背中が見える」で録音が途切れる。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003046
-    m_Localized: "\u80CC\u9762\u306E\u8868\u793A\u306FS-3\u3002\u4FDD\u5B89\u73ED\u5C02\u7528\u306E\u5468\u6CE2\u6570\u306B\u56FA\u5B9A\u3055\u308C\u3066\u3044\u308B\u3002"
+    m_Localized: "機器の印　S-3\n支給台帳　保安班専用の無線機。周波数固定。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003047
@@ -758,15 +758,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003048
-    m_Localized: "「リアルタイム撮影禁止。本人確認は職員番号の記録のみで行うこと。」"
+    m_Localized: "「CCTVに映ると死ぬ。必ずCCTVの電源を切ること。」"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003049
-    m_Localized: "紙の裏に赤い公印が透けている。署名はにじんで読めない。発送台帳によると、第２判読室から原本を送った相手は各班の夜間班長だけだ。"
+    m_Localized: "赤い公印が裏まで透けている。受領欄に黒い親指の跡。\n原本配布先　各班の夜間班長"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003050
-    m_Localized: "入退室記録・第２判読室\n入館バンドの認識失敗後、手動で解錠。1名入室。通達発令まで他の出入りなし。\n室内端末で公印を使用。所属にかかわらず、発令権限があるのは夜間統制官とその代行者のみ。<page>通達受信直後・最後の無線\n「扉が閉まった。画面に足が見える。俺の後ろに……カメラを切れ。俺の背中が見える」\nライブ映像が途切れる直前、被写体の厚さが1 mmで固定された。"
+    m_Localized: "カン・テオの最後の無線・管制棟\n「扉が閉まった。画面に足が見える。俺の後ろに……CCTVを切れ。俺の背中が見える」\nテオがCCTVに映った瞬間、無線が途絶えた。<page>非常扉の記録  3/4・発令権限\n最終入室者の夜間権限を復元。\n\n通達用公印　使用可\n対象役職　夜間統制官または職務代行者\n\n所属部署と夜間の役職は異なる場合がある。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003051
@@ -790,7 +790,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003056
-    m_Localized: "防災班の夜間責任者。夜間通達の原本を受領。"
+    m_Localized: "夜間防災責任者。通達原本の受領印は右親指。防災回線を使用。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003057
@@ -798,7 +798,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003058
-    m_Localized: "保安区域を巡回。班長から無線指示を受ける。"
+    m_Localized: "S-3で巡回報告。班長が原本に押印した後、写しを受け取る。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003059
@@ -806,7 +806,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003060
-    m_Localized: "防災設備を点検。通達の写しを掲示。"
+    m_Localized: "防災設備点検。通達の写しを掲示し、インクを補充。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003061
@@ -814,7 +814,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003062
-    m_Localized: "保安無線網の夜間責任者。隔離命令と通達原本を受領。"
+    m_Localized: "夜間警備責任者。通達原本に右親指で受領印を押し、各哨所に無線連絡。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004000
@@ -834,7 +834,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004004
-    m_Localized: "地下棟の生体反応は1件。もう一人の眼球記録F-04を復元。\n行方不明の届け出は今回の事故の数週間前。"
+    m_Localized: "館内の生体反応は1件。もう一人の眼球記録F-04を復元。\n行方不明の届け出は今回の事故の数週間前。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004005
@@ -858,63 +858,63 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004010
-    m_Localized: "カン・テオの最後の無線"
+    m_Localized: "管制棟・最終送信"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004011
-    m_Localized: "受信した夜間通達\n「リアルタイム撮影禁止。本人確認は職員番号の記録のみで行うこと。」\n\nカン・テオの最後の無線\n「扉が閉まった。画面に足が見える。俺の後ろに……カメラを切れ。俺の背中が見える」"
+    m_Localized: "保安班の無線記録\n「CCTVを切れ。俺の背中が見える」\nカン・テオの無線が途絶えた。\n\n同じ頃、映像記録室では前日のCCTV録画を再生していた。異常はなかった。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004012
-    m_Localized: "南の記録棟・図面照合\nF-04の持ち主は事故の数週間前、旧図面を確認しに行ったまま行方不明になった。レンズの日付は判読日を示す。\n\n写真を3枚復元したら、南の記録棟で旧図面を開く。階数表示と防火扉を照合し、現行図面から消えた通路に回収機を送る。"
+    m_Localized: "3階記録棟・図面照合\nF-04の持ち主は事故の数週間前、旧図面を確認しに行ったまま行方不明になった。レンズの日付は判読日を示す。\n\n写真を3枚復元したら記録棟の旧図面を確認する。階数表示と給水管を照合し、現行図面から消えた通路に回収機を送る。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004013
-    m_Localized: "地下4階の明かり"
+    m_Localized: "一階下りた"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004014
-    m_Localized: "狭く暗いコンクリートの非常階段。\n緑の誘導灯のそばにB4の表示。"
+    m_Localized: "見上げると、どの階の手すりにも黄色い3Fのプレート。\n右の角が同じように欠けている。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004015
-    m_Localized: "旧図面にあった非常階段だ。狭くて暗い。コンクリートの壁にB4の文字。緑の誘導灯だけがついている。"
+    m_Localized: "昨日手すりにつけた傷の隣にもう一本刻んだ。3階から一階分下りたのに、また3Fだ。見上げると、上の階のプレートも同じ所が欠けている。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004016
-    m_Localized: "B4の階数表示"
+    m_Localized: "3Fの階数表示"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004017
-    m_Localized: "二つの扉の間"
+    m_Localized: "ガラス越しの箱"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004018
-    m_Localized: "上下の鋼製防火扉はどちらも施錠。\n壁に何十本もの斜線。配管から水が漏れている。"
+    m_Localized: "網入りガラスの奥に赤い帯の文書箱。\n水漏れする配管のそばに11本の傷。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004019
-    m_Localized: "上も下も鉄の防火扉は今日も開かない。壁に一日一本ずつ刻んだ線がもう何十本もある。配管から漏れる水を受けて飲む。"
+    m_Localized: "十階は下りた。窓の奥にまた赤い帯の箱が並んでいる。水を飲みに戻る必要もない。どちらに進んでもこの配管の前だ。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004020
-    m_Localized: "日数を刻んだ線"
+    m_Localized: "文書箱と給水管"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004021
-    m_Localized: "扉に届かない"
+    m_Localized: "28日目"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004022
-    m_Localized: "階段の下で扉へ力なく伸びる手。\n空の水筒と食べ終えた非常食の袋。"
+    m_Localized: "28本の傷。指先に落ちた青い鍵。\n手すりの下に赤い跡のついた金属箱。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004023
-    m_Localized: "階段の下に座り込む。水筒は空で、非常食は袋しか残っていない。扉をたたこうと手を伸ばす。もう腕に力が入らない。"
+    m_Localized: "最後の非常食を食べたのはいつだったか。鍵を落とした。あと少し手を伸ばせば届くのに。もう一段も進めない。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004024
-    m_Localized: "扉に伸ばした手"
+    m_Localized: "床に落ちた手"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004025
@@ -946,7 +946,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004032
-    m_Localized: "永久保存記録は原本照合後に返却。"
+    m_Localized: "原本は赤い帯の箱に永久保存する。裏側の網入りガラスに交換記録あり。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004033
@@ -966,11 +966,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004037
-    m_Localized: "{0}の捜索中、眼球F-04の持ち主を確認。\n階段の下に座り込んだまま死亡。"
+    m_Localized: "[F-04]　{0}\n眼球一致1件　／　生体反応なし\n階数検出　3F → 2F → 3F"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004038
-    m_Localized: "南の記録棟B4、保存書庫裏の閉鎖された非常階段。上下の防火扉は施錠されたまま。下段に座り込んだ男性の手に青い三角鍵。そばから真鍮の公印箱を回収した。"
+    m_Localized: "[F-04]　保存書庫裏の非常階段\n出発　3F　／　到着　2F　／　帰還　3F\n指先　青い物品1点\n手すりの下　金属箱1点"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004044
@@ -978,11 +978,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004045
-    m_Localized: "遺体が握っていた青い鍵。持ち手も先端も三角形だ。"
+    m_Localized: "指先に落ちた青い鍵。持ち手も先端も三角形だ。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004046
-    m_Localized: "持ち手の裏に二重の三角形が刻まれている。支給台帳によると施設統制室専用の鍵だ。"
+    m_Localized: "持ち手の刻印　二重の三角形\n支給台帳　施設統制室専用"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004047
@@ -990,15 +990,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004048
-    m_Localized: "角のすり減った真鍮の公印箱。ふたの内側に個人別の支給番号が刻まれ、公印は中に残っている。"
+    m_Localized: "手すりの下の真鍮の印章箱。蓋の内側に12月25日付の手帳の紙片が挟まっている。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004049
-    m_Localized: "蝶番の下に二重枠の赤い角印。支給台帳によると、夜間統制官とその代行者に一つずつ別々の公印箱が支給される。"
+    m_Localized: "蝶番の下　二重枠の赤い角印\n支給台帳　夜間統制官と職務代行者に公印箱を1個ずつ支給"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004050
-    m_Localized: "引継ぎ手帳・事故の数週間前\n旧図面にしかない非常階段を確認しに、南の記録棟の保存書庫へ行く。自分の公印箱は持っていく。不在中の夜間通達は、代行者が自分の公印で発令すること。<page>公印使用台帳・事故当夜\n夜間統制官の失踪から数週間。本人の公印の使用記録なし。\n第２判読室にて、別途支給された代行者の公印を使用。\n通達内容   リアルタイム撮影禁止。本人確認は職員番号の記録のみで行うこと。"
+    m_Localized: "施設統制室・点検出発記録\n事故の数週間前。夜間統制官が個人の印章箱を持って保存書庫裏の非常階段の調査に出発した。\n帰還の署名欄は空白だ。<page>非常扉の記録  4/4・名簿照合\n最終入室者　第2判読室配属／職員番号末尾17／公印使用権限あり\n\n非常扉の開放前に死亡した職員は入室できない。4件目の検案記録と夜勤名簿を照合する。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004051
@@ -1022,7 +1022,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004056
-    m_Localized: "記憶研究室で死者の記憶を判読し、事故記録を分析。個人用の公印箱を支給。"
+    m_Localized: "右上の奥歯に金冠2本。記憶研究室で事故記録を分析。代行用印章箱を別途支給。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004057
@@ -1030,7 +1030,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004058
-    m_Localized: "施設統制室の入退室記録原本を管理。専用鍵を受領。"
+    m_Localized: "左上の奥歯に金冠2本。施設統制室の専用鍵を受領。入退室記録を保管。公印支給なし。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004059
@@ -1038,7 +1038,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004060
-    m_Localized: "記憶研究室の判読写真を分類。レンズと記録簿を管理。"
+    m_Localized: "左下の奥歯に金冠2本。記憶研究室で写真の分類とレンズ受領記録を担当。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004061
@@ -1046,7 +1046,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004062
-    m_Localized: "施設統制室で図面を管理し、夜間通達を発令。専用鍵と個人用の公印箱を支給。"
+    m_Localized: "左上の奥歯に金冠2本。施設統制室で旧図面の点検と夜間通達の発令を担当。個人用印章箱を受領。"
     m_Metadata:
       m_Items: []
   references:

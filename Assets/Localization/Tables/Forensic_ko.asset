@@ -98,15 +98,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000012
-    m_Localized: "검안 정보.txt"
+    m_Localized: "재단 검안 기록.txt"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000013
-    m_Localized: "검안실 자동 전송\n검안관 사망 후 작성된 기록."
+    m_Localized: "[재단 검안실]   자동 발급\n회수 자료와 의료 기록 대조 완료"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001039
-    m_Localized: "F-01 · [date] 발견\n발견 장소   [facility]\n신체   남성 · 30대 추정\n외상 없음. 양쪽 동공이 하얗게 굳었다.\n두 망막에 새겨진 외눈은 생전 본인의 눈과 일치하지 않는다.\n심정지   계단 쪽을 올려다보고 외눈과 시선이 마주친 순간"
+    m_Localized: "F-01   /   [date]   /   [facility]\n남성, 30대 추정. 새로 생긴 외상 없음.\n오른손 검지에 오래된 봉합 자국. 손톱 밑에 붉은 밀랍.\n양쪽 동공이 하얗게 굳었다. 두 망막에 같은 외눈이 남아 있다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001040
@@ -114,7 +114,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001041
-    m_Localized: "외상 없음"
+    m_Localized: "오른손 검지 봉합흔 · 붉은 밀랍"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001042
@@ -126,7 +126,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002039
-    m_Localized: "F-02 · [date] 발견\n발견 장소   [facility]\n신체   여성 · 30대 추정\n기도와 양쪽 폐에서 수조의 물 검출. 저항하거나 감전된 흔적 없음.\n노래가 시작된 뒤 한 사람의 신발 자국이 계단을 따라 물속으로 이어진다.\n사인   익사"
+    m_Localized: "F-02   /   [date]   /   [facility]\n여성, 30대 추정. 저항이나 감전 흔적 없음.\n왼쪽 손목 안쪽에 반달 모양의 오래된 화상 자국.\n기도와 양쪽 폐에서 수조의 물 검출. 발자국 한 줄이 물속까지 이어진다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002040
@@ -134,7 +134,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002041
-    m_Localized: "저항·감전 흔적 없음"
+    m_Localized: "왼쪽 손목 안쪽 · 오래된 반달 화상"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002042
@@ -146,7 +146,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003039
-    m_Localized: "F-03 · [date] 발견\n발견 장소   [facility]\n신체   남성 · 40대 추정\n몸 전체가 필름처럼 납작하게 모니터에 붙어 있다. 두께 1 mm.\n혈흔과 기계 파손 없음. 실내에 압착 장비 없음.\n사망 시점   생중계 화면에서 등 뒤의 검은 양손이 몸을 누른 순간"
+    m_Localized: "F-03   /   [date]   /   [facility]\n남성, 40대 추정. 오른쪽 엄지에 검은 인주 지문.\n전신이 모니터에 붙어 있다. 두께 1 mm.\n혈흔과 기계 파손 없음. 실내 압착 장비 없음."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003040
@@ -154,7 +154,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003041
-    m_Localized: "혈흔·기계 파손 없음"
+    m_Localized: "오른쪽 엄지에 검은 인주"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003042
@@ -166,7 +166,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004039
-    m_Localized: "F-04 · [date] 발견\n발견 장소   남쪽 기록동 B4 · [facility]\n신체   남성 · 30대 추정\n외상이나 공격 흔적 없음. 극심한 영양실조.\n폐쇄 계단에 남은 식량 없음. 배관에서 새는 물을 받아 마신 흔적.\n실종 시점   이번 사고 수 주 전"
+    m_Localized: "F-04   /   [date]   /   3층 기록동 · [facility]\n남성, 30대 추정. 왼쪽 위 어금니에 금관 두 개.\n두부 손상과 외상 없음. 위에서 소량의 물 검출.\n피하 지방과 근육량이 현저히 감소함. 사고 수 주 전 실종."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004040
@@ -174,11 +174,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004041
-    m_Localized: "외상·공격 흔적 없음"
+    m_Localized: "왼쪽 위 어금니에 금관 두 개"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004042
-    m_Localized: "극심한 영양실조 · 식량 소진"
+    m_Localized: "피하 지방과 근육량 감소"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004043

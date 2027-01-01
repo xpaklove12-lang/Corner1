@@ -197,6 +197,7 @@ namespace EyeMaze
         private string AttemptsText => string.Format(_attempts.GetLocalizedString(), AttemptsLeft, MAX_ATTEMPTS);
         private bool Usable => !_desktop.AwaitingHandover && !Confirmed && !Busy;
         private bool ItemsReady => !Case.IsFacility || _calendar.Current.Belongings.Length == 0 || _messenger.BelongingsReceived;
+        internal DayTransition Transition => _dayTransition;
         internal bool Confirmed => Now.Confirmed;
         internal bool Busy => _searching || _matching || AttemptsLeft == 0;
         internal string OwnerName => Case.NameOf(Now.Person);
@@ -391,15 +392,6 @@ namespace EyeMaze
         /// <summary>검안 정보와 사건에 필요한 회수물이 도착한 뒤 제외하지 않은 후보만 확정할 수 있다.</summary>
         private bool CanSubmit => Usable && Now.Person != NONE && !IsClosed(Now.Person)
             && !Now.Excluded.Contains(Now.Person) && _messenger.AutopsyReceived && ItemsReady;
-
-        /// <summary>재단에서 회수한 시신의 등록 정보를 읽어 신원을 확정하고 현장 기록을 연다.</summary>
-        internal void IdentifyRecoveredStaff()
-        {
-            if (Confirmed) return;
-            Now.Person = Case.OwnerIndex;
-            _desktop.InspectStaff(_calendar.Current, Now.Person);
-            SubmitPerson(Now.Person);
-        }
 
         /// <summary>조회를 마치고 제출할 수 있는 후보를 골랐을 때 그 사람의 신원을 판정한다.</summary>
         public void Submit()

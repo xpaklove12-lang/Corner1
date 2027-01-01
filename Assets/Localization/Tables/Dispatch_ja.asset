@@ -19,19 +19,19 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 4095049847
-    m_Localized: "{0}で判読中の眼球と一致する遺体1体を確認。生体反応なし。"
+    m_Localized: "{0}　／　眼球一致1件　／　生体反応なし"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049860
-    m_Localized: "写真{1}枚を図面と照合した。最後にいた場所は{0}だと思う。"
+    m_Localized: "記憶写真{1}枚を照合。捜索候補　{0}"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049863
-    m_Localized: "捜索対象は{0}。\n回収機を投入しますか？"
+    m_Localized: "[回収機]　待機中\n目標地点　{0}"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049864
-    m_Localized: "送って。この目の持ち主は{0}にいる？"
+    m_Localized: "{0}の捜索を開始"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049874
@@ -47,19 +47,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049889
-    m_Localized: "{0}で判読中の眼球と一致する遺体1体を確認。\n検案記録を受信中。"
+    m_Localized: "[回収機]　{0}\n眼球照合　一致1件　／　生体反応なし"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049890
-    m_Localized: "最後に何が起きたの？　検案記録を開いて。"
+    m_Localized: "財団検案室に記録を請求"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049891
-    m_Localized: "{0}の捜索完了。判読中の眼球と一致する遺体なし。\n回収機が帰還中。"
+    m_Localized: "[回収機]　{0}\n眼球照合　一致0件　／　帰還中"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049892
-    m_Localized: "別の場所みたい。写真と図面をもう一度見てみる。"
+    m_Localized: "ここじゃない。写真と図面を見直そう。"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049893
@@ -67,7 +67,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049894
-    m_Localized: "回収機との接続が切断。\n最後の移動記録は帰還経路と逆方向。"
+    m_Localized: "[回収機]　通信途絶\n最終進行方向　／　帰還経路と逆方向"
     m_Metadata:
       m_Items: []
   - m_Id: 4095050000
@@ -83,11 +83,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220874870784
-    m_Localized: "待って。違う場所かもしれない。"
+    m_Localized: "派遣を取り消す。もう一度図面を見よう。"
     m_Metadata:
       m_Items: []
   - m_Id: 403502126231552
-    m_Localized: "回収機の応答待ち…"
+    m_Localized: "現場映像に接続中…"
     m_Metadata:
       m_Items: []
   - m_Id: 403503439048704

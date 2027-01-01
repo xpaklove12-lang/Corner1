@@ -107,7 +107,7 @@ namespace EyeMaze
         [Header("받은 파일")]
         [SerializeField] private EvidenceReader _reader;
         [SerializeField] private IdentityWindow _identity;
-        private readonly List<CaseFile> _documents = new List<CaseFile>();
+        private List<CaseFile> _documents = new List<CaseFile>();
 
         internal bool AutopsyReceived => _documents.Exists(file => file.Same(FileOf(_reader.Day, CaseFile.AUTOPSY)));
         /// <summary>오늘의 첫 사건에 딸린 소지품을 받았는지</summary>
@@ -226,7 +226,7 @@ namespace EyeMaze
             AppendCaseFiles(day => day.DocumentOf(CaseHandover.CONTACT).File, true);
         }
 
-        /// <summary>인계 기록을 유지하고 답장 칸을 치운 뒤 새 사진 수신에 맞춰 동료의 첫 연락을 받도록 연결한다.</summary>
+        /// <summary>인계가 끝나면 답장 칸을 치우고 오늘 현장 자료가 있으면 첫 사진 수신에 연결한다.</summary>
         internal void FinishHandover()
         {
             foreach (Button button in _contactButtons) button.interactable = true;
@@ -235,10 +235,17 @@ namespace EyeMaze
             if (_reader.Today.SendsFieldReport) _reader.PhotoReceived += ReceiveFirstContact;
         }
 
-        /// <summary>첫 사진 수신 시 현장팀의 연락을 한 번만 예약하고 사진 수신 구독을 해제한다.</summary>
+        /// <summary>첫 사진을 받으면 구독을 해제하고 오늘이 재단 사건이면 배치도만 저장한다. 다른 사건은 현장팀 연락을 예약한다.</summary>
         private void ReceiveFirstContact()
         {
             _reader.PhotoReceived -= ReceiveFirstContact;
+            if (_reader.Today.Identity.IsFacility)
+            {
+                _documents.Add(FileOf(_reader.Today, FIELD));
+                _desktop.RefreshReceived();
+                return;
+            }
+
             int index = System.Array.IndexOf(_contacts, FIELD);
             ReceiveLines(index, _reader.Today.DocumentOf(FIELD).Message, _reader.Day,
                 () => CompleteTransfer(_threads[index], FileOf(_reader.Today, FIELD)),
@@ -405,7 +412,6 @@ namespace EyeMaze
                 else
                 {
                     CompleteTransfer(_threads[lab], FileOf(day, CaseFile.AUTOPSY));
-                    if (day.Identity.IsFacility) _identity.IdentifyRecoveredStaff();
                 }
             }, cue: ClockCue.Offer(CaseFile.AUTOPSY));
             SelectContact(lab);
@@ -468,9 +474,16 @@ namespace EyeMaze
             ReceiveLines(lab, day.DocumentOf(id).Message, day, () =>
             {
                 CompleteTransfer(thread, FileOf(day, id));
-                if (id == CaseFile.BELONGINGS && day.DocumentOf(CaseFile.MESSAGES) != null)
+                if (id == CaseFile.BELONGINGS && !day.Identity.IsFacility && day.DocumentOf(CaseFile.MESSAGES) != null)
                     CompleteTransfer(thread, FileOf(day, CaseFile.MESSAGES));
             }, cue: ClockCue.Offer(id));
+        }
+
+        /// <summary>신원이 확인된 재단 사건 day의 근무 기록만 검안 대화에 추가한다.</summary>
+        internal void ReceiveDutyLog(CaseDay day)
+        {
+            Conversation lab = _threads[System.Array.IndexOf(_contacts, LAB)];
+            CompleteTransfer(lab, FileOf(day, CaseFile.MESSAGES));
         }
 
         /// <summary>오늘 수배 전단을 쓰면 보던 창을 그대로 둔 채 강연수와의 대화를 예약한다. 전단은 그 대화의 끝에 받는다.</summary>
@@ -626,8 +639,8 @@ namespace EyeMaze
                 if (Current == thread && InFront) return;
                 thread.Unread++;
                 RefreshContacts();
-                // 판독하는 동안 받은 글은 안 읽은 수만 늘리고, 떠 있던 알림도 내린다.
-                if (_feed.Quiet)
+                // 판독 중이거나 재단 지도가 열려 있으면 알림이 진행 단추를 가리지 않도록 배지만 갱신한다.
+                if (_feed.Quiet || (day.Identity.IsFacility && _desktop.MapVisible))
                 {
                     _desktop.Alert.Hide();
                     return;

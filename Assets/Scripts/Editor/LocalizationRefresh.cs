@@ -43,20 +43,57 @@ namespace EyeMaze
             EditorApplication.delayCall += Refresh;
         }
 
-        /// <summary>이전 파일 해시와 현재 내용을 비교해 변경된 번역 표를 임포트하고 성공한 해시를 기록한다.</summary>
+        /// <summary>임포트한 asset에서 공유 키와 번역을 대조해 문제가 있는 파일 경로 path와 항목을 알리고 사용 가능 여부를 반환한다.</summary>
+        private static bool ValidateTable(UnityEngine.Object asset, string path)
+        {
+            if (!asset)
+            {
+                Debug.LogError($"번역 에셋을 읽을 수 없습니다. {path}");
+                return false;
+            }
+            if (asset is not StringTable table) return true;
+            if (!table.SharedData)
+            {
+                Debug.LogError($"공유 키 표가 연결되지 않았습니다. {path}", table);
+                return false;
+            }
+            foreach (var entry in table.Values)
+            {
+                if (table.SharedData.GetEntry(entry.KeyId) != null) continue;
+                Debug.LogError($"공유 표에 없는 번호 {entry.KeyId} · {path}", table);
+                return false;
+            }
+            foreach (var key in table.SharedData.Entries)
+            {
+                if (!string.IsNullOrWhiteSpace(table.GetEntry(key.Id)?.Value)) continue;
+                string message = $"빈 번역 {key.Key} ({key.Id}) · {path}";
+                if (table.LocaleIdentifier.Code == "ko")
+                {
+                    Debug.LogError(message, table);
+                    return false;
+                }
+                Debug.LogWarning(message, table);
+            }
+            return true;
+        }
+
+        /// <summary>공유 키나 언어 표의 해시가 바뀌면 연결된 표를 순서대로 다시 읽고 성공한 해시를 기록한다.</summary>
         private static void Refresh()
         {
             _queued = false;
             if (EditorApplication.isPlayingOrWillChangePlaymode || !Directory.Exists(ROOT)) return;
             var previous = new HashSet<string>(File.Exists(CACHE) ? File.ReadAllLines(CACHE) : Array.Empty<string>());
             var current = new List<string>();
+            var changedCollections = new HashSet<string>();
             foreach (string file in Directory.GetFiles(ROOT, "*.asset").OrderBy(p => p.EndsWith(" Shared Data.asset") ? 0 : 1))
             {
                 string path = file.Replace('\\', '/');
                 if (!File.Exists(path + ".meta")) continue;
                 string data = File.ReadAllText(path);
                 string stamp = Hash128.Compute(data + File.ReadAllText(path + ".meta")) + " " + path;
-                if (!previous.Contains(stamp))
+                string name = Path.GetFileNameWithoutExtension(path);
+                int separator = name.LastIndexOf('_');
+                if (!previous.Contains(stamp) || (separator > 0 && changedCollections.Contains(name[..separator])))
                 {
                     var asset = AssetDatabase.LoadMainAssetAtPath(path);
                     if (asset && EditorUtility.IsDirty(asset))
@@ -80,13 +117,8 @@ namespace EyeMaze
                         _importing = false;
                     }
                     asset = AssetDatabase.LoadMainAssetAtPath(path);
-                    if (!asset || (asset is StringTable table && (!table.SharedData ||
-                        table.Values.Any(entry => table.SharedData.GetEntry(entry.KeyId) == null) ||
-                        (table.LocaleIdentifier.Code == "ko" && table.SharedData.Entries.Any(e => string.IsNullOrWhiteSpace(table.GetEntry(e.Id)?.Value))))))
-                    {
-                        Debug.LogError($"번역 표를 읽지 못했거나 키 또는 한국어 원문이 없습니다. {path}");
-                        continue;
-                    }
+                    if (!ValidateTable(asset, path)) continue;
+                    if (asset is SharedTableData shared) changedCollections.Add(shared.TableCollectionName);
                 }
                 current.Add(stamp);
             }

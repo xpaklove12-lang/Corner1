@@ -653,27 +653,27 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003000
-    m_Localized: "출입띠 교체 예약 1건 취소.\n신청자 서유진 사망."
+    m_Localized: "야간 점검 종료. 출입띠 교체 접수표 1건."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003001
-    m_Localized: "유진 씨가 바꿔 주려던 게 내 출입띠야?"
+    m_Localized: "점검 사진으로 출입띠 주인을 알 수 있을까?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003002
-    m_Localized: "제2판독실 야간 근무자용.\n끝자리 17 일치. 나머지 사번 판독 불가."
+    m_Localized: "교체 접수표에 이름 없음. 끝자리 17만 확인."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003003
-    m_Localized: "카메라로 내 얼굴을 대조하면 안 돼?"
+    m_Localized: "CCTV에 내 얼굴이 찍혔을까?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003004
-    m_Localized: "실시간 촬영 중단 공지 1건.\n마지막 촬영 대상은 렌즈를 정면으로 응시. 저장된 정면 사진 0장."
+    m_Localized: "CCTV 전원 차단 공지 1건.\n마지막으로 찍힌 사람은 CCTV를 보고 있었지만 등만 보인다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003005
-    m_Localized: "앞을 봤는데 얼굴이 안 찍혔다고? 누가 촬영을 막았어?"
+    m_Localized: "누가 CCTV를 끄라고 했지?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003006
@@ -693,15 +693,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003010
-    m_Localized: "서유진의 당직 일지"
+    m_Localized: "전력반 · 장비 점검표"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003011
-    m_Localized: "판독기는 정상. 제2판독실 야간 근무자 한 명만 인식 실패.\n\n출입띠에 긴 흠집. 사번 끝 두 자리 17. 교체 신청 완료.\n“내일 아침에 내가 갈아 줄게.” 그렇게 약속했다."
+    m_Localized: "서유진의 야간 점검표\n출입 판독기   정상\n손상된 출입띠   교체 접수 1건, 이름 누락\n\n배수 펌프   차단 후에도 수중 마이크에 신호가 남음. 음성 출력 차단 요청."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003012
-    m_Localized: "격리 중 영상 수신 기록\n격리 후에도 방마다 수신 기록이 남는다. 붉은 생중계 표시가 켜지면 촬영 시각과 단말 시각이 일치한다.\n\n야간 공지에는 야간 통제관 또는 직무 대행자의 직인이 필요하다."
+    m_Localized: "격리 중 CCTV 기록\n화면의 빨간 불은 실시간 표시다. CCTV 시각과 당시 관제 단말 시각이 같으면 녹화본이 아니다.\n\n야간 공지에는 야간 통제관 또는 직무 대행자의 직인이 필요하다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003013
@@ -713,7 +713,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003015
-    m_Localized: "모니터 왼쪽 창밖에 은빛 원통형 탱크. 가운데 화면 두 대에 동료들이 한 명씩 눌려 있다. 출구로 뛴다."
+    m_Localized: "창밖에 원통형 탱크가 있다. 가운데 두 화면에 동료들의 얼굴이 눌려 있다. 오른쪽 맨 위, 복도 끝에도 누가 서 있다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003016
@@ -737,19 +737,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003021
-    m_Localized: "오른쪽 어깨 너머"
+    m_Localized: "빈 의자"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003022
-    m_Localized: "빨간 생중계 표시. 내 뒷모습 위로\n이목구비 없는 검은 머리가 기울어진다."
+    m_Localized: "CCTV에 빨간 불이 켜져 있다. 시각은 관제 단말과 같다.\n왼쪽 화면에 제2판독실의 빈 의자가 보인다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003023
-    m_Localized: "생중계 시각이 단말과 같다. 내 오른쪽 어깨 위로 검은 얼굴이 기운다. 두 손이 나를 화면에 짓누른다."
+    m_Localized: "격리 뒤에도 CCTV는 켜져 있다. 화면 시각은 당시 관제 단말과 같다. 오른쪽 화면에 남자의 등이 찍힌다. 검은 두 손이 등을 누른다. 왼쪽 제2판독실의 의자는 비어 있다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003024
-    m_Localized: "실시간 화면"
+    m_Localized: "실시간 CCTV"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003025
@@ -757,7 +757,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003026
-    m_Localized: "격리 후 실시간 수신. 시각 일치."
+    m_Localized: "격리 후에도 CCTV 실시간 수신. 시각 일치."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003027
@@ -773,7 +773,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003030
-    m_Localized: "복도 생중계 수신. 야간 순찰 기록 보관."
+    m_Localized: "복도 CCTV 실시간 수신. 야간 순찰 기록 보관."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003031
@@ -781,7 +781,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003032
-    m_Localized: "격리 후 전날 녹화분만 재생."
+    m_Localized: "격리 후 전날 CCTV 녹화본만 재생."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003033
@@ -789,7 +789,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003034
-    m_Localized: "격리 후에도 지상 출구 생중계 수신."
+    m_Localized: "격리 후에도 1층 출구 CCTV 실시간 수신."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003035
@@ -797,15 +797,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003036
-    m_Localized: "복도 생중계와 화재 경보 수신."
+    m_Localized: "복도 CCTV 실시간 영상과 화재 경보 수신."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003037
-    m_Localized: "{0}에서 F-03 안구의 주인 확인.\n모니터에서 시신 분리. 두께 1 mm."
+    m_Localized: "[F-03]   {0}\n안구 일치 1건   /   생체 신호 0\n모니터 표면   인체 조직 두께 1 mm"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003038
-    m_Localized: "실시간 화면에 남자의 뒷모습이 잡혔다. 등 뒤에서 검은 형체가 양손으로 그를 화면에 눌러 붙였다. 시신의 두께는 1 mm였다."
+    m_Localized: "[F-03]   관제대\n모니터 표면   인체 조직 두께 1 mm\n철망 아래   물체 1점\n관제대 옆   물체 1점"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003044
@@ -813,11 +813,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003045
-    m_Localized: "무전기 녹음은 송신 도중 끝난다. 마지막으로 남은 말은 “카메라 꺼. 내 등이 보여.”"
+    m_Localized: "송신 단추에 검은 인주가 묻었다. 녹음은 “CCTV 꺼. 내 등이 보여.”에서 끊긴다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003046
-    m_Localized: "\uB4B7\uBA74\uC758 \uD45C\uC2DD\uC740 S-3. \uBCF4\uC548\uBC18 \uC804\uC6A9 \uC8FC\uD30C\uC218\uB85C \uACE0\uC815\uB3FC \uC788\uB2E4."
+    m_Localized: "기기 표식   S-3\n지급 대장   보안반 전용 무전기. 주파수 고정."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003047
@@ -825,15 +825,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003048
-    m_Localized: "“실시간 촬영 금지. 사번 기록으로만 본인 확인.”"
+    m_Localized: "“CCTV에 찍히면 사망한다. 반드시 CCTV 전원을 차단할 것.”"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003049
-    m_Localized: "붉은 직인이 종이 뒤로 비친다. 서명은 번져 읽을 수 없다. 발송 대장에는 제2판독실에서 각 반 야간 반장에게만 원본을 보냈다고 적혀 있다."
+    m_Localized: "붉은 직인이 뒷면까지 비친다. 수령란에 검은 엄지 지문.\n원본 배부처   각 반 야간 반장"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003050
-    m_Localized: "출입 기록 · 제2판독실\n출입띠 인식 실패 후 수동 개방. 1명 입실. 공지 발령까지 추가 출입 없음.\n실내 단말에서 직인 사용. 발령 권한은 소속과 무관하게 야간 통제관과 그 직무 대행자에게만 있다.<page>공지 수신 직후 · 마지막 무전\n“문이 닫혔다. 화면에 발이 보여. 내 뒤에… 카메라 꺼. 내 등이 보여.”\n실시간 영상이 끊기기 직전, 피사체의 두께가 1 mm로 고정됐다."
+    m_Localized: "강태오의 마지막 무전 · 관제동\n“문이 닫혔다. 화면에 발이 보여. 내 뒤에… CCTV 꺼. 내 등이 보여.”\nCCTV에 태오가 찍힌 순간 무전이 끊겼다.<page>비상문 자체 기록  3/4 · 발령 권한\n최종 입실자의 야간 권한 복원.\n\n재단 공지 직인   사용 가능\n해당 직책   야간 통제관 또는 직무 대행\n\n소속 부서와 야간 직책은 다를 수 있다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003051
@@ -857,7 +857,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003056
-    m_Localized: "방재반 야간 총괄. 야간 공지 원본 수령."
+    m_Localized: "방재반 야간 총괄. 공지 원본에 오른쪽 엄지로 수령인 날인. 방재망 주파수 사용."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003057
@@ -865,7 +865,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003058
-    m_Localized: "보안 구역 순찰. 반장의 무전 지시를 받는다."
+    m_Localized: "S-3으로 순찰 보고. 반장이 원본에 날인한 뒤 사본을 가져간다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003059
@@ -873,7 +873,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003060
-    m_Localized: "방재 설비 점검. 공지 사본을 게시한다."
+    m_Localized: "방재 설비 점검. 공지 사본을 받아 게시한다. 인주 보충 담당."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003061
@@ -881,7 +881,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003062
-    m_Localized: "보안 무전망 야간 총괄. 격리 명령과 공지 원본 인수."
+    m_Localized: "보안망 야간 총괄. 공지 원본에 오른쪽 엄지로 수령인을 찍고 각 초소에 무전한다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004000
@@ -901,7 +901,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004004
-    m_Localized: "지하동 생체 신호 1건. 나머지 한 명의 안구 기록 F-04 복원.\n실종 신고는 이번 사고 수 주 전 접수."
+    m_Localized: "건물 내 생체 신호 1건. 나머지 한 명의 안구 기록 F-04 복원.\n실종 신고는 이번 사고 수 주 전 접수."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004005
@@ -925,63 +925,63 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004010
-    m_Localized: "강태오의 마지막 무전"
+    m_Localized: "관제동 · 마지막 송신"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004011
-    m_Localized: "수신한 야간 공지\n“실시간 촬영 금지. 사번 기록으로만 본인 확인.”\n\n강태오의 마지막 무전\n“문이 닫혔다. 화면에 발이 보여. 내 뒤에… 카메라 꺼. 내 등이 보여.”"
+    m_Localized: "보안반 무전 기록\n“CCTV 꺼. 내 등이 보여.”\n강태오의 무전이 끊겼다.\n\n같은 시각, 영상 기록실에서는 전날 CCTV 녹화본을 재생했다. 이상은 없었다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004012
-    m_Localized: "남쪽 기록동 · 도면 대조\nF-04의 주인은 사고 수 주 전 구도면을 확인하러 갔다가 실종됐다. 렌즈에 적힌 날짜는 판독일이다.\n\n사진 세 장을 복원한 뒤 남쪽 기록동에서 구도면을 연다. 층수 표지와 방화문을 확인하고 현행 도면에서 사라진 통로를 찾아 회수기를 보낸다."
+    m_Localized: "3층 기록동 · 도면 대조\nF-04의 주인은 사고 수 주 전 구도면을 확인하러 갔다가 실종됐다. 렌즈에 적힌 날짜는 판독일이다.\n\n사진 세 장을 복원한 뒤 기록동 구도면을 확인한다. 층수 명판과 급수 배관을 대조해 현행 도면에서 사라진 통로로 회수기를 보낸다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004013
-    m_Localized: "지하 4층의 불빛"
+    m_Localized: "한 층을 내려왔다"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004014
-    m_Localized: "좁고 어두운 콘크리트 비상계단.\n녹색 유도등 옆에 B4 표지가 보인다."
+    m_Localized: "고개를 들었다. 위층 난간마다 노란 3F 명판이 달려 있다.\n오른쪽 모서리가 똑같이 깨졌다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004015
-    m_Localized: "구도면에 있던 비상계단이다. 비좁고 어둡다. 콘크리트 벽에 B4라고 쓰여 있다. 녹색 유도등만 켜져 있다."
+    m_Localized: "난간에 어제 새긴 금 옆으로 한 줄을 더 그었다. 3층에서 한 층을 내려왔는데 또 3F다. 고개를 젖혔다. 저 위의 명판도 똑같은 자리가 깨져 있다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004016
-    m_Localized: "B4 층수 표지"
+    m_Localized: "3F 층수 표지"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004017
-    m_Localized: "두 문 사이"
+    m_Localized: "유리 너머의 상자"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004018
-    m_Localized: "위아래 철제 방화문이 모두 잠겨 있다.\n벽에 빗금 수십 개. 배관에서 물이 샌다."
+    m_Localized: "철망 유리 너머로 붉은 띠를 두른 서류 상자들.\n물이 새는 배관 옆, 난간에 금 열한 줄."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004019
-    m_Localized: "위아래 철제 방화문은 오늘도 잠겨 있다. 하루에 하나씩 그은 빗금이 벌써 수십 개다. 배관에서 새는 물을 받아 마신다."
+    m_Localized: "열 층은 내려왔다. 그런데 창 너머에 또 붉은 띠가 감긴 상자들이 보인다. 물을 받으러 돌아올 필요도 없다. 어느 쪽으로 걸어도 이 배관 앞이다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004020
-    m_Localized: "날짜를 센 빗금"
+    m_Localized: "서류 상자와 급수 배관"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004021
-    m_Localized: "문까지 닿지 않는다"
+    m_Localized: "스물여드레째"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004022
-    m_Localized: "계단 아래쪽에서 문을 향해 힘없이 뻗은 손.\n빈 물병 곁에 비상식량 포장지만 남았다."
+    m_Localized: "스물여덟 줄. 손끝에 청색 열쇠가 떨어졌다.\n난간 아래에는 붉은 자국이 묻은 금속함."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004023
-    m_Localized: "계단 아래쪽에 주저앉았다. 물병은 비었고 비상식량은 포장지만 남았다. 문을 두드리려고 손을 뻗는다. 팔에 힘이 들어가지 않는다."
+    m_Localized: "마지막 비상식량을 먹은 게 언제였더라. 열쇠를 떨어뜨렸다. 손을 조금만 더 뻗으면 되는데. 이제 한 계단도 더 못 가겠다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004024
-    m_Localized: "문을 향한 손"
+    m_Localized: "바닥에 처진 손"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004025
@@ -1013,7 +1013,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004032
-    m_Localized: "영구 보존 기록은 원본 대조 후 반납한다."
+    m_Localized: "원본은 붉은 띠를 두른 상자에 영구 보존한다. 뒤쪽 철망 유리 교체 기록이 있다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004033
@@ -1033,11 +1033,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004037
-    m_Localized: "{0} 수색 중 F-04 안구의 주인 확인.\n계단 아래쪽에 주저앉은 채 사망."
+    m_Localized: "[F-04]   {0}\n안구 일치 1건   /   생체 신호 0\n층수 인식   3F → 2F → 3F"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004038
-    m_Localized: "남쪽 기록동 B4, 보존 서고 뒤 폐쇄 비상계단. 위아래 방화문이 잠긴 채다. 계단 아래에 주저앉은 남자의 손에 청색 삼각 열쇠가 쥐여 있다. 곁에서 황동 직인함을 회수했다."
+    m_Localized: "[F-04]   보존 서고 뒤 비상계단\n출발   3F   /   도착   2F   /   복귀   3F\n손끝   청색 물체 1점\n난간 아래   금속함 1점"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004044
@@ -1045,11 +1045,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004045
-    m_Localized: "시신의 손에 쥐여 있던 청색 열쇠. 손잡이와 끝이 모두 삼각형이다."
+    m_Localized: "손끝에 떨어진 청색 열쇠. 손잡이와 끝이 모두 삼각형이다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004046
-    m_Localized: "손잡이 뒤에 삼각형 두 개가 겹쳐 새겨져 있다. 지급 대장에 따르면 시설통제실 전용 열쇠다."
+    m_Localized: "손잡이 각인   겹삼각형\n지급 대장   시설통제실 전용"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004047
@@ -1057,15 +1057,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004048
-    m_Localized: "모서리가 닳은 황동 직인함. 뚜껑 안쪽에 개인 지급 번호가 새겨져 있다. 안에 직인이 그대로 있다."
+    m_Localized: "난간 아래의 황동 직인함. 뚜껑 안쪽에 12월 25일자 수첩 한 장이 접혀 있다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004049
-    m_Localized: "경첩 아래 붉은 사각 인장의 테두리가 두 겹이다. 지급 대장에 따르면 야간 통제관과 직무 대행자에게 이 직인함을 하나씩 따로 지급한다."
+    m_Localized: "경첩 아래   이중 테두리가 있는 붉은 사각 인장\n지급 대장   야간 통제관과 직무 대행자에게 직인함을 하나씩 따로 지급"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004050
-    m_Localized: "인계 수첩 · 사고 수 주 전\n구도면에만 있는 비상계단을 확인하러 남쪽 기록동 보존 서고로 간다. 내 직인함은 가져간다. 자리를 비운 동안에는 대행이 자기 직인으로 야간 공지를 발령할 것.<page>직인 사용 대장 · 사고 당일\n야간 통제관 실종 신고 후 수 주 경과. 본인 직인 사용 기록 없음.\n제2판독실에서 대행 직인 사용 확인. 통제관과 대행의 직인 지급 번호는 서로 다름.\n발령 내용   실시간 촬영 금지. 사번 기록으로만 본인 확인."
+    m_Localized: "시설통제실 · 점검 출발 기록\n사고 수 주 전. 보존 서고 뒤 비상계단 실사. 야간 통제관이 개인 직인함을 지참하고 출발했다.\n복귀 서명 칸은 비어 있다.<page>비상문 자체 기록  4/4 · 명부 대조\n최종 입실자   제2판독실 배정 / 사번 끝자리 17 / 직인 권한 보유\n\n비상문 개방 전에 사망한 직원은 입실할 수 없다. 네 번째 검안 기록과 야간 명부를 대조한다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004051
@@ -1089,7 +1089,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004056
-    m_Localized: "기억연구실에서 사망자의 기억을 판독하고 사고 기록을 분석한다. 직인함 별도 지급."
+    m_Localized: "오른쪽 위 어금니 금관 두 개. 기억연구실 사고 기록 분석. 대행 직인함 별도 지급."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004057
@@ -1097,7 +1097,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004058
-    m_Localized: "시설통제실 출입 기록 원본 관리. 전용 열쇠 수령."
+    m_Localized: "왼쪽 위 어금니 금관 두 개. 시설통제실 전용 열쇠 수령. 출입 대장 보관, 직인 불출 권한 없음."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004059
@@ -1105,7 +1105,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004060
-    m_Localized: "기억연구실 판독 사진 분류. 렌즈와 기록철 관리."
+    m_Localized: "왼쪽 아래 어금니 금관 두 개. 기억연구실 판독 사진 분류와 렌즈 인수 기록 담당."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004061
@@ -1113,7 +1113,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004062
-    m_Localized: "시설통제실에서 도면을 관리하고 야간 공지를 발령한다. 전용 열쇠와 개인 직인함 지급."
+    m_Localized: "왼쪽 위 어금니 금관 두 개. 시설통제실 구도면 점검과 야간 공지 발령 담당. 개인 직인함 수령."
     m_Metadata:
       m_Items: []
   references:

@@ -79,15 +79,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000012
-    m_Localized: "検案記録.txt"
+    m_Localized: "財団検案記録.txt"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000013
-    m_Localized: "検案室・自動送信\n検案官の死亡後に作成された記録。"
+    m_Localized: "[財団検案室]　自動発行\n回収データと医療記録の照合完了"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001039
-    m_Localized: "F-01・[date]発見\n発見場所   [facility]\n身体   男性・30代と推定\n外傷なし。両目の瞳孔が白く硬化。\n両網膜に刻まれた一つ目は本人のどちらの目とも一致しない。\n心停止   階段の方を見上げ、一つ目と目が合った瞬間"
+    m_Localized: "F-01　／　[date]　／　[facility]\n男性、30代と推定。新しい外傷なし。\n右手人差し指に古い縫合痕。爪の下に赤い封蝋。\n両瞳孔が白く硬化。両網膜に同じ一つ目の像。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001040
@@ -95,7 +95,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001041
-    m_Localized: "外傷なし"
+    m_Localized: "右手人差し指の縫合痕・赤い封蝋"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001042
@@ -107,7 +107,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002039
-    m_Localized: "F-02・[date]発見\n発見場所   [facility]\n身体   女性・30代と推定\n気道と両肺に貯水槽の水。抵抗や感電の痕跡なし。\n歌声が始まった後、一人分の靴跡が階段を下り、水中へ続く。\n死因   溺死"
+    m_Localized: "F-02　／　[date]　／　[facility]\n女性、30代と推定。抵抗・感電の痕跡なし。\n左手首の内側に半月形の古いやけど痕。\n気道と両肺から水槽の水を検出。一人分の足跡が水中まで続く。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002040
@@ -115,7 +115,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002041
-    m_Localized: "抵抗・感電の痕跡なし"
+    m_Localized: "左手首の内側・半月形の古いやけど痕"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002042
@@ -127,7 +127,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003039
-    m_Localized: "F-03・[date]発見\n発見場所   [facility]\n身体   男性・40代と推定\n全身が厚さ1 mmのフィルム状に平たくなり画面に付着。\n血痕なし。機械の破損なし。室内にプレス機なし。\n死亡時点   生映像で背後の黒い両手が体を押しつけた瞬間"
+    m_Localized: "F-03　／　[date]　／　[facility]\n男性、40代と推定。右親指に黒い指印用インク。\n全身がモニターに付着。厚さ1 mm。\n血痕も機器の破損もなく、室内にプレス機なし。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003040
@@ -135,7 +135,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003041
-    m_Localized: "血痕・機械の破損なし"
+    m_Localized: "右親指に黒いインク"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003042
@@ -147,7 +147,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004039
-    m_Localized: "F-04・[date]発見\n発見場所   南の記録棟B4・[facility]\n身体   男性・30代と推定\n外傷や襲撃の痕跡なし。極度の栄養失調。\n閉鎖階段に食料の残りなし。配管から漏れた水を飲んだ形跡あり。\n失踪時期   今回の事故の数週間前"
+    m_Localized: "F-04　／　[date]　／　3階記録棟・[facility]\n男性、30代と推定。左上の奥歯に金冠2本。\n外傷なし。胃に少量の水。皮下脂肪と筋肉が著しく減少。\n事故の数週間前から行方不明。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004040
@@ -155,11 +155,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004041
-    m_Localized: "外傷・襲撃の痕跡なし"
+    m_Localized: "左上の奥歯に金冠2本"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004042
-    m_Localized: "極度の栄養失調・食料なし"
+    m_Localized: "皮下脂肪と筋肉の減少"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004043

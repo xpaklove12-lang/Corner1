@@ -61,7 +61,7 @@ namespace EyeMaze
             _tint.a *= opacity;
         }
 
-        /// <summary>행동 action이 있으면 메시에 외곽선을 그리고 projection에 맞춰 안내 또는 대체 문구 fallback을 표시한다. 없으면 숨긴다.</summary>
+        /// <summary>행동 action과 대체 번역 키 fallback을 사용해 projection에 맞춰 안내를 표시하고 대상이 없으면 숨긴다.</summary>
         internal void Show(LocalizedString action, string fallback, DeskProjection projection)
         {
             Rect uv = _shape.Bounds;
@@ -90,7 +90,7 @@ namespace EyeMaze
                 _locale = Loc.Current;
                 var table = LocalizationSettings.StringDatabase.GetTable(action.TableReference);
                 string text = table?.GetEntryFromReference(action.TableEntryReference)?.Value;
-                _label.text = string.IsNullOrWhiteSpace(text) ? fallback : text;
+                _label.text = string.IsNullOrWhiteSpace(text) ? new LocalizedString("Desktop", fallback).GetLocalizedString() : text;
             }
             bounds = projection.DisplayBounds(bounds);
             Vector2 half = new Vector2(_label.preferredWidth * .5f + 18f, _label.rectTransform.rect.height * .5f);

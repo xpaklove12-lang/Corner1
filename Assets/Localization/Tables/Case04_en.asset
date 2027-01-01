@@ -667,27 +667,27 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003000
-    m_Localized: "One wristband replacement canceled.\nApplicant Seo Yu-jin deceased."
+    m_Localized: "Night inspection closed. One wristband replacement slip."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003001
-    m_Localized: "Was Yu-jin going to replace my band?"
+    m_Localized: "Can the inspection photo identify the wearer?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003002
-    m_Localized: "Issued to the night worker in Reading Room 2.\nMatching final digits 17. Remaining digits unreadable."
+    m_Localized: "No name on the slip. Only the digits 17 are legible."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003003
-    m_Localized: "Can’t you match my face on camera?"
+    m_Localized: "Did CCTV catch my face?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003004
-    m_Localized: "Live capture suspended by one notice.\nLast subject faced the lens. Frontal images saved: 0."
+    m_Localized: "One CCTV shutdown notice.\nThe last person faced the CCTV unit. Only his back is visible."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003005
-    m_Localized: "Facing the lens and no face? Who ordered the shutdown?"
+    m_Localized: "Who ordered the CCTV shutdown?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003006
@@ -707,15 +707,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003010
-    m_Localized: "Seo Yu-jin's duty log"
+    m_Localized: "Power team · Equipment checks"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003011
-    m_Localized: "Reader working. Only one night worker from Reading Room 2 failed the scan.\n\nLong scratch on the band. ID ends in 17. Replacement requested.\n“I’ll fit the new one tomorrow morning.” I promised."
+    m_Localized: "Seo Yu-jin’s night inspection\nAccess reader   Operational\nDamaged wristband   One replacement request, name missing\n\nDrain pump   Hydrophone signal continued after shutdown. Audio cutoff requested."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003012
-    m_Localized: "Video feeds during lockdown\nEach room logs its feed after lockdown. On live feeds the red light is on and the camera time matches the terminal clock.\n\nNight notices require the night controller’s or deputy’s seal."
+    m_Localized: "CCTV during lockdown\nA red light marks a live feed. Check that the CCTV clock matches the control terminal at the time of the incident.\n\nNight notices require the seal of the night controller or acting controller."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003013
@@ -727,7 +727,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003015
-    m_Localized: "A silver cylindrical tank fills the window left of the monitors. Two colleagues lie flat against the central screens. I run for the exit."
+    m_Localized: "A cylindrical tank stands outside the window. My colleagues’ faces are pressed against the two middle screens. Upper right. Someone is standing at the end of the hall, too."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003016
@@ -751,19 +751,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003021
-    m_Localized: "Over my right shoulder"
+    m_Localized: "The empty chair"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003022
-    m_Localized: "Red live light. I see my own back.\nA featureless black head bends over my shoulder."
+    m_Localized: "The CCTV light is red. The clocks match.\nThe chair in Reading Room 2 is empty on the left screen."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003023
-    m_Localized: "The live feed matches the terminal clock. A blank black face leans over my right shoulder on screen. Both hands press me flat against the glass."
+    m_Localized: "CCTV stayed live after lockdown. Its clock matches the control terminal. On the right screen, two black hands press down on the man’s back. On the left, the chair in Reading Room 2 is empty."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003024
-    m_Localized: "Live feed"
+    m_Localized: "Live CCTV"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003025
@@ -771,7 +771,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003026
-    m_Localized: "Live after lockdown. Clock synchronized."
+    m_Localized: "CCTV live after lockdown. Clocks match."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003027
@@ -787,7 +787,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003030
-    m_Localized: "Live hall feed. Night patrol logs on file."
+    m_Localized: "Live hall CCTV. Night patrol logs on file."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003031
@@ -795,7 +795,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003032
-    m_Localized: "After lockdown, yesterday’s footage only."
+    m_Localized: "Only yesterday’s CCTV recording after lockdown."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003033
@@ -803,7 +803,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003034
-    m_Localized: "Live exit feed remains on after lockdown."
+    m_Localized: "1F exit CCTV live after lockdown."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003035
@@ -811,15 +811,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003036
-    m_Localized: "Live hall feed and fire alarms."
+    m_Localized: "Live hall CCTV and fire alarms."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003037
-    m_Localized: "Owner of eye F-03 located in {0}.\nBody removed from monitor. Thickness 1 mm."
+    m_Localized: "[F-03]   {0}\nEye matches   1   /   Vital signs   0\nMonitor surface   Human tissue, 1 mm thick"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003038
-    m_Localized: "The live feed caught the man from behind. A black figure pressed him flat against the screen with both hands. His body was 1 mm thick."
+    m_Localized: "[F-03]   Console\nMonitor surface   Human tissue, 1 mm thick\nBelow mesh   1 object\nBeside console   1 object"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003044
@@ -827,11 +827,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003045
-    m_Localized: "The recording cuts off mid-transmission. Last words heard, “Kill the camera. I can see my back.”"
+    m_Localized: "Black ink on the transmit key. The recording cuts off at “Cut the CCTV. I can see my back.”"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003046
-    m_Localized: "The rear label reads S-3. Locked to the Security channel."
+    m_Localized: "Unit marking   S-3\nIssue log   Fixed-frequency radio, Security only"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003047
@@ -839,15 +839,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003048
-    m_Localized: "“Live capture prohibited. Verify identity using employee ID records only.”"
+    m_Localized: "“Anyone caught on CCTV dies. Cut the power to the CCTV unit.”"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003049
-    m_Localized: "A red seal shows through the paper. The signature is smeared. The log shows Reading Room 2 sent originals only to each unit’s night chief."
+    m_Localized: "A red seal shows through the paper. Black thumbprint on the receipt.\nOriginals issued to night leads only."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003050
-    m_Localized: "Access log · Reading Room 2\nBand scan failed. Door opened manually. One person entered. No further traffic before the notice.\nSeal used at this terminal. Only the night controller or acting night controller may issue notices, regardless of unit.<page>Last transmission · After notice receipt\n“Gate shut. Feet on the screen. Behind me… Kill the camera. I can see my back.”\nJust before the live feed cut out, subject depth locked at 1 mm."
+    m_Localized: "Kang Tae-o’s last transmission · Control wing\n“The door shut. Feet on the screen. Behind me… Cut the CCTV. I can see my back.”\nThe radio cut out the instant Tae-o appeared on CCTV.<page>Emergency door log  3/4 · Authority\nNight privileges recovered for the last entrant.\n\nNotice seal   Authorized\nEligible roles   Night controller or acting controller\n\nA night assignment may differ from a staff member’s regular post."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003051
@@ -871,7 +871,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003056
-    m_Localized: "Fire shift lead. Receives original night notices."
+    m_Localized: "Fire safety lead. Receipts signed with right thumb. Uses the fire channel."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003057
@@ -879,7 +879,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003058
-    m_Localized: "Patrols secure areas. Takes radio orders from chief."
+    m_Localized: "Reports patrols by S-3 radio. Collects a copy after the lead signs the original."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003059
@@ -887,7 +887,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003060
-    m_Localized: "Inspects fire equipment. Posts copies of notices."
+    m_Localized: "Checks fire equipment. Posts copies of notices and refills ink pads."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003061
@@ -895,7 +895,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003062
-    m_Localized: "Leads night security radio. Receives isolation orders and original notices."
+    m_Localized: "Night security lead. Stamps originals with right thumb, then radios each post."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004000
@@ -915,7 +915,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004004
-    m_Localized: "One vital signal underground. Eye record F-04 recovered from the other employee.\nReported missing weeks before the incident."
+    m_Localized: "One vital sign in the building. Eye record F-04 recovered from the other employee.\nReported missing weeks before the incident."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004005
@@ -939,63 +939,63 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004010
-    m_Localized: "Kang Tae-o’s last transmission"
+    m_Localized: "Control wing · Last transmission"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004011
-    m_Localized: "Night notice received\n“Live capture prohibited. Verify identity using employee ID records only.”\n\nKang Tae-o’s last transmission\n“Gate shut. Feet on the screen. Behind me… Kill the camera. I can see my back.”"
+    m_Localized: "Security radio log\n“Cut the CCTV. I can see my back.”\nKang Tae-o’s transmission cut out.\n\nThe archive was playing yesterday’s CCTV recording at the time. Nothing happened there."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004012
-    m_Localized: "South Archives · Plan comparison\nThe owner of F-04 went missing weeks before the incident while checking an old plan. The date on the lens is when it was read.\n\nRestore all three photos and open the old plan in the south wing. Match the floor sign and fire doors. Send the unit to the passage missing from the current plan."
+    m_Localized: "3F Archives · Plan comparison\nThe owner of F-04 went missing weeks before the incident while checking an old plan. The date on the lens is the reading date.\n\nRestore all three images and examine the old Archives plan. Match the floor sign and water pipe. Send the unit to the passage missing from the current plan."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004013
-    m_Localized: "A light on B4"
+    m_Localized: "One floor down"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004014
-    m_Localized: "A narrow, dark concrete stairwell.\nA B4 sign beside a green exit light."
+    m_Localized: "I looked up. A yellow 3F plate on every rail above me.\nThe same chip in the right corner."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004015
-    m_Localized: "The emergency stairs from the old plan. It’s cramped and dark. B4 on the concrete wall. Only the green exit light is on."
+    m_Localized: "I scratched a second line beside yesterday’s mark. I came down one floor from the third, but the sign still says 3F. I looked up. Even the plates above me are chipped in the same spot."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004016
-    m_Localized: "B4 floor sign"
+    m_Localized: "3F floor sign"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004017
-    m_Localized: "Between two doors"
+    m_Localized: "Boxes behind the glass"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004018
-    m_Localized: "Both steel fire doors are locked.\nDozens of tally marks. A leaking pipe."
+    m_Localized: "Red-banded file boxes behind wired glass.\nEleven marks by the leaking pipe."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004019
-    m_Localized: "The steel fire doors above and below are still locked. One mark on the wall each day. Dozens now. I catch the drips from the pipe and drink."
+    m_Localized: "I’ve gone down ten floors. Those red-banded boxes are still behind the glass. No need to turn back for water. Both ways lead to this pipe."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004020
-    m_Localized: "Days on the wall"
+    m_Localized: "File boxes and water pipe"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004021
-    m_Localized: "Out of reach"
+    m_Localized: "Day twenty-eight"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004022
-    m_Localized: "A limp hand reaches for the lower door.\nAn empty bottle and empty ration wrappers."
+    m_Localized: "Twenty-eight marks. A blue key at his fingertips.\nA red-streaked metal case beneath the rail."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004023
-    m_Localized: "I slump on the bottom steps. My water bottle is empty. Only the empty ration wrappers are left. I reach out to knock. My arm won’t lift."
+    m_Localized: "When did I eat the last ration? I dropped my key. If I could just reach a little farther. I can’t go another step."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004024
-    m_Localized: "Outstretched hand"
+    m_Localized: "Hand on the floor"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004025
@@ -1027,7 +1027,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004032
-    m_Localized: "Return permanent records after checking originals."
+    m_Localized: "Originals are kept in red-banded boxes. The wired glass at the rear was replaced."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004033
@@ -1047,11 +1047,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004037
-    m_Localized: "Owner of eye F-04 located during search of {0}.\nFound dead, slumped on the lower steps."
+    m_Localized: "[F-04]   {0}\nEye matches   1   /   Vital signs   0\nFloor scan   3F → 2F → 3F"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004038
-    m_Localized: "B4, behind the Preservation Archive in the south wing. Both fire doors on the closed stairwell are locked. A man sits slumped on the lower steps, a blue triangular key in his hand. Brass seal case recovered beside him."
+    m_Localized: "[F-04]   Stairs behind Preservation Archive\nStart   3F   /   Arrival   2F   /   Return   3F\nBy hand   1 blue object\nUnder rail   1 metal case"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004044
@@ -1059,11 +1059,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004045
-    m_Localized: "A blue key found in the man’s hand. Both the grip and the tip are triangular."
+    m_Localized: "A blue key by the fingertips. Both the bow and tip are triangular."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004046
-    m_Localized: "Two nested triangles are engraved on the back. The issue log reserves this key for Site Control."
+    m_Localized: "Bow engraving   Two nested triangles\nIssue log   Site Control only"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004047
@@ -1071,15 +1071,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004048
-    m_Localized: "A worn brass case with an individual issue number inside the lid. The seal is still inside."
+    m_Localized: "Brass seal case beneath the railing. A diary page dated 25 December is folded inside the lid."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004049
-    m_Localized: "A red square with a double border is stamped below the hinge. The night controller and the acting night controller are each issued a case."
+    m_Localized: "Below the hinge   Red square seal with a double border\nIssue log   Separate cases for the night controller and the acting night controller"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004050
-    m_Localized: "Handover notebook · Weeks before the incident\nGoing to the Preservation Archive in the south wing to check a stairwell shown only on the old plan. I’m taking my seal case. The acting night controller will use their own seal for notices while I’m away.<page>Seal log · Night of the incident\nNight controller missing for weeks. No use of the controller’s seal since the disappearance.\nThe acting controller used a separately issued seal in Reading Room 2.\nNotice   Live capture prohibited. Verify identity using employee ID records only."
+    m_Localized: "Facilities control · Inspection departure\nWeeks before the incident. The night controller took his personal seal case to inspect the emergency stairs behind the Preservation Archive.\nThe return line is blank.<page>Emergency door log  4/4 · Roster check\nLast entrant   Reading Room 2 / ID ending 17 / seal privileges\n\nAnyone who died before the emergency door opened could not have entered. Compare the fourth examination with the night roster."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004051
@@ -1103,7 +1103,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004056
-    m_Localized: "Memory Lab. Reads the memories of the dead and reviews incidents. Own seal case."
+    m_Localized: "Two upper right gold crowns. Analyzes incidents in Memory Research. Separate deputy seal case."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004057
@@ -1111,7 +1111,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004058
-    m_Localized: "Keeps original access logs for Site Control. Issued a unit key."
+    m_Localized: "Two upper left gold crowns. Holds a Facility Control key. Keeps access logs, no seal issued."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004059
@@ -1119,7 +1119,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004060
-    m_Localized: "Catalogs Memory Lab photos. Maintains lenses and files."
+    m_Localized: "Two lower left gold crowns. Files photographs and logs lens receipts in Memory Research."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004061
@@ -1127,7 +1127,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004062
-    m_Localized: "Site Control. Updates plans and issues night notices. Unit key and personal seal case."
+    m_Localized: "Two upper left gold crowns. Inspects old plans for Facility Control and issues night notices. Personal seal case issued."
     m_Metadata:
       m_Items: []
   references:

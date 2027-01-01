@@ -20,15 +20,16 @@ namespace EyeMaze
         internal CrtDocumentField Document => _document;
         internal CaseFile File { get; private set; }
 
-        /// <summary>파일 file의 제목과 본문을 메모장에 표시하고 접수기록에는 추가 내용 suffix를 붙인다.</summary>
-        internal void Read(CaseFile file, string suffix)
+        /// <summary>file의 본문과 추가 내용 suffix를 표시한다. 대피 중에는 journalFocus에 해당하는 자료를 먼저 보여 준다.</summary>
+        internal void Read(CaseFile file, string suffix, int? journalFocus = null)
         {
             File = file;
             _window.RefreshTitle(file.ShortName);
             _title.text = file.Name;
             if (file.Id == CaseFile.JOURNAL)
             {
-                _document.ShowText(file.Body, false);
+                if (journalFocus.HasValue) _document.ShowText(FoundationJournal.EscapeNotes(journalFocus.Value));
+                else _document.ShowText(file.Body, false);
                 return;
             }
 

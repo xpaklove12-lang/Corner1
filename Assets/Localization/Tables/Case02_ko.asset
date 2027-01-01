@@ -583,7 +583,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002004
-    m_Localized: "제2판독실 야간 근무자 1명. F-02 사고 전 사진에 같은 출입띠 확인.\n현장 음성 격리."
+    m_Localized: "통과자 신원 미기록. 사고 전 장비 점검 사진 1장 검출. 현장 음성 격리."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002005
@@ -607,11 +607,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002010
-    m_Localized: "이도윤의 인계 수첩"
+    m_Localized: "이송동 · 수동 개방 기록"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002011
-    m_Localized: "제2판독실 당직자 출입띠 불량. 문을 수동으로 열어 줄 것.\n손잡이에서 손을 떼면 바로 닫힌다. 다 지나갈 때까지 잡고 있을 것.\n\n통로 센서 기록   수동 개방 46초, 통과자 1명."
+    m_Localized: "이도윤의 인계 수첩\n문은 손잡이를 놓는 즉시 닫힌다. 이송을 마칠 때까지 한 명이 남아 잡고 있을 것.\n\n통로 센서   개방 46초, 통과 1명.\n통과자 이름은 기록되지 않았다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002012
@@ -623,11 +623,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002014
-    m_Localized: "손목을 다시 대도 판독기에는 빨간불이 켜진다.\n출입띠를 가로지르는 긴 흠집."
+    m_Localized: "판독기 점검 중. 출입띠를 다시 대도 빨간불이다.\n흠집 아래로 끝 두 자리만 보인다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002015
-    m_Localized: "누군가 판독기에 손목을 다시 댄다. 또 빨간불이다. 출입띠에 길게 팬 흠집이 이름과 사번을 지웠다. 끝에 두 자리만 남았다. 17."
+    m_Localized: "사고 전 출입 장비 점검 기록이다. 흠집 아래 숫자 17이 보인다. 교체 접수표의 이름 칸은 비어 있다. 이 두 자리만으로는 주인을 알 수 없다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002016
@@ -635,15 +635,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002017
-    m_Localized: "물에 뜬 작업복"
+    m_Localized: "노래가 시작된 지 8초"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002018
-    m_Localized: "직사각형 수조 한가운데 노란 난간의 보행교.\n왼쪽에 직원 둘이 엎어진 채 떠 있다."
+    m_Localized: "수조 한가운데를 가로지르는 노란 난간.\n왼쪽엔 두 사람, 오른쪽 수면엔 벌어진 입."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002019
-    m_Localized: "노래를 피해 수조 중앙의 일자 보행교를 막힘없이 달린다. 노란 난간 너머 작업복을 입은 두 사람이 떠 있다."
+    m_Localized: "계단에서 돌아서서 다리 한가운데까지 뛰었다. 왼쪽에 두 사람이 엎드린 채 떠 있다. 오른쪽 물 위로 입이 벌어진다. 뛰어도 노래가 따라온다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002020
@@ -651,15 +651,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002021
-    m_Localized: "거슬러 오는 발"
+    m_Localized: "노래의 첫 소절"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002022
-    m_Localized: "다리 끝에서 물속으로 이어진 넓은 계단.\n물갈퀴 달린 흰 발 두 개가 올라온다."
+    m_Localized: "보행교 끝, 두 난간 사이의 물속 계단.\n흰 물갈퀴가 한 단씩 올라온다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002023
-    m_Localized: "다리 끝의 콘크리트 계단에 멈춰 선다. 긴 발톱 사이에 물갈퀴가 팽팽하다. 흰 두 발이 한 단씩 올라온다."
+    m_Localized: "아직 뛰기 전이다. 보행교 끝에 서서 물속 계단을 내려다본다. 흰 물갈퀴가 첫 단을 짚는 순간 노래가 시작됐다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002024
@@ -715,11 +715,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002037
-    m_Localized: "{0}에서 F-02 안구의 주인 인양.\n계단에 한 사람의 신발 자국. 물에서 나온 흔적 없음."
+    m_Localized: "[F-02]   {0}\n안구 일치 1건   /   생체 신호 0\n위치   보행교 끝 수중 계단"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002038
-    m_Localized: "보행교 끝에서 달리던 발소리가 멎었다. 물속에서 두 발이 계단을 거슬러 올라왔다. 여성은 노래에 맞춰 혼자 계단을 내려가 물에 잠겼다."
+    m_Localized: "[F-02]   보행교 끝\n계단   수면으로 이어지는 신발 자국 1열\n보행교 가장자리   물체 1점\n계단 첫 단   물체 1점"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002044
@@ -727,11 +727,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002045
-    m_Localized: "장갑 안쪽까지 젖어 있다. 구멍이나 탄 자국은 없다."
+    m_Localized: "장갑 안까지 젖었다. 왼쪽 손목 안감에만 얇은 덧댐이 있다. 탄 자국과 구멍은 없다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002046
-    m_Localized: "\uC190\uBAA9\uC758 \uC9C0\uAE09 \uBC88\uD638\uB294 E-9. \uC804\uB825\uBC18\uC5D0\uB9CC \uC9C0\uAE09\uD558\uB294 \uACE0\uC555\uC6A9\uC774\uB2E4."
+    m_Localized: "손목 표식   E-9\n지급 대장   전력반 전용 고압 장갑"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002047
@@ -739,15 +739,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002048
-    m_Localized: "금속 마개에 물방울이 맺혀 있다. 안쪽 선은 끊어지지 않았다."
+    m_Localized: "금속 마개에 물방울이 맺혔다. 안쪽 선도 봉인 띠도 끊어지지 않았다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002049
-    m_Localized: "금속 마개에 노란 초승달이 찍혀 있다. 야간 교체용으로 각 반의 당직 기사에게 한 개씩 지급한다."
+    m_Localized: "금속 마개   노란 초승달\n야간 지급 대장   각 반 당직 기사에게 교체용 한 개씩 지급"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002050
-    m_Localized: "당직 일지 · 배수 펌프 점검 전\n판독기는 정상. 제2판독실 야간 근무자 한 명만 인식 실패.\n출입띠에 긴 흠집. 사번 끝 두 자리 17. 교체 신청 완료.\n“내일 아침에 내가 갈아 줄게.” 그렇게 약속했다.<page>점검 녹취 · 노래 구간 삭제\n“펌프 전원 차단. …왜 뛰어도 계속 들리지?”\n달리던 발소리가 멎는다.\n“한 소절만 더.”\n노래에 맞춰 계단을 내려가는 발소리."
+    m_Localized: "서유진의 점검 녹취 · 배수 펌프\n“펌프 전원 차단. …왜 뛰어도 계속 들리지?”\n발소리가 멎는다. “한 소절만 더.” 이어서 물을 밟는 소리.\n노래 구간은 격리됐다.<page>비상문 자체 기록  2/4 · 사번\n최종 입실자의 출입띠에서 사번 끝 두 자리를 복원했다.\n\n끝자리   17\n배정실   제2판독실\n\n야간 명부에 같은 끝자리가 여러 건 있다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002051
@@ -771,7 +771,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002056
-    m_Localized: "통신망 야간 복구 담당. 교체용 퓨즈 수령."
+    m_Localized: "왼쪽 손목 안쪽 반달 화상. 통신망 복구 당직. 예비 퓨즈 수령, 고압 작업 불가."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002057
@@ -779,7 +779,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002058
-    m_Localized: "야간 배수 펌프 전원 점검 담당. 교체용 퓨즈 수령."
+    m_Localized: "왼쪽 손목 안쪽 반달 화상. 보호 안감 신청. 야간 펌프 전원 점검과 퓨즈 교체 담당."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002059
@@ -787,7 +787,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002060
-    m_Localized: "고압 배선 점검. 당직 기사에게 퓨즈 교체 요청."
+    m_Localized: "오른쪽 손목 안쪽 반달 화상. E-9 착용. 고압 배선 정비 후 퓨즈는 당직 기사에게 요청."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002061
@@ -795,23 +795,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002062
-    m_Localized: "통신 단말 수리. 회선 복구는 당직 기사 입회 필요."
+    m_Localized: "왼쪽 손목 바깥쪽 화상. 통신 단말 정비. 회선 교체는 당직 기사 입회."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002063
-    m_Localized: "입뿐인 얼굴"
+    m_Localized: "한 소절만 더"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002064
-    m_Localized: "노래에 홀려 계단을 내려가 물에 잠긴다.\n눈도 코도 없는 얼굴에 검은 입이 벌어진다."
+    m_Localized: "같은 계단, 이번엔 내 작업화다.\n오른발부터 물에 잠긴다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002065
-    m_Localized: "노래를 따라 물에 들어간다. 고개를 드니 눈도 코도 없는 얼굴. 하얀 입술 사이 검은 입에서 노래가 난다."
+    m_Localized: "언제 계단으로 돌아왔지. 빨간 띠가 보인다. 내 오른발이 물속에 있다. 한 소절만 더 듣고 싶다. 왼발도 한 단 내려간다."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002066
-    m_Localized: "노래하는 입"
+    m_Localized: "물에 잠긴 계단"
     m_Metadata:
       m_Items: []
   references:

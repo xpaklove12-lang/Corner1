@@ -32,10 +32,10 @@ namespace EyeMaze
         private int _hover;
         private int _found;
         private int _excluded;
-        private (int Common, int Current) _hints;
+        private int _hints;
 
         /// <summary>도면 plan과 oldPlan에 사진 단서 hints를 표시하고 복도를 연결해 전체도 atlas의 area만 갱신한다.</summary>
-        internal void Stamp(Texture2D atlas, IdentityCase plan, RectInt area, bool oldPlan, (int Common, int Current) hints)
+        internal void Stamp(Texture2D atlas, IdentityCase plan, RectInt area, bool oldPlan, int hints)
         {
             Draw(null, plan, oldPlan, -1, -1, -1, 0, hints);
             _local = new PlanSpace(Sheet, DoorSide.North);
@@ -51,7 +51,7 @@ namespace EyeMaze
 
         /// <summary>도면 plan과 oldPlan에 사진 단서 hints, 선택 selected, 커서 hover, 발견 found와 제외 excluded를 그려 texture를 갱신한다.</summary>
         internal void Draw(Texture2D texture, IdentityCase plan, bool oldPlan, int selected, int hover, int found, int excluded,
-            (int Common, int Current) hints)
+            int hints)
         {
             if (_plan == plan && _oldPlan == oldPlan && _selected == selected && _hover == hover && _found == found &&
                 _excluded == excluded && _hints == hints) return;
@@ -70,13 +70,14 @@ namespace EyeMaze
             {
                 _local = plan.SpaceAt(i);
                 bool crossed = (excluded & (1 << i)) != 0;
+                bool marked = (hints & (1 << i)) != 0;
                 Color32 floor = i == found ? new Color32(255, 194, 164, 255) :
                     i == selected ? new Color32(255, 224, 142, 255) :
                     i == hover ? new Color32(199, 228, 247, 255) :
                     crossed ? new Color32(210, 211, 202, 255) :
-                    (hints.Common & (1 << i)) != 0 ? Match : Paper;
+                    marked ? Match : Paper;
                 Room(plan.RoomAt(i, oldPlan).Equipment, floor);
-                if (!crossed && (hints.Current & (1 << i)) != 0) TraceRoom();
+                if (!crossed && marked) TraceRoom();
                 if (crossed) Strike();
             }
             if (found < 0 && hover >= 0) ShowSight(plan.SpaceAt(hover), plan.Halls);
@@ -298,7 +299,7 @@ namespace EyeMaze
             else if ((equipment & GlassDoor) != 0) Frame(9, 14, 32, 23, 3, Glass, Paper);
         }
 
-        /// <summary>구도면의 방 경계를 기준으로 두 방화문 사이 계단과 B4 표지, 녹색 유도등과 급수 배관을 그린다.</summary>
+        /// <summary>구도면의 방 경계를 기준으로 기록동 계단과 3F 표지, 녹색 유도등과 급수 배관을 그린다.</summary>
         private void Stairwell()
         {
             // 출입구 방향과 관계없이 층수 표지는 똑바로 읽히도록 놓는다.
@@ -326,13 +327,11 @@ namespace EyeMaze
 
             int left = pipe - 6;
             Fill(left, 12, 34, 26, Ink);
-            Fill(left + 3, 16, 3, 18, Paper);
             for (int y = 16; y <= 30; y += 7) Fill(left + 3, y, 10, 4, Paper);
-            Fill(left + 12, 18, 3, 6, Paper);
-            Fill(left + 12, 26, 3, 6, Paper);
-            Fill(left + 19, 16, 4, 12, Paper);
-            Fill(left + 19, 24, 12, 4, Paper);
-            Fill(left + 26, 16, 4, 18, Paper);
+            Fill(left + 11, 17, 4, 16, Paper);
+            Fill(left + 19, 16, 4, 18, Paper);
+            Fill(left + 19, 16, 12, 4, Paper);
+            Fill(left + 19, 23, 10, 4, Paper);
         }
 
         /// <summary>서가의 줄 수와 문을 바라볼 때의 비상구 표지 위치를 equipment에 맞춘다.</summary>

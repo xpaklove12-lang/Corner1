@@ -25714,6 +25714,8 @@ MonoBehaviour:
   _mapWindow: {fileID: 8106700000000000117}
   _identityWindow: {fileID: 6814652162629258362}
   _documentWindow: {fileID: 6814652162629258361}
+  _recordSize: {x: 920, y: 640}
+  _escapeNotesWidth: 398
   _corridorShader: {fileID: 4800000, guid: f091725fb22540acbe485daf17d26621, type: 3}
   _mail: {fileID: 2011769743}
   _belongings:
@@ -78823,6 +78825,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1997011143}
   - component: {fileID: 1997011144}
+  - component: {fileID: 1997011145}
   m_Layer: 2
   m_Name: "\uCC3D\uBC16 \uC11C\uC6B8 \uC57C\uACBD"
   m_TagString: Untagged
@@ -78853,6 +78856,114 @@ Transform:
   - {fileID: 2122425510}
   m_Father: {fileID: 971526231}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1997011145
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1997011142}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 986f5897ba5f4163b3492f4cb6d5333b, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.ReadingRoomWindow
+  _calendar: {fileID: 11400000, guid: 94246ed8f85f4279aab55341854d2c7e, type: 2}
+  _blackout: {fileID: 11400000, guid: ce705c203c744043bf83d084fb525ddc, type: 2}
+  _repeatedRoom: {fileID: 11400000, guid: 4ee5a1e642c64f8e997306c67b02c2b2, type: 2}
+  _concrete: {fileID: 11400000, guid: 4ca5e04038374f388bf51523adebf0ce, type: 2}
+  _glass: {fileID: 2122425510}
+  _backdrop: {fileID: 2132847567}
+--- !u!1 &2132847565
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2132847566}
+  - component: {fileID: 2132847568}
+  - component: {fileID: 2132847567}
+  m_Layer: 2
+  m_Name: "Reading Room Window"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2132847566
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2132847565}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -11.65, y: 7.5, z: 18.25}
+  m_LocalScale: {x: 24, y: 18, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2122425510}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &2132847567
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2132847565}
+  m_Enabled: 0
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 0
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 17d3c40beab94446ba105b0d599f8552, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &2132847568
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2132847565}
+  m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!111 &1997011144
 Animation:
   m_ObjectHideFlags: 0
@@ -83991,6 +84102,7 @@ Transform:
   - {fileID: 2132847556}
   - {fileID: 1531556268}
   - {fileID: 1041393957}
+  - {fileID: 2132847566}
   m_Father: {fileID: 1997011143}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2125163778

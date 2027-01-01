@@ -19,6 +19,7 @@ namespace EyeMaze
     {
         private static int _handledFrame = -1;
         private static bool _visible;
+        private static OptionsWindow _current;
 
         [Header("연결")]
         [SerializeField] private TMP_Dropdown _languageDropdown;
@@ -77,7 +78,31 @@ namespace EyeMaze
         private bool _leaving;
 
         public event Action OpenRequested;
-        public static bool BlocksInput => _visible || _handledFrame == Time.frameCount;
+        internal static bool ReadingDocument { get; private set; }
+        public static bool BlocksInput => _visible || ReadingDocument || _handledFrame == Time.frameCount;
+
+        /// <summary>현재 장면의 공용 창에 title과 body를 띄우고 next와 close를 단추에 표시한다. 이미 열었으면 닫는다.</summary>
+        internal static void ToggleDocument(string title, string body, string next, string close)
+        {
+            if (ReadingDocument)
+            {
+                _current._confirm.CloseDocument();
+                return;
+            }
+            if (BlocksInput || _current == null || _current._confirm.IsOpen) return;
+            ReadingDocument = true;
+            _current._previousSelection = EventSystem.current.currentSelectedGameObject;
+            _current._confirm.OpenDocument(title, body, next, close, _current.FinishDocument);
+        }
+
+        /// <summary>문서 열람을 끝내고 열기 직전의 선택 상태를 복원한다.</summary>
+        private void FinishDocument()
+        {
+            ConsumeEscape();
+            ReadingDocument = false;
+            EventSystem.current.SetSelectedGameObject(_previousSelection);
+            _previousSelection = null;
+        }
 
         /// <summary>현재 프레임을 기록해 다른 창에서 사용한 Esc 입력이 설정창까지 전달되지 않게 한다.</summary>
         public static void ConsumeEscape() => _handledFrame = Time.frameCount;
@@ -94,6 +119,7 @@ namespace EyeMaze
 
         void OnEnable()
         {
+            _current = this;
             _localization = StartCoroutine(Loc.WhenReady(BindLanguage));
             _closeButton.onClick.AddListener(Close);
             _cornerButton.onClick.AddListener(Close);
@@ -105,6 +131,11 @@ namespace EyeMaze
 
         void OnDisable()
         {
+            if (_current == this)
+            {
+                ReadingDocument = false;
+                _current = null;
+            }
             if (_localization != null) StopCoroutine(_localization);
             _visible = false;
             Loc.LanguageChanged -= RefreshTexts;
@@ -116,7 +147,7 @@ namespace EyeMaze
 
         void LateUpdate()
         {
-            if (_leaving || _handledFrame == Time.frameCount) return;
+            if (_leaving || ReadingDocument || _handledFrame == Time.frameCount) return;
             bool choosing = _dropdownExpanded || _languageDropdown.IsExpanded;
             _dropdownExpanded = _languageDropdown.IsExpanded;
             if (!GameInputManager.BackPressed || choosing) return;

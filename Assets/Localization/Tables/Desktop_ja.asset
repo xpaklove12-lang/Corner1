@@ -119,7 +119,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000014
-    m_Localized: "財団内線  /  自動応答"
+    m_Localized: "内線・自動応答"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000015
@@ -215,7 +215,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000073
-    m_Localized: "\u5730\u4E0B\u68DF\u5E73\u9762\u56F3"
+    m_Localized: "各階配置図"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000074

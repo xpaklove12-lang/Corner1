@@ -6,10 +6,18 @@ using static EyeMaze.FoundationExit;
 
 namespace EyeMaze
 {
-    /// <summary>식별한 괴이의 사진과 수칙에 직접 메모를 남기고 흰 복도에서 기록을 참조해 행동을 고른다.</summary>
+    /// <summary>확정한 사인과 플레이어가 고른 행동을 수첩에 남기고 흰 복도에서 다시 확인한다.</summary>
     internal sealed class FoundationJournal
     {
+        private const string NOTE_PREFIX = "foundation.exit.";
         private static readonly string[] _records = { "gaze", "song", "film" };
+        private static readonly string[] _causes = { "arrest", "drowning", "compression" };
+        private static readonly string[][] _choices =
+        {
+            new[] { "gazeNoteA", "gazeNoteB", "gazeNoteC" },
+            new[] { "songNoteA", "songNoteB", "songNoteC" },
+            new[] { "filmNoteA", "filmNoteB", "filmNoteC" }
+        };
         private readonly FoundationExit _page;
         private readonly FoundationJournalView _view;
         private readonly CaseDay[] _days;
@@ -38,6 +46,13 @@ namespace EyeMaze
             return previous < 0 ? 0 : Math.Min(_records.Length, Math.Max(previous, CaseCalendar.NoteCount));
         }
 
+        /// <summary>사건 day까지 확인한 괴이의 관찰 기록과 개인 메모를 화면 위에서 열거나 닫는다.</summary>
+        internal static void ToggleQuickView(CaseDay day)
+        {
+            string body = Available(day) == 0 ? Text("quickEmpty") : Summary(day);
+            OptionsWindow.ToggleDocument(Text("quickTitle"), body, Text("quickNext"), Text("quickClose"));
+        }
+
         /// <summary>현재 사건 day까지 확인한 출몰 구역과 괴이별 특징, 행동, 개인 메모를 서식 없는 본문으로 반환한다.</summary>
         internal static string Summary(CaseDay day)
         {
@@ -46,8 +61,50 @@ namespace EyeMaze
             {
                 string key = _records[i];
                 body.AppendLine($"{i + 1}   {Text(key + "Name")}   /   {Text(key + "Zone")}");
-                body.AppendLine(Text(key + "Guide"));
-                body.AppendLine(Text("myNote")).AppendLine(Note(i)).AppendLine();
+                body.AppendLine($"{Text("death")}   /   {Text(_causes[i])}");
+                body.AppendLine($"{Text("myNote")}   /   {Note(i)}").AppendLine();
+            }
+
+            body.AppendLine(Text("journalSources"));
+            for (int i = 0; i < Available(day); i++)
+                body.AppendLine(Source(_records[i] + "Evidence")).AppendLine();
+            if (CaseCalendar.Departure == CaseCalendar.DepartureState.Identified)
+            {
+                body.AppendLine(Source("archiveWindow")).AppendLine();
+                body.AppendLine(Source("transferWindow"));
+            }
+            return body.ToString().TrimEnd();
+        }
+
+        /// <summary>자료 key의 원문에서 굵은 글자 표시를 제거해 읽기 전용 수첩에 쓸 문장을 반환한다.</summary>
+        private static string Source(string key) => Text(key).Replace("<b>", "").Replace("</b>", "");
+
+        /// <summary>대피 중 확인한 위험 focus의 메모와 자료를 먼저 표시하고 다른 사건도 이어서 읽을 수 있는 수첩을 반환한다.</summary>
+        internal static string EscapeNotes(int focus)
+        {
+            var body = new StringBuilder();
+            int stairs = _records.Length;
+            for (int slot = -1; slot <= stairs; slot++)
+            {
+                int index = slot == -1 ? focus : slot;
+                if (index < 0 || (slot >= 0 && index == focus)) continue;
+                bool fork = index == stairs;
+                string key = fork ? "stairPhotos" : _records[index] + "Name";
+                string color = index == focus ? "#006458" : "#10397E";
+                body.AppendLine($"<color={color}><size=115%><b>{Text(key)}</b></size></color>");
+                if (fork)
+                {
+                    body.AppendLine(Text("archiveWindow")).AppendLine(Text("transferWindow"));
+                }
+                else
+                {
+                    string note = Note(index).Replace("<", "＜");
+                    body.AppendLine(Text(_records[index] + "Zone"));
+                    body.AppendLine($"{Text("death")}   /   {Text(_causes[index])}");
+                    body.AppendLine($"<mark=#FFDF6840><b>{Text("myNote")}</b>   {note}</mark>").AppendLine();
+                    body.AppendLine(Text(_records[index] + "Evidence"));
+                }
+                body.AppendLine();
             }
             return body.ToString().TrimEnd();
         }
@@ -65,59 +122,65 @@ namespace EyeMaze
             return sb.ToString();
         }
 
-        /// <summary>괴이 index의 개인 메모를 읽고 예전 저장에 메모가 없으면 빈 기록임을 알린다.</summary>
+        /// <summary>괴이 index의 선택 문장을 현재 언어로 반환하고 예전 저장의 직접 쓴 메모는 그대로 돌려준다.</summary>
         private static string Note(int index)
         {
             string note = CaseCalendar.Note(index);
-            return note.Length > 0 ? note : Text("emptyNote");
+            if (note.Length == 0) return Text("emptyNote");
+            foreach (string choice in _choices[index])
+                if (note == NOTE_PREFIX + choice) return Text(choice);
+            return note;
         }
 
-        /// <summary>괴이 index의 마지막 사진을 열고 새 메모 또는 이전 메모를 수정한다. revision이면 취소할 수 있다.</summary>
+        /// <summary>괴이 index의 행동 문장을 고르면 즉시 번역 키를 저장한다. revision이면 변경을 취소할 수 있다.</summary>
         internal IEnumerator Write(int index, bool revision = false)
         {
-            string key = _records[index];
-            string draft = CaseCalendar.Note(index);
-            string instructions = Text("writeHint");
-            string[] actions = revision ? new[] { "saveNote", "copyGuide", "cancelEdit" } : new[] { "saveNote", "copyGuide" };
-            while (true)
+            string[] options = _choices[index];
+            bool canKeep = revision || CaseCalendar.Note(index).Length > 0;
+            string[] actions = canKeep
+                ? new[] { options[0], options[1], options[2], revision ? "cancelEdit" : "keepNote" }
+                : options;
+            yield return _page.AskNotebook("journalWrite", () => NotePage(index, "writeHint", canKeep ? Note(index) : null), actions);
+            _view.Clear();
+            if (_page.Choice < options.Length)
             {
-                _view.ShowNote(_days[index].Frames[0].Photos[^1].Photo, draft, true);
-                yield return _page.Ask("journalWrite", Text(key + "Zone") + "\n" + Text(key + "Protocol") + "\n\n" + instructions, actions);
-                draft = _view.Draft;
-                _view.Clear();
-                if (_page.Choice == 2) yield break;
-                if (_page.Choice == 1)
-                {
-                    draft = Text(key + "Guide");
-                    instructions = Text("writeHint");
-                    continue;
-                }
-                if (draft.Length == 0)
-                {
-                    instructions = Text("writeEmpty");
-                    continue;
-                }
-                CaseCalendar.WriteNote(index, draft);
-                yield break;
+                CaseCalendar.WriteNote(index, NOTE_PREFIX + options[_page.Choice]);
+                yield return _page.ShowNoteSaved(revision);
             }
+        }
+
+        /// <summary>괴이 index의 사진과 선택 문장 note를 표시하고 확정된 사인과 안내 hint를 현재 언어로 반환한다.</summary>
+        private string NotePage(int index, string hint, string note)
+        {
+            string key = _records[index];
+            var photo = _days[index].Frames[0].Photos[^1].Photo;
+            if (note == null) _view.ShowPicture(photo);
+            else _view.ShowNote(photo, note);
+            return $"<b><color=#10397E>{Text(key + "Name")}</color></b>\n{Text(key + "Zone")}\n" +
+                $"{Text("death")}   /   {Text(_causes[index])}\n\n{Text(hint)}";
         }
 
         /// <summary>펼칠 수 있는 기록을 나열하고 고른 사진과 개인 메모를 보여 준 뒤 같은 복도 상황으로 돌려보낸다.</summary>
         private IEnumerator Browse()
         {
-            string[] entries = new string[_known + 1];
+            string[] entries = new string[_days.Length + 1];
             for (int i = 0; i < _known; i++) entries[i] = _records[i] + "Name";
-            entries[_known] = "backToHall";
+            if (_days.Length > _known) entries[_known] = "stairPhotos";
+            entries[^1] = "backToHall";
             while (true)
             {
                 _view.ShowGuide(_days);
-                yield return _page.Ask("journalTitle", Legend() + "\n" + Text("journalIntro"), entries);
+                yield return _page.AskNotebook("journalTitle", () => Text("journalIntro"), entries);
                 _view.Clear();
                 int index = _page.Choice;
-                if (index == _known) yield break;
-                string key = _records[index];
-                _view.ShowNote(_days[index].Frames[0].Photos[^1].Photo, Note(index), false);
-                yield return _page.Ask("journalTitle", Text(key + "Zone") + "\n" + Text(key + "Protocol") + "\n\n" + Text("myNote"),
+                if (index == entries.Length - 1) yield break;
+                if (index == _known)
+                {
+                    yield return CompareStairs();
+                    if (_page.Choice == 0) yield break;
+                    continue;
+                }
+                yield return _page.AskNotebook("journalTitle", () => NotePage(index, "myNote", Note(index)),
                     "backToHall", "editNote", "journalIndex");
                 _view.Clear();
                 if (_page.Choice == 0) yield break;
@@ -125,81 +188,125 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>도감을 완성한 뒤 대피로로 출발하거나 신원 기록을 더 조사하도록 선택을 받는다.</summary>
+        /// <summary>수현의 창가와 도윤의 관찰창 사진을 번갈아 보여 주고 복도나 수첩으로 돌아갈 선택을 남긴다.</summary>
+        private IEnumerator CompareStairs()
+        {
+            bool archive = true;
+            do
+            {
+                CaseDay day = archive ? _days[^1] : _days[0];
+                _view.ShowPicture(day.Frames[0].Photos[archive ? 1 : 0].Photo);
+                yield return _page.AskNotebook("stairPhotos", () => Text(archive ? "archiveWindow" : "transferWindow"),
+                    "backToHall", archive ? "showTransfer" : "showArchive", "journalIndex");
+                _view.Clear();
+                archive = !archive;
+            } while (_page.Choice == 1);
+        }
+
+        /// <summary>사고 당시 위치를 도감에 기록한 뒤 비상 출입 기록으로 본인 확인을 시작한다.</summary>
         internal IEnumerator FinishFloor()
         {
             _view.ShowGuide(_days);
-            yield return _page.Ask("guideReady", Legend() + "\n" + Text("guideComplete"), "leaveFloor", "readIdentity");
+            yield return _page.Ask("guideReady", () => Legend() + "\n" + Text("guideComplete"), "readIdentity");
             _view.Clear();
         }
 
-        /// <summary>다음 탐지기를 켜기 전에 방금 등록한 괴이의 위치와 우회 경로를 대조한다.</summary>
-        internal IEnumerator NextLens()
-        {
-            yield return Route(_known - 1, false);
-        }
-
-        /// <summary>퇴실 인증을 받으러 가는 세 구간에서 수첩을 다시 참조할 수 있게 하고 마지막 인증기로 이동한다.</summary>
+        /// <summary>4층부터 2층까지 층마다 한 괴이에 대응한다. 3층을 나설 때만 두 하행 계단 중 하나를 고른다.</summary>
         internal IEnumerator Escape()
         {
-            yield return Route(1, true);
-            yield return Route(0, true);
-            yield return Route(2, true);
+            yield return ScanLevel(4, 1);
+            yield return Cross(1);
+            yield return ScanLevel(3, 0);
+            yield return Cross(0);
+            yield return ChooseStairs();
+            yield return ScanLevel(2, 2);
         }
 
-        /// <summary>구역 index에서 도감과 경로를 대조한다. final이면 지상 대피로를 사용하고 위험 구간에 들어갔을 때만 직접 대응한다.</summary>
-        private IEnumerator Route(int index, bool final)
+        /// <summary>현재 층 floor의 센서 반응을 표시하고 사건 index의 마지막 시야를 대조하거나 수첩을 열 수 있게 한다.</summary>
+        private IEnumerator ScanLevel(int floor, int index)
         {
-            string key = _records[index];
-            string path = key + (final ? "Exit" : "Hall");
-            bool dangerFirst = final ? index == 1 : index != 1;
+            GameSound.Play(SoundCue.LookupStart);
+            bool matched = false;
+            string floorKey = "level" + floor;
             while (true)
             {
-                _view.ShowGuide(_days);
-                string intro = final ? Text("leaveHint") : Legend() + "\n" + Text("sweepHint");
-                yield return _page.Ask(final ? "escapeTitle" : "journalTitle", intro + "\n\n" + Text(key + "Fork"),
-                    dangerFirst ? key + "Direct" : path + "Detour",
-                    dangerFirst ? path + "Detour" : key + "Direct", "openJournal");
+                if (matched)
+                {
+                    _view.ShowPicture(_days[index].Frames[0].Photos[^1].Photo);
+                }
+                else _view.ShowFloor(floor);
+                yield return _page.Ask(floorKey, () => Text(floorKey + "Signal") +
+                    (matched ? "\n\n" + Text(floorKey + "Match") : ""),
+                    matched ? floorKey + "Enter" : "matchSignal", "openJournal");
                 _view.Clear();
+                if (_page.Choice == 1)
+                {
+                    yield return Browse();
+                    continue;
+                }
+                if (matched) yield break;
+                GameSound.Play(SoundCue.LookupDone);
+                _page.FocusNotes(index);
+                matched = true;
+            }
+        }
+
+        /// <summary>3층에서 두 계단의 창가를 대조한다. 기록동으로 내려가면 같은 층에서 다시 선택한다.</summary>
+        private IEnumerator ChooseStairs()
+        {
+            _page.FocusNotes(_records.Length);
+            CaseDay stairs = _days[^1];
+            while (true)
+            {
+                _view.ShowFloor(3);
+                yield return _page.Ask("forkTitle", () => Text("forkClue"), "archiveSteps", "transferSteps", "openJournal");
+                _view.Clear();
+                if (_page.Choice == 1) yield break;
                 if (_page.Choice == 2)
                 {
                     yield return Browse();
                     continue;
                 }
-                if (_page.Choice == (dangerFirst ? 0 : 1)) yield return Cross(index, final);
-                else
-                {
-                    GameSound.Play(SoundCue.LookupDone);
-                    yield return _page.Ask("passed", Text(key + "Avoided"), final ? "keepWalking" : "takeLens");
-                }
-                yield break;
+                GameSound.Play(SoundCue.LookupFail);
+                _view.ShowPicture(stairs.Frames[0].Photos[0].Photo);
+                yield return _page.Ask("forkTitle", () => Text("loopReturn"), "backToFork");
+                _view.Clear();
             }
         }
 
-        /// <summary>구간 index와 탈출 여부 final에 맞는 복도 장면을 표시한다. 기록 열람과 오답 뒤에는 같은 구간에서 다시 판단한다.</summary>
-        private IEnumerator Cross(int index, bool final)
+        /// <summary>구간 index에 맞는 상황을 열고 수첩을 보거나 실패해도 같은 구간에서 다시 판단한다.</summary>
+        private IEnumerator Cross(int index)
         {
-            string key = _records[index] + (final ? "Exit" : "Hall");
-            string prompt = Text(final ? "escapeHint" : "hallHint");
-            // 복도에서 보이는 위험 신호만으로 행동을 고르도록 이름은 수첩에만 적는다.
+            string key = _records[index] + "Exit";
+            string error = null;
+            _view.BeginPassage(index);
             while (true)
             {
-                _view.ShowPassage(index);
-                yield return _page.Ask(final ? "escapeTitle" : "hallTitle", prompt + "\n\n" + Text(key),
-                    key + "A", key + "B", key + "C", "openJournal");
-                _view.Clear();
-                if (_page.Choice == 3)
+                yield return _page.Ask("escapeTitle", () => _view.ShowPassage(error == null ? Text(key) :
+                    Text("lostAgain") + "\n" + Text(error) + "\n" + Text(key)),
+                    _view.Muted ? "speakerOn" : "speakerOff",
+                    "changeGaze", "walkForward", "openJournal");
+                switch (_page.Choice)
                 {
-                    yield return Browse();
-                    continue;
+                    case 0:
+                        _view.ToggleSpeaker();
+                        continue;
+                    case 1:
+                        _view.ToggleGaze();
+                        continue;
+                    case 3:
+                        _view.Clear();
+                        yield return Browse();
+                        continue;
                 }
-                int correct = final ? (index + 2) % 3 : (index + 1) % 3;
-                if (_page.Choice == correct) break;
+
+                _view.Clear();
+                if (_view.SafeToCross) break;
                 GameSound.Play(SoundCue.LookupFail);
-                prompt = Text("lostAgain") + "\n" + Text(_records[index] + "Warning");
+                error = _view.FailureKey;
             }
             GameSound.Play(SoundCue.LookupDone);
-            yield return _page.Ask("passed", Text(key + "Safe"), final ? "keepWalking" : "takeLens");
+            yield return _page.Ask("passed", () => Text(key + "Safe"), "keepWalking");
         }
     }
 }

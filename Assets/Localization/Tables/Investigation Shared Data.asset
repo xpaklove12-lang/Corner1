@@ -756,6 +756,10 @@ MonoBehaviour:
     m_Key: foundation.campus.onlyMatches
     m_Metadata:
       m_Items: []
+  - m_Id: 719891400000001
+    m_Key: foundation.campus.compareOldPlan
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -620,7 +620,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002004
-    m_Localized: "One night worker from Reading Room 2. Same band in an earlier photo from F-02.\nScene audio quarantined."
+    m_Localized: "No ID logged for the crossing. One pre-incident inspection image detected. Audio quarantined."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002005
@@ -644,11 +644,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002010
-    m_Localized: "Lee Do-yun's notebook"
+    m_Localized: "Transfer wing · Manual release"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002011
-    m_Localized: "Faulty band on the night shift in Reading Room 2. Open the door manually.\nIt shuts the instant you let go. Hold it until they’re through.\n\nPassage sensor   Manual override, 46 seconds. One person passed."
+    m_Localized: "Lee Do-yun’s handover notes\nThe door shuts as soon as the handle is released. One person must stay behind and hold it during transfer.\n\nSensor   Open 46 s. One crossing.\nNo name recorded."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002012
@@ -660,11 +660,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002014
-    m_Localized: "The wrist touches the reader again. Still red.\nA long scratch runs across the band."
+    m_Localized: "Reader inspection. The light stays red on a second scan.\nOnly two digits show beneath the scratch."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002015
-    m_Localized: "Someone presses a wrist to the reader again. Still red. A long gouge across the band has erased the name and most of the ID. Only the last two digits remain. 17."
+    m_Localized: "An access equipment check before the incident. The digits 17 show below the scratch. The replacement slip has no name. Two digits alone can’t identify the wearer."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002016
@@ -672,15 +672,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002017
-    m_Localized: "Floating uniforms"
+    m_Localized: "Eight seconds into the song"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002018
-    m_Localized: "A yellow-railed bridge bisects a rectangular tank.\nTwo workers float face down on my left."
+    m_Localized: "Yellow rails cross the tank.\nTwo people float on the left. A mouth opens on the right."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002019
-    m_Localized: "I run from the singing. The central bridge is clear to the far end. Beyond the yellow rail, two people in work clothes float face down."
+    m_Localized: "I turned from the steps and ran halfway across the bridge. Two people float face down on my left. A mouth opens on the water to my right. The song keeps pace with me."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002020
@@ -688,15 +688,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002021
-    m_Localized: "Climbing out"
+    m_Localized: "The first line"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002022
-    m_Localized: "Wide steps descend into water at the bridge’s end.\nTwo white webbed feet climb toward me."
+    m_Localized: "At the end of the bridge, steps dip between the rails.\nWhite webbed feet climb out."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002023
-    m_Localized: "I stop at the concrete steps at the end of the bridge. Webbing stretches taut between long claws. Two white feet climb a step at a time."
+    m_Localized: "I haven’t started running yet. I’m looking down the flooded steps at the end of the bridge. The song begins as a white webbed foot touches the first step."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002024
@@ -752,11 +752,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002037
-    m_Localized: "Owner of eye F-02 retrieved from {0}.\nOne set of shoe prints on the steps. None leading out."
+    m_Localized: "[F-02]   {0}\nEye matches   1   /   Vital signs   0\nPosition   Submerged steps at end of walkway"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002038
-    m_Localized: "Running footsteps stopped at the end of the bridge. Two feet climbed the steps from below the surface. The woman walked down alone in time with the song and went under."
+    m_Localized: "[F-02]   End of walkway\nSteps   One set of shoe prints leading into water\nWalkway edge   1 object\nFirst step   1 object"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002044
@@ -764,11 +764,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002045
-    m_Localized: "Soaked through to the lining. No holes or burn marks."
+    m_Localized: "Soaked through. A thin pad lines only the left cuff. No scorching or holes."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002046
-    m_Localized: "The cuff reads E-9. High-voltage gloves reserved for Power."
+    m_Localized: "Cuff marking   E-9\nIssue log   High-voltage gloves, Power only"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002047
@@ -776,15 +776,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002048
-    m_Localized: "Water beads on the metal cap. The fuse wire is intact."
+    m_Localized: "Water beads on the cap. The wire and seal are both intact."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002049
-    m_Localized: "A yellow crescent marks the metal end cap. Each unit’s duty engineer receives one such fuse for night replacements."
+    m_Localized: "End cap   Yellow crescent\nNight issue log   One spare for each unit’s duty engineer"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002050
-    m_Localized: "Duty log · Before drainage pump check\nReader working. Only one night worker from Reading Room 2 failed the scan.\nLong scratch on the band. ID ends in 17. Replacement requested.\n“I’ll fit the new one tomorrow morning.” I promised.<page>Inspection transcript · Singing removed\n“Pump power off. …Why can I still hear it when I run?”\nRunning footsteps stop.\n“Just one more line.”\nSteps descend in time with the song."
+    m_Localized: "Seo Yu-jin’s maintenance recording · Drain pump\n“Pump off. …Why can I still hear it when I run?”\nFootsteps stop. “One more verse.” Then feet splashing.\nThe song is quarantined.<page>Emergency door log  2/4 · Staff ID\nTwo digits recovered from the last entrant’s wristband.\n\nID ending   17\nAssignment   Reading Room 2\n\nSeveral people on the night roster share these digits."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002051
@@ -808,7 +808,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002056
-    m_Localized: "Handles night network outages. Spare fuse issued."
+    m_Localized: "Crescent burn inside left wrist. Network duty. Issued a spare fuse. No high-voltage clearance."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002057
@@ -816,7 +816,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002058
-    m_Localized: "Night duty for drainage pump power checks. Issued a spare fuse."
+    m_Localized: "Crescent burn inside left wrist. Requested padded lining. Checks pump power and replaces fuses at night."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002059
@@ -824,7 +824,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002060
-    m_Localized: "Inspects high-voltage wiring. Requests fuse changes from duty engineer."
+    m_Localized: "Crescent burn inside right wrist. Uses E-9 gloves. Requests fuses from the duty engineer."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002061
@@ -832,23 +832,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002062
-    m_Localized: "Repairs terminals. Line resets require a duty engineer."
+    m_Localized: "Burn on outer left wrist. Services terminals. A duty engineer oversees line changes."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002063
-    m_Localized: "A face with only a mouth"
+    m_Localized: "One more line"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002064
-    m_Localized: "Drawn by the song, I walk down into the water.\nA black mouth opens on a face with no eyes or nose."
+    m_Localized: "The same steps. This time the boots are mine.\nMy right foot goes under first."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002065
-    m_Localized: "I follow the song into the water. I look up. A face with no eyes or nose. The song comes from a black mouth between white lips."
+    m_Localized: "When did I come back to the steps? There’s the red band. My right foot is underwater. I want to hear one more line. My left foot takes another step down."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002066
-    m_Localized: "Singing mouth"
+    m_Localized: "Submerged steps"
     m_Metadata:
       m_Items: []
   references:

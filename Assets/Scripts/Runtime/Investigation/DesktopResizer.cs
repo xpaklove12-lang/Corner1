@@ -155,6 +155,33 @@ namespace EyeMaze
             if (Kept) _keptArea = area;
         }
 
+        /// <summary>저장된 일반 창 배치를 유지한 채 size 크기의 대화 창을 작업 영역 중앙에 여백을 두고 배치한다.</summary>
+        internal void PlaceDialog(Vector2 size)
+        {
+            Rect area = WorkArea;
+            size = Vector2.Max(size, _minimumSize);
+            float scale = Mathf.Min(1f, area.width * .86f / size.x, area.height * .92f / size.y);
+            Vector2 visible = size * scale;
+            Release(true);
+            FitCell(new Rect(area.center - visible * .5f, visible), scale);
+        }
+
+        /// <summary>작업 영역 가운데에 왼쪽 창과 right를 배치한다. leftWidth와 rightSize를 기준으로 폭을 제한하고 아래 작업 표시줄을 남긴다.</summary>
+        internal void PlaceBeside(DesktopResizer right, float leftWidth, Vector2 rightSize)
+        {
+            const float GAP = 16f;
+            Rect area = WorkArea;
+            float width = area.width - GAP * 3f;
+            leftWidth = Mathf.Min(leftWidth, width * .38f);
+            float rightWidth = Mathf.Min(rightSize.x, width - leftWidth);
+            float height = Mathf.Min(rightSize.y, area.height - GAP * 2f);
+            Vector2 start = area.center - new Vector2(leftWidth + GAP + rightWidth, height) * .5f;
+            Release(true);
+            FitCell(new Rect(start, new Vector2(leftWidth, height)), 1f);
+            start.x += leftWidth + GAP;
+            right.FitCell(new Rect(start, new Vector2(rightWidth, height)), 1f);
+        }
+
         /// <summary>released가 참이면 비교 전 크기를 보존하고 freeColumn인 경우에만 같은 열 안에서 높이 조절을 허용한다.</summary>
         internal void Release(bool released, bool freeColumn = false)
         {

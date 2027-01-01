@@ -230,11 +230,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 250510000000001
-    m_Localized: RING   {0:00}
+    m_Localized: "RING   {0:00}"
     m_Metadata:
       m_Items: []
   - m_Id: 250510000000002
-    m_Localized: IRIS / 01     CH  {0:00}   -   {1:00}
+    m_Localized: "IRIS / 01     CH  {0:00} / {1:00}"
     m_Metadata:
       m_Items: []
   - m_Id: 250510000000005
@@ -542,15 +542,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000001
-    m_Localized: "Underground wing   /   West floor plan"
+    m_Localized: "3F Transfer   /   Floor plan"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000002
-    m_Localized: "Underground wing   /   East floor plan"
+    m_Localized: "4F Waterworks   /   Floor plan"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000003
-    m_Localized: "Underground wing   /   Central floor plan"
+    m_Localized: "2F Control   /   Floor plan"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000004
@@ -558,7 +558,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000005
-    m_Localized: "Underground wing   /   South floor plan"
+    m_Localized: "3F Archives   /   Floor plan"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000006
@@ -570,27 +570,27 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000101
-    m_Localized: "Underground wing   /   Overview"
+    m_Localized: "Foundation   /   Floor plans"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000102
-    m_Localized: "Overview"
+    m_Localized: "Floors"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000103
-    m_Localized: "West · Transfer"
+    m_Localized: "3F Transfer"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000104
-    m_Localized: "East · Waterworks"
+    m_Localized: "4F Waterworks"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000105
-    m_Localized: "Central · Control"
+    m_Localized: "2F Control"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000106
-    m_Localized: "South · Archives"
+    m_Localized: "3F Archives"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000107
@@ -658,23 +658,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000123
-    m_Localized: "Isolation hall"
+    m_Localized: "Start descent"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000124
-    m_Localized: "Loading bay"
+    m_Localized: "Left stairs"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000125
-    m_Localized: "Power plant"
+    m_Localized: "Main exit"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000126
-    m_Localized: "Surface access"
+    m_Localized: "1F exit"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000127
-    m_Localized: "Cooling plant"
+    m_Localized: "Right stairs"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000128
@@ -690,11 +690,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000131
-    m_Localized: "Closed Stairs"
+    m_Localized: "Emergency Stairs"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000132
-    m_Localized: "Behind the B4 archive. Green exit light and water pipe. Both fire doors sealed."
+    m_Localized: "Behind the 3F Preservation Archive. The wired window by the pipe faces the shelves of original records."
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000133
@@ -702,59 +702,59 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000134
-    m_Localized: "West transfer wing · window"
+    m_Localized: "3F Transfer · Window"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000135
-    m_Localized: "West · stairs facing a door"
+    m_Localized: "3F Transfer · Stairs across from door"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000136
-    m_Localized: "West · across from red rails"
+    m_Localized: "3F Transfer · Across from red rail"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000137
-    m_Localized: "East water wing · pool"
+    m_Localized: "4F Waterworks · Tank"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000138
-    m_Localized: "East · walkway over water"
+    m_Localized: "4F Waterworks · Walkway over tank"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000139
-    m_Localized: "East · submerged steps"
+    m_Localized: "4F Waterworks · Submerged steps"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000140
-    m_Localized: "Central control · screens"
+    m_Localized: "2F Control · Multiple screens"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000141
-    m_Localized: "Central · mesh gate"
+    m_Localized: "2F Control · Mesh gate"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000142
-    m_Localized: "Central · live feed"
+    m_Localized: "2F Control · Live CCTV"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000143
-    m_Localized: "South records · exit sign"
+    m_Localized: "3F Archives · Green lights"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000144
-    m_Localized: "South · pipe near exit sign"
+    m_Localized: "3F Archives · Files and water pipe"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000145
-    m_Localized: "South · doors on old plan"
+    m_Localized: "3F Archives · Exit light and landing"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000146
-    m_Localized: "Photo {0}   /   {1}   ·   {2} matches"
+    m_Localized: "Photo {0}   /   {1}"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000147
-    m_Localized: "Orange outline  Photo     Blue  Matches     Select a wing to list rooms"
+    m_Localized: "Color marks rooms matching this photo. You can select other rooms too."
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000148
@@ -763,6 +763,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 719890090000149
     m_Localized: "Matches"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891400000001
+    m_Localized: "No match. Open the old plan in Photos."
     m_Metadata:
       m_Items: []
   references:

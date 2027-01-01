@@ -1,7 +1,8 @@
 namespace EyeMaze
 {
     /// <summary>메신저로 받는 파일 하나와 그 파일이 속한 사건</summary>
-    internal readonly struct CaseFile
+    [System.Serializable]
+    internal struct CaseFile
     {
         internal const string PROFILE = "case.profile";
         internal const string AUTOPSY = "case.autopsy";
@@ -10,13 +11,13 @@ namespace EyeMaze
         internal const string WANTED = "case.wanted";
         internal const string JOURNAL = "case.journal";
 
-        private readonly bool _numbered;
+        private bool _numbered;
 
         private string FileText => Id == JOURNAL ? FoundationExit.Text("journalFile") :
             (Id == PROFILE ? Case.DocumentOf(Id).Title : Case.DocumentOf(Id).File).GetLocalizedString();
 
-        internal CaseDay Case { get; }
-        internal string Id { get; }
+        internal CaseDay Case { get; private set; }
+        internal string Id { get; private set; }
         /// <summary>사건별 검안 파일 또는 소지품인지. 같은 곳에서 발견한 소지품은 그날의 눈이 함께 쓴다.</summary>
         internal bool OwnedByCase => Id == AUTOPSY || (Id == BELONGINGS && !Case.SharedMap);
         /// <summary>첨부와 목록, 창 제목에 적는 이름. 여러 사람의 검안 정보는 작업 표시줄과 같게 사건 번호만 적는다.</summary>

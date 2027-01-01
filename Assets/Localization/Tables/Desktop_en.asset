@@ -119,7 +119,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000014
-    m_Localized: "Local network  /  Automated"
+    m_Localized: "Auto reply"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000015
@@ -215,7 +215,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000073
-    m_Localized: "Lower wing"
+    m_Localized: "Floor plans"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000074

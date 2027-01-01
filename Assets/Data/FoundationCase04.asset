@@ -618,36 +618,36 @@ MonoBehaviour:
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
-      _center: {x: 0.5, y: 0.5}
+      _center: {x: 0.565, y: 0.5}
       _zoom: 1
       _looks:
-      - _center: {x: 0.492, y: 0.34}
-        _size: 0.68
+      - _center: {x: 0.215, y: 0.225}
+        _size: 0.445
         _pullSeconds: 0
         _closeSeconds: 0.11
         _shutSeconds: 0.05
         _openSeconds: 0.21
         _focusSeconds: 0.21
         _glare: 0.18
-        _holdSeconds: 0.34
-      - _center: {x: 0.216, y: 0.67}
-        _size: 0.56
-        _pullSeconds: 0.34
+        _holdSeconds: 0.3
+      - _center: {x: 0.831, y: 0.213}
+        _size: 0.42
+        _pullSeconds: 0
         _closeSeconds: 0.11
         _shutSeconds: 0.05
         _openSeconds: 0.21
         _focusSeconds: 0.21
         _glare: 0.18
-        _holdSeconds: 0.44
-      - _center: {x: 0.566, y: 0.554}
-        _size: 0.87
-        _pullSeconds: 0.39
+        _holdSeconds: 0.57
+      - _center: {x: 0.558, y: 0.632}
+        _size: 0.73
+        _pullSeconds: 0.93
         _closeSeconds: 0.11
         _shutSeconds: 0.05
         _openSeconds: 0.21
         _focusSeconds: 0.21
         _glare: 0.18
-        _holdSeconds: 0.4
+        _holdSeconds: 0.79
       _finalCloseSeconds: 0
     - _photo: {fileID: 2800000, guid: 432dadb9b3ee4a7096ea509dedaedff4, type: 3}
       _survey:
@@ -686,45 +686,45 @@ MonoBehaviour:
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
-      _center: {x: 0.51, y: 0.5}
+      _center: {x: 0.5, y: 0.5}
       _zoom: 1
       _looks:
-      - _center: {x: 0.724, y: 0.585}
-        _size: 0.79
+      - _center: {x: 0.48, y: 0.599}
+        _size: 0.74
         _pullSeconds: 0
         _closeSeconds: 0.11
         _shutSeconds: 0.05
         _openSeconds: 0.21
         _focusSeconds: 0.21
         _glare: 0.18
-        _holdSeconds: 0.36
-      - _center: {x: 0.26, y: 0.445}
-        _size: 0.67
+        _holdSeconds: 0.45
+      - _center: {x: 0.33, y: 0.556}
+        _size: 0.426
+        _pullSeconds: 0.54
+        _closeSeconds: 0.11
+        _shutSeconds: 0.05
+        _openSeconds: 0.21
+        _focusSeconds: 0.21
+        _glare: 0.18
+        _holdSeconds: 0.68
+      - _center: {x: 0.767, y: 0.229}
+        _size: 0.454
         _pullSeconds: 0
         _closeSeconds: 0.11
         _shutSeconds: 0.05
         _openSeconds: 0.21
         _focusSeconds: 0.21
         _glare: 0.18
-        _holdSeconds: 0.32
-      - _center: {x: 0.362, y: 0.328}
-        _size: 0.5
-        _pullSeconds: 0.32
+        _holdSeconds: 0.5
+      - _center: {x: 0.176, y: 0.324}
+        _size: 0.464
+        _pullSeconds: 0
         _closeSeconds: 0.11
         _shutSeconds: 0.05
         _openSeconds: 0.21
         _focusSeconds: 0.21
         _glare: 0.18
-        _holdSeconds: 0.42
-      - _center: {x: 0.498, y: 0.546}
-        _size: 0.44
-        _pullSeconds: 0.38
-        _closeSeconds: 0.11
-        _shutSeconds: 0.05
-        _openSeconds: 0.21
-        _focusSeconds: 0.21
-        _glare: 0.18
-        _holdSeconds: 0.55
+        _holdSeconds: 0.62
       _finalCloseSeconds: 0
     - _photo: {fileID: 2800000, guid: 9f1661d2b3dc46828e38445cae3d62ed, type: 3}
       _survey:
@@ -763,36 +763,45 @@ MonoBehaviour:
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
-      _center: {x: 0.575, y: 0.5}
+      _center: {x: 0.485, y: 0.5}
       _zoom: 1
       _looks:
-      - _center: {x: 0.702, y: 0.339}
-        _size: 0.664
+      - _center: {x: 0.193, y: 0.743}
+        _size: 0.496
         _pullSeconds: 0
         _closeSeconds: 0.11
         _shutSeconds: 0.05
         _openSeconds: 0.34
         _focusSeconds: 0.32
         _glare: 0.12
-        _holdSeconds: 0.55
-      - _center: {x: 0.42, y: 0.793}
-        _size: 0.41
-        _pullSeconds: 0.62
+        _holdSeconds: 0.57
+      - _center: {x: 0.793, y: 0.628}
+        _size: 0.452
+        _pullSeconds: 0
         _closeSeconds: 0.11
         _shutSeconds: 0.05
         _openSeconds: 0.16
         _focusSeconds: 0.15
         _glare: 0.18
-        _holdSeconds: 0.34
-      - _center: {x: 0.398, y: 0.33}
-        _size: 0.61
-        _pullSeconds: 0.89
+        _holdSeconds: 0.54
+      - _center: {x: 0.619, y: 0.294}
+        _size: 0.58
+        _pullSeconds: 0.64
         _closeSeconds: 0.11
         _shutSeconds: 0.05
         _openSeconds: 0.16
         _focusSeconds: 0.15
         _glare: 0.18
-        _holdSeconds: 0.64
+        _holdSeconds: 0.43
+      - _center: {x: 0.302, y: 0.375}
+        _size: 0.535
+        _pullSeconds: 0.71
+        _closeSeconds: 0.11
+        _shutSeconds: 0.05
+        _openSeconds: 0.16
+        _focusSeconds: 0.15
+        _glare: 0.18
+        _holdSeconds: 0.92
       _finalCloseSeconds: 1.25
   _belongings:
   - _name:

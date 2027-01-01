@@ -30,7 +30,6 @@ namespace EyeMaze
         /// <summary>렌즈 표시부 display와 광학부의 씬 배치를 읽어 회전축과 대기 자세를 기록하고 조리개를 닫아 둔다.</summary>
         internal void Bind(Transform display)
         {
-            _properties = new MaterialPropertyBlock();
             _display = display;
             _barrel = display.parent;
             _homePosition = _barrel.localPosition;
@@ -76,6 +75,7 @@ namespace EyeMaze
 
             Progress = t;
             Opening = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(_release, 1f, t));
+            _properties ??= new MaterialPropertyBlock();
             _properties.SetFloat(OPENING, Opening);
             _shutter.SetPropertyBlock(_properties);
             _shutter.enabled = t < 1f;

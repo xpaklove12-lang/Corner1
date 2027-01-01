@@ -70,6 +70,8 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _hint;
         [SerializeField] private TMP_Text[] _units;
         [SerializeField] private FoundationEmployee[] _staff;
+        [Tooltip("조사할 야간 직원의 원본 명부 순번. 첫 직원은 0이며 저장 기록도 같은 순번을 쓴다.")]
+        [SerializeField] private int[] _nightStaff = { 5, 10, 11, 16, 17, 18, 20, 21, 23 };
         [SerializeField] private Entry[] _nodes;
         [SerializeField] private Entry[] _rows;
         [SerializeField] private FoundationNetwork _network;
@@ -116,6 +118,7 @@ namespace EyeMaze
         internal bool AllRecovered => _known == _branches.Length;
         internal string ChosenName => _names[_selected];
         internal string Mismatch => _staff[_selected].Mismatch(_room, _digits);
+        private bool CanMark => _selected >= 0 && (_selected == CaseCalendar.Hypothesis || DeathOf(_selected) == null);
 
         /// <summary>조직도의 단말 문구 key를 현재 언어로 반환한다.</summary>
         private static string Text(string key) => new LocalizedString("Game", "foundation.chart." + key).GetLocalizedString();
@@ -133,12 +136,20 @@ namespace EyeMaze
             _chartTab.Button.onClick.AddListener(() => SwitchView(false));
             _listTab.Button.onClick.AddListener(() => SwitchView(true));
             _names = new string[_staff.Length];
-            _order = new int[_staff.Length];
+            _order = (int[])_nightStaff.Clone();
             for (int i = 0; i < _staff.Length; i++)
             {
                 int slot = i;
-                _nodes[i].Button.onClick.AddListener(() => Select(slot));
-                _rows[i].Button.onClick.AddListener(() => Select(_order[slot]));
+                bool onDuty = Array.IndexOf(_nightStaff, i) >= 0;
+                _nodes[i].Button.interactable = onDuty;
+                if (onDuty) _nodes[i].Button.onClick.AddListener(() => Select(slot));
+                else
+                {
+                    _nodes[i].Show("—", false);
+                    _faces[i].color = Color.clear;
+                }
+                _rows[i].Button.gameObject.SetActive(i < _order.Length);
+                if (i < _order.Length) _rows[i].Button.onClick.AddListener(() => Select(_order[slot]));
             }
         }
 
@@ -165,7 +176,7 @@ namespace EyeMaze
             _selected = mode == Mode.Review ? NO_SELECTION : Array.FindIndex(_staff, person => person.IsVictim(_branches[_known - 1].Day));
             gameObject.SetActive(true);
             transform.SetAsLastSibling();
-            SwitchView(false);
+            SwitchView(true);
         }
 
         /// <summary>listing이 참이면 이름순 직원 명부를, 아니면 계통도를 열고 고정한 직원은 유지한다.</summary>
@@ -193,7 +204,7 @@ namespace EyeMaze
             if (_lastHit == target) return;
             _lastHit = target;
             Entry[] entries = _listing ? _rows : _nodes;
-            int slot = Array.FindIndex(entries, entry => entry.Button == target);
+            int slot = Array.FindIndex(entries, entry => entry.Button == target && entry.Button.interactable);
             _hover = slot >= 0 && _listing ? _order[slot] : slot;
             ShowProfile();
         }
@@ -246,19 +257,20 @@ namespace EyeMaze
             string digits = _known > 1 ? person.Digits : "──";
             string role = _known > 2 ? person.Role : "──";
             _details.text = $"{Text("room")}    <b>{room}</b>\n{Text("band")}    <b>{digits}</b>\n{Text("role")}    <b>{role}</b>";
-            _note.text = person.Note;
+            _note.text = _known > 2 ? person.Note : Text("pendingNotes");
             _cause.text = death == null ? "" : Text("dead") + "   " + death.Cause;
         }
 
-        /// <summary>두 보기의 단추에 같은 직원의 선택과 사망 확인 표시를 적용하고 이름순 명부에는 소속을 함께 표시한다.</summary>
+        /// <summary>야간 직원의 선택과 사망 표시를 두 보기에 적용하고 명부에는 소속을 함께 표시한다.</summary>
         private void ShowEntries()
         {
             Entry[] entries = _listing ? _rows : _nodes;
             RawImage[] faces = _listing ? _listFaces : _faces;
             int inspected = 0;
-            for (int slot = 0; slot < entries.Length; slot++)
+            for (int i = 0; i < _order.Length; i++)
             {
-                int index = _listing ? _order[slot] : slot;
+                int index = _order[i];
+                int slot = _listing ? i : index;
                 bool dead = DeathOf(index) != null;
                 bool known = dead || CaseCalendar.HasInspectedStaff(index);
                 if (known) inspected++;
@@ -267,17 +279,27 @@ namespace EyeMaze
                 string label = known ? _names[index] : $"#{index + 1:00}";
                 if (!_listing && known) label = label.Replace(' ', '\n').Replace('・', '\n');
                 if (dead) label = "<s>" + label + "</s>";
+                if (index == CaseCalendar.Hypothesis) label = "<u>" + label + "</u>";
                 if (_listing) label += "     " + _units[_staff[index].Unit].text;
                 entries[slot].Show(label, _selected == index, dead);
             }
-            _listTab.Show(Text("list") + $"  {inspected}/{_staff.Length}", _listing);
+            _listTab.Show(Text("list") + $"  {inspected}/{_order.Length}", _listing);
         }
 
-        /// <summary>열람 중에는 인사 조회를 열고, 이름 선택과 다른 위치의 단추로 최종 확정을 받는다.</summary>
+        /// <summary>선택한 직원을 가설로 저장하거나 해제하고 두 보기에서 쓰는 표시와 단추를 갱신한다.</summary>
+        private void ToggleHypothesis()
+        {
+            CaseCalendar.ToggleHypothesis(_selected);
+            ShowEntries();
+            ShowActions();
+        }
+
+        /// <summary>열람 중에는 인사 조회를 열고 보고 중에는 가설을 바꾼다. 최종 확인에서만 퇴실 이름을 확정한다.</summary>
         private void Secondary()
         {
             if (_changedFrame == Time.frameCount) return;
             if (_mode == Mode.Confirm) Close();
+            else if (_mode == Mode.Report && CanMark) ToggleHypothesis();
             else if (_mode == Mode.Review && !_desktop.AwaitingHandover)
             {
                 Close();
@@ -296,10 +318,15 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>기록을 닫거나 선택한 이름의 확인 단계를 연다. 마지막 확인을 따로 눌러야 퇴실 판정으로 넘어간다.</summary>
+        /// <summary>열람 중 선택한 직원의 가설을 바꾸거나 기록을 닫는다. 퇴실 때는 이름 확인 단계를 연다.</summary>
         private void Advance()
         {
             if (_changedFrame == Time.frameCount) return;
+            if (_mode == Mode.Review && CanMark)
+            {
+                ToggleHypothesis();
+                return;
+            }
             if (_mode == Mode.Confirm)
             {
                 Back();
@@ -336,10 +363,11 @@ namespace EyeMaze
             int step = GameInputManager.PreviousRecordPressed ? -1 : GameInputManager.NextRecordPressed ? 1 : 0;
             if (_mode != Mode.Confirm && step != 0)
             {
-                int slot = _listing ? Array.IndexOf(_order, _selected) : _selected;
+                int[] order = _listing ? _order : _nightStaff;
+                int slot = Array.IndexOf(order, _selected);
                 if (slot < 0 && step < 0) slot = 0;
-                slot = (slot + step + _staff.Length) % _staff.Length;
-                Select(_listing ? _order[slot] : slot);
+                slot = (slot + step + order.Length) % order.Length;
+                Select(order[slot]);
             }
             else if (GameInputManager.TryConsumeConfirm())
             {
@@ -355,16 +383,11 @@ namespace EyeMaze
             if (!IsOpen) return;
             _title.text = Text("title");
             _signal.text = new LocalizedString("Game", "foundation.exit.clues").GetLocalizedString();
-            _hint.text = Text("hint");
             _chartTab.Show(Text("icon"), !_listing);
             _reportKey.text = Text("reportKey");
             _handoverKey.text = Text("handoverKey");
             for (int i = 0; i < _units.Length; i++) _units[i].text = Text("unit" + i);
-            for (int i = 0; i < _staff.Length; i++)
-            {
-                _names[i] = _staff[i].Name;
-                _order[i] = i;
-            }
+            foreach (int index in _nightStaff) _names[index] = _staff[index].Name;
             Array.Sort(_order, CompareStaff);
             for (int i = 0; i < _branches.Length; i++) _branches[i].Show(i < _known);
             _roster.text = Text("roster") + $"    {_known} / {_branches.Length}";
@@ -388,12 +411,18 @@ namespace EyeMaze
             _changedFrame = Time.frameCount;
             EventSystem.current.SetSelectedGameObject(null);
             bool review = _mode == Mode.Review;
+            bool report = _mode == Mode.Report;
             bool confirm = _mode == Mode.Confirm;
+            int hypothesis = CaseCalendar.Hypothesis;
+            bool marked = Array.IndexOf(_nightStaff, hypothesis) >= 0;
+            _hint.text = marked ? string.Format(Text("hypothesis"), _names[hypothesis]) : Text("hint");
+            string markKey = !marked ? "mark" : hypothesis == _selected ? "clearMark" : "changeMark";
             _close.gameObject.SetActive(review);
-            _secondary.gameObject.SetActive(confirm || review && !_desktop.AwaitingHandover);
-            _secondaryText.text = Text(confirm ? "confirm" : "lookup");
+            _secondary.gameObject.SetActive(confirm || report || review && !_desktop.AwaitingHandover);
+            _secondary.interactable = !report || CanMark;
+            _secondaryText.text = Text(report ? markKey : confirm ? "confirm" : "lookup");
             _action.interactable = _mode != Mode.Identify || _selected >= 0 && DeathOf(_selected) == null;
-            _actionText.text = Text(review ? "close" : confirm ? "cancel" : _mode == Mode.Report ? "continue" : "pick");
+            _actionText.text = Text(review ? (CanMark ? markKey : "close") : confirm ? "cancel" : report ? "continue" : "pick");
             if (confirm) _prompt.text = string.Format(Text("warn"), ChosenName);
             else if (_mode == Mode.Identify && _action.interactable) _prompt.text = string.Format(Text("chosen"), ChosenName);
             else if (_mode == Mode.Identify) _prompt.text = new LocalizedString("Game", "foundation.exit.choose").GetLocalizedString();

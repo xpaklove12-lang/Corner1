@@ -19,6 +19,7 @@ namespace EyeMaze
             Gamepad.current?.buttonEast.isPressed == true;
 
         internal static bool TogglePhotosPressed => Pressed(Key.Tab);
+        internal static bool ToggleJournalPressed => Pressed(Key.N);
         internal static bool ToggleComparisonPressed => Pressed(Key.F3);
         // 화면 보호기는 키보드의 아무 키나 받는다.
         internal static bool AnyKeyPressed => Keyboard.current?.anyKey.wasPressedThisFrame == true;
@@ -37,6 +38,7 @@ namespace EyeMaze
 
 #if UNITY_EDITOR
         internal static bool CompletePlatePressed => Pressed(Key.F1);
+        internal static bool NextInvestigationDayPressed => Pressed(Key.F2);
 #endif
 
         /// <summary>현재 키보드에서 key를 이번 프레임에 눌렀는지 반환한다.</summary>

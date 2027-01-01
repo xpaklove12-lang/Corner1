@@ -207,14 +207,14 @@ namespace EyeMaze
             _pointer.OverDeskTarget = monitorHover || lensHover;
 
             _highlights.ApplyStyle(_monitorHint, monitorHover);
-            _monitorHint.Show(all || monitorHover ? _connect : null, "수사 단말기 · 사용하기", _projection);
+            _monitorHint.Show(all || monitorHover ? _connect : null, "case.desk.connect", _projection);
             if (!lens)
             {
                 _lensHint.Hide();
                 return;
             }
             LocalizedString action = seat ? _approach : _reader.Reading ? _result : _inspect;
-            string fallback = seat ? "옵토그래퍼 · 다가가기" : _reader.Reading ? "판독 결과 · 열기" : "렌즈 · 들여다보기";
+            string fallback = seat ? "case.desk.approach" : _reader.Reading ? "case.desk.result" : "case.desk.inspect";
             _highlights.ApplyStyle(_lensHint, lensHover);
             _lensHint.Show(all || lensHover ? action : null, fallback, _projection);
         }

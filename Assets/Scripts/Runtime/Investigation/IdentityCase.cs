@@ -302,22 +302,15 @@ namespace EyeMaze
         /// <summary>현재 사진 photo에서 살펴볼 방향과 설비를 현재 언어로 반환한다.</summary>
         internal string PlanHint(int photo) => _ranges[photo].Hint;
 
-        /// <summary>도면 plan에서 받은 사진 photos의 공통 후보와 보고 있는 사진 selected의 범위를 방별 비트로 반환한다. oldPlan이면 구도면 설비를 사용한다.</summary>
-        internal (int Common, int Current) MatchRooms(IdentityCase plan, bool oldPlan, int[] photos, int selected)
+        /// <summary>현재 사진 selected의 설비와 일치하는 방을 도면 plan의 비트로 반환한다. oldPlan이면 구도면을 사용한다.</summary>
+        internal int MatchRooms(IdentityCase plan, bool oldPlan, int selected)
         {
-            int common = -1;
-            int current = 0;
-            foreach (int photo in photos)
-            {
-                FacilityEquipment equipment = _ranges[photo].Equipment;
-                if (equipment == FacilityEquipment.None) continue;
-                int rooms = 0;
-                for (int i = 0; i < plan.CandidateCount; i++)
-                    if ((plan.RoomAt(i, oldPlan).Equipment & equipment) != 0) rooms |= 1 << i;
-                common &= rooms;
-                if (photo == selected) current = rooms;
-            }
-            return (common == -1 ? 0 : common, current);
+            if (selected < 0 || _ranges[selected].MemoryOnly) return 0;
+            FacilityEquipment equipment = _ranges[selected].Equipment;
+            int rooms = 0;
+            for (int i = 0; i < plan.CandidateCount; i++)
+                if ((plan.RoomAt(i, oldPlan).Equipment & equipment) != 0) rooms |= 1 << i;
+            return rooms;
         }
 
         /// <summary>사진 번호 photo의 범위에서 관할도의 점 point가 안쪽으로 들어온 깊이를 반환한다. 밖이면 음수다. 칠하는 차례는 order에, 지우는 차례는 erase에 담는다.</summary>

@@ -5,7 +5,7 @@ using TMPro;
 
 namespace EyeMaze
 {
-    /// <summary>강연수의 인계 대화와 수정체 파일 수신을 마친 뒤 옵토그래퍼의 첫 판독을 허용한다.</summary>
+    /// <summary>판독실에 남은 기록이나 인계 대화를 열고 렌즈 파일을 준비한다.</summary>
     public sealed class CaseHandover : MonoBehaviour
     {
         internal const string CONTACT = "case.brief";
@@ -39,10 +39,11 @@ namespace EyeMaze
         // 인계 대화는 눈이 여럿이어도 그날의 첫 사건 글을 쓴다.
         private CaseDay Day => _reader.Today;
         private bool Scanning => Day.Identity.IsFacility;
-        private LocalizedString Message => Scanning
-            ? ScanText(_sent == 0 ? "scanStart" : _sent == 1 ? "signal" + Day.Number : "eyeReady")
-            : Day.Messages[_sent];
-        private LocalizedString Reply => Scanning ? ScanText(_sent == 0 ? "detectBody" : "detectEye") : Day.Answers[_sent];
+        internal bool HasShiftLog => Scanning && Day.Number == "F-01";
+        private int ReplyCount => Scanning ? 0 : Day.Replies;
+        private string ReceivingText => Scanning ? FoundationExit.Text("loadingMessage") : _textTyping.GetLocalizedString();
+        private LocalizedString Message => Scanning ? ScanText("signal" + Day.Number) : Day.Messages[_sent];
+        private LocalizedString Reply => Day.Answers[_sent];
 
         /// <summary>탐지 단계 key에 맞는 단말 문구를 현재 언어의 게임 표에서 가져온다.</summary>
         private static LocalizedString ScanText(string key) => new("Game", "foundation.exit." + key);
@@ -53,11 +54,27 @@ namespace EyeMaze
         internal bool ReceivingLens => ProfileReceived && _elapsed < _receiveSeconds;
         internal bool Pending => !_display.activeSelf;
 
-        /// <summary>첫 접속 전에 강연수의 대화 요청을 책상과 메신저에 표시한다.</summary>
+        /// <summary>첫 접속 전 기존 일지가 있는 경우 알림을 숨기고 다른 사건은 수신을 준비한다.</summary>
         internal void Prepare()
         {
-            _previewMessage.text = Day.Text(_textInvite);
+            if (HasShiftLog)
+            {
+                _preview.SetActive(false);
+                _previewTask.SetActive(false);
+                return;
+            }
+            _previewMessage.text = Scanning ? ReceivingText : Day.Text(_textInvite);
             _messenger.PrepareHandover();
+        }
+
+        /// <summary>첫 일지와 함께 저장된 기록 렌즈를 즉시 사용 가능하게 하고 사진 수신을 연결한다.</summary>
+        internal void LoadLocalLens()
+        {
+            _started = ProfileReceived = true;
+            _elapsed = _receiveSeconds;
+            _reader.ApplyCue(Day, ClockCue.LENS);
+            RestoreDesktop();
+            _messenger.FinishHandover();
         }
 
         /// <summary>인계 단계와 보낸 답장 수를 사용해 진행 상태를 유지하며 안내와 답장을 번역한다.</summary>
@@ -68,7 +85,7 @@ namespace EyeMaze
                 Prepare();
                 return;
             }
-            _previewMessage.text = _typing ? _textTyping.GetLocalizedString() : Day.Text(Message, _messageTime);
+            _previewMessage.text = _typing ? ReceivingText : Day.Text(Message, _messageTime);
             if (!ProfileReceived)
                 _messenger.ShowReply(_typing ? _previewMessage.text : ReplyText(),
                     _typing);
@@ -89,11 +106,11 @@ namespace EyeMaze
         /// <summary>현재 답장 순번에 연결된 발신 시각을 미리 적용한 문구를 반환한다.</summary>
         private string ReplyText() => Day.Text(Reply, Day.ClockAt(ClockCue.Answer(_sent), _reader.ClockOf(Day)));
 
-        /// <summary>보낸 답장 수에 맞는 연락을 강연수 대화에 추가하고 수신 뒤 다음 동작을 준비한다.</summary>
+        /// <summary>답장 순서에 맞는 기록을 메신저에 표시하고 다음 답장이나 렌즈 수신을 준비한다.</summary>
         private void ReceivePage()
         {
             _typing = true;
-            _previewMessage.text = _textTyping.GetLocalizedString();
+            _previewMessage.text = ReceivingText;
             _messenger.ShowReply(_previewMessage.text, true);
             LocalizedString message = Message;
             _messenger.ReceiveLines(message, () =>
@@ -101,7 +118,7 @@ namespace EyeMaze
                 _typing = false;
                 _messageTime = _reader.ClockOf(Day);
                 _previewMessage.text = Day.Text(message, _messageTime);
-                if (_sent < (Scanning ? 2 : Day.Replies))
+                if (_sent < ReplyCount)
                 {
                     _messenger.ShowReply(ReplyText(), false);
                     return;
@@ -149,10 +166,7 @@ namespace EyeMaze
             {
                 if (_elapsed < _receiveSeconds) return;
                 _reader.ApplyCue(Day, ClockCue.FINISH);
-                _preview.SetActive(false);
-                _previewTask.SetActive(false);
-                _display.SetActive(true);
-                _controls.blocksRaycasts = true;
+                RestoreDesktop();
                 _desktop.UpdateDocument();
                 _messenger.FinishHandover();
                 _desktop.Open(-1);
@@ -162,6 +176,15 @@ namespace EyeMaze
             _sent++;
             GameSound.Play(SoundCue.ChatSend);
             ReceivePage();
+        }
+
+        /// <summary>인계를 마치거나 퇴실을 이어 할 때 연락 미리보기를 닫고 단말 화면과 마우스 입력을 켠다.</summary>
+        internal void RestoreDesktop()
+        {
+            _preview.SetActive(false);
+            _previewTask.SetActive(false);
+            _display.SetActive(true);
+            _controls.blocksRaycasts = true;
         }
     }
 }

@@ -97,15 +97,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000012
-    m_Localized: "Examination.txt"
+    m_Localized: "Foundation exam report.txt"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000013
-    m_Localized: "Examination room · Auto-send\nReport created after the examiner’s death."
+    m_Localized: "[Foundation medical examiner]   Automated report\nField data matched against medical records"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001039
-    m_Localized: "F-01 · Found [date]\nLocation   [facility]\nBody   Male, estimated 30s\nNo external injuries. Both pupils fixed and white.\nOne eye imprinted on both retinas. It matches neither of his own.\nCardiac arrest   As he looked up at the stairs and met the single eye"
+    m_Localized: "F-01   /   [date]   /   [facility]\nMale, 30s. No recent injury.\nOld stitch marks on right index finger. Red wax under nail.\nBoth pupils opaque white. The same single eye on both retinas."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001040
@@ -113,7 +113,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001041
-    m_Localized: "No external injuries"
+    m_Localized: "Right index finger stitches · Red wax"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001042
@@ -125,7 +125,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002039
-    m_Localized: "F-02 · Found [date]\nLocation   [facility]\nBody   Female, estimated 30s\nReservoir water in airway and both lungs. No struggle or electrical injury.\nOne set of shoe prints leads down the steps into the water after the song begins.\nCause   Drowning"
+    m_Localized: "F-02   /   [date]   /   [facility]\nFemale, 30s. No struggle or electrical injury.\nOld crescent burn on the inside of the left wrist.\nTank water in airway and lungs. One set of tracks enters the water."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002040
@@ -133,7 +133,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002041
-    m_Localized: "No struggle or electrical injury"
+    m_Localized: "Inner left wrist · Old crescent burn"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002042
@@ -145,7 +145,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003039
-    m_Localized: "F-03 · Found [date]\nLocation   [facility]\nBody   Male, estimated 40s\nBody flattened against the monitor like film, 1 mm thick.\nNo bloodstains, damaged machinery or press in the room.\nDeath   As two black hands pressed him from behind on the live feed"
+    m_Localized: "F-03   /   [date]   /   [facility]\nMale, 40s. Black fingerprint ink on right thumb.\nBody adhered to monitor, 1 mm thick.\nNo blood, machinery damage or press in the room."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003040
@@ -153,7 +153,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003041
-    m_Localized: "No blood or machine damage"
+    m_Localized: "Black ink on right thumb"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003042
@@ -165,7 +165,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004039
-    m_Localized: "F-04 · Found [date]\nLocation   South wing, B4 · [facility]\nBody   Male, estimated 30s\nNo injuries or signs of attack. Severe malnutrition.\nNo food left on the closed stairs. Evidence of drinking water from a leaking pipe.\nLast seen   Weeks before the incident"
+    m_Localized: "F-04   /   [date]   /   3F Archives · [facility]\nMale, 30s. Two gold crowns on upper left molars.\nNo trauma. Water in stomach. Marked fat and muscle loss.\nMissing for weeks before the incident."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004040
@@ -173,11 +173,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004041
-    m_Localized: "No injuries or signs of attack"
+    m_Localized: "Two gold crowns · Upper left molars"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004042
-    m_Localized: "Severe malnutrition · No food left"
+    m_Localized: "Loss of body fat and muscle"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000004043

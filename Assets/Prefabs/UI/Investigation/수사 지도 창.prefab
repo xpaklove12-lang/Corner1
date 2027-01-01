@@ -5935,7 +5935,7 @@ MonoBehaviour:
   _mapHeight: 226
   _candidateHeightRatio: 2
   _compactMapHeight: 144
-  _planShare: 0.58
+  _planShare: 0.72
   _openSeconds: 0.26
 --- !u!1001 &3680136848153841760
 PrefabInstance:

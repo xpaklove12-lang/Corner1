@@ -639,34 +639,6 @@ MonoBehaviour:
     m_Key: foundation.common.site.title
     m_Metadata:
       m_Items: []
-  - m_Id: 719890000001000
-    m_Key: foundation.01.message1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 719890000001001
-    m_Key: foundation.01.answer1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 719890000001002
-    m_Key: foundation.01.message2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 719890000001003
-    m_Key: foundation.01.answer2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 719890000001004
-    m_Key: foundation.01.message3
-    m_Metadata:
-      m_Items: []
-  - m_Id: 719890000001005
-    m_Key: foundation.01.answer3
-    m_Metadata:
-      m_Items: []
-  - m_Id: 719890000001006
-    m_Key: foundation.01.message4
-    m_Metadata:
-      m_Items: []
   - m_Id: 719890000001007
     m_Key: foundation.01.lens
     m_Metadata:

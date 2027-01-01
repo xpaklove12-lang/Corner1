@@ -89,6 +89,7 @@ namespace EyeMaze
         private Vector2 _hintPosition;
         private float _surveyAt;
         private float _surveySeconds;
+        private LocalizedString _surveySource;
         private int _surveyShown;
         [SerializeField, Min(0f), Tooltip("첫 사진의 조사 글이 나온 뒤 단말로 넘어가기까지의 시간(초)")]
         private float _firstPhotoHold = 1.5f;
@@ -129,11 +130,27 @@ namespace EyeMaze
             Destroy(_rimTexture);
         }
 
+        void OnEnable() => Loc.LanguageChanged += RefreshSurvey;
+
         // 어떻게 닫히든 바탕 소리가 작은 채로, 적는 소리가 켜진 채로 남지 않게 한다.
         void OnDisable()
         {
+            Loc.LanguageChanged -= RefreshSurvey;
             GameSound.HushLoops(1f, _soundReturnSeconds);
             SoundWriting(NO_LINE);
+        }
+
+        /// <summary>판독 중 언어가 바뀌면 현재 조사 글을 다시 읽고 새 길이에 맞춰 글이 드러난 비율과 남은 시간을 유지한다.</summary>
+        private void RefreshSurvey()
+        {
+            if (!Holding || _leaving) return;
+            float written = _elapsed - _surveyAt;
+            float duration = _surveySeconds;
+            _survey.text = _surveySource.GetLocalizedString();
+            _surveySeconds = SoakSurvey(0f);
+            if (written > 0f)
+                _elapsed = written >= duration ? ReadyAt + written - duration : _surveyAt + written / duration * _surveySeconds;
+            Show();
         }
 
         void Update()
@@ -160,7 +177,8 @@ namespace EyeMaze
             // 켜져야 광경의 재질이 만들어지므로 시선을 준비하기 전에 켠다.
             gameObject.SetActive(true);
             _material.SetFloat("_SignalRed", facility ? 1f : 0f);
-            _survey.text = shot.Survey.GetLocalizedString();
+            _surveySource = shot.Survey;
+            _survey.text = _surveySource.GetLocalizedString();
             _gaze.Begin(shot, WindowView(), _darkSeconds);
             _surveyAt = _gaze.EndsAt;
             _leaving = false;

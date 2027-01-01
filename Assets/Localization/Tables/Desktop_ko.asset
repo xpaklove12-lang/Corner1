@@ -119,7 +119,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000014
-    m_Localized: "재단 내부망  /  자동 응답"
+    m_Localized: "내부망 · 자동 응답"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000015
@@ -216,7 +216,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000073
-    m_Localized: "\uC9C0\uD558\uB3D9 \uD3C9\uBA74\uB3C4"
+    m_Localized: "층별 배치도"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000074

@@ -128,6 +128,30 @@ namespace EyeMaze
             Turning = true;
         }
 
+        /// <summary>현재 판의 시작 배치에서 모든 표적이 켜지는 칸을 찾아 고리마다 가까운 방향으로 회전을 예약한다.</summary>
+        internal void Align()
+        {
+            var probe = new IrisDial(Stage);
+            int sectors = Stage.Layout.Sectors;
+            int[] turns = new int[_turns.Length];
+            while (true)
+            {
+                probe.Place(turns);
+                if (probe.Complete) break;
+                int ring = 0;
+                while (ring < turns.Length && ++turns[ring] == sectors) turns[ring++] = 0;
+                if (ring == turns.Length) return;
+            }
+
+            for (int ring = 0; ring < turns.Length; ring++)
+            {
+                int steps = Stage.Layout.Wrap(turns[ring] - _goals[ring]);
+                if (steps == 0) continue;
+                Select(ring);
+                Turn(steps > sectors / 2 ? steps - sectors : steps);
+            }
+        }
+
         /// <summary>고리별 칸 회전량 turns로 모든 고리를 바로 옮기고 소리 없이 광선과 표적을 다시 계산한다.</summary>
         internal void Place(int[] turns)
         {

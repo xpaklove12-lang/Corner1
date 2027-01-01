@@ -139,6 +139,7 @@ namespace EyeMaze
             internal int[] Remaining { get; set; } = new int[0];
             internal string Pick { get; set; }
             internal bool OldPlan { get; set; }
+            internal bool OldPlanRevealed { get; set; }
             // 방 코드가 같아도 도면에 따라 수색할 시설이 달라질 수 있다.
             internal HashSet<IdentityCase.Facility> Excluded { get; } = new();
             internal HashSet<IdentityCase.Facility> Searched { get; } = new();
@@ -227,6 +228,7 @@ namespace EyeMaze
         private IdentityCase Case => _calendar.MapCaseOf(_calendar.Current).Identity;
         internal bool Overview => Case.IsFacility && _atlas.IsOverview;
         internal string AtlasTitle => _atlas.Title;
+        internal string PhotoHint => IsFloorPlan ? _atlas.Hint : null;
         private IdentityCase VisiblePlan => IsFloorPlan && !Overview ? _atlas.Focus : Case;
         private Board Now => _boards.Of(_calendar.MapCaseOf(_calendar.Current));
         private int PickIndex => CandidateAt(Now.Pick);
@@ -238,13 +240,37 @@ namespace EyeMaze
         internal IdentityCase.Facility FacilityIn(string block) =>
             (IsFloorPlan ? _atlas.PlanFor(block) : Case).RoomIn(block, OldPlan);
 
+        /// <summary>현재 사진 selected에 맞는 도면을 목록 배치 전에 준비하고 구역이 바뀌면 목록을 처음으로 돌린다.</summary>
+        internal void FocusPhoto(int selected, bool allReceived)
+        {
+            if (_texture == null) Initialize();
+            if (selected >= 0 && allReceived && Case.HasOldPlan && !Now.OldPlanRevealed)
+            {
+                Now.OldPlanRevealed = true;
+                SetPlan(true);
+            }
+            IdentityCase previous = _atlas.Focus;
+            _atlas.FocusPhoto(Case, selected);
+            if (previous != _atlas.Focus || Now.Selected != selected)
+                _scroll.verticalNormalizedPosition = 1f;
+        }
+
         /// <summary>현행 도면과 구도면을 전환하고 수색 대상이 달라진 방의 선택만 해제한다.</summary>
         internal void TogglePlan()
         {
             if (!Case.HasOldPlan) return;
-            if (Now.Pick == Case.Site) Now.Pick = null;
-            Now.OldPlan = !OldPlan;
+            SetPlan(!OldPlan);
+            _atlas.FocusPhoto(Case, Now.Selected, true);
             ViewChanged?.Invoke();
+        }
+
+        /// <summary>도면 종류 oldPlan에 따라 수색 대상이 바뀌는 자리의 선택만 해제하고 새 목록의 첫 행을 표시한다.</summary>
+        private void SetPlan(bool oldPlan)
+        {
+            if (Now.OldPlan == oldPlan) return;
+            if (Now.Pick == Case.Site) Now.Pick = null;
+            Now.OldPlan = oldPlan;
+            _scroll.verticalNormalizedPosition = 1f;
         }
 
         internal bool Searching => Now.Searching;
@@ -500,11 +526,9 @@ namespace EyeMaze
             Now.Searching = true;
         }
 
-        /// <summary>현재 도면의 공통 후보나 전체 방을 반환한다. 지리 지도에서는 사진 범위의 교집합을 반환한다.</summary>
+        /// <summary>현재 평면도의 모든 방을 반환한다. 지리 지도에서만 사진 범위의 교집합을 반환한다.</summary>
         private int[] Matches() => Enumerable.Range(0, VisiblePlan.CandidateCount)
-            .Where(candidate => IsFloorPlan
-                ? !_atlas.Filtered || (_atlas.Hints.Common & (1 << candidate)) != 0
-                : Now.Photos.All(photo => Case.InRange(photo, candidate))).ToArray();
+            .Where(candidate => IsFloorPlan || Now.Photos.All(photo => Case.InRange(photo, candidate))).ToArray();
 
         /// <summary>검색 시간을 seconds만큼 진행하고 마지막 핀까지 꽂으면 완료 상태로 바꾸고 참을 반환한다.</summary>
         internal bool Advance(float seconds)
@@ -528,8 +552,7 @@ namespace EyeMaze
             Now.Selected = selected;
             if (IsFloorPlan)
             {
-                _atlas.Refresh(Case, site == null ? Now.Photos : Array.Empty<int>(),
-                    site == null && Now.Photos.Contains(selected) ? selected : NONE, Now.Pick, OldPlan);
+                _atlas.Refresh(Case, site == null && Now.Photos.Contains(selected) ? selected : NONE, Now.Pick, OldPlan);
                 Now.Listed = Now.Remaining = Matches();
                 Now.Finished = true;
             }
@@ -649,7 +672,8 @@ namespace EyeMaze
             if (IsFloorPlan && _panel.activeSelf)
             {
                 _nameplate.gameObject.SetActive(true);
-                _facilityName.text = selected == null ? _atlas.Hint ?? _planHint.GetLocalizedString() :
+                _facilityName.text = selected == null || (_hoverBlock == null && _atlas.Hint != null)
+                    ? _atlas.Hint ?? _planHint.GetLocalizedString() :
                     string.Format(_roomHint.GetLocalizedString(), VisiblePlan.RoomIn(block, OldPlan).Key.GetLocalizedString());
                 float stripWidth = _visibleMap.width;
                 ResponsiveWindowLayout.SetRect(_nameplate, 0f, _visibleMap.height, stripWidth, PLAN_STRIP);

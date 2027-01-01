@@ -223,11 +223,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 250510000000001
-    m_Localized: RING   {0:00}
+    m_Localized: "リング {0:00}"
     m_Metadata:
       m_Items: []
   - m_Id: 250510000000002
-    m_Localized: IRIS / 01     CH  {0:00}   -   {1:00}
+    m_Localized: "虹彩 / 01     判読  {0:00} / {1:00}"
     m_Metadata:
       m_Items: []
   - m_Id: 250510000000005
@@ -531,15 +531,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000001
-    m_Localized: "財団地下棟   /   西区画平面図"
+    m_Localized: "3階移送棟　／　平面図"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000002
-    m_Localized: "財団地下棟   /   東区画平面図"
+    m_Localized: "4階水処理棟　／　平面図"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000003
-    m_Localized: "財団地下棟   /   中央区画平面図"
+    m_Localized: "2階管制棟　／　平面図"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000004
@@ -547,7 +547,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000005
-    m_Localized: "財団地下棟   /   南区画平面図"
+    m_Localized: "3階記録棟　／　平面図"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000006
@@ -559,7 +559,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000101
-    m_Localized: "財団地下棟   /   全体配置図"
+    m_Localized: "財団　／　各階配置図"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000102
@@ -567,19 +567,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000103
-    m_Localized: "西 · 移送棟"
+    m_Localized: "3階移送棟"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000104
-    m_Localized: "東 · 水処理棟"
+    m_Localized: "4階水処理棟"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000105
-    m_Localized: "中央 · 管制棟"
+    m_Localized: "2階管制棟"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000106
-    m_Localized: "南 · 記録棟"
+    m_Localized: "3階記録棟"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000107
@@ -647,23 +647,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000123
-    m_Localized: "隔離回廊"
+    m_Localized: "下り口"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000124
-    m_Localized: "貨物搬入口"
+    m_Localized: "左階段"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000125
-    m_Localized: "動力設備"
+    m_Localized: "正門出口"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000126
-    m_Localized: "地上連絡路"
+    m_Localized: "1階出口"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000127
-    m_Localized: "冷却設備"
+    m_Localized: "右階段"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000128
@@ -679,11 +679,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000131
-    m_Localized: "閉鎖階段"
+    m_Localized: "非常階段"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000132
-    m_Localized: "B4保存書庫の裏。緑の誘導灯と給水管。上下の防火扉を閉鎖。"
+    m_Localized: "3階保存書庫の裏。給水管の横の網入りガラスから原本の棚が見える。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000133
@@ -691,59 +691,59 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000134
-    m_Localized: "西搬送棟・観察窓"
+    m_Localized: "3階移送棟・観察窓"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000135
-    m_Localized: "西・扉の正面に階段"
+    m_Localized: "3階移送棟・扉の正面の階段"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000136
-    m_Localized: "西・赤い手すりの正面"
+    m_Localized: "3階移送棟・赤い手すりの正面"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000137
-    m_Localized: "東水処理棟・水槽"
+    m_Localized: "4階水処理棟・水槽"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000138
-    m_Localized: "東・水槽を渡る橋"
+    m_Localized: "4階水処理棟・水槽を渡る橋"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000139
-    m_Localized: "東・水中へ続く階段"
+    m_Localized: "4階水処理棟・水中の階段"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000140
-    m_Localized: "中央管制棟・複数の画面"
+    m_Localized: "2階管制棟・複数の画面"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000141
-    m_Localized: "中央・金網の扉"
+    m_Localized: "2階管制棟・金網の扉"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000142
-    m_Localized: "中央・生中継の受信"
+    m_Localized: "2階管制棟・CCTV生中継"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000143
-    m_Localized: "南記録棟・緑の誘導灯"
+    m_Localized: "3階記録棟・緑の照明"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000144
-    m_Localized: "南・誘導灯と給水管"
+    m_Localized: "3階記録棟・書類棚と給水管"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000145
-    m_Localized: "南・旧図面の防火扉"
+    m_Localized: "3階記録棟・誘導灯と踊り場"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000146
-    m_Localized: "写真 {0}   /   {1}   ·   共通 {2}か所"
+    m_Localized: "写真{0}　／　{1}"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000147
-    m_Localized: "橙枠  この写真    青  共通候補    区画を選ぶと一覧表示"
+    m_Localized: "色は今の写真に合う部屋を示します。他の部屋も選択できます。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000148
@@ -752,6 +752,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 719890090000149
     m_Localized: "候補のみ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719891400000001
+    m_Localized: "該当なし。写真の画面から旧図面を開く。"
     m_Metadata:
       m_Items: []
   references:

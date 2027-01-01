@@ -223,7 +223,7 @@ MonoBehaviour:
       m_LocalVariables: []
     _areas: []
   - _memoryOnly: 0
-    _equipment: 16779264
+    _equipment: 17039360
     _hint:
       m_TableReference:
         m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
@@ -235,7 +235,7 @@ MonoBehaviour:
       m_LocalVariables: []
     _areas: []
   - _memoryOnly: 0
-    _equipment: 16777216
+    _equipment: 17825792
     _hint:
       m_TableReference:
         m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
