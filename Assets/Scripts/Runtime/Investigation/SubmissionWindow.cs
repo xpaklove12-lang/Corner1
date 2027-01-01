@@ -51,11 +51,7 @@ namespace EyeMaze
 
         [Header("보내기")]
         [Tooltip("사진 한 장을 보내는 데 걸리는 시간(초)")]
-        [SerializeField, Min(0.1f)] private float _sendSeconds = 4f;
-        [Tooltip("마지막 사진을 보내는 데 걸리는 시간(초)")]
-        [SerializeField, Min(0.1f)] private float _lastSeconds = 22.5f;
-        [Tooltip("문을 충분히 두드리기 전까지 마지막 막대가 멈춰 기다리는 자리")]
-        [SerializeField, Range(0f, 1f)] private float _lastHold = 0.97f;
+        [SerializeField, Min(0.1f)] private float _sendSeconds = 8f;
         private int _sending = NONE;
         private int _sentCount;
         private float _progress;
@@ -101,12 +97,12 @@ namespace EyeMaze
             Refresh();
         }
 
-        /// <summary>보내는 사진의 막대를 채우고, 다 차면 보낸 것으로 남긴 뒤 아직 보내지 않은 앞 칸을 이어서 보낸다. 마지막 사진은 화면을 점점 어둡게 하고, 문을 충분히 두드릴 때까지 끝나지 않는다.</summary>
+        /// <summary>보내는 사진의 막대를 일정한 속도로 채우고 보낸 만큼을 문밖에 알린다. 다 차면 보낸 것으로 남긴 뒤 아직 보내지 않은 앞 칸을 이어서 보낸다. 마지막 사진은 화면을 점점 어둡게 한다.</summary>
         private void Advance()
         {
             bool last = _sentCount == _photos.Count - 1;
-            _progress += Mathf.Min(Time.unscaledDeltaTime, LONGEST_STEP) / (last ? _lastSeconds : _sendSeconds);
-            if (last && !Door.MayFinish) _progress = Mathf.Min(_progress, _lastHold);
+            _progress += Mathf.Min(Time.unscaledDeltaTime, LONGEST_STEP) / _sendSeconds;
+            Door.NoteSent(_sentCount + Mathf.Min(_progress, 1f));
             ShowProgress(_cells[_sending], _progress);
             if (last) Door.Darken(_progress);
             if (_progress < 1f) return;
@@ -119,7 +115,6 @@ namespace EyeMaze
                 Refresh();
                 return;
             }
-            Door.NoteSent(_sentCount);
             Send(Array.FindIndex(_cells, cell => !cell.Sent));
         }
 

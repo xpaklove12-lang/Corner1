@@ -11,11 +11,11 @@ namespace EyeMaze
         [System.Serializable]
         internal sealed class PressLine
         {
-            [Tooltip("사진을 이만큼 다 보내면 온다")]
-            [SerializeField, Min(1)] private int _after = 1;
+            [Tooltip("사진을 이만큼 보냈을 때 온다. 0이면 보내기 시작할 때, 1.5이면 둘째 사진을 절반 보냈을 때다")]
+            [SerializeField, Min(0f)] private float _after = 1f;
             [SerializeField] private LocalizedString _text = new LocalizedString();
 
-            internal int After => _after;
+            internal float After => _after;
             internal LocalizedString Text => _text;
         }
 

@@ -18,15 +18,15 @@ namespace EyeMaze
         private ArchiveCase _case;
 
         [Header("가라앉는 방 소리")]
-        [Tooltip("사진을 이만큼 보내면 깔리던 소리가 가라앉는다")]
-        [SerializeField, Min(1)] private int _hushAfter = 3;
+        [Tooltip("사진을 이만큼 보내면 깔리던 소리가 가라앉는다. 1.5이면 둘째 사진을 절반 보냈을 때다")]
+        [SerializeField, Min(0f)] private float _hushAfter = 1.3f;
         [Tooltip("가라앉은 뒤 깔리는 소리의 크기 배율")]
         [SerializeField, Range(0f, 1f)] private float _hushLevel = 0.2f;
         [SerializeField, Min(0f)] private float _hushSeconds = 4f;
 
         [Header("문밖의 소리")]
-        [Tooltip("사진을 이만큼 보내면 문 앞으로 오기 시작한다")]
-        [SerializeField, Min(1)] private int _comeAfter = 3;
+        [Tooltip("사진을 이만큼 보내면 문 앞으로 오기 시작한다. 1.5이면 둘째 사진을 절반 보냈을 때다")]
+        [SerializeField, Min(0f)] private float _comeAfter = 1.3f;
         [Tooltip("문 앞으로 오기 시작한 뒤 발소리가 들리기까지의 시간(초)")]
         [SerializeField, Min(0f)] private float _comingDelay = 1f;
         [Tooltip("발소리가 들리기 시작해 첫 노크가 나기까지의 시간(초)")]
@@ -45,7 +45,7 @@ namespace EyeMaze
         [Header("다 보낸 뒤")]
         [SerializeField] private DayTransition _transition;
         [Tooltip("마지막 사진을 이 비율만큼 보내면 화면이 어두워지기 시작하고, 다 보내면 캄캄해진다")]
-        [SerializeField, Range(0f, 1f)] private float _darkenFrom = 0.65f;
+        [SerializeField, Range(0f, 1f)] private float _darkenFrom;
         [Tooltip("두드림이 끊긴 뒤 사이렌이 들리기까지의 정적(초)")]
         [SerializeField, Min(0f)] private float _silentSeconds = 2f;
         [Tooltip("사이렌이 들리기 시작해 조용한 노크가 나기까지의 시간(초)")]
@@ -57,12 +57,11 @@ namespace EyeMaze
         [SerializeField, Min(0.01f)] private float _brightSeconds = 2f;
         private Phase _phase;
         private float _left;
+        // 지금까지 보낸 사진의 수. 보내는 중인 사진은 보낸 비율만큼 더한다.
+        private float _sent;
         private int _knocks;
         private int _pounds;
         private Action _complete;
-
-        /// <summary>강연수의 말을 모두 보내서 마지막 사진을 다 보내도 되는지</summary>
-        internal bool MayFinish => _pounds >= _case.PoundLines.Length;
 
         /// <summary>연락할 말이 담긴 archive와, 한서진이 문을 두드린 뒤 실행할 complete를 받아 처음 상태로 둔다.</summary>
         internal void Begin(ArchiveCase archive, Action complete)
@@ -71,15 +70,19 @@ namespace EyeMaze
             _complete = complete;
             _phase = Phase.None;
             _knocks = _pounds = 0;
+            _sent = -1f;
         }
 
-        /// <summary>다 보낸 사진의 수 sent에 맞는 연락을 보내고, 정한 수가 되면 방 소리를 가라앉히고 문 앞으로 오기 시작한다.</summary>
-        internal void NoteSent(int sent)
+        /// <summary>보내는 중인 비율까지 더한 사진의 수 sent를 받아, 그 사이에 때가 된 연락을 보내고 방 소리를 가라앉히고 문 앞으로 오기 시작한다. sent를 _sent에 저장한다.</summary>
+        internal void NoteSent(float sent)
         {
             foreach (ArchiveCase.PressLine line in _case.PressLines)
-                if (line.After == sent) _messenger.Press(line.Text);
-            if (sent == _hushAfter) GameSound.HushLoops(_hushLevel, _hushSeconds);
-            if (sent == _comeAfter) Enter(Phase.Coming, _comingDelay);
+                if (Reached(line.After)) _messenger.Press(line.Text);
+            if (Reached(_hushAfter)) GameSound.HushLoops(_hushLevel, _hushSeconds);
+            if (Reached(_comeAfter)) Enter(Phase.Coming, _comingDelay);
+            _sent = sent;
+
+            bool Reached(float after) => after > _sent && after <= sent;
         }
 
         /// <summary>마지막 사진을 보낸 비율 progress에 맞춰 화면을 점점 어둡게 한다.</summary>
