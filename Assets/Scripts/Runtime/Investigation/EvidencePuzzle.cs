@@ -73,7 +73,7 @@ namespace EyeMaze
         internal bool Busy => InScope || _scope.IsZooming || _glimpse.IsPlaying;
         public bool Finished => Now.Finished;
         /// <summary>판을 풀어 사진을 받았고 아직 기억이 시작되지 않았는지</summary>
-        private bool AwaitingMemory => Now.Solved && Now.Received && !Now.Glimpsed && !Now.Recovering;
+        internal bool AwaitingMemory => Now.Solved && Now.Received && !Now.Glimpsed && !Now.Recovering;
 
         void Awake() => Loc.LanguageChanged += RefreshStatus;
 
@@ -194,11 +194,12 @@ namespace EyeMaze
             if (!OptionsWindow.BlocksInput && InScope && data.scrollDelta.y != 0f) Turn(data.scrollDelta.y < 0f ? -1 : 1);
         }
 
-        /// <summary>고리 배치를 유지한 채 드래그를 종료하고 장비 구도로 복귀한다.</summary>
+        /// <summary>고리 배치를 유지한 채 드래그를 종료하고 장비 구도로 복귀한다. 막 푼 판의 기억이 끝나기 전에는 떠나지 않는다.</summary>
         public void LeaveScope()
         {
             if (!InScope) return;
-            if (AwaitingMemory) _glimpse.RestoreSound();
+            // 키나 단추로 기억을 건너뛰지 못하게 막는다. 장비 조작이 꺼지며 불릴 때는 그대로 물러난다.
+            if (isActiveAndEnabled && (AwaitingMemory || _glimpse.Holding)) return;
             _dragging = false;
             _held = 0;
             _scope.Close();
@@ -266,7 +267,7 @@ namespace EyeMaze
                 if (GameInputManager.EscapePressed) OptionsWindow.ConsumeEscape();
                 // 붉은 글이 있으면 기억과 글이 모두 끝날 때까지, 없으면 숫자가 다 흩어질 때까지 렌즈에 머문다.
                 if (_message.Playing) _message.Continue();
-                else if (_glimpse.Holding) _glimpse.Release();
+                else if (_glimpse.Holding) _glimpse.Continue();
                 else if (!_message.Active && !_glimpse.IsPlaying) LeaveScope();
                 return;
             }

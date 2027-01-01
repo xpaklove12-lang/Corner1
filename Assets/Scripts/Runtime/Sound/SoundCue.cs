@@ -216,5 +216,7 @@ namespace EyeMaze
         DoorKnockSoft,
         /// <summary>증거 제출: 캄캄한 동안 사이렌이 다가와 멈추고 문밖에서 체포하는 소리가 난다</summary>
         DoorArrest,
+        /// <summary>출동 장면 D7의 현장 소리. 유리 천장이 있는 실내 수영장, 젖은 타일과 고인 물</summary>
+        DispatchD7,
     }
 }

@@ -134,6 +134,11 @@ MonoBehaviour:
     _sound: 83
     _lead: 2.7
     _letters: {fileID: 11400000, guid: 2859eae55b5cc5f4e89121b34606cf24, type: 2}
+  - _block: D7
+    _video: {fileID: 32900000, guid: 731671e6129244b7a5b374022db1437f, type: 3}
+    _sound: 108
+    _lead: 2.6
+    _letters: {fileID: 0}
   - _block: J4
     _video: {fileID: 32900000, guid: 90e852c8f74435444962956e8a5c3a2c, type: 3}
     _sound: 84
@@ -147,7 +152,7 @@ MonoBehaviour:
   - _block: L3
     _video: {fileID: 32900000, guid: 0ea91c1875b58944a8e6c2673948c4e9, type: 3}
     _sound: 87
-    _lead: 0
+    _lead: 2.6
     _letters: {fileID: 0}
   - _block: L5
     _video: {fileID: 32900000, guid: 4b66254626c7ca14c8efa6f96b99f2ad, type: 3}

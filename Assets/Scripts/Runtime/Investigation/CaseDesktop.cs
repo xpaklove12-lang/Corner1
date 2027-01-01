@@ -520,31 +520,42 @@ namespace EyeMaze
         /// <summary>신원 확인 아이콘을 누르면 현재 사건에서 수신한 검안서와 소지품을 함께 열고 명단을 맨 앞에 둔다.</summary>
         public void OpenIdentity()
         {
-            _identityDay = Day;
             foreach (CaseFile file in _messenger.ReceivedDocuments())
                 OpenIdentityReference(file);
+            ShowIdentity();
+        }
+
+        /// <summary>현재 사건을 대조 대상으로 기억하고 기존 검색 상태를 유지한 채 실종자 조회 창을 앞으로 가져온다.</summary>
+        private void ShowIdentity()
+        {
+            _identityDay = Day;
             ShowWindow(_identityWindow, _textIdentity.GetLocalizedString());
         }
 
-        /// <summary>명단을 보고 있을 때 새로 도착한 file이 현재 사건의 대조 자료면 그 창만 추가로 연다.</summary>
+        /// <summary>file이 신원 확인 전인 현재 사건의 검안서나 소지품인지 반환한다. 함께 발견한 소지품은 어느 사건에서든 대조한다. 살아 있는 눈 주인을 만나는 날에는 명단을 쓰지 않으므로 늘 거짓이다.</summary>
+        private bool CanCompareIdentity(CaseFile file) =>
+            (file.Id is CaseFile.AUTOPSY or CaseFile.BELONGINGS) &&
+            (!file.OwnedByCase || file.Case == Day) && !_identity.Confirmed && !_reader.Today.Closing;
+
+        /// <summary>단말에서 현재 사건의 신원 단서 file을 받으면 해당 자료를 열고 실종자 조회 창을 앞으로 가져온다.</summary>
         internal void IdentityFileReceived(CaseFile file)
         {
-            if (!IsFront(_identityWindow) || (file.OwnedByCase && file.Case != Day)) return;
+            if (!CanOpenChat || _messenger.InBriefing || !CanCompareIdentity(file)) return;
             OpenIdentityReference(file);
-            if (Front != _identityWindow) Raise(_identityWindow);
+            ShowIdentity();
         }
 
-        /// <summary>수신한 file의 대조 창을 찾아 처음 한 번 배치한다. 다른 파일로 창이 모두 차 있으면 덮어쓰지 않는다.</summary>
-        private void OpenIdentityReference(CaseFile file)
+        /// <summary>file의 대조 창을 처음 한 번 배치한다. 직접 누른 파일이 아니면 다른 자료로 가득 찬 창을 덮어쓰지 않는다.</summary>
+        private void OpenIdentityReference(CaseFile file, bool requested = false)
         {
             if (file.Id == CaseFile.AUTOPSY)
             {
-                if (_notepads.All(pad => pad.Window.IsOpen && !pad.File.Same(file))) return;
+                if (!requested && _notepads.All(pad => pad.Window.IsOpen && !pad.File.Same(file))) return;
                 _comparison.PlaceReference(OpenNotepad(file), true);
             }
             else if (file.Id == CaseFile.BELONGINGS)
             {
-                if (_belongings.All(item => item.Window.IsOpen && item.Case != file.Case)) return;
+                if (!requested && _belongings.All(item => item.Window.IsOpen && item.Case != file.Case)) return;
                 _comparison.PlaceReference(OpenBelongings(file), false);
             }
         }
@@ -659,9 +670,15 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>받은 파일 file이 소지품이면 그 사건의 소지품 창을, 수배 전단이면 수배 전단 창을, 종결 기록이면 종결 기록 창을, 문서이면 메모장을 연다.</summary>
+        /// <summary>첨부나 사건 기록에서 누른 file을 맨 앞에 연다. 현재 사건의 신원 단서면 실종자 조회 창도 함께 보여 준다. 상대가 소지품을 기다리면 그 대화와 나란히 연다.</summary>
         internal void OpenReceived(CaseFile file)
         {
+            if (CanCompareIdentity(file))
+            {
+                ShowIdentity();
+                OpenIdentityReference(file, true);
+                return;
+            }
             if (file.Id == CaseFile.WANTED)
             {
                 OpenWanted();

@@ -130,8 +130,8 @@ namespace EyeMaze
             if (OptionsWindow.BlocksInput) return;
             if (_desktop.AtDesk)
             {
-                // 광경을 보는 동안에는 사진 창을 따로 열지 않고 광경이 끝나며 열리게 둔다.
-                if (_glimpse.IsPlaying || _message.Active) return;
+                // 기억이 떠오르기 직전부터 기억과 붉은 글이 끝날 때까지는 사진 창을 따로 열지 않고 끝나며 열리게 둔다.
+                if (_glimpse.IsPlaying || _message.Active || _switch.AwaitingMemory) return;
                 if (GameInputManager.TogglePhotosPressed || (Reading && GameInputManager.TryConsumeConfirm()))
                     OpenResult();
                 return;

@@ -426,10 +426,6 @@ MonoBehaviour:
     m_Localized: "Enter   \u5199\u771F\u3092\u958B\u304F"
     m_Metadata:
       m_Items: []
-  - m_Id: 10220912619529
-    m_Localized: "Enter   \u5168\u6587\u8868\u793A"
-    m_Metadata:
-      m_Items: []
   - m_Id: 10220912619525
     m_Localized: "\u30AC\u30B9\u30DC\u30F3\u30D9\u304C\u4E8C\u672C\u4E26\u3093\u3067\u3044\u308B\u3002\n\u30E9\u30D9\u30EB\u306B\u306F\u300C\u9178\u7D20\u300D\u300C\u30A2\u30BB\u30C1\u30EC\u30F3\u300D\u3068\u66F8\u304B\u308C\u3066\u3044\u308B\u3002"
     m_Metadata:

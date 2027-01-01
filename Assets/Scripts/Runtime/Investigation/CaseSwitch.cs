@@ -31,6 +31,10 @@ namespace EyeMaze
         /// <summary>인계가 끝나 옵토그래퍼로 판독할 수 있는지</summary>
         internal bool LensReady => _handover.LensReady;
 
+        // 풀이 직후 기억을 기다리는 상태를 알려 주는 프로퍼티 추가
+        /// <summary>확대한 렌즈 안에서 판을 막 풀어 기억이 떠오르기를 기다리는지</summary>
+        internal bool AwaitingMemory => _puzzle.InScope && _puzzle.AwaitingMemory;
+
         /// <summary>번호 index의 눈으로 바꾸고 모든 화면에 그 눈의 진행 상태를 되살린다. 바꿀 수 없을 때는 아무것도 하지 않는다.</summary>
         internal void Select(int index)
         {
