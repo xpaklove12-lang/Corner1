@@ -448,15 +448,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90e7b750ee480c3449429f3bb27c6614, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.EyeRecordWindow
-  _textLocked:
-    m_TableReference:
-      m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
-    m_TableEntryReference:
-      m_KeyId: 613300000001054
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
   _textGuide:
     m_TableReference:
       m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
@@ -494,7 +485,6 @@ MonoBehaviour:
     m_WaitForCompletion: 0
     m_LocalVariables: []
   _desktop: {fileID: 0}
-  _identity: {fileID: 0}
   _heading: {fileID: 1436381795206528969}
   _received: {fileID: 5210231707197650299}
   _culprit: {fileID: 5103973668225395597}

@@ -1116,10 +1116,6 @@ MonoBehaviour:
     m_Localized: Name
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001054
-    m_Localized: Find the eye's owner to write this record.
-    m_Metadata:
-      m_Items: []
   - m_Id: 613300000001055
     m_Localized: Drag photos from this eye into the empty frames.
     m_Metadata:

@@ -10,7 +10,7 @@ using TMPro;
 
 namespace EyeMaze
 {
-    /// <summary>눈 주인을 찾은 뒤 받은 눈 사진을 칸에 넣고 작성을 시작하면, 넣은 사진의 내용만 안구 기록에 적고 도장을 찍어 저장하는 컴퓨터 창. 눈마다 쓴 정도를 따로 보관한다.</summary>
+    /// <summary>쓸 때가 되면 저절로 열리고, 그날의 눈 사진을 칸에 넣고 작성을 시작하면, 넣은 사진의 내용만 안구 기록에 적고 도장을 찍어 저장하는 컴퓨터 창. 눈마다 쓴 정도를 따로 보관한다.</summary>
     [RequireComponent(typeof(DesktopWindow))]
     public sealed class EyeRecordWindow : MonoBehaviour
     {
@@ -26,8 +26,6 @@ namespace EyeMaze
         }
 
         [Header("현지화 문구")]
-        [Tooltip("눈 주인을 찾기 전의 안내")]
-        [SerializeField] private LocalizedString _textLocked;
         [Tooltip("사진을 넣을 때의 안내")]
         [SerializeField] private LocalizedString _textGuide;
         [Tooltip("다른 눈의 사진을 넣었을 때의 안내")]
@@ -38,7 +36,6 @@ namespace EyeMaze
 
         [Header("기록")]
         [SerializeField] private CaseDesktop _desktop;
-        [SerializeField] private IdentityWindow _identity;
         [SerializeField] private TMP_Text _heading;
         [SerializeField] private TMP_Text _received;
         [SerializeField] private TMP_Text _culprit;
@@ -219,15 +216,14 @@ namespace EyeMaze
             _heading.text = Record.Heading.GetLocalizedString();
             _received.text = Record.Received.GetLocalizedString();
             _culprit.text = Record.Culprit.GetLocalizedString();
-            bool named = _remaining.Contains(_day) || Now.Stamped || _identity.IsConfirmed(_day);
-            _owner.text = !named ? "" : Record.Owner.IsEmpty ? _day.Identity.OwnerName : Record.Owner.GetLocalizedString();
+            _owner.text = Record.Owner.IsEmpty ? _day.Identity.OwnerName : Record.Owner.GetLocalizedString();
             _report.text = Now.Written ? Record.ReportOf(Now.Placed.Values.Select(index => _shots[index].order)).GetLocalizedString() : "";
             _report.maxVisibleCharacters = _typing ? _shown : int.MaxValue;
             RefreshPhotos();
             RefreshStatus();
             _write.gameObject.SetActive(Choosing);
             _write.interactable = Now.Placed.Count > 0;
-            bool ready = _remaining.Contains(_day) && Now.Written && !_typing && !_stamping;
+            bool ready = _remaining.Contains(_day) && Now.Written && !_typing && !_stamping && !Now.Stamped;
             _save.gameObject.SetActive(ready);
             _rewrite.gameObject.SetActive(ready);
             _stamp.gameObject.SetActive(_stamping || Now.Stamped);
@@ -254,7 +250,6 @@ namespace EyeMaze
         private void RefreshStatus()
         {
             LocalizedString text = _stamping || Now.Stamped ? _textSaved
-                : !_remaining.Contains(_day) ? _textLocked
                 : _wrong ? _textWrong
                 : Now.Written ? _textReady : _textGuide;
             _status.text = _typing ? "" : text.GetLocalizedString();
@@ -272,7 +267,7 @@ namespace EyeMaze
             Refresh();
         }
 
-        /// <summary>도장을 제 크기까지 줄이고 잠시 보인 뒤, 남은 눈의 기록을 열거나 모두 끝났음을 알린다.</summary>
+        /// <summary>도장을 제 크기까지 줄여 잠시 보인 뒤 저장한 것으로 남기고 다음으로 넘어간다.</summary>
         private void TickStamp()
         {
             _elapsed += Time.unscaledDeltaTime;
@@ -280,6 +275,12 @@ namespace EyeMaze
             if (_elapsed < _stampSeconds + _holdSeconds) return;
             _stamping = false;
             Now.Stamped = true;
+            Leave();
+        }
+
+        /// <summary>저장한 눈을 _remaining에서 빼고, 남은 눈의 기록을 열거나 모두 끝났음을 알린다.</summary>
+        private void Leave()
+        {
             _remaining.Remove(_day);
             if (Filling)
             {

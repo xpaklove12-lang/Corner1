@@ -593,7 +593,7 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>받은 파일 file이 소지품이면 그 사건의 소지품 창을, 수배 전단이면 수배 전단 창을, 종결 기록이면 종결 기록 창을, 안구 기록이면 안구 기록 창을, 문서이면 메모장을 연다.</summary>
+        /// <summary>받은 파일 file이 소지품이면 그 사건의 소지품 창을, 수배 전단이면 수배 전단 창을, 종결 기록이면 종결 기록 창을, 문서이면 메모장을 연다.</summary>
         internal void OpenReceived(CaseFile file)
         {
             if (file.Id == CaseFile.WANTED)
@@ -604,11 +604,6 @@ namespace EyeMaze
             if (file.Id == CaseFile.CLOSING)
             {
                 ShowWindow(_closing.Window, _textClosing.GetLocalizedString());
-                return;
-            }
-            if (file.Id == CaseFile.RECORD)
-            {
-                OpenRecord(file.Case);
                 return;
             }
             if (file.Id != CaseFile.BELONGINGS)
@@ -638,12 +633,18 @@ namespace EyeMaze
             return days.Length > 0;
         }
 
-        /// <summary>오늘의 안구 기록을 다 채우면 그 창을 닫고 종결 기록을 고칠 수 있게 한다.</summary>
-        internal void BeginClosing() => BeginRecords(() =>
+        /// <summary>종결 기록 창에서 잘못 적힌 곳을 고칠 수 있게 한다.</summary>
+        internal void UnlockClosing() => _closing.Unlock();
+
+        /// <summary>오늘의 안구 기록을 맨 앞에 열고, 다 채우면 그 창을 닫고 complete를 실행한다.</summary>
+        internal void WriteLastRecord(Action complete)
         {
-            CloseRecord();
-            _closing.Unlock();
-        });
+            if (BeginRecords(() =>
+            {
+                CloseRecord();
+                complete();
+            })) OpenRecord(_reader.CaseAt(0));
+        }
 
         /// <summary>안구 기록 창이 열려 있으면 작업 단추까지 닫는다.</summary>
         private void CloseRecord()

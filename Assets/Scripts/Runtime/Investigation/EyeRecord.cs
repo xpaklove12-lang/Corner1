@@ -5,7 +5,7 @@ using UnityEngine.Localization;
 
 namespace EyeMaze
 {
-    /// <summary>눈 하나의 안구 기록. 받을 때 인쇄되어 있던 글과, 주인을 찾은 뒤 넣은 눈 사진에 따라 적히는 글을 담는다. 그 눈의 사건 자료에 연결한다.</summary>
+    /// <summary>눈 하나의 안구 기록. 미리 인쇄되어 있는 글과, 주인을 찾은 뒤 넣은 눈 사진에 따라 적히는 글을 담는다. 그 눈의 사건 자료에 연결한다.</summary>
     [CreateAssetMenu(menuName = "EyeMaze/안구 기록", fileName = "EyeRecord")]
     public sealed class EyeRecord : ScriptableObject
     {

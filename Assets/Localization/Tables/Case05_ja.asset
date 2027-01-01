@@ -103,7 +103,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000405
-    m_Localized: "\u7DB2\u819C\u30D5\u30A1\u30A4\u30EB\u3068\u773C\u7403\u8A18\u9332\u3092\u9001\u308A\u307E\u3059\u3002"
+    m_Localized: "\u7DB2\u819C\u30D5\u30A1\u30A4\u30EB\u3092\u9001\u308A\u307E\u3059\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000406

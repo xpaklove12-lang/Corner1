@@ -1093,11 +1093,6 @@ MonoBehaviour:
     m_Localized: "\uC774\uB984"
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001054
-    m_Localized: "\uB208\uC758 \uC8FC\uC778\uC744 \uCC3E\uC73C\uBA74 \uC791\uC131\uD560
-      \uC218 \uC788\uC2B5\uB2C8\uB2E4."
-    m_Metadata:
-      m_Items: []
   - m_Id: 613300000001055
     m_Localized: "\uC774 \uB208\uC774 \uBCF8 \uC0AC\uC9C4\uC744 \uBE48 \uCE78\uC5D0
       \uB04C\uC5B4 \uB123\uC73C\uC2ED\uC2DC\uC624."

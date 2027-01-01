@@ -694,12 +694,10 @@ MonoBehaviour:
     m_Localized: 'It will take a few days to process.
 
       I''ll send last year''s
-      eyes first.
+      eyes first. We never found out whose they were.
 
-      I''m sending the eye record too. The owner is still blank.
-
-      Open
-      the retina file to start scanning.'
+      Open the retina file
+      to start scanning.'
     m_Metadata:
       m_Items: []
   - m_Id: 613000000000107

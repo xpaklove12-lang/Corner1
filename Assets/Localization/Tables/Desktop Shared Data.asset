@@ -1035,10 +1035,6 @@ MonoBehaviour:
     m_Key: case.record.label.name
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001054
-    m_Key: case.record.label.locked
-    m_Metadata:
-      m_Items: []
   - m_Id: 613300000001055
     m_Key: case.record.label.guide
     m_Metadata:

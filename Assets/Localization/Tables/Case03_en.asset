@@ -685,10 +685,10 @@ MonoBehaviour:
   - m_Id: 613000000000302
     m_Localized: 'Red. No shapes yet.
 
-      Sending two retina files and two eye
-      records.
+      Sending two retina files.
 
-      Open either one first.'
+      Open
+      either one first.'
     m_Metadata:
       m_Items: []
   - m_Id: 613000000000303
