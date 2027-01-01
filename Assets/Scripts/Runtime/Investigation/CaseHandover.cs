@@ -113,23 +113,28 @@ namespace EyeMaze
             _messenger.ShowReply(_previewMessage.text, true);
         }
 
-        /// <summary>판독실의 대화를 처음 열면 첫 말부터 받기 시작한다.</summary>
+        /// <summary>판독실의 대화를 처음 열면 연락이 왔다는 글을 지우고 남은 말을 기다리는 글을 적는다.</summary>
         internal void MeetReadingRoom()
         {
             Called = false;
-            _reading = true;
-            _sent = 0;
-            ReceivePage();
+            ShowTyping();
+        }
+
+        /// <summary>상대가 글을 쓰는 중이라는 글을 책상의 미리보기와 답장 칸에 현재 언어로 적는다.</summary>
+        private void ShowTyping()
+        {
+            _previewMessage.text = TypingText;
+            _messenger.ShowReply(_previewMessage.text, true);
         }
 
         /// <summary>보낸 답장 수에 맞는 연락을 지금 대화에 추가하고 수신 뒤 답장, 판독실의 연락, 망막 파일 가운데 다음 동작을 준비한다.</summary>
         private void ReceivePage()
         {
             _typing = true;
-            _previewMessage.text = TypingText;
-            _messenger.ShowReply(_previewMessage.text, true);
+            if (Called) ShowCall();
+            else ShowTyping();
             LocalizedString message = Line;
-            _messenger.ReceiveLines(message, () =>
+            _messenger.ReceiveHandover(message, _reading, LineCue, () =>
             {
                 _typing = false;
                 _messageTime = _reader.ClockOf(Day);
@@ -141,9 +146,11 @@ namespace EyeMaze
                 }
                 if (!_reading && !Day.ReadingLine.IsEmpty)
                 {
+                    // 판독실의 첫 줄은 대화를 열기 전에 도착한다.
                     Called = true;
-                    _messenger.AnnounceReadingRoom(Day.ReadingTalk.Length > 0 ? Day.ReadingTalk[0].Message : Day.ReadingLine);
-                    ShowCall();
+                    _reading = true;
+                    _sent = 0;
+                    ReceivePage();
                     return;
                 }
                 ProfileReceived = true;
@@ -151,7 +158,7 @@ namespace EyeMaze
                 if (Day.SendsProfile) _messenger.AppendCaseFiles(day => day.DocumentOf("case.profile").Title);
                 _reader.ApplyCue(Day, ClockCue.LENS);
                 _messenger.ShowLens();
-            }, cue: LineCue);
+            });
         }
 
         /// <summary>창 표시와 무관하게 첫 연락까지 남은 시간을 줄여 때가 되면 예약하고, 망막 파일 수신 시간을 누적해 완료되면 열기를 허용한다.</summary>
@@ -180,14 +187,14 @@ namespace EyeMaze
         {
             if (!_started || !Pending || !isActiveAndEnabled || Time.frameCount == _handledFrame) return;
             _handledFrame = Time.frameCount;
-            if (_typing)
-            {
-                _messenger.RevealIncoming();
-                return;
-            }
             if (Called)
             {
                 _messenger.OpenReadingRoom();
+                return;
+            }
+            if (_typing)
+            {
+                _messenger.RevealIncoming();
                 return;
             }
             if (ProfileReceived)

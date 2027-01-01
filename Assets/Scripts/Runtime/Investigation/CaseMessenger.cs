@@ -408,11 +408,11 @@ namespace EyeMaze
         /// <summary>판독실의 대화를 연다.</summary>
         internal void OpenReadingRoom() => SelectContact(ReadingRoom);
 
-        /// <summary>판독실의 이름을 목록에 꺼내 누를 수 있게 하고, 곧 받을 말 key로 연락이 왔음을 알린다.</summary>
-        internal void AnnounceReadingRoom(LocalizedString key)
+        /// <summary>인계 대화의 말 key와 시각 지점 cue를 받아, reading이 참이면 판독실의, 아니면 강연수의 대화에 예약한다. 첫 줄은 바로 오고 나머지는 그 대화를 보는 동안 온다. 다 받으면 complete를 실행한다.</summary>
+        internal void ReceiveHandover(LocalizedString key, bool reading, string cue, System.Action complete)
         {
-            _contactButtons[ReadingRoom].interactable = true;
-            Announce(ReadingRoom, key);
+            if (reading) _contactButtons[ReadingRoom].interactable = true;
+            ReceiveLines(reading ? ReadingRoom : Partner, key, _reader.Day, complete, cue: cue, waits: true);
         }
 
         /// <summary>연락이 온 동료와 인원수를 표시하고 파견 보고 중에는 열 수 없는 대화의 안 읽은 수만 숨긴다.</summary>
@@ -646,21 +646,9 @@ namespace EyeMaze
             _wantedTalk.Begin(Lab, _reader, System.Array.Empty<CaseDay.Exchange>(), _reader.Today.Closing.LastLine, FinishClosing);
         }
 
-        /// <summary>보던 창을 그대로 둔 채 연락처 번호 index의 말 key를 예약한다. 그 대화를 볼 때 받기 시작하고, 수신이 끝나면 complete를 실행한다.</summary>
+        /// <summary>보던 창을 그대로 둔 채 연락처 번호 index의 말 key를 예약한다. 첫 줄은 바로 오고 나머지는 그 대화를 보는 동안 온다. 수신이 끝나면 complete를 실행한다.</summary>
         internal void ReceiveWantedLine(int index, LocalizedString key, System.Action complete) =>
-            ReceiveLines(index, key, _reader.Today, complete, canStart: () => Viewing(index));
-
-        /// <summary>글이 도착하기 전에 index의 동료에게서 연락이 왔음을 소리와 안 읽은 수, 깜박이는 이름으로 알리고, 대화를 열 때까지 곧 받을 말 key의 첫 줄을 알림에 띄워 둔다.</summary>
-        internal void Announce(int index, LocalizedString key)
-        {
-            CaseDay day = _reader.Today;
-            Conversation thread = _threads[index];
-            thread.FirstMessageUnread = true;
-            thread.Unread++;
-            RefreshContacts();
-            _desktop.Alert.Show(index, day.DocumentOf(_contacts[index]).Title, () => LinesOf(day, _reader.ClockOf(day), key, null)[0], true);
-            GameSound.Play(SoundCue.ChatArrive);
-        }
+            ReceiveLines(index, key, _reader.Today, complete, canStart: () => Viewing(index) || (!Quiet && !InBriefing), waits: true);
 
         /// <summary>강연수의 대화에 오늘의 수배 전단 파일을 저장한다.</summary>
         private void FinishWanted() => CompleteTransfer(_threads[Partner], FileOf(_reader.Today, CaseFile.WANTED));
@@ -763,9 +751,9 @@ namespace EyeMaze
             ReceiveLines(_contact, key, _reader.Day, complete,
                 facility == null ? null : () => facility.GetLocalizedString(), cue: cue, report: InBriefing ? _reportLines.Of(_reader.MapCase) : null);
 
-        /// <summary>canStart가 허용하면 사건 day의 지점 cue를 첫 줄에 적용해 index 대화에 key와 빈칸에 넣을 말 filler를 기록하고 complete를 호출한다. 출동 보고의 글이면 report에도 담는다.</summary>
+        /// <summary>canStart가 허용하면 사건 day의 지점 cue를 첫 줄에 적용해 index 대화에 key와 빈칸에 넣을 말 filler를 기록하고 complete를 호출한다. 출동 보고의 글이면 report에도 담는다. waits가 참이면 첫 줄만 바로 보내 대화를 열 때까지 알림을 띄워 두고, 나머지는 그 대화를 보는 동안 보낸다.</summary>
         private void ReceiveLines(int index, LocalizedString key, CaseDay day, System.Action complete = null, System.Func<string> filler = null,
-            System.Func<bool> canStart = null, string cue = null, List<System.Func<string>> report = null)
+            System.Func<bool> canStart = null, string cue = null, List<System.Func<string>> report = null, bool waits = false)
         {
             Conversation thread = _threads[index];
             string contact = _contacts[index];
@@ -797,6 +785,7 @@ namespace EyeMaze
                 if (Current == thread) _log.Show(thread.Messages, incoming: line.Length, duration: duration);
                 else if (thread.Messages.Count == 1) thread.FirstMessageUnread = true;
                 if (Current == thread && InFront) return;
+                thread.FirstMessageUnread |= waits;
                 thread.Unread++;
                 RefreshContacts();
                 // 판독하는 동안 받은 글은 안 읽은 수만 늘리고, 떠 있던 알림도 내린다.
@@ -814,12 +803,12 @@ namespace EyeMaze
                 {
                     string[] lines = LinesOf(day, time, key, filler);
                     return lines[Mathf.Min(row, lines.Length - 1)];
-                });
+                }, waits);
             }, () =>
             {
                 thread.Pending--;
                 complete?.Invoke();
-            }, canStart);
+            }, canStart, waits ? () => Viewing(index) : null);
         }
 
         /// <summary>수신 당시 사건 day와 시각 time, 현재 언어로 읽은 filler를 대사 key에 넣은 글을 줄마다 나눠 반환한다.</summary>

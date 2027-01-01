@@ -75,13 +75,11 @@ namespace EyeMaze
             return true;
         }
 
-        /// <summary>첫 연락을 예약하고, 그 대화를 보고 있지 않으면 연락이 왔다고 알린다.</summary>
+        /// <summary>대화를 시작한 것으로 남기고 첫 연락을 예약한다.</summary>
         private void Call()
         {
             Active = true;
             Receive();
-            // 알림에 곧 받을 첫 말을 함께 넘긴다.
-            if (!_messenger.Viewing(Contact)) _messenger.Announce(Contact, _sent < _exchanges.Length ? _exchanges[_sent].Message : _lastLine);
         }
 
         /// <summary>상대가 쓰는 중이면 그 글을 모두 보이고, 답장이 준비됐으면 보낸 뒤 다음 연락을 받는다. 한 프레임에 한 번만 처리한다.</summary>
