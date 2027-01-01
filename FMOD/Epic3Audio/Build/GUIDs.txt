@@ -37,6 +37,7 @@
 {34ca0120-2d02-4bd9-b457-85d4105840b2} event:/SFX/DispatchB5
 {046756de-0d01-47b3-b762-490572a17121} event:/SFX/DispatchB7
 {d205ebd1-c5ed-4551-8709-d2ffc53f2d29} event:/SFX/DispatchC6
+{17b037d4-6081-412f-846b-7815977aaada} event:/SFX/DispatchC7
 {df96c10a-9d1b-46fd-8cc8-d6eb68848d68} event:/SFX/DispatchC8
 {ff0454fa-e366-4088-8cd0-99acd921e935} event:/SFX/DispatchD7
 {046aac1a-aa02-455f-87e6-3f00504f937d} event:/SFX/DispatchJ4
@@ -51,6 +52,7 @@
 {2194cde8-e6f2-49c6-9be3-b05b65b80131} event:/SFX/DoorPound
 {72d26424-92fc-42a5-b86f-3ed9805a65e9} event:/SFX/DoorSteps
 {20f6817d-8538-48d3-a322-0773b086641f} event:/SFX/EvidenceArrive
+{cc1d5dd8-0ebd-4532-b83f-1592ed751719} event:/SFX/EyeData
 {1dc0dd14-a1ff-4396-8edc-1fbdfd40b643} event:/SFX/FragmentPick
 {ae65e106-0fb8-41cd-a4b0-d7b60548236e} event:/SFX/GameOverRetry
 {ae3df2da-c792-428c-99e5-c33f851d9e9e} event:/SFX/GlimpseFocus

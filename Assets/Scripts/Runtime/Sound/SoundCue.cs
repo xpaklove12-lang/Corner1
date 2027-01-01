@@ -218,5 +218,9 @@ namespace EyeMaze
         DoorArrest,
         /// <summary>출동 장면 D7의 현장 소리. 유리 천장이 있는 실내 수영장, 젖은 타일과 고인 물</summary>
         DispatchD7,
+        /// <summary>출동 장면 C7의 현장 소리. 밤의 버려진 온실, 흙바닥과 비닐</summary>
+        DispatchC7,
+        /// <summary>수사실 장비: 처음 보는 눈이 0과 1로 번지기 시작한다. 숫자가 걷힐 때 잦아든다</summary>
+        EyeData,
     }
 }

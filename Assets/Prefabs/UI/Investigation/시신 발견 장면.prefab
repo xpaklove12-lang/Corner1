@@ -192,6 +192,11 @@ MonoBehaviour:
     _sound: 86
     _lead: 3.15
     _letters: {fileID: 11400000, guid: 4abf14961b3895942977810ee9bc8c32, type: 2}
+  - _block: C7
+    _video: {fileID: 32900000, guid: b4137f019f99433db7ce8f55ae31909b, type: 3}
+    _sound: 109
+    _lead: 2.6
+    _letters: {fileID: 0}
   _darkenSeconds: 1.2
   _silenceSeconds: 0.9
   _leadSeconds: 0.9
