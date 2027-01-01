@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -84,6 +85,8 @@ namespace EyeMaze
 
         private WantedList List => _calendar.Today.WantedList;
         internal DesktopWindow Window => GetComponent<DesktopWindow>();
+        /// <summary>몽타주가 맞는데 맞는 수배자가 없다고 나오면 몽타주의 월드 좌표를 한 번 알린다.</summary>
+        internal event Action<Vector3> MontageKept;
         /// <summary>맞는 사람을 보고했는지</summary>
         internal bool Solved { get; private set; }
 
@@ -148,12 +151,13 @@ namespace EyeMaze
                 answer, () => NameOf(suspect), () => ReceiveAnswer(suspect));
         }
 
-        /// <summary>대조가 끝나면 결과를 보이고, 맞는 수배자가 없으면 하루를 마치는 강연수와의 대화를 한 번만 예약한다.</summary>
+        /// <summary>대조가 끝나면 결과를 보이고, 맞는 수배자가 없으면 몽타주를 단서로 남기고 하루를 마치는 강연수와의 대화를 한 번만 예약한다.</summary>
         private void FinishLookup()
         {
             Refresh();
             if (!_missing || _missingCalled) return;
             _missingCalled = true;
+            MontageKept?.Invoke(_montage.transform.position);
             _messenger.FinishWithoutMatch(List);
         }
 
@@ -182,7 +186,7 @@ namespace EyeMaze
         private void Restart()
         {
             _cleared.Clear();
-            System.Array.Clear(_parts, 0, _parts.Length);
+            Array.Clear(_parts, 0, _parts.Length);
             _found = NONE;
             _waiting = false;
             _band.ResetPlace();

@@ -1101,6 +1101,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 912667504628559423}
     - target: {fileID: 1958964431345808017, guid: ffe0272f38cecbf4fb13070a2ac4e6a7, type: 3}
+      propertyPath: _finder
+      value: 
+      objectReference: {fileID: 7284812875351564176}
+    - target: {fileID: 1958964431345808017, guid: ffe0272f38cecbf4fb13070a2ac4e6a7, type: 3}
       propertyPath: _survey
       value: 
       objectReference: {fileID: 8349251068847863326}
@@ -1717,6 +1721,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &501515479648843133 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3375896412928251379, guid: 8a3894c5ca192f34bba5e6db76dd1c85, type: 3}
+  m_PrefabInstance: {fileID: 2894735172149616782}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80624a2bcec769c4d9d6d52a5d57fd0e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.HeightRuler
 --- !u!224 &697747831473795058 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2414720747508715388, guid: 8a3894c5ca192f34bba5e6db76dd1c85, type: 3}
@@ -1927,6 +1942,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8540845085259130591, guid: 8a3894c5ca192f34bba5e6db76dd1c85, type: 3}
   m_PrefabInstance: {fileID: 2894735172149616782}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7284812875351564176 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5563336404769652510, guid: 8a3894c5ca192f34bba5e6db76dd1c85, type: 3}
+  m_PrefabInstance: {fileID: 2894735172149616782}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 242233f345bfe5040922a0d33c06a22e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.ClueFinder
 --- !u!224 &7393895664124948162 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5670118396079459916, guid: 8a3894c5ca192f34bba5e6db76dd1c85, type: 3}
@@ -2469,14 +2495,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48526cac5475498ea8cbe69a3a10bd89, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.FoundCutscene
---- !u!114 &501515479648843133 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3375896412928251379, guid: 8a3894c5ca192f34bba5e6db76dd1c85, type: 3}
-  m_PrefabInstance: {fileID: 2894735172149616782}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 80624a2bcec769c4d9d6d52a5d57fd0e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.HeightRuler

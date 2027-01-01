@@ -359,8 +359,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001834
-    m_Localized: "\uACBD\uCC30 \uC790\uB8CC \uAC80\uC0C9\uC744 \uC5F4\uC5B4 \uB450\uC5C8\uC2B5\uB2C8\uB2E4.\n\uC5BC\uAD74\uC774
-      \uCC0D\uD78C \uC0AC\uC9C4\uC744 \uB123\uC5B4 \uBCF4\uC2ED\uC2DC\uC624."
+    m_Localized: "\uACBD\uCC30 \uC790\uB8CC \uAC80\uC0C9 \uD504\uB85C\uADF8\uB7A8\uC744
+      \uB2E4\uC2DC \uBCF4\uB0C5\uB2C8\uB2E4.\n\uC5BC\uAD74\uC774 \uCC0D\uD78C \uC0AC\uC9C4\uC744
+      \uB123\uC5B4 \uBCF4\uC2ED\uC2DC\uC624."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001835

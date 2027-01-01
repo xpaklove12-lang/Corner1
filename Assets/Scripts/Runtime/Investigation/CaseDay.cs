@@ -3,6 +3,7 @@ using System.Linq;
 
 using UnityEngine;
 using UnityEngine.Localization;
+using UnityEngine.UI;
 
 namespace EyeMaze
 {
@@ -56,8 +57,10 @@ namespace EyeMaze
             [SerializeField, Range(1f, 4f)] private float _zoom = 1f;
             [Tooltip("기억을 떠올릴 때 눈을 깜빡이며 차례로 볼 곳. 비우면 눈을 한 번 떠 사진 전체를 본다")]
             [SerializeField] private Look[] _looks = Array.Empty<Look>();
-            [Tooltip("켜면 까마귀가 찍힌 사진이다. 경찰 자료 검색에서 이 눈의 칸에 맞는 사진이 된다")]
+            [Tooltip("켜면 까마귀가 찍힌 사진이다. 여기서 얻은 단서 그림이 까마귀 폴더에 들어간다")]
             [SerializeField] private bool _showsCrow;
+            [Tooltip("까마귀가 찍힌 사진에서 얻는 범인의 단서")]
+            [SerializeField] private Clue _clue = new Clue();
             [Tooltip("키를 잴 사람. 결과 글을 비우면 재지 않는 사진이다")]
             [SerializeField] private Figure _figure = new Figure();
 
@@ -70,7 +73,57 @@ namespace EyeMaze
             internal float Zoom => _zoom;
             internal Look[] Looks => _looks;
             internal bool ShowsCrow => _showsCrow;
+            internal Clue Clue => _clue;
             internal Figure Figure => _figure;
+
+            /// <summary>이 사진을 _center와 _zoom에 맞춰 picture에 보인다.</summary>
+            internal void Print(RawImage picture)
+            {
+                picture.texture = PicturePrinter.Of(_photo);
+                // 사진 재질은 색을 보여 줄 자리와 배율로 읽는다.
+                picture.color = new Color(_center.x, _center.y, 1f / _zoom, 1f);
+            }
+        }
+
+        /// <summary>까마귀의 단서를 얻는 방법</summary>
+        internal enum ClueSource
+        {
+            /// <summary>사진을 받은 뒤 크게 열어 눌러 찾는다</summary>
+            Photo,
+            /// <summary>사진 속 사람의 키를 재면 바로 얻는다</summary>
+            Height,
+            /// <summary>몽타주를 맞추면 얻는다</summary>
+            Montage
+        }
+
+        /// <summary>까마귀가 찍힌 사진에서 얻는 범인의 단서</summary>
+        [Serializable]
+        internal sealed class Clue
+        {
+            [SerializeField] private ClueSource _source;
+            [SerializeField] private LocalizedString _name = new LocalizedString();
+            [Tooltip("범인에 대해 알려 주는 것")]
+            [SerializeField] private LocalizedString _meaning = new LocalizedString();
+            [Tooltip("폴더에 들어가는 단서 그림")]
+            [SerializeField] private Texture2D _picture;
+            [Tooltip("사진에서 찾을 때 누르는 범위. 사진의 왼쪽 아래가 (0, 0), 오른쪽 위가 (1, 1)이다")]
+            [SerializeField] private Rect _area;
+
+            internal ClueSource Source => _source;
+            internal LocalizedString Name => _name;
+            internal LocalizedString Meaning => _meaning;
+            internal Rect Area => _area;
+
+            /// <summary>단서의 이름과 뜻을 현재 언어의 한 줄로 이어 반환한다.</summary>
+            internal string Describe() => $"{_name.GetLocalizedString()} - {_meaning.GetLocalizedString()}";
+
+            /// <summary>단서 그림 전체를 picture에 보인다.</summary>
+            internal void Print(RawImage picture)
+            {
+                picture.texture = _picture;
+                // 사진 재질은 색을 보여 줄 자리와 배율로 읽는다.
+                picture.color = new Color(.5f, .5f, 1f, 1f);
+            }
         }
 
         /// <summary>사진에서 키를 잴 사람과 옆에 놓인 높이를 아는 물건의 자리. 사진의 왼쪽 아래가 (0, 0), 오른쪽 위가 (1, 1)이다</summary>
@@ -318,6 +371,8 @@ namespace EyeMaze
         /// <summary>이 눈에서 받는 사진 수</summary>
         internal int PhotoTotal => _groups * PhotosPerGroup;
         internal Frame[] Frames => _frames;
+        /// <summary>이 눈에서 까마귀가 찍힌 사진. 없으면 null이다</summary>
+        internal Shot CrowShot => _frames.SelectMany(frame => frame.Photos).Take(PhotoTotal).FirstOrDefault(shot => shot.ShowsCrow);
         internal Belonging[] Belongings => _belongings;
         internal float BelongingsDelay => _belongingsDelay;
         internal DesktopApps Apps => _apps;

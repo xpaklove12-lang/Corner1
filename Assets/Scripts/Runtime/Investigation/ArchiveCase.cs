@@ -19,6 +19,27 @@ namespace EyeMaze
             internal LocalizedString Text => _text;
         }
 
+        /// <summary>눈 사진 한 장에서 찾는 물건이나 사람</summary>
+        [System.Serializable]
+        internal sealed class Subject
+        {
+            [Tooltip("오늘 받은 눈 사진의 순서. 1부터 센다")]
+            [SerializeField, Min(1)] private int _photo = 1;
+            [Tooltip("찾는 것의 이름")]
+            [SerializeField] private LocalizedString _name = new LocalizedString();
+            [Tooltip("찾는 것의 가운데 자리. 왼쪽 아래가 0, 오른쪽 위가 1이다")]
+            [SerializeField] private Vector2 _center = new Vector2(0.5f, 0.5f);
+            [SerializeField, Range(1f, 8f)] private float _zoom = 2f;
+            [Tooltip("켜면 눈의 주인과 상관없는 기사만 실린 면이 나온다")]
+            [SerializeField] private bool _unrelated;
+
+            internal int Photo => _photo;
+            internal LocalizedString Name => _name;
+            internal bool Unrelated => _unrelated;
+            /// <summary>찾는 것을 확대해 보일 때 사진 재질에 넘기는 색. 빨강과 초록은 자리, 파랑은 보이는 범위다</summary>
+            internal Color View => new Color(_center.x, _center.y, 1f / _zoom, 1f);
+        }
+
         [Header("검색에 앞선 대화 (강연수)")]
         [Tooltip("안구 기록을 모두 쓴 뒤 강연수와 주고받는 말. 오늘의 눈으로 기사를 찾는 날에는 쓰지 않는다")]
         [SerializeField] private CaseDay.Exchange[] _partnerTalk = new CaseDay.Exchange[0];
@@ -32,23 +53,13 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _callLine = new LocalizedString();
 
         [Header("오늘의 눈으로 찾는 기사")]
-        [Tooltip("오늘 받은 눈 사진 가운데 기사를 찾아 주는 사진의 순서. 1부터 센다. 0이면 이제까지의 눈마다 까마귀가 찍힌 사진을 모두 넣고, 찾은 단체 사진에서 사람을 고른다")]
+        [Tooltip("오늘 받은 눈 사진 가운데 기사를 찾아 주는 사진의 순서. 1부터 센다. 0이면 까마귀 폴더의 단서로 찾고, 찾은 기사의 사진에서 단서와 같은 곳을 맞춘다")]
         [SerializeField, Min(0)] private int _photo;
         [Tooltip("찾은 뒤 기사 옆에 보일 얼굴의 자리. 왼쪽 아래가 0, 오른쪽 위가 1이다")]
         [SerializeField] private Vector2 _faceCenter = new Vector2(0.5f, 0.5f);
         [SerializeField, Range(1f, 8f)] private float _faceZoom = 1f;
-
-        [Header("사진에서 고르는 사람")]
-        [Tooltip("찾는 얼굴의 몽타주를 읽을 수배 전단 자료. 오늘의 눈으로 기사를 찾는 날에는 비운다")]
-        [SerializeField] private WantedList _montage;
-        [Tooltip("단체 사진의 왼쪽부터 센 정답의 순서. 1부터 센다")]
-        [SerializeField, Min(1)] private int _answer = 1;
-        [Tooltip("틀린 사람을 이만큼 확정하면 수사에서 제외된다")]
-        [SerializeField, Min(1)] private int _chances = 2;
-        [Tooltip("틀린 사람을 확정했지만 기회가 남았을 때 오세림의 말")]
-        [SerializeField] private LocalizedString _wrong = new LocalizedString();
-        [Tooltip("틀린 사람을 확정해 기회가 다 떨어졌을 때 오세림의 말")]
-        [SerializeField] private LocalizedString _removed = new LocalizedString();
+        [Tooltip("사진마다 찾는 것. 채우면 위의 순서와 얼굴 자리 대신 이것을 쓰고, 여기에 없는 사진으로는 찾지 못한다")]
+        [SerializeField] private Subject[] _subjects = new Subject[0];
 
         [Header("맞는 사람을 찾은 뒤의 대화")]
         [SerializeField] private CaseDay.Exchange[] _foundTalk = new CaseDay.Exchange[0];
@@ -70,13 +81,8 @@ namespace EyeMaze
 
         internal CaseDay.Exchange[] PartnerTalk => _partnerTalk;
         internal LocalizedString PartnerLine => _partnerLine;
-        /// <summary>찾는 얼굴의 몽타주가 적힌 수배 전단 자료</summary>
-        internal WantedList Montage => _montage;
         internal CaseDay.Exchange[] CallTalk => _callTalk;
         internal LocalizedString CallLine => _callLine;
-        internal int Chances => _chances;
-        internal LocalizedString WrongReply => _wrong;
-        internal LocalizedString RemovedReply => _removed;
         internal CaseDay.Exchange[] FoundTalk => _foundTalk;
         internal LocalizedString FoundLine => _foundLine;
         internal PressLine[] PressLines => _pressLines;
@@ -89,10 +95,10 @@ namespace EyeMaze
         /// <summary>찾은 얼굴을 보일 때 사진 재질에 넘기는 색. 빨강과 초록은 자리, 파랑은 보이는 범위다</summary>
         internal Color FaceView => new Color(_faceCenter.x, _faceCenter.y, 1f / _faceZoom, 1f);
 
-        /// <summary>사진 shot이 찾는 사진이면 참을 반환한다. number는 그 눈에서 1부터 센 사진의 순서다.</summary>
-        internal bool Accepts(CaseDay.Shot shot, int number) => OnePhoto ? number == _photo : shot.ShowsCrow;
+        /// <summary>오늘 받은 number번째 사진으로 기사를 찾을 수 있으면 참을 반환한다. number는 1부터 센다.</summary>
+        internal bool Accepts(int number) => _subjects.Length > 0 ? SubjectOf(number) != null : number == _photo;
 
-        /// <summary>단체 사진의 왼쪽부터 센 번호 person(0부터)이 찾는 사람이면 참을 반환한다.</summary>
-        internal bool Matches(int person) => person == _answer - 1;
+        /// <summary>오늘 받은 number번째 사진에서 찾는 것을 반환한다. 정해 둔 것이 없으면 null이다.</summary>
+        internal Subject SubjectOf(int number) => System.Array.Find(_subjects, subject => subject.Photo == number);
     }
 }

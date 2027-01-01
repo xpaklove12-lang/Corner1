@@ -1050,18 +1050,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613200000000033
-    m_Localized: 'A similar face was found.
+    m_Localized: 'Possible match found.
 
-      The photo is too rough to tell
-      who it is.
+      The photo is too blurred to identify
+      him.
 
-      Pick a person in the photo.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613200000000034
-    m_Localized: 'Not that person.
-
-      One more mistake and you will be removed.'
+      Click what matches the clues.'
     m_Metadata:
       m_Items: []
   - m_Id: 613200000000035
@@ -1074,10 +1068,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613200000000037
     m_Localized: View Article
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613200000000038
-    m_Localized: Confirm Person
     m_Metadata:
       m_Items: []
   - m_Id: 613200000000039
@@ -1160,19 +1150,6 @@ MonoBehaviour:
     m_Localized: No. {0}
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001703
-    m_Localized: None of the photos match.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001702
-    m_Localized: 'Matches: {0}. Choose the others again.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001701
-    m_Localized: From the Eye Photos folder, drag in one photo per eye that shows
-      the same person.
-    m_Metadata:
-      m_Items: []
   - m_Id: 613300000001705
     m_Localized: Choose Photos
     m_Metadata:
@@ -1206,7 +1183,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001820
-    m_Localized: POLICE
+    m_Localized: PHOTO STUDIO
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001840
@@ -1269,15 +1246,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002710
-    m_Localized: From the Eye Photos folder, drag one photo into the slot.
+    m_Localized: From the Eye Photos folder, drag one photo from No. 6 into the slot.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002711
     m_Localized: Selected Photo
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002712
-    m_Localized: Find a clue in the article photo that confirms whose eye this is.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002713
@@ -1286,6 +1259,136 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613300000002714
     m_Localized: It's the same tattoo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002716
+    m_Localized: 'Looking for: {0}
+
+      Searching the newspapers.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002717
+    m_Localized: 'Looking for: {0}
+
+      Something similar is on this page.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002718
+    m_Localized: 'Looking for: {0}
+
+      Click anything similar in the photo.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002722
+    m_Localized: View Full Page
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002723
+    m_Localized: flower tattoo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002724
+    m_Localized: chair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002740
+    m_Localized: Key Clues
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002741
+    m_Localized: The Crow is in this photo. Click a clue to the killer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002742
+    m_Localized: Searching the newspapers with 5 clues.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002743
+    m_Localized: Height
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002744
+    m_Localized: Left hand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002745
+    m_Localized: Thick ring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002749
+    m_Localized: Tall, about 184 cm.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002747
+    m_Localized: Composite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002748
+    m_Localized: Wristwatch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002750
+    m_Localized: Holds things in the left hand.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002751
+    m_Localized: Wears a thick ring.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002752
+    m_Localized: Has a wide, square jaw.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002753
+    m_Localized: Wears a big, black, square watch.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002754
+    m_Localized: Saving the clue to the Key Clues folder.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002755
+    m_Localized: From the Key Clues folder, drag all 5 clues into the slots.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002756
+    m_Localized: Clues
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002757
+    m_Localized: View Clues
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002758
+    m_Localized: '{0}: match
+
+
+      {1} of {2} clues match.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002761
+    m_Localized: Find Clue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002762
+    m_Localized: First, find the clue in the photo of the Crow.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002764
+    m_Localized: Police personnel file   Kang Yeonsu, 184 cm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002765
+    m_Localized: Change Photo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002780
+    m_Localized: 'Possible match found.
+
+      The photos are too blurred to identify
+      him.
+
+      Click a photo to enlarge its article.'
     m_Metadata:
       m_Items: []
   references:

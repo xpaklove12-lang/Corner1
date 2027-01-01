@@ -17,6 +17,9 @@ namespace EyeMaze
         // 대화 속 망막 파일의 번호. 이 번호부터 눈의 순서대로 매겨 받은 문서의 번호와 구분한다.
         private const int PROFILE_LINK = 999;
         private const int LENS_LINK = 1000;
+        // 대화 속 프로그램의 번호. 망막 파일의 번호보다 뒤에 둔다.
+        private const int ARCHIVE_LINK = 2000;
+        private const int SUBMISSION_LINK = 2001;
 
         private sealed class Conversation
         {
@@ -108,11 +111,7 @@ namespace EyeMaze
 
         [Header("수배 전단 대화")]
         [SerializeField] private WantedTalk _wantedTalk;
-        // 경찰 자료에서 틀린 사람을 확정했을 때 받은 글. 다시 하기를 누르면 이 글만 지운다
-        private readonly List<System.Func<string>> _rejectionLines = new();
-
-        /// <summary>오세림의 연락을 받아 오늘의 눈으로 기사를 찾을 수 있는지</summary>
-        internal bool ArchiveReady { get; private set; }
+        private bool _archiveSent;
 
         [Header("받은 파일")]
         [SerializeField] private EvidenceReader _reader;
@@ -572,16 +571,25 @@ namespace EyeMaze
             _identity.TryFinishDay();
         }
 
-        /// <summary>경찰 자료 검색을 알려 주는 오세림과의 대화를 archive에서 읽어 예약하고, 끝나면 검색 창에 archive를 넘기고 바탕 화면에 검색 아이콘을 내놓는다.</summary>
+        /// <summary>경찰 자료 검색을 알려 주는 오세림과의 대화를 archive에서 읽어 예약하고, 끝나면 검색 창에 archive를 넘긴다. 오늘 처음이면 대화에 검색 프로그램을 남기고 _archiveSent를 바꾼다.</summary>
         private void CallArchive(ArchiveCase archive) =>
             _wantedTalk.Begin(ReadingRoom, _reader, archive.CallTalk, archive.CallLine, () =>
             {
-                ArchiveReady = true;
                 _desktop.PrepareArchive(archive);
-                _desktop.RefreshApps();
+                if (_archiveSent) return;
+                _archiveSent = true;
+                SendProgram(ARCHIVE_LINK, () => _desktop.ArchiveProgram);
             });
 
-        /// <summary>맞는 수배자가 없다고 나온 뒤 강연수와 주고받을 말을 list에서 읽어 예약하고, 다 읽으면 하루를 마치게 한다.</summary>
+        /// <summary>오세림의 대화에 누르면 실행되는 프로그램 카드를 남긴다. 카드 번호 link와 현재 언어의 파일 이름을 주는 name을 사용한다.</summary>
+        private void SendProgram(int link, System.Func<string> name)
+        {
+            Conversation thread = _threads[ReadingRoom];
+            thread.Messages.Add(() => _log.FileCard(link, name(), _textView.GetLocalizedString()));
+            if (Current == thread) _log.Show(thread.Messages);
+        }
+
+        /// <summary>맞는 수배자가 없다고 나온 뒤 강연수와 주고받을 말을 list에서 읽어 예약하고, 다 읽으면 안구 기록을 쓰고 하루를 마치게 한다.</summary>
         internal void FinishWithoutMatch(WantedList list) =>
             _wantedTalk.Begin(Partner, _reader, list.MissingTalk, list.MissingLine, FinishClosing);
 
@@ -592,19 +600,13 @@ namespace EyeMaze
             _wantedTalk.Begin(Lab, _reader, _reader.Today.Closing.MeetTalk, new LocalizedString(), MeetOwner);
         }
 
-        /// <summary>경찰 자료에서 틀린 사람을 확정하면 오세림의 대화를 맨 앞에 열고, 답 answer를 모두 받으면 complete를 실행한다.</summary>
-        internal void RejectArchive(LocalizedString answer, System.Action complete)
-        {
-            BringToFront();
-            SelectContact(ReadingRoom);
-            _log.Latest();
-            ReceiveLines(ReadingRoom, answer, _reader.Today, complete, report: _rejectionLines);
-        }
-
-        /// <summary>경찰 자료에서 맞는 사람을 찾은 뒤 archive에 적힌 오세림과의 대화를 예약하고, 이어서 증거를 제출한 뒤 한서진의 체포 소식을 받게 한다.</summary>
+        /// <summary>경찰 자료에서 맞는 사람을 찾은 뒤 archive에 적힌 오세림과의 대화를 예약하고, 이어서 대화에 남긴 프로그램으로 증거를 제출하고 한서진의 체포 소식을 받은 뒤 안구 기록을 쓰고 하루를 마치게 한다.</summary>
         internal void FinishArchive(ArchiveCase archive) =>
             _wantedTalk.Begin(ReadingRoom, _reader, archive.FoundTalk, archive.FoundLine, () =>
-                _desktop.BeginSubmission(archive, () => _wantedTalk.Begin(Lab, _reader, archive.ArrestTalk, archive.ArrestLine, FinishClosing)));
+            {
+                _desktop.BeginSubmission(archive, () => _wantedTalk.Begin(Lab, _reader, archive.ArrestTalk, archive.ArrestLine, FinishClosing));
+                SendProgram(SUBMISSION_LINK, () => _desktop.SubmissionProgram);
+            });
 
         /// <summary>살아 있는 눈 주인의 소지품을 한서진에게서 받은 뒤 눈 주인의 말, 오세림의 고백, 종결 기록이 차례로 오게 한다. 할 말은 오늘의 종결 자료에서 읽는다.</summary>
         private void MeetOwner()
@@ -676,16 +678,6 @@ namespace EyeMaze
             _desktop.OpenWanted();
         });
 
-        /// <summary>오늘 수사에서 제외되는 장면과 게임오버 창을 이어 보이고, 다시 하기를 누르면 틀렸을 때 받은 글을 지우고 restart를 실행한 뒤 경찰 자료 검색 창을 맨 앞에 연다.</summary>
-        internal void DismissArchive(System.Action restart) => _report.Dismiss(_reader.Today.Number, () =>
-        {
-            _threads[ReadingRoom].Messages.RemoveAll(_rejectionLines.Contains);
-            _rejectionLines.Clear();
-            _log.Show(Current.Messages, true);
-            restart();
-            _desktop.OpenArchive();
-        });
-
         /// <summary>열린 대화에서 수신 중인 글을 모두 표시하고 이번 입력을 전체 보기에 썼는지 반환한다.</summary>
         internal bool RevealIncoming()
         {
@@ -703,10 +695,12 @@ namespace EyeMaze
             else Confirm();
         }
 
-        /// <summary>대화에서 누른 파일 번호 file의 문서를 연다. 망막 파일이면 그 눈의 판독이나 사진으로 간다.</summary>
+        /// <summary>대화에서 누른 파일 번호 file의 문서를 연다. 망막 파일이면 그 눈의 판독이나 사진으로 가고, 프로그램이면 그 창을 연다.</summary>
         private void OpenLinked(int file)
         {
             if (file == PROFILE_LINK) _desktop.OpenProfile();
+            else if (file == ARCHIVE_LINK) _desktop.OpenArchive();
+            else if (file == SUBMISSION_LINK) _desktop.OpenSubmission();
             else if (file >= LENS_LINK) _desktop.OpenLens(file - LENS_LINK);
             else _desktop.OpenReceived(_documents[file]);
         }

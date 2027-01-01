@@ -34,6 +34,8 @@ namespace EyeMaze
             internal int KeptSlot { get; set; }
             // 사진 속 사람의 키를 쟀는지
             internal bool Measured { get; set; }
+            // 사진에서 까마귀의 단서를 얻었는지
+            internal bool ClueKept { get; set; }
         }
 
         [Header("현지화 문구")]
@@ -78,6 +80,8 @@ namespace EyeMaze
         private Progress Now => _cases.Of(Day);
         private Outing Trip => _outings.Of(MapCase);
         internal event System.Action PhotoReceived;
+        /// <summary>사진에서 까마귀의 단서를 얻으면 그 눈과 단서 그림이 떠날 월드 좌표를 알린다.</summary>
+        internal event System.Action<CaseDay, Vector3> ClueFound;
         internal int PhotoCount => Now.Photos;
         internal bool SiteFound => Trip.Found;
         internal CaseDay Day => _calendar.Current;
@@ -253,6 +257,16 @@ namespace EyeMaze
 
         /// <summary>지금 보는 눈의 사진 속 사람의 키를 잰 것으로 남긴다.</summary>
         internal void MarkMeasured() => Now.Measured = true;
+
+        /// <summary>눈 day의 사진에서 까마귀의 단서를 이미 얻었으면 참을 반환한다.</summary>
+        internal bool HasClue(CaseDay day) => _cases.Of(day).ClueKept;
+
+        /// <summary>눈 day의 사진에서 까마귀의 단서를 얻은 것으로 남기고, 단서 그림이 떠날 월드 좌표 from과 함께 알린다.</summary>
+        internal void KeepClue(CaseDay day, Vector3 from)
+        {
+            _cases.Of(day).ClueKept = true;
+            ClueFound?.Invoke(day, from);
+        }
 
         /// <summary>사건 day에서 받은 사진 수를 반환한다.</summary>
         internal int PhotosOf(CaseDay day) => _cases.Of(day).Photos;

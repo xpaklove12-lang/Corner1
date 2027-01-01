@@ -908,6 +908,51 @@ MonoBehaviour:
         _glare: 0
         _holdSeconds: 0.5
       _showsCrow: 0
+      _clue:
+        _source: 0
+        _name:
+          m_TableReference:
+            m_TableCollectionName: 
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        _meaning:
+          m_TableReference:
+            m_TableCollectionName: 
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        _picture: {fileID: 0}
+        _area:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+      _figure:
+        _head: 0
+        _feet: 0
+        _marker:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+        _result:
+          m_TableReference:
+            m_TableCollectionName: 
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
     - _survey:
         m_TableReference:
           m_TableCollectionName: GUID:2741d4e53447a6640958270bdcd7c9e8
@@ -976,6 +1021,51 @@ MonoBehaviour:
         _glare: 0
         _holdSeconds: 0.5
       _showsCrow: 0
+      _clue:
+        _source: 0
+        _name:
+          m_TableReference:
+            m_TableCollectionName: 
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        _meaning:
+          m_TableReference:
+            m_TableCollectionName: 
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        _picture: {fileID: 0}
+        _area:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+      _figure:
+        _head: 0
+        _feet: 0
+        _marker:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+        _result:
+          m_TableReference:
+            m_TableCollectionName: 
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
     - _survey:
         m_TableReference:
           m_TableCollectionName: GUID:2741d4e53447a6640958270bdcd7c9e8
@@ -1044,6 +1134,51 @@ MonoBehaviour:
         _glare: 0
         _holdSeconds: 0.5
       _showsCrow: 1
+      _clue:
+        _source: 2
+        _name:
+          m_TableReference:
+            m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
+          m_TableEntryReference:
+            m_KeyId: 613300000002747
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        _meaning:
+          m_TableReference:
+            m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
+          m_TableEntryReference:
+            m_KeyId: 613300000002752
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        _picture: {fileID: 2800000, guid: 30c72b89b590413c9bd0237fe62df519, type: 3}
+        _area:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+      _figure:
+        _head: 0
+        _feet: 0
+        _marker:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+        _result:
+          m_TableReference:
+            m_TableCollectionName: 
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
     _point: {x: 237, y: 60}
   - _flag: case_gate
     _photos:
@@ -1088,6 +1223,51 @@ MonoBehaviour:
       _zoom: 2.45
       _looks: []
       _showsCrow: 0
+      _clue:
+        _source: 0
+        _name:
+          m_TableReference:
+            m_TableCollectionName: 
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        _meaning:
+          m_TableReference:
+            m_TableCollectionName: 
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        _picture: {fileID: 0}
+        _area:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+      _figure:
+        _head: 0
+        _feet: 0
+        _marker:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+        _result:
+          m_TableReference:
+            m_TableCollectionName: 
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
     - _survey:
         m_TableReference:
           m_TableCollectionName: 
@@ -1129,6 +1309,51 @@ MonoBehaviour:
       _zoom: 1
       _looks: []
       _showsCrow: 0
+      _clue:
+        _source: 0
+        _name:
+          m_TableReference:
+            m_TableCollectionName: 
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        _meaning:
+          m_TableReference:
+            m_TableCollectionName: 
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        _picture: {fileID: 0}
+        _area:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+      _figure:
+        _head: 0
+        _feet: 0
+        _marker:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+        _result:
+          m_TableReference:
+            m_TableCollectionName: 
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
     - _survey:
         m_TableReference:
           m_TableCollectionName: 
@@ -1170,6 +1395,51 @@ MonoBehaviour:
       _zoom: 1.65
       _looks: []
       _showsCrow: 0
+      _clue:
+        _source: 0
+        _name:
+          m_TableReference:
+            m_TableCollectionName: 
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        _meaning:
+          m_TableReference:
+            m_TableCollectionName: 
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        _picture: {fileID: 0}
+        _area:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+      _figure:
+        _head: 0
+        _feet: 0
+        _marker:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+        _result:
+          m_TableReference:
+            m_TableCollectionName: 
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
     _point: {x: 134, y: 21}
   - _flag: case_ticket
     _photos:
@@ -1214,6 +1484,51 @@ MonoBehaviour:
       _zoom: 1
       _looks: []
       _showsCrow: 0
+      _clue:
+        _source: 0
+        _name:
+          m_TableReference:
+            m_TableCollectionName: 
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        _meaning:
+          m_TableReference:
+            m_TableCollectionName: 
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        _picture: {fileID: 0}
+        _area:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+      _figure:
+        _head: 0
+        _feet: 0
+        _marker:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+        _result:
+          m_TableReference:
+            m_TableCollectionName: 
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
     - _survey:
         m_TableReference:
           m_TableCollectionName: 
@@ -1255,6 +1570,51 @@ MonoBehaviour:
       _zoom: 1
       _looks: []
       _showsCrow: 0
+      _clue:
+        _source: 0
+        _name:
+          m_TableReference:
+            m_TableCollectionName: 
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        _meaning:
+          m_TableReference:
+            m_TableCollectionName: 
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        _picture: {fileID: 0}
+        _area:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+      _figure:
+        _head: 0
+        _feet: 0
+        _marker:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+        _result:
+          m_TableReference:
+            m_TableCollectionName: 
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
     - _survey:
         m_TableReference:
           m_TableCollectionName: 
@@ -1296,6 +1656,51 @@ MonoBehaviour:
       _zoom: 1
       _looks: []
       _showsCrow: 0
+      _clue:
+        _source: 0
+        _name:
+          m_TableReference:
+            m_TableCollectionName: 
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        _meaning:
+          m_TableReference:
+            m_TableCollectionName: 
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        _picture: {fileID: 0}
+        _area:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+      _figure:
+        _head: 0
+        _feet: 0
+        _marker:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+        _result:
+          m_TableReference:
+            m_TableCollectionName: 
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
     _point: {x: 38, y: 65}
   _redMessage:
     m_TableReference:
@@ -1472,6 +1877,8 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
   _wantedList: {fileID: 11400000, guid: 0068a49386f74078bf4551e9e83388df, type: 2}
+  _ownerSearch: {fileID: 0}
+  _ownerTalk: []
   _archive: {fileID: 0}
   _eyeRecord: {fileID: 11400000, guid: 73b2143cd97cd504da7da57f71478b4f, type: 2}
   _closing: {fileID: 0}

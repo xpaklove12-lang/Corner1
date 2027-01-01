@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace EyeMaze
 {
-    /// <summary>안구 기록 창과 경찰 자료 검색 창에서 끌어 칸에 넣는 눈 사진 한 장. 누르거나 놓은 것을 창에 알리고 자리는 창이 정한다.</summary>
+    /// <summary>안구 기록 창과 경찰 자료 검색 창에서 끌어 칸에 넣는 눈 사진이나 단서 그림 한 장. 누르거나 놓은 것을 창에 알리고 자리는 창이 정한다.</summary>
     [RequireComponent(typeof(Button))]
     public sealed class RecordPhoto : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
     {
@@ -40,6 +40,9 @@ namespace EyeMaze
             // 사진 재질은 색을 보여 줄 자리와 배율로 읽는다.
             _picture.color = new Color(shot.Center.x, shot.Center.y, 1f / shot.Zoom, 1f);
         }
+
+        /// <summary>눈 사진 대신 거기서 얻은 단서 그림 clue를 보인다.</summary>
+        internal void Show(CaseDay.Clue clue) => clue.Print(_picture);
 
         /// <summary>사진을 칸 slot에 맞춰 넣는다. slot이 없으면 처음 자리와 크기로 돌려놓는다.</summary>
         internal void Place(RectTransform slot)

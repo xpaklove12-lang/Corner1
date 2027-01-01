@@ -28,6 +28,7 @@ namespace EyeMaze
         }
 
         private const string MAIL = "case.mail";
+        private const string PROGRAM = ".exe";
 
         [Header("현지화 문구")]
         [SerializeField] private LocalizedString _textNet;
@@ -40,6 +41,8 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _textSubmission;
         [SerializeField] private LocalizedString _textClosing;
         [SerializeField] private LocalizedString _textEyePhotos;
+        [Tooltip("까마귀 사진만 모은 폴더의 이름")]
+        [SerializeField] private LocalizedString _textCrowPhotos;
         private readonly LocalizedString _textMap = new("Desktop", "evidence.map");
 
         [Header("바탕 화면")]
@@ -76,6 +79,12 @@ namespace EyeMaze
         [SerializeField] private ClosingRecordWindow _closing;
         [SerializeField] private EyeRecordWindow _record;
         [SerializeField] private EyePhotoWindow _eyePhotos;
+        [Tooltip("까마귀가 찍힌 사진만 모으는 폴더")]
+        [SerializeField] private EyePhotoWindow _crowPhotos;
+        [Tooltip("까마귀 폴더의 아이콘. 첫 사진이 들어가기 전에는 숨긴다")]
+        [SerializeField] private GameObject _crowIcon;
+        [Tooltip("단서를 얻으면 까마귀 폴더의 빈자리로 날아가는 그림")]
+        [SerializeField] private PhotoDrop _crowDrop;
         [Tooltip("하루 사건의 바탕 화면 추가 기능에서 켠 날, 쓸 때가 되면 나오는 아이콘")]
         [SerializeField] private AppIcon[] _appIcons;
         [Tooltip("신원 확인 아이콘. 신원을 확정하지 않는 날에는 숨긴다")]
@@ -100,6 +109,8 @@ namespace EyeMaze
         private readonly List<DesktopWindow> _minimizedTogether = new();
         private readonly List<RaycastResult> _hits = new List<RaycastResult>();
         private int _documentIndex;
+        // 오세림이 보낸 프로그램 가운데 한 번이라도 실행한 것
+        private DesktopApps _launched;
         private int _closedFrame = -1;
         private int _openedFrame = -1;
         private CaseDay _identityDay;
@@ -108,6 +119,10 @@ namespace EyeMaze
         private CaseFile Profile => new CaseFile(Day, CaseFile.PROFILE, false);
         internal MessageAlert Alert => _alert;
         internal CaseDay Day => _reader.Day;
+        /// <summary>대화에 적는 경찰 자료 검색 프로그램의 파일 이름</summary>
+        internal string ArchiveProgram => _textArchive.GetLocalizedString() + PROGRAM;
+        /// <summary>대화에 적는 증거 제출 프로그램의 파일 이름</summary>
+        internal string SubmissionProgram => _textSubmission.GetLocalizedString() + PROGRAM;
         internal bool AtDesk => !_station.DesktopReady && _closedFrame != Time.frameCount;
         internal bool AwaitingHandover => _handover.Pending;
         /// <summary>경찰 자료 검색에서 기사를 찾았는지</summary>
@@ -134,7 +149,7 @@ namespace EyeMaze
             foreach (CaseNotepad pad in _notepads) _windows.Add(pad.Window);
             _windows.AddRange(new[] { _photoWindow, _mapWindow, _identityWindow });
             _windows.AddRange(_belongings.Select(belongings => belongings.Window));
-            _windows.AddRange(new[] { _messengerWindow, _documentWindow, _mail.Window, _phoneBook.Window, _wanted.Window, _archive.Window, _submission.Window, _closing.Window, _record.Window, _eyePhotos.Window });
+            _windows.AddRange(new[] { _messengerWindow, _documentWindow, _mail.Window, _phoneBook.Window, _wanted.Window, _archive.Window, _submission.Window, _closing.Window, _record.Window, _eyePhotos.Window, _crowPhotos.Window });
             _fileButtons = _receivedButtons.Prepend(_profileButton).ToArray();
             _fileLabels = _receivedLabels.Prepend(_profileLabel).ToArray();
             for (int i = 0; i < _fileButtons.Length; i++)
@@ -148,6 +163,8 @@ namespace EyeMaze
                 window.TaskPressed += SelectTask;
             }
             _reader.BindPhotoAction();
+            _reader.ClueFound += KeepClue;
+            _wanted.MontageKept += from => KeepClue(_reader.Today, from);
             RefreshApps();
             _comparison = _terminal.GetComponentInChildren<DesktopComparison>(true);
             _comparison.Bind(_windows, _photoWindow, _mapWindow);
@@ -174,15 +191,15 @@ namespace EyeMaze
             _terminal.SetActive(true);
         }
 
-        /// <summary>오늘 켜는 추가 기능 가운데 전화번호부는 소지품을, 수배 전단은 전단을, 경찰 자료 검색과 증거 제출은 오세림의 연락을 받은 뒤에만 아이콘을 보인다. 신원을 확정하지 않거나 유품으로 밝히는 날에는 신원 확인을, 읽을 눈이 없는 날에는 수사 사진도 숨긴다. 오늘의 사건과 받은 파일을 읽어 아이콘을 켜거나 끈다.</summary>
+        /// <summary>오늘 켜는 추가 기능 가운데 전화번호부는 소지품을, 수배 전단은 전단을, 경찰 자료 검색과 증거 제출은 오세림이 보낸 프로그램을 한 번 실행한 뒤에만 아이콘을 보인다. 까마귀 폴더는 사진이 들어 있을 때만 보인다. 신원을 확정하지 않거나 유품으로 밝히는 날에는 신원 확인을, 읽을 눈이 없는 날에는 수사 사진도 숨긴다. 오늘의 사건과 받은 파일을 읽어 아이콘을 켜거나 끈다.</summary>
         internal void RefreshApps()
         {
             DesktopApps ready = DesktopApps.None;
             if (_messenger.BelongingsReceived) ready |= DesktopApps.PhoneBook;
             if (_messenger.WantedReceived) ready |= DesktopApps.WantedList;
-            if (_messenger.ArchiveReady) ready |= DesktopApps.Archive;
-            if (_submission.Ready) ready |= DesktopApps.Submission;
+            ready |= _launched;
             foreach (AppIcon icon in _appIcons) icon.Show(_reader.Today.Apps & ready);
+            _crowIcon.SetActive(_crowPhotos.HasPhotos);
             _identityIcon.SetActive(!_reader.Today.Closing && !_reader.Today.NamedByArticle);
         }
 
@@ -294,6 +311,7 @@ namespace EyeMaze
             _submission.Window.RefreshTitle(_textSubmission.GetLocalizedString());
             _closing.Window.RefreshTitle(_textClosing.GetLocalizedString());
             _eyePhotos.Window.RefreshTitle(_textEyePhotos.GetLocalizedString());
+            _crowPhotos.Window.RefreshTitle(_textCrowPhotos.GetLocalizedString());
             if (_record.Window.IsOpen) _record.Window.RefreshTitle(RecordOf(_record.Case).ShortName);
             _mail.Window.RefreshTitle(DocumentFor(MAIL).Title.GetLocalizedString());
             foreach (BelongingsWindow belongings in _belongings)
@@ -543,11 +561,24 @@ namespace EyeMaze
             ShowWindow(_wanted.Window, _textWanted.GetLocalizedString());
         }
 
-        /// <summary>아이콘이나 수배 전단 창의 단추를 누르면 경찰 자료 검색 창을 넣은 사진과 고른 사람, 결과를 그대로 둔 채 맨 앞에 연다. 기사를 찾기 전이면 눈 사진 폴더도 함께 연다.</summary>
+        /// <summary>아이콘이나 대화의 프로그램을 누르면 경찰 자료 검색 창을 넣은 그림과 결과를 그대로 둔 채 맨 앞에 연다. 검색하기 전이면 넣을 그림이 든 폴더도 함께 연다.</summary>
         public void OpenArchive()
         {
-            if (!_archive.Matched) OpenEyePhotos();
+            Launch(DesktopApps.Archive);
+            if (!_archive.Started && _archive.UsesClues) OpenCrowPhotos();
+            else if (!_archive.Started)
+            {
+                OpenEyePhotos();
+                _eyePhotos.ShowLatest();
+            }
             ShowWindow(_archive.Window, _textArchive.GetLocalizedString());
+        }
+
+        /// <summary>실행한 프로그램 app을 _launched에 남겨 바탕 화면에 그 아이콘을 내놓는다.</summary>
+        private void Launch(DesktopApps app)
+        {
+            _launched |= app;
+            RefreshApps();
         }
 
         /// <summary>경찰 자료 검색 창에 이번에 찾을 자료 archive를 넘긴다.</summary>
@@ -559,17 +590,52 @@ namespace EyeMaze
             ShowWindow(_eyePhotos.Window, _textEyePhotos.GetLocalizedString());
         }
 
-        /// <summary>증거 제출 아이콘을 누르면 보내던 사진을 그대로 둔 채 증거 제출 창을 맨 앞에 연다.</summary>
+        /// <summary>까마귀 아이콘을 누르면 보던 사진을 그대로 둔 채 까마귀 사진의 폴더를 맨 앞에 연다.</summary>
+        public void OpenCrowPhotos()
+        {
+            ShowWindow(_crowPhotos.Window, _textCrowPhotos.GetLocalizedString());
+        }
+
+        /// <summary>눈 day에서 얻은 까마귀의 단서를 폴더에 넣는다. 폴더 창을 맨 앞에 열고 단서 그림을 월드 좌표 from에서 창의 빈자리로 날려 보내 이름까지 적은 뒤, 열기 전의 모습으로 되돌린다.</summary>
+        private void KeepClue(CaseDay day, Vector3 from)
+        {
+            DesktopWindow folder = _crowPhotos.Window;
+            bool opened = folder.IsOpen;
+            bool shown = folder.IsShown;
+            DesktopWindow oldest = _shown.FirstOrDefault();
+            _crowIcon.SetActive(true);
+            OpenCrowPhotos();
+            // 함께 보일 수를 넘어 폴더 대신 내려간 창은 폴더를 닫을 때 다시 보인다.
+            DesktopWindow pushed = oldest != null && !oldest.IsShown ? oldest : null;
+            (RectTransform slot, TMP_Text name) = _crowPhotos.Keep(day);
+            _crowDrop.Fly(day.CrowShot.Clue, from, slot, name, _crowPhotos.Land, () =>
+            {
+                if (!shown) LeaveCrowPhotos(!opened, pushed);
+            });
+        }
+
+        /// <summary>단서를 넣으려고 연 까마귀 폴더를 내리고, close가 참이면 작업 단추까지 닫는다. 폴더 때문에 내려간 창 pushed가 있으면 맨 뒤에 다시 보인다. 폴더에서 그림을 크게 보고 있으면 그대로 둔다.</summary>
+        private void LeaveCrowPhotos(bool close, DesktopWindow pushed)
+        {
+            if (!_crowPhotos.Window.IsShown || _crowPhotos.Viewing) return;
+            Hide(_crowPhotos.Window, close);
+            if (pushed == null || !pushed.IsOpen || pushed.IsShown || _shown.Count >= _comparison.MostWindows) return;
+            pushed.Restore();
+            _shown.Insert(0, pushed);
+            MarkFront();
+        }
+
+        /// <summary>증거 제출 아이콘이나 대화의 프로그램을 누르면 보내던 사진을 그대로 둔 채 증거 제출 창을 맨 앞에 연다.</summary>
         public void OpenSubmission()
         {
+            Launch(DesktopApps.Submission);
             ShowWindow(_submission.Window, _textSubmission.GetLocalizedString());
         }
 
-        /// <summary>검색에 쓴 사진과 연락할 말 archive를 증거 제출 창에 넘기고 아이콘을 내놓는다. 다 제출하고 한서진이 오면 complete를 실행한다.</summary>
+        /// <summary>검색에 쓴 사진과 연락할 말 archive를 증거 제출 창에 넘긴다. 다 제출하고 한서진이 오면 complete를 실행한다.</summary>
         internal void BeginSubmission(ArchiveCase archive, Action complete)
         {
             _submission.Begin(archive, _archive.Evidence, complete);
-            RefreshApps();
         }
 
         /// <summary>내 문서에 놓을 파일을 순서대로 반환한다. 접수기록을 보내는 날이면 인계 뒤부터 맨 앞에 넣는다.</summary>

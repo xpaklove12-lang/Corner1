@@ -6746,6 +6746,24 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  _textNeedClue:
+    m_TableReference:
+      m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
+    m_TableEntryReference:
+      m_KeyId: 613300000002762
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _textFindClue:
+    m_TableReference:
+      m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
+    m_TableEntryReference:
+      m_KeyId: 613300000002761
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _reader: {fileID: 8486916799689215027}
   _route: {fileID: 7857586762607985348}
   _workspace: {fileID: 0}
@@ -6770,6 +6788,7 @@ MonoBehaviour:
   _zoomClose: {fileID: 0}
   _enlarged: {fileID: 0}
   _ruler: {fileID: 0}
+  _finder: {fileID: 0}
   references:
     version: 2
     RefIds: []

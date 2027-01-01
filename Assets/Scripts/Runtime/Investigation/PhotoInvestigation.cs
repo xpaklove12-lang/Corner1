@@ -41,6 +41,10 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _textNeedHeight;
         [Tooltip("위와 같은 때에 그 사진을 크게 여는 단추")]
         [SerializeField] private LocalizedString _textMeasure;
+        [Tooltip("까마귀가 찍힌 사진에서 단서를 아직 찾지 않았을 때의 안내")]
+        [SerializeField] private LocalizedString _textNeedClue;
+        [Tooltip("위와 같은 때에 그 사진을 크게 여는 단추")]
+        [SerializeField] private LocalizedString _textFindClue;
 
         [Header("지도 대조")]
         [SerializeField] private EvidenceReader _reader;
@@ -71,10 +75,13 @@ namespace EyeMaze
         [SerializeField] private RawImage _enlarged;
         [Tooltip("확대 사진 위에서 사람의 키를 재는 화면")]
         [SerializeField] private HeightRuler _ruler;
+        [Tooltip("확대 사진 위에서 까마귀의 단서를 찾는 화면")]
+        [SerializeField] private ClueFinder _finder;
 
         private readonly List<int> _received = new();
         private int _selectedPhoto = -1;
         private bool _choosing;
+        private bool _openingClue;
         private string _shown;
         private CaseDay _comparedDay;
         private int _index;
@@ -99,8 +106,13 @@ namespace EyeMaze
         private int FigurePhoto => System.Array.FindIndex(_reader.Day.Frames.SelectMany(frame => frame.Photos).ToArray(), shot => shot.Figure.Exists);
         /// <summary>지도에 대조하기 전에 키를 재야 하는지</summary>
         private bool NeedsHeight => CanSearch && FigurePhoto >= 0 && !_reader.HasMeasured(_reader.Day);
+        /// <summary>받은 사진에서 까마귀의 단서를 먼저 찾아야 하는 눈. 지도에 대조하기 직전에는 함께 쓰는 다른 눈도 살피고, 없으면 null이다</summary>
+        private CaseDay ClueDay => ClueWaits(_reader.Day) ? _reader.Day
+            : CanSearch ? Enumerable.Range(0, _reader.CaseCount).Select(_reader.CaseAt).FirstOrDefault(ClueWaits) : null;
+        /// <summary>확대 사진에서 까마귀의 단서를 찾는 중인지</summary>
+        internal bool FindingClue => _finder.isActiveAndEnabled;
         /// <summary>이 눈의 사진은 모두 대조했지만 함께 쓰는 지도에 다른 눈의 사진이 더 필요한지</summary>
-        internal bool NeedsOther => UsesMap && _reader.Reading && AllReceived && !MapReady && !_candidates.Searching;
+        internal bool NeedsOther => UsesMap && _reader.Reading && AllReceived && !MapReady && !_candidates.Searching && !ClueDay;
         internal int Received => Mathf.Min(_reader.PhotoCount, PhotoCount);
         internal string District => _candidates.Block;
         private string Facility => _reader.MapCase.Identity.FacilityAt(_reader.SiteFound ? _reader.Site : District).GetLocalizedString();
@@ -119,16 +131,43 @@ namespace EyeMaze
             Loc.LanguageChanged += Refresh;
         }
 
-        /// <summary>현재 원본의 판독 재질과 표시 영역을 확대 사진에 적용하고 확대 화면을 연다. 키를 잴 사람이 찍힌 사진이면 재는 선도 함께 보인다.</summary>
+        /// <summary>현재 원본의 판독 재질과 표시 영역을 확대 사진에 적용하고 확대 화면을 연다. 키를 잴 사람이 찍힌 사진이면 재는 선을, 까마귀의 단서를 찾지 않은 사진이면 찾는 화면을 함께 보인다.</summary>
         private void Enlarge()
         {
             RawImage photo = _route.PhotoArea.GetComponent<RawImage>();
             _enlarged.material = photo.material;
             _enlarged.texture = photo.texture;
             _enlarged.color = photo.color;
-            _enlarged.gameObject.SetActive(true);
             CaseDay owner = _comparedDay ?? _reader.Day;
-            _ruler.Show(ShotAt(owner, _index * owner.PhotosPerGroup + _route.CurrentSlot).Figure, _reader.HasMeasured(owner), FinishHeight);
+            CaseDay.Shot shot = ShotAt(owner, _index * owner.PhotosPerGroup + _route.CurrentSlot);
+            _finder.Show(shot, shot == owner.CrowShot && ClueWaits(owner), () => FinishClue(owner));
+            _enlarged.gameObject.SetActive(true);
+            _ruler.Show(shot.Figure, _reader.HasMeasured(owner), FinishHeight);
+            _reader.RefreshPhotoActions();
+        }
+
+        /// <summary>눈 day의 사진에서 눌러 찾을 단서가 있고, 그 사진을 받았지만 아직 찾지 않았으면 참을 반환한다.</summary>
+        private bool ClueWaits(CaseDay day) =>
+            day.CrowShot?.Clue.Source == CaseDay.ClueSource.Photo && !_reader.HasClue(day) && CrowPhoto(day) < _reader.PhotosOf(day);
+
+        /// <summary>눈 day에서 까마귀가 찍힌 사진을 받는 순서를 반환한다.</summary>
+        private static int CrowPhoto(CaseDay day) => System.Array.IndexOf(day.Frames.SelectMany(frame => frame.Photos).ToArray(), day.CrowShot);
+
+        /// <summary>눈 day로 바꾸고 까마귀가 찍힌 사진을 크게 열어 단서를 찾게 예약한다. 눈을 바꿀 수 없으면 그대로 둔다.</summary>
+        private void OpenClue(CaseDay day)
+        {
+            // 이미 찾는 중이면 처음부터 다시 찾게 하지 않는다.
+            if (FindingClue) return;
+            int index = Enumerable.Range(0, _reader.CaseCount).First(i => _reader.CaseAt(i) == day);
+            // 눈을 바꾸면 사진이 다음 프레임에 나오므로 그때 연다.
+            _openingClue = _reader.ChooseCase(index);
+        }
+
+        /// <summary>눈 day의 단서를 얻은 것으로 남기고 확대한 사진을 닫은 뒤 진행 단추를 갱신한다.</summary>
+        private void FinishClue(CaseDay day)
+        {
+            _reader.KeepClue(day, _finder.Place);
+            Refresh();
         }
 
         /// <summary>키를 잴 사진을 찾아 크게 연다.</summary>
@@ -140,10 +179,11 @@ namespace EyeMaze
             Enlarge();
         }
 
-        /// <summary>키를 잰 것을 남기고, 확대한 사진은 열어 둔 채 조사 글과 진행 단추를 갱신한다.</summary>
+        /// <summary>키를 잰 것과 까마귀의 단서를 남기고, 확대한 사진은 열어 둔 채 조사 글과 진행 단추를 갱신한다.</summary>
         private void FinishHeight()
         {
             _reader.MarkMeasured();
+            _reader.KeepClue(_reader.Day, _enlarged.transform.position);
             Refresh();
             _enlarged.gameObject.SetActive(true);
         }
@@ -160,6 +200,12 @@ namespace EyeMaze
 
         void Update()
         {
+            if (_openingClue && _index >= 0)
+            {
+                _openingClue = false;
+                SelectSite(CrowPhoto(_reader.Day));
+                Enlarge();
+            }
             if (!_candidates.Searching)
             {
                 if (_reader.MapVisible && _reader.PhotoInView) _candidates.AdvancePreview(Time.unscaledDeltaTime);
@@ -238,9 +284,14 @@ namespace EyeMaze
         /// <summary>사진 묶음 group에서 지금까지 받은 사진 수를 반환한다.</summary>
         internal int ReceivedIn(int group) => Mathf.Clamp(_reader.PhotoCount - group * PerGroup, 0, PerGroup);
 
-        /// <summary>사진의 지도 링크나 미리보기를 누르면 선택을 보존한 채 지도와 후보 목록을 연다. 키를 잴 사진이 남았으면 그 사진을 먼저 연다.</summary>
+        /// <summary>사진의 지도 링크나 미리보기를 누르면 선택을 보존한 채 지도와 후보 목록을 연다. 단서를 찾거나 키를 잴 사진이 남았으면 그 사진을 먼저 연다.</summary>
         public void ToggleMap()
         {
+            if (ClueDay is CaseDay clue)
+            {
+                OpenClue(clue);
+                return;
+            }
             if (NeedsHeight)
             {
                 OpenHeight();
@@ -303,6 +354,7 @@ namespace EyeMaze
             if (!UsesMap) return "";
             if (_candidates.Searching)
                 return _candidates.Photo >= 0 ? ShotAt(MapDayOf(_candidates.Photo, out int photo), photo).Range.GetLocalizedString() : _textMatchRunning.GetLocalizedString();
+            if (ClueDay) return _textNeedClue.GetLocalizedString();
             if (NeedsHeight) return _textNeedHeight.GetLocalizedString();
             if (CanSearch) return string.Format(_textMatchReady.GetLocalizedString(), MapPhotoCount);
             if (AllReceived && !MapReady) return _textNeedOther.GetLocalizedString();
@@ -334,13 +386,13 @@ namespace EyeMaze
             _route.OpenPhoto(index / PerGroup, index % PerGroup);
         }
 
-        /// <summary>키를 잴 사진이 남았으면 그 사진을 열고, 대조하지 않은 사진이 있으면 큰 지도에서 후보 검색을 시작한다. 사진을 다 받기 전에는 다음 판으로 진행하고, 지도에 필요한 사진을 모두 대조한 뒤 후보를 골라야 파견을 허용한다. 지도를 쓰지 않는 날에는 사진을 다 받으면 창을 닫게 한다.</summary>
+        /// <summary>단서를 찾거나 키를 잴 사진이 남았으면 그 사진을 열고, 대조하지 않은 사진이 있으면 큰 지도에서 후보 검색을 시작한다. 사진을 다 받기 전에는 다음 판으로 진행하고, 지도에 필요한 사진을 모두 대조한 뒤 후보를 골라야 파견을 허용한다. 지도를 쓰지 않는 날에는 사진을 다 받으면 창을 닫게 한다.</summary>
         internal bool CanContinue()
         {
             if (_candidates.Searching) return false;
             if (_reader.SiteFound) return true;
-            if (_index < 0) return !_reader.Reading;
-            if (CanSearch)
+            if (_index < 0 && !ClueDay) return !_reader.Reading;
+            if (ClueDay || CanSearch)
             {
                 ToggleMap();
                 return false;
@@ -385,13 +437,13 @@ namespace EyeMaze
             _reader.RefreshPhotoActions();
         }
 
-        /// <summary>지도 창이 숨겨지면 사진 아래에 복원 링크를 보이고, 후보 목록에서 파견할 때는 중복 단추를 숨긴다.</summary>
+        /// <summary>지도 창이 숨겨지면 사진 아래에 복원 링크를 보이고, 후보 목록에서 파견하거나 단서를 찾는 동안에는 진행 단추를 숨긴다.</summary>
         internal void ShowActions(bool mapVisible, bool candidatesVisible)
         {
             _mapLink.gameObject.SetActive(UsesMap && !mapVisible && !CanSearch);
             if (_mapLink.gameObject.activeSelf) ((TMP_Text)_mapLink.targetGraphic).text = _reader.MapTitle;
 
-            _advance.gameObject.SetActive(!_choosing && !(candidatesVisible && _candidates.Picked && _reader.Reading));
+            _advance.gameObject.SetActive(!_choosing && !FindingClue && !(candidatesVisible && _candidates.Picked && _reader.Reading));
             if (!_advance.gameObject.activeSelf) return;
             _advance.interactable = _confirm.interactable;
             _advanceLabel.text = _reader.ActionText;
@@ -434,6 +486,7 @@ namespace EyeMaze
                 _confirm.interactable = false;
                 _reader.ShowSearch(_candidates.Progress);
             }
+            else if (ClueDay) _reader.ShowAction(_textFindClue);
             else if (NeedsHeight) _reader.ShowAction(_textMeasure);
             else if (CanSearch) _reader.ShowAction(_reader.MapVisible ? _textSearch : _textMapCompare);
             else if (_reader.HasPlates || (_reader.Reading && !AllReceived)) _reader.ShowAction(_textNextGroup);

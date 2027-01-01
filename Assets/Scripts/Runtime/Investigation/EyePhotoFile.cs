@@ -20,6 +20,8 @@ namespace EyeMaze
 
         /// <summary>폴더의 사진 목록에서 이 사진의 번호</summary>
         internal int Photo { get; private set; }
+        /// <summary>지금 보이는 눈 사진. 단서 그림을 보이면 null이다</summary>
+        internal CaseDay.Shot Shot { get; private set; }
 
         void Awake()
         {
@@ -28,14 +30,24 @@ namespace EyeMaze
 
         void OnDisable() => Finish();
 
-        /// <summary>눈 사진 shot을 판독 사진과 같은 자리와 배율로 보이고 목록의 번호 photo를 저장한다.</summary>
+        /// <summary>눈 사진 shot을 판독 사진과 같은 자리와 배율로 보이고 shot과 목록의 번호 photo를 저장한다.</summary>
         internal void Show(CaseDay.Shot shot, int photo)
         {
             Photo = photo;
-            _picture.texture = PicturePrinter.Of(shot.Photo);
-            // 사진 재질은 색을 보여 줄 자리와 배율로 읽는다.
-            _picture.color = new Color(shot.Center.x, shot.Center.y, 1f / shot.Zoom, 1f);
+            Shot = shot;
+            shot.Print(_picture);
         }
+
+        /// <summary>단서 그림 clue를 보이고 목록의 번호 photo를 저장한다. 눈 사진과 구별되게 Shot은 비운다.</summary>
+        internal void Show(CaseDay.Clue clue, int photo)
+        {
+            Photo = photo;
+            Shot = null;
+            clue.Print(_picture);
+        }
+
+        /// <summary>shown에 따라 자리는 그대로 둔 채 그림만 보이거나 숨긴다.</summary>
+        internal void Reveal(bool shown) => _picture.enabled = shown;
 
         /// <summary>복사본을 맨 앞에 꺼내 포인터 data를 따라가게 한다. 놓을 때 누른 것으로 치지 않게 클릭을 취소한다.</summary>
         public void OnBeginDrag(PointerEventData data)

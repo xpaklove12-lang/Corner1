@@ -802,7 +802,52 @@ MonoBehaviour:
         _focusSeconds: 0.35
         _glare: 0
         _holdSeconds: 0.5
-      _showsCrow: 1
+      _showsCrow: 0
+      _clue:
+        _source: 0
+        _name:
+          m_TableReference:
+            m_TableCollectionName: 
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        _meaning:
+          m_TableReference:
+            m_TableCollectionName: 
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        _picture: {fileID: 0}
+        _area:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+      _figure:
+        _head: 0
+        _feet: 0
+        _marker:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+        _result:
+          m_TableReference:
+            m_TableCollectionName: 
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
     - _survey:
         m_TableReference:
           m_TableCollectionName: GUID:b3fed1be48d14018817a858928297c8c
@@ -871,6 +916,51 @@ MonoBehaviour:
         _glare: 0
         _holdSeconds: 0.5
       _showsCrow: 0
+      _clue:
+        _source: 0
+        _name:
+          m_TableReference:
+            m_TableCollectionName: 
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        _meaning:
+          m_TableReference:
+            m_TableCollectionName: 
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        _picture: {fileID: 0}
+        _area:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+      _figure:
+        _head: 0
+        _feet: 0
+        _marker:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+        _result:
+          m_TableReference:
+            m_TableCollectionName: 
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
     _point: {x: 237, y: 60}
   _redMessage:
     m_TableReference:
@@ -895,6 +985,9 @@ MonoBehaviour:
   _apps: 0
   _wantedTalk: []
   _wantedList: {fileID: 0}
+  _ownerSearch: {fileID: 0}
+  _ownerTalk: []
+  _archive: {fileID: 0}
   _eyeRecord: {fileID: 11400000, guid: 6e43f3ae54ede1140984f5b80eca9ccd, type: 2}
   _closing: {fileID: 0}
   references:

@@ -26286,6 +26286,15 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  _textCrowPhotos:
+    m_TableReference:
+      m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
+    m_TableEntryReference:
+      m_KeyId: 613300000002740
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _terminal: {fileID: 767898210}
   _menu: {fileID: 1847210991}
   _clock: {fileID: 2147002377}
@@ -26314,6 +26323,9 @@ MonoBehaviour:
   _closing: {fileID: 777045233}
   _record: {fileID: 1283504867}
   _eyePhotos: {fileID: 729533159}
+  _crowPhotos: {fileID: 1192405574}
+  _crowIcon: {fileID: 1192405573}
+  _crowDrop: {fileID: 1192405572}
   _appIcons:
   - _app: 1
     _icon: {fileID: 1179508148}
@@ -38518,6 +38530,33 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1191486564}
   m_Mesh: {fileID: 4300000, guid: bf684f27bd9ebb94f98d43cf05458768, type: 2}
+--- !u!114 &1192405572 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5165951510013834380, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+  m_PrefabInstance: {fileID: 6814652162629258360}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c94eb6bca056e89478f5c1f7a7279a83, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.PhotoDrop
+--- !u!1 &1192405573 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2290748731405534811, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+  m_PrefabInstance: {fileID: 6814652162629258360}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1192405574 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6660608874984772802, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+  m_PrefabInstance: {fileID: 6814652162629258360}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a40c0ff49773d734e88fc60d853178bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.EyePhotoWindow
 --- !u!1 &1193510521
 GameObject:
   m_ObjectHideFlags: 0
@@ -87664,6 +87703,10 @@ PrefabInstance:
       propertyPath: _desktop
       value: 
       objectReference: {fileID: 817630170}
+    - target: {fileID: 6660608874984772802, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+      propertyPath: _reader
+      value: 
+      objectReference: {fileID: 515693987}
     - target: {fileID: 6833201525436539840, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -87788,6 +87831,14 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 817630170}
+    - target: {fileID: 8370415808559290154, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 817630170}
+    - target: {fileID: 8370415808559290154, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OpenCrowPhotos
+      objectReference: {fileID: 0}
     - target: {fileID: 8661573930713277728, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
       propertyPath: _desktop
       value: 

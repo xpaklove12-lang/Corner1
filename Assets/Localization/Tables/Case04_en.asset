@@ -28,7 +28,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6542196800221
     m_Localized: Light comes in under the closed door. Someone holding a camera checks
-      a watch. There is a camera tattoo on the left arm.
+      a watch. There is a flower tattoo on the left arm.
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800222
@@ -426,22 +426,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000192
-    m_Localized: The killer may not be a wanted man. In the program I sent earlier,
-      put in every photo of the Crow from the eyes you've read.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000193
-    m_Localized: 'It isn''t that person.
+    m_Localized: 'The killer may not be a wanted man.
 
-      One more mistake and headquarters
-      will notice.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000194
-    m_Localized: 'Headquarters found out about the search.
+      Put all the Crow clues
+      you collected into the program.
 
-      You have to hand
-      over the case file.'
+      Find the person who fits every clue.'
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000195
@@ -455,11 +445,11 @@ MonoBehaviour:
   - m_Id: 613100000000197
     m_Localized: 'Kang Yeonsu planted the boxes at Ju Hamin''s home too.
 
-      Send
-      the photos to Operations yourself. Don''t go through Kang.
+      Don''t
+      go through Kang. I''m giving you a program that sends the photos straight to
+      Operations.
 
-      Han Seojin
-      is on the way to you with people from Operations.'
+      Han Seojin is on the way to you with people from Operations.'
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000198
@@ -479,18 +469,17 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000202
-    m_Localized: The special investigation team.
+    m_Localized: A man leaves the photo studio.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000203
-    m_Localized: 'The special investigation team. Fourth from left: lead investigator
-      Kang Yeonsu.'
+    m_Localized: Lead investigator Kang Yeonsu leaves the photo studio.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000204
     m_Localized: 'Police went to arrest the Crow and found him dead in his studio.
       His note: "The police cannot punish me." Boxes like those the eyes came in
-      were at his home. "Nothing more to look at," said the lead investigator.'
+      were at his home.'
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001032
@@ -626,7 +615,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002704
-    m_Localized: Crow Found Dead in His Own Studio
+    m_Localized: Man Found Dead in Photo Studio
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002703
@@ -643,9 +632,110 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002705
-    m_Localized: Ju Hamin (32), the suspect in the Crow case, was found dead in Saebit
-      Photo Studio, which he ran. A note was found at the scene. Police believe he
-      took his own life.
+    m_Localized: Ju Hamin (32), owner of Saebit Photo Studio, was found dead. A note
+      was found at the scene. Police believe he took his own life.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002730
+    m_Localized: Local
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002731
+    m_Localized: Market Extortion Gang Caught
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002732
+    m_Localized: Three men who extorted money from vendors at the central market
+      were caught on the 1st. Police are looking for more victims.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002733
+    m_Localized: Flower Prices Double Before Graduations
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002734
+    m_Localized: With graduations near, a bouquet now costs over 10,000 won. Vendors
+      said the cold has cut the supply of flowers.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002735
+    m_Localized: 40-Year-Old Barbershop to Close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002736
+    m_Localized: The barbershop by the station will close at the end of this month.
+      The owner said he got by for 40 years with a single chair.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002737
+    m_Localized: Heavy Snow Halts Buses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002738
+    m_Localized: Overnight snow stopped every bus to the mountain villages. Forecasters
+      expect it to end only on the afternoon of the 3rd.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002770
+    m_Localized: Wednesday, November 10, 1999   Evening
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002771
+    m_Localized: Schools to Replace Worn Chairs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002772
+    m_Localized: Hwabong will replace every worn wooden chair in its elementary schools
+      this winter. Many are over 20 years old, and children were often hurt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002773
+    m_Localized: 50 Chairs Donated to Village Hall
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002774
+    m_Localized: A couple who run a furniture shop at the market donated 50 chairs
+      to the village hall. They asked not to be named.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002775
+    m_Localized: Theater to Get New Seats
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002776
+    m_Localized: The Hwabong Theater will close for a month to replace all its seats.
+      Films will be free on the day it reopens.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000400
+    m_Localized: CROW TASK FORCE DISBANDED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000401
+    m_Localized: The special unit that hunted the Crow closed its doors on February
+      2. Lead investigator {0} signed the last of the paperwork.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000402
+    m_Localized: '"NOTHING MORE TO LOOK AT"'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000403
+    m_Localized: Lead investigator {0} told reporters the investigation was over,
+      and would not answer when asked about the questions that remain.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000404
+    m_Localized: POLICE MEET THE FAMILIES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000405
+    m_Localized: Lead investigator {0} met the families of the missing on February
+      2, and apologized for not finding the bodies.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000406
+    m_Localized: Kang Yeonsu
     m_Metadata:
       m_Items: []
   references:
