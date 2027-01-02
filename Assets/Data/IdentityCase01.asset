@@ -219,13 +219,6 @@ MonoBehaviour:
       _angle: 70
       _direction: 0
   - _areas:
-    - _shape: 2
-      _center: {x: 0.26, y: 0.1}
-      _end: {x: 2.1, y: 8.9}
-      _radius: 1.3
-      _angle: 70
-      _direction: 0
-  - _areas:
     - _shape: 1
       _center: {x: 6, y: 1}
       _end: {x: 0, y: 0}
@@ -274,6 +267,13 @@ MonoBehaviour:
       _radius: 2
       _angle: 80
       _direction: 170
+  - _areas:
+    - _shape: 2
+      _center: {x: 0.26, y: 0.1}
+      _end: {x: 2.1, y: 8.9}
+      _radius: 1.3
+      _angle: 70
+      _direction: 0
   _ages:
   - m_TableReference:
       m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
