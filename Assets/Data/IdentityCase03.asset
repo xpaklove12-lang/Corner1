@@ -640,7 +640,7 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
       m_TableEntryReference:
-        m_KeyId: 1660362833113126
+        m_KeyId: 1660362833113110
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
@@ -650,7 +650,7 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
       m_TableEntryReference:
-        m_KeyId: 4095049914
+        m_KeyId: 340410285010945
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
@@ -659,14 +659,14 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
       m_TableEntryReference:
-        m_KeyId: 6542196801002
+        m_KeyId: 6542196801017
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _hand: 0
     _handReported: 0
-    _marks: 02000000
+    _marks: 00000000
     _gender: 1
   - _key:
       m_TableReference:
@@ -758,12 +758,12 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
       m_TableEntryReference:
-        m_KeyId: 1660362833113119
+        m_KeyId: 1660362833113111
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-    _age: 45
+    _age: 35
     _job:
       m_TableReference:
         m_TableCollectionName: GUID:b3fed1be48d14018817a858928297c8c
@@ -784,7 +784,7 @@ MonoBehaviour:
       m_LocalVariables: []
     _hand: 1
     _handReported: 0
-    _marks: 01000000
+    _marks: 00000000
     _gender: 0
   - _key:
       m_TableReference:
@@ -817,7 +817,7 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
       m_TableEntryReference:
-        m_KeyId: 1660362833113121
+        m_KeyId: 1660362833113113
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
@@ -827,7 +827,7 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
       m_TableEntryReference:
-        m_KeyId: 4095049914
+        m_KeyId: 340410285010944
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
@@ -836,14 +836,14 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: GUID:b3fed1be48d14018817a858928297c8c
       m_TableEntryReference:
-        m_KeyId: 6542196801016
+        m_KeyId: 6542196801104
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _hand: 1
     _handReported: 0
-    _marks: 01000000
+    _marks: 00000000
     _gender: 0
   - _key:
       m_TableReference:
@@ -1997,12 +1997,12 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
       m_TableEntryReference:
-        m_KeyId: 1660362833113129
+        m_KeyId: 1660362833113112
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-    _age: 36
+    _age: 28
     _job:
       m_TableReference:
         m_TableCollectionName: GUID:b3fed1be48d14018817a858928297c8c
@@ -2023,7 +2023,7 @@ MonoBehaviour:
       m_LocalVariables: []
     _hand: 0
     _handReported: 0
-    _marks: 02000000
+    _marks: 00000000
     _gender: 1
   _owner: 17
   _bodyFacts:
