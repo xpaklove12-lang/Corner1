@@ -148,7 +148,7 @@ flowchart TD
 
 ### 수사관의 지도 대조 (CASE-06)
 
-사진을 한 장 받을 때마다 그 사진의 단서와 일치하는 범위를 지도에 반투명하게 칠한다. 지도 제목 줄에는 검색 중인 단서 설명만 잠시 표시하고 사진 번호와 장수는 적지 않는다. 수사 사진 창에서 사진을 바꾸면 지도에서 그 범위의 테두리를 굵게 그린다. 새 사진의 범위가 펼쳐진 뒤 이전 범위와 겹치지 않는 곳은 사라지고 공통 구역만 남는다. 같은 사진을 다시 열어도 연출을 반복하지 않는다.
+사진을 한 장 받을 때마다 그 사진의 단서와 일치하는 범위를 지도에 반투명하게 칠한다. 지도 제목 줄에는 검색 중인 단서 설명만 잠시 표시하고 사진 번호와 장수는 적지 않는다. 수사 사진 창에서 사진을 바꾸면 지도에서 그 범위의 테두리를 굵게 그린다. 새 사진의 범위가 펼쳐진 뒤 이전 범위와 겹치지 않는 곳은 사라지고 공통 구역만 남는다. 두 장 이상 겹친 구역은 파란색으로 채우고 경계는 모두 진한 파란색으로 그린다. 선택한 사진의 경계는 선 굵기로 구분한다. 같은 사진을 다시 열어도 연출을 반복하지 않는다.
 
 - 지도에 필요한 사진을 모두 받기 전에는 후보 검색을 시작할 수 없다. 3일차에는 두 피해자의 사진을 두 장씩, 모두 네 장 받아야 한다.
 - 사진과 지도를 오가도 고른 후보는 유지된다. 3일차에 현재 눈의 사진이 한 장뿐이면 다른 눈의 사진이 모두 있어도 다음 판독으로 이어진다.
@@ -845,7 +845,7 @@ flowchart TD
 | CASE-78 | `CaseDay.UsesMap`, `CaseMessenger.FinishArticle`, `PhotoInvestigation`, `EvidenceReader.Confirm` |
 | CASE-71 | `EyeRecordWindow`, `EyeRecordWindow.Rewrite`, `RecordPhoto`, `EyeRecord.ReportOf`, `CaseDesktop.BeginRecords`, `안구 기록 창.prefab` |
 | CASE-69 | `ClosingRecordWindow`, `CaseMessenger.FinishRecord`, `IdentityWindow.PinToday`, `종결 기록 창.prefab` |
-| CASE-06 | `PhotoInvestigation.RefreshSearch`, `MapCandidates.AdvancePreview` |
+| CASE-06 | `PhotoInvestigation.RefreshSearch`, `MapCandidates.AdvancePreview`, `MapCandidates.KeptColor` |
 | CASE-07 | `SkipIndicator.ReadHold`, `DispatchReport.Advance`, `DispatchReport.Depart`, `EvidenceReader.Search`, `EvidenceReader.FinishTrip`, `CaseDesktop.CloseEvidence`, `FoundCutscene.Play` |
 | CASE-08 | `IrisBeamStage.TraceBranch`, `IrisBeamStage.TraceExit`, `EvidencePuzzle.GuideRefraction` |
 | CASE-09 | `DispatchReport.Conclude`, `DispatchReport.RetryFromMap`, `EvidenceReader.PrepareRetry`, `EvidenceReader.Reopen` |

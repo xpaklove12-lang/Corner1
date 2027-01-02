@@ -572,14 +572,14 @@ namespace EyeMaze
             _texture.Apply(false);
         }
 
-        /// <summary>공통 영역의 점 dot에 가장 가까운 사진 경계의 색을 쓰고 선택된 경계는 굵게 표시한다.</summary>
+        /// <summary>board에서 사진 count장을 대조한 뒤 남은 점 dot의 색을 반환한다. 공통 경계는 한 색으로 그리고 선택한 사진의 경계는 굵게 표시한다.</summary>
         private Color32 KeptColor(Board board, int dot, int count)
         {
             for (int i = count - 1; i >= 0; i--)
             {
                 int photo = board.Photos[i];
                 float width = photo == board.Selected ? _edgeWidth * 1.7f : _edgeWidth;
-                if (board.Depths[photo][dot] < width) return PhotoColor(photo);
+                if (board.Depths[photo][dot] < width) return count > 1 ? _edgeColor : PhotoColor(photo);
             }
             if (count > 1) return _overlapColor;
             Color32 tint = PhotoColor(board.Photos[0]);
