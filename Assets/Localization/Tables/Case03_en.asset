@@ -346,12 +346,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893190
-    m_Localized: 'We think so.
-
-      Each eye holds only two photos.
-
-      Overlay
-      all four on one map.'
+    m_Localized: "We think so.\nPlease find them both."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893193
@@ -675,7 +670,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613000000000300
-    m_Localized: The same dirt was on both eyes.
+    m_Localized: "The same dirt was on both eyes.\nBut each eye gives only two photos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002835
+    m_Localized: "Can I find a place with two photos?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002836
+    m_Localized: "Put both eyes together and you have four.\nOverlay them on one map."
     m_Metadata:
       m_Items: []
   - m_Id: 613000000000301

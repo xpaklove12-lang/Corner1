@@ -571,6 +571,14 @@ MonoBehaviour:
     m_Key: day3.case.reading.line0
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000002835
+    m_Key: day3.case.reading.photos.reply
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002836
+    m_Key: day3.case.reading.photos.message
+    m_Metadata:
+      m_Items: []
   - m_Id: 613000000000301
     m_Key: day3.case.reading.reply0
     m_Metadata:
