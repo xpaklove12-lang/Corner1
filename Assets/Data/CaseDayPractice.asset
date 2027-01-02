@@ -436,7 +436,91 @@ MonoBehaviour:
   _mails: []
   _sendsProfile: 0
   _sendsFieldReport: 0
-  _readingTalk: []
+  _readingTalk:
+  - _message:
+      m_TableReference:
+        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
+      m_TableEntryReference:
+        m_KeyId: 613300000002800
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _answer:
+      m_TableReference:
+        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
+      m_TableEntryReference:
+        m_KeyId: 613300000002801
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _proof: 0
+    _wrongProof:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - _message:
+      m_TableReference:
+        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
+      m_TableEntryReference:
+        m_KeyId: 613300000002802
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _answer:
+      m_TableReference:
+        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
+      m_TableEntryReference:
+        m_KeyId: 613300000002803
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _proof: 0
+    _wrongProof:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - _message:
+      m_TableReference:
+        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
+      m_TableEntryReference:
+        m_KeyId: 613300000002804
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _answer:
+      m_TableReference:
+        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
+      m_TableEntryReference:
+        m_KeyId: 613300000002805
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _proof: 0
+    _wrongProof:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
   _readingLine:
     m_TableReference:
       m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
@@ -446,6 +530,63 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  _practiceTalk:
+  - _message:
+      m_TableReference:
+        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
+      m_TableEntryReference:
+        m_KeyId: 613300000002806
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _answer:
+      m_TableReference:
+        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
+      m_TableEntryReference:
+        m_KeyId: 613300000002807
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _proof: 0
+    _wrongProof:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - _message:
+      m_TableReference:
+        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
+      m_TableEntryReference:
+        m_KeyId: 613300000002808
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _answer:
+      m_TableReference:
+        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
+      m_TableEntryReference:
+        m_KeyId: 613300000002809
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _proof: 0
+    _wrongProof:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
   _practiceEnd:
     m_TableReference:
       m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb

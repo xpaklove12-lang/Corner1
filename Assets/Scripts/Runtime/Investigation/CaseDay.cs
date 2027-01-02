@@ -284,7 +284,9 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _readingLine = new LocalizedString();
 
         [Header("시범")]
-        [Tooltip("시범 사진을 모두 받은 뒤 판독실이 하는 말. 넣으면 사건이 아니라 첫날 앞에 장비를 익히는 시범이고, 지도를 쓰지 않는다. 비우면 평소의 날이다")]
+        [Tooltip("시범 사진을 모두 받은 뒤 판독실과 주고받는 말. 비우면 바로 마지막 말이 온다")]
+        [SerializeField] private Exchange[] _practiceTalk = new Exchange[0];
+        [Tooltip("시범 사진을 모두 받은 뒤 판독실의 마지막 말. 넣으면 사건이 아니라 첫날 앞에 장비를 익히는 시범이고, 지도를 쓰지 않는다. 비우면 평소의 날이다")]
         [SerializeField] private LocalizedString _practiceEnd = new LocalizedString();
 
         [Header("눈 퍼즐")]
@@ -356,6 +358,7 @@ namespace EyeMaze
         internal LocalizedString[] Answers => _answers;
         internal Exchange[] ReadingTalk => _readingTalk;
         internal LocalizedString ReadingLine => _readingLine;
+        internal Exchange[] PracticeTalk => _practiceTalk;
         internal LocalizedString PracticeEnd => _practiceEnd;
         /// <summary>첫날 앞에 장비를 익히는 시범인지</summary>
         internal bool Practice => !_practiceEnd.IsEmpty;

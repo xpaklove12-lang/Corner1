@@ -294,12 +294,12 @@ namespace EyeMaze
             if (_reader.Today.Practice) _reader.PhotoReceived += OfferPracticeEnd;
         }
 
-        /// <summary>시범 사진을 다 받으면 오세림의 마지막 말을 한 번만 예약하고, 그 말을 다 읽으면 시범을 마친다.</summary>
+        /// <summary>시범 사진을 다 받으면 오세림과의 대화를 한 번만 예약하고, 마지막 말까지 다 읽으면 시범을 마친다.</summary>
         private void OfferPracticeEnd()
         {
             if (!_reader.HasAllPhotos(_reader.Today)) return;
             _reader.PhotoReceived -= OfferPracticeEnd;
-            _wantedTalk.Begin(ReadingRoom, _reader, System.Array.Empty<CaseDay.Exchange>(), _reader.Today.PracticeEnd, _desktop.FinishPractice);
+            _wantedTalk.Begin(ReadingRoom, _reader, _reader.Today.PracticeTalk, _reader.Today.PracticeEnd, _desktop.FinishPractice);
         }
 
         /// <summary>오늘의 눈 사진을 다 받으면 오세림의 연락을 한 번만 예약하고, 그 말을 다 읽으면 경찰 자료 검색 아이콘을 내놓는다.</summary>

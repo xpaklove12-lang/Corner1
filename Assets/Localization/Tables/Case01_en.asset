@@ -755,11 +755,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002790
-    m_Localized: "This is Oh Serim, Reading Room. I hear you've taken over the reinvestigation.\nThe device on your desk is the Optographer. It turns the scenes left in an eye into photos.\nI'm sending you a demo file. It isn't a human eye. I made it myself."
+    m_Localized: I'm sending you a demo file. It isn't a human eye. I made it myself.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002791
-    m_Localized: "Real eyes are read the same way.\nThe investigator in charge will contact you soon."
+    m_Localized: The investigator in charge will contact you soon.
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002792
@@ -792,6 +792,46 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613300000002799
     m_Localized: "Both sides of the alley are full of signs. Several cheering banners hang between the buildings."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002800
+    m_Localized: This is Oh Serim, Reading Room. I hear you've taken over the reinvestigation.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002801
+    m_Localized: Yes. There's a device on my desk I've never seen before.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002802
+    m_Localized: That's the Optographer. It turns the scenes left in an eye into photos.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002803
+    m_Localized: Even a dead person's eye?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002804
+    m_Localized: Yes. That's what I built it for.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002805
+    m_Localized: How do I use it?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002806
+    m_Localized: Did the photos come through?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002807
+    m_Localized: Yes. I saw a city at night and an alley.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002808
+    m_Localized: Real eyes are read the same way.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002809
+    m_Localized: When do I get one?
     m_Metadata:
       m_Items: []
   references:
