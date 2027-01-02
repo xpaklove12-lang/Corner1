@@ -762,7 +762,9 @@ namespace EyeMaze
                             }
                         }
                     }
-                    string value = EditorGUILayout.TextArea(text, style, GUILayout.MinHeight(86));
+                    // 최소 높이를 정하면 긴 글의 칸이 그 높이로 줄어 아래가 잘린다. 글 전체에 빈 줄 네 개를 더한 높이를 잡는다.
+                    Rect area = GUILayoutUtility.GetRect(new GUIContent(text + "\n\n\n\n"), style);
+                    string value = EditorGUI.TextArea(area, text, style);
                     if (row.UsesCaseTime)
                     {
                         using (new EditorGUILayout.HorizontalScope())
