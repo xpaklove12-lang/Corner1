@@ -53,10 +53,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893205
-    m_Localized: "01-0113-A \xB7 Found [date]\nLocation   [facility]\nSex & age  
-      Male, est. 30\u201336 (tooth wear)\nEst. death   Jan 13, 2001, around 00:00\nCause  
-      Ligature strangulation (homicide)\nFindings   Thick calluses on right palm\n     
-      Left little finger missing past the last joint"
+    m_Localized: "01-0113-A \u00B7 Found [date]\nLocation   [facility]\nSex & age   Male, est. 30\u201336 (tooth wear)\nEst. death   Jan 13, 2001, around 00:00\nCause   Ligature strangulation (homicide)\nFindings   Left little finger missing past the last joint"
     m_Metadata:
       m_Items: []
   - m_Id: 193686530797568
@@ -76,11 +73,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893206
-    m_Localized: "01-0113-B \xB7 Found [date]\nLocation   [facility]\nSex & age  
-      Female, est. 24\u201329 (tooth wear)\nEst. death   Jan 13, 2001, around 00:00\nCause  
-      Ligature strangulation (homicide)\nFindings   Calluses on inner left thumb
-      and ring finger\n      Star tattoo on right ankle\n      Multiple dark stains
-      on palms"
+    m_Localized: "01-0113-B \u00B7 Found [date]\nLocation   [facility]\nSex & age   Female, est. 24\u201329 (tooth wear)\nEst. death   Jan 13, 2001, around 00:00\nCause   Ligature strangulation (homicide)\nFindings   Star tattoo on right ankle\n      Multiple dark stains on palms, likely dye"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000086

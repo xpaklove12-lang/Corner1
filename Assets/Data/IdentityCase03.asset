@@ -723,7 +723,7 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-    _hand: 1
+    _hand: 0
     _handReported: 0
     _marks: 01000000
     _gender: 0
@@ -782,7 +782,7 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-    _hand: 1
+    _hand: 0
     _handReported: 0
     _marks: 00000000
     _gender: 0
@@ -841,7 +841,7 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-    _hand: 1
+    _hand: 0
     _handReported: 0
     _marks: 00000000
     _gender: 0
@@ -1195,7 +1195,7 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-    _hand: 1
+    _hand: 0
     _handReported: 0
     _marks: 01000000
     _gender: 0
@@ -1372,7 +1372,7 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-    _hand: 1
+    _hand: 0
     _handReported: 0
     _marks: 0000000001000000
     _gender: 0
@@ -1490,7 +1490,7 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-    _hand: 1
+    _hand: 0
     _handReported: 0
     _marks: 01000000
     _gender: 0
@@ -1608,7 +1608,7 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-    _hand: 1
+    _hand: 0
     _handReported: 1
     _marks: 01000000
     _gender: 0
@@ -1667,7 +1667,7 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-    _hand: 1
+    _hand: 0
     _handReported: 1
     _marks: 01000000
     _gender: 0
@@ -1707,7 +1707,7 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-    _age: 26
+    _age: 36
     _job:
       m_TableReference:
         m_TableCollectionName: GUID:b3fed1be48d14018817a858928297c8c
@@ -1844,7 +1844,7 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-    _hand: 0
+    _hand: 1
     _handReported: 1
     _marks: 01000000
     _gender: 0
