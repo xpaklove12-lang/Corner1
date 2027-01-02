@@ -274,6 +274,7 @@ namespace EyeMaze
                 OwnerSearch(new SerializedObject(search));
                 return;
             }
+            Exchanges("감식반", "OfferIdentityProgram", _day.FindProperty("_identityTalk"));
             Line("감식반  ·  검안 정보 도착", CHAT + "OfferAutopsy", Document("case.autopsy", "_message"), cue: ClockCue.Offer("case.autopsy"));
             _stage = CaseStage.AutopsyReceived;
             Line("검안 정보 수신 완료", CHAT + "CompleteTransfer");
@@ -293,6 +294,12 @@ namespace EyeMaze
         private void Dispatch()
         {
             _stage = CaseStage.FirstReading;
+            SerializedProperty lesson = _day.FindProperty("_analysisLine");
+            if (HasText(lesson))
+            {
+                Exchanges("오세림", "OfferAnalysis", _day.FindProperty("_analysisTalk"));
+                Line("오세림  ·  사진 분석 안내", CHAT + "OfferAnalysis", lesson);
+            }
             Operation("후보 구역 보고", "Begin", "Report", ClockCue.REPORT);
             int start = _parent;
             DayOperation("현장팀 대기  ·  출동 여부 확인", "AskDeploy", "Standby", "_standby", ClockCue.STANDBY);

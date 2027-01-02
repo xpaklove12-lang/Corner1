@@ -259,10 +259,6 @@ MonoBehaviour:
       3\uC77C \uC5B4\uBA38\uB2C8 \uBAA8\uC2DC\uACE0 \uC624\uAE30\""
     m_Metadata:
       m_Items: []
-  - m_Id: 613100000000120
-    m_Localized: "\uC218\uBC30 \uC804\uB2E8.jpg"
-    m_Metadata:
-      m_Items: []
   - m_Id: 613100000000121
     m_Localized: "\u2026\u2026\uB9CC\uB098\uC11C \uB2E4 \uC124\uBA85\uD574 \uB4DC\uB9AC\uACA0\uC2B5\uB2C8\uB2E4.\n\uC9C0\uAE08
       \uADF8\uCABD\uC73C\uB85C \uAC00\uACA0\uC2B5\uB2C8\uB2E4."
@@ -727,6 +723,10 @@ MonoBehaviour:
     m_Localized: "\uC218\uC0AC \uCC45\uC784\uC790 {0} \uC528\uAC00 2\uC77C \uC2E4\uC885\uC790
       \uAC00\uC871\uC744 \uB9CC\uB0AC\uB2E4. \uC2DC\uC2E0\uC744 \uCC3E\uC9C0 \uBABB\uD574
       \uBBF8\uC548\uD558\uB2E4\uACE0 \uD588\uB2E4."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002825
+    m_Localized: "\uC9C0\uB09C \uC0AC\uC9C4\uB3C4 \uB2E4\uC2DC \uBCF4\uC2ED\uC2DC\uC624."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000406

@@ -25984,6 +25984,15 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  _textAnalysis:
+    m_TableReference:
+      m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
+    m_TableEntryReference:
+      m_KeyId: 613300000002820
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _terminal: {fileID: 767898210}
   _menu: {fileID: 1847210991}
   _clock: {fileID: 2147002377}
@@ -26013,6 +26022,7 @@ MonoBehaviour:
   _record: {fileID: 1283504867}
   _eyePhotos: {fileID: 729533159}
   _crowPhotos: {fileID: 1192405574}
+  _analysis: {fileID: 982053816}
   _crowIcon: {fileID: 1192405573}
   _crowDrop: {fileID: 1192405572}
   _appIcons:
@@ -31241,6 +31251,17 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 980094515}
   m_Mesh: {fileID: 4300000, guid: 5067abedf0e31794cbd12f10d24623b9, type: 2}
+--- !u!114 &982053816 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7186903049451532644, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+  m_PrefabInstance: {fileID: 6814652162629258360}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b21731d4a1a24b1ebc83faa60c06806a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.PhotoAnalysisWindow
 --- !u!1 &982165125
 GameObject:
   m_ObjectHideFlags: 0
@@ -87245,6 +87266,18 @@ PrefabInstance:
       propertyPath: _desktop
       value: 
       objectReference: {fileID: 817630170}
+    - target: {fileID: 764357470165823950, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 764357470165823950, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 817630170}
+    - target: {fileID: 764357470165823950, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OpenAnalysis
+      objectReference: {fileID: 0}
     - target: {fileID: 800209766532824618, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -87409,6 +87442,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 817630173}
+    - target: {fileID: 7186903049451532644, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+      propertyPath: _reader
+      value: 
+      objectReference: {fileID: 515693987}
     - target: {fileID: 7441838062575609652, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
       propertyPath: _key
       value: 

@@ -50,6 +50,8 @@ namespace EyeMaze
         internal bool ProfileReceived { get; private set; }
         /// <summary>판독실이나, 시범을 마친 뒤 강연수의 연락이 왔고 아직 그 대화를 열지 않았는지</summary>
         internal bool Called { get; private set; }
+        /// <summary>오늘의 첫 연락을 예약해 인계 대화가 시작됐는지</summary>
+        internal bool Started => _started;
         /// <summary>망막 파일을 모두 받아 눈을 고를 수 있는지</summary>
         internal bool LensReady => ProfileReceived && !ReceivingLens;
         internal bool ReceivingLens => ProfileReceived && _elapsed < _receiveSeconds;
@@ -198,10 +200,14 @@ namespace EyeMaze
             _messenger.UpdateLensTransfer(Mathf.Clamp01(_elapsed / _receiveSeconds));
         }
 
-        /// <summary>메신저가 맨 앞일 때 확인 키로 답장을 진행하고 이전 대화 키로 기록을 올린다.</summary>
+        /// <summary>메신저가 맨 앞일 때 확인 키로 답장을 진행하되, 다른 동료의 대화를 보고 있으면 그 대화에 오던 글만 마저 보인다. 이전 대화 키로 기록을 올린다.</summary>
         internal void HandleInput()
         {
-            if (GameInputManager.TryConsumeConfirm()) Advance();
+            if (GameInputManager.TryConsumeConfirm())
+            {
+                if (_messenger.AwayFromHandover) _messenger.RevealIncoming();
+                else Advance();
+            }
             else if (GameInputManager.PreviousChatPressed) _messenger.Previous();
         }
 

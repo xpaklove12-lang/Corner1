@@ -219,10 +219,6 @@ MonoBehaviour:
     m_Key: day4.case.belonging2.back
     m_Metadata:
       m_Items: []
-  - m_Id: 613100000000120
-    m_Key: day4.case.wanted.file
-    m_Metadata:
-      m_Items: []
   - m_Id: 613100000000121
     m_Key: day4.case.wanted.tell
     m_Metadata:
@@ -617,6 +613,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613100000000405
     m_Key: day4.case.archive.family.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002825
+    m_Key: day4.case.archive.missing
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000406

@@ -21,6 +21,10 @@ namespace EyeMaze
         private static int _missesYesterday;
         // 이번 게임에서 시범을 마쳤는지.
         private static bool _practiced;
+        // 이제까지 단서를 찾은 눈의 사건 번호.
+        private static readonly HashSet<string> _clues = new HashSet<string>();
+        // 찾은 단서를 적지 않던 저장이나 수사실 씬만 연 재생처럼, 지난 날의 단서를 모두 찾은 것으로 볼지.
+        private static bool _pastCluesKept = true;
 
         [Header("날짜 순서")]
         [SerializeField] private CaseDay[] _days = new CaseDay[0];
@@ -60,13 +64,17 @@ namespace EyeMaze
             _today = NOT_STARTED;
             _case = _misses = _missesYesterday = 0;
             _practiced = false;
+            _clues.Clear();
+            _pastCluesKept = true;
         }
 
-        /// <summary>새 게임을 시작할 때 오늘을 시범부터 하는 1일차로 되돌리고 헛걸음한 횟수를 지운다.</summary>
+        /// <summary>새 게임을 시작할 때 오늘을 시범부터 하는 1일차로 되돌리고 헛걸음한 횟수와 찾은 단서를 지운다.</summary>
         internal static void ResetForNewGame()
         {
             _today = _case = _misses = _missesYesterday = 0;
             _practiced = false;
+            _clues.Clear();
+            _pastCluesKept = false;
         }
 
         /// <summary>시범을 마친 것으로 남겨 오늘의 사건을 1일차로 바꾸고 알린다.</summary>
@@ -81,28 +89,40 @@ namespace EyeMaze
 
         /// <summary>
         /// 저장된 날을 오늘로 삼고 첫 사건부터 보게 한다. 저장이 없으면 아무것도 바꾸지 않는다.
-        /// 저장 파일을 사용하며, _today와 _case, 헛걸음한 횟수를 바꾼다.
+        /// 저장 파일을 사용하며, _today와 _case, 헛걸음한 횟수, 찾은 단서를 바꾼다.
         /// </summary>
         internal static void ContinueSaved()
         {
-            if (!CaseSave.TryLoad(out int day, out int misses)) return;
+            if (!CaseSave.TryLoad(out int day, out int misses, out string[] clues)) return;
             _today = day;
             _case = _misses = 0;
             _missesYesterday = misses;
+            _clues.Clear();
+            _pastCluesKept = clues == null;
+            if (clues != null) _clues.UnionWith(clues);
         }
+
+        /// <summary>눈 day에서 까마귀의 단서를 찾았으면 참을 반환한다.</summary>
+        internal bool HasClue(CaseDay day) => _clues.Contains(day.Number) || (_pastCluesKept && IsPast(day));
+
+        /// <summary>눈 day에서 까마귀의 단서를 찾은 것으로 남긴다.</summary>
+        internal void KeepClue(CaseDay day) => _clues.Add(day.Number);
 
         /// <summary>오늘 헛걸음한 횟수에 change를 더한다. 수사를 다시 하면 음수로 되돌린다.</summary>
         internal void CountMisses(int change) => _misses += change;
 
-        /// <summary>오늘을 다음 날로 넘기고 첫 사건부터 보게 한다. 넘어간 날과 오늘 헛걸음한 횟수를 저장하되, 시험 삼아 연 날에서 넘어가면 저장하지 않는다.</summary>
+        /// <summary>오늘을 다음 날로 넘기고 첫 사건부터 보게 한다. 넘어간 날과 오늘 헛걸음한 횟수, 찾은 단서를 저장하되, 시험 삼아 연 날에서 넘어가면 저장하지 않는다.</summary>
         internal void Advance()
         {
             bool trial = OnTrial;
+            // 넘어가면 오늘도 지난 날이 되므로, 지금까지 찾은 것만 먼저 적어 둔다.
+            _clues.UnionWith(DaysSoFar.SelectMany(day => day.Others.Prepend(day)).Where(HasClue).Select(day => day.Number).ToArray());
+            _pastCluesKept = false;
             _today = trial ? 0 : Index + 1;
             _case = 0;
             _missesYesterday = trial ? 0 : _misses;
             _misses = 0;
-            if (!trial) CaseSave.Store(_today, _missesYesterday);
+            if (!trial) CaseSave.Store(_today, _missesYesterday, _clues.ToArray());
         }
 
         /// <summary>오늘 맡은 순서 index의 사건을 반환한다.</summary>

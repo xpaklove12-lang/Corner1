@@ -32,10 +32,6 @@ namespace EyeMaze
             internal int KeptCount { get; set; }
             internal int KeptFile { get; set; }
             internal int KeptSlot { get; set; }
-            // 사진 속 사람의 키를 쟀는지
-            internal bool Measured { get; set; }
-            // 사진에서 까마귀의 단서를 얻었는지
-            internal bool ClueKept { get; set; }
         }
 
         [Header("현지화 문구")]
@@ -252,21 +248,25 @@ namespace EyeMaze
         /// <summary>사건 day의 사진을 모두 받았으면 참을 반환한다.</summary>
         internal bool HasAllPhotos(CaseDay day) => _cases.Of(day).Photos >= day.Plates;
 
-        /// <summary>사건 day의 사진 속 사람의 키를 쟀으면 참을 반환한다.</summary>
-        internal bool HasMeasured(CaseDay day) => _cases.Of(day).Measured;
-
-        /// <summary>지금 보는 눈의 사진 속 사람의 키를 잰 것으로 남긴다.</summary>
-        internal void MarkMeasured() => Now.Measured = true;
-
         /// <summary>눈 day의 사진에서 까마귀의 단서를 이미 얻었으면 참을 반환한다.</summary>
-        internal bool HasClue(CaseDay day) => _cases.Of(day).ClueKept;
+        internal bool HasClue(CaseDay day) => _calendar.HasClue(day);
 
-        /// <summary>눈 day의 사진에서 까마귀의 단서를 얻은 것으로 남기고, 단서 그림이 떠날 월드 좌표 from과 함께 알린다.</summary>
+        /// <summary>눈 day의 사진에서 까마귀의 단서를 얻은 것으로 남기고, 단서 그림이 떠날 월드 좌표 from과 함께 알린 뒤 사진 창의 진행 단추를 갱신한다.</summary>
         internal void KeepClue(CaseDay day, Vector3 from)
         {
-            _cases.Of(day).ClueKept = true;
+            _calendar.KeepClue(day);
             ClueFound?.Invoke(day, from);
+            RefreshAnalysis();
         }
+
+        /// <summary>단서를 찾았거나 오세림의 설명이 끝난 것에 맞춰 사진 창의 안내와 진행 단추를 갱신한다.</summary>
+        internal void RefreshAnalysis() => _search.Refresh();
+
+        /// <summary>사진 분석을 설명하는 오세림의 말을 다 받았는지</summary>
+        internal bool AnalysisTaught => _desktop.AnalysisTaught;
+
+        /// <summary>지도로 넘어가기 전에 오세림의 대화나 사진 분석을 연다.</summary>
+        internal void OpenLesson() => _desktop.OpenLesson();
 
         /// <summary>사건 day에서 받은 사진 수를 반환한다.</summary>
         internal int PhotosOf(CaseDay day) => _cases.Of(day).Photos;

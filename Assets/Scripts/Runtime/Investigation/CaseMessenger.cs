@@ -22,6 +22,8 @@ namespace EyeMaze
         // 대화 속 프로그램의 번호. 망막 파일의 번호보다 뒤에 둔다.
         private const int ARCHIVE_LINK = 2000;
         private const int SUBMISSION_LINK = 2001;
+        private const int IDENTITY_LINK = 2002;
+        private const int WANTED_LINK = 2003;
 
         private sealed class Conversation
         {
@@ -118,6 +120,8 @@ namespace EyeMaze
         [Header("수배 전단 대화")]
         [SerializeField] private WantedTalk _wantedTalk;
         private bool _archiveSent;
+        /// <summary>사진 분석을 설명하는 오세림의 말을 다 받았는지</summary>
+        internal bool AnalysisTaught { get; private set; }
 
         [Header("받은 파일")]
         [SerializeField] private EvidenceReader _reader;
@@ -127,8 +131,6 @@ namespace EyeMaze
         internal bool AutopsyReceived => _documents.Exists(file => file.Same(FileOf(_reader.Day, CaseFile.AUTOPSY)));
         /// <summary>오늘의 첫 사건에 딸린 소지품을 받았는지</summary>
         internal bool BelongingsReceived => _documents.Exists(file => file.Same(FileOf(_reader.Today, CaseFile.BELONGINGS)));
-        /// <summary>오늘의 수배 전단을 받았는지</summary>
-        internal bool WantedReceived => HasReceived(_reader.Today, CaseFile.WANTED);
         /// <summary>경찰 자료에서 사람을 찾거나 종결 기록을 저장한 뒤의 마지막 대화를 마쳤는지</summary>
         internal bool ClosingDone { get; private set; }
         internal bool Transferring => _handover.ReceivingLens;
@@ -143,6 +145,8 @@ namespace EyeMaze
         private int ReadingRoom => System.Array.IndexOf(_contacts, READING);
         /// <summary>지금 인계 대화를 하는 연락처의 번호</summary>
         private int Caller => _handover.WithReadingRoom ? ReadingRoom : Partner;
+        /// <summary>인계 중에 인계 상대가 아닌 동료의 대화를 보고 있는지. 새 상대의 연락을 열기 전에는 어느 대화에서든 그 연락을 알린다</summary>
+        internal bool AwayFromHandover => _handover.Pending && _handover.Started && !_handover.Called && _contact != Caller;
         /// <summary>판독하는 동안이라 알림을 띄우지 않는지</summary>
         internal bool Quiet => _feed.Quiet;
         private bool TalkingWanted => _wantedTalk.Active && _contact == _wantedTalk.Contact;
@@ -197,6 +201,7 @@ namespace EyeMaze
             _reader.PhotoReceived -= ReceiveFirstContact;
             _reader.PhotoReceived -= OfferArticle;
             _reader.PhotoReceived -= OfferPracticeEnd;
+            _reader.PhotoReceived -= OfferAnalysis;
         }
 
         /// <summary>강연수의 이름을 흐리게 하고 깜박임과 쌓인 알림을 거둔다. 이미 받은 글은 그대로 열어 볼 수 있다.</summary>
@@ -230,15 +235,21 @@ namespace EyeMaze
             else if (TalkingWanted) _wantedTalk.ShowDraft();
         }
 
-        /// <summary>강연수 인계를 마칠 때까지 답장과 수신만 허용한다.</summary>
+        /// <summary>인계를 시작하기 전에 답장 칸을 꺼내고, 자리를 비운 강연수를 뺀 동료의 이름을 누를 수 있게 한다.</summary>
         internal void PrepareHandover()
         {
             _sendLabel.text = _textSend.GetLocalizedString();
-            foreach (Button button in _contactButtons) button.interactable = false;
+            EnableContacts();
             // 답장은 준비된 글을 보내기만 하고 직접 쓰지 않는다.
             _input.interactable = false;
             _sendText.interactable = false;
             ShowReplyBox(true);
+        }
+
+        /// <summary>오늘 자리를 비운 강연수를 뺀 모든 동료의 이름 단추를 누를 수 있게 한다.</summary>
+        private void EnableContacts()
+        {
+            for (int i = 0; i < _contactButtons.Length; i++) _contactButtons[i].interactable = i != Partner || !_reader.Today.PartnerAbsent;
         }
 
         /// <summary>답장 칸과 보내기 단추를 shown에 맞춰 켜거나 치우고, 치운 자리까지 대화 칸의 아랫변을 옮긴다.</summary>
@@ -286,12 +297,13 @@ namespace EyeMaze
         /// <summary>인계 기록을 유지하고 답장 칸을 치운 뒤 새 사진 수신에 맞춰 동료의 첫 연락을 받도록 연결한다.</summary>
         internal void FinishHandover()
         {
-            for (int i = 0; i < _contactButtons.Length; i++) _contactButtons[i].interactable = i != Partner || !_reader.Today.PartnerAbsent;
+            EnableContacts();
             _input.SetTextWithoutNotify("");
             ShowReplyBox(false);
             if (_reader.Today.SendsFieldReport) _reader.PhotoReceived += ReceiveFirstContact;
             if (_reader.Today.FindsArticle) _reader.PhotoReceived += OfferArticle;
             if (_reader.Today.Practice) _reader.PhotoReceived += OfferPracticeEnd;
+            if (_reader.Today.TeachesAnalysis) _reader.PhotoReceived += OfferAnalysis;
         }
 
         /// <summary>시범 사진을 다 받으면 오세림과의 대화를 한 번만 예약하고, 마지막 말까지 다 읽으면 시범을 마친다.</summary>
@@ -300,6 +312,25 @@ namespace EyeMaze
             if (!_reader.HasAllPhotos(_reader.Today)) return;
             _reader.PhotoReceived -= OfferPracticeEnd;
             _wantedTalk.Begin(ReadingRoom, _reader, _reader.Today.PracticeTalk, _reader.Today.PracticeEnd, _desktop.FinishPractice);
+        }
+
+        /// <summary>사진을 다 받으면 사진 분석을 알려 주는 오세림과의 대화를 한 번만 예약하고, 다 읽으면 AnalysisTaught를 켠다.</summary>
+        private void OfferAnalysis()
+        {
+            if (!_reader.HasAllPhotos(_reader.Today)) return;
+            _reader.PhotoReceived -= OfferAnalysis;
+            _wantedTalk.Begin(ReadingRoom, _reader, _reader.Today.AnalysisTalk, _reader.Today.AnalysisLine, () =>
+            {
+                AnalysisTaught = true;
+                _reader.RefreshAnalysis();
+            });
+        }
+
+        /// <summary>메신저를 맨 앞에 열고 오세림의 대화를 보인다.</summary>
+        internal void OpenReadingRoom()
+        {
+            BringToFront();
+            SelectContact(ReadingRoom);
         }
 
         /// <summary>오늘의 눈 사진을 다 받으면 오세림의 연락을 한 번만 예약하고, 그 말을 다 읽으면 경찰 자료 검색 아이콘을 내놓는다.</summary>
@@ -398,12 +429,12 @@ namespace EyeMaze
             (_contacts[index] == CaseHandover.CONTACT && !_reader.Today.Practice) || _threads[index].Opened || _threads[index].Messages.Count > 0 ||
             (_contacts[index] is LAB or READING && _threads[index].Pending > 0) || (_handover.Called && index == Caller);
 
-        /// <summary>연락처 번호 index를 선택하고 그 동료의 대화와 파일 상태를 복원한다. 인계 중에는 새로 연락이 온 상대만 고를 수 있고, 고르면 그 대화를 시작한다.</summary>
+        /// <summary>연락처 번호 index를 선택하고 그 동료의 대화와 파일 상태를 복원한다. 인계가 시작되기 전에는 고를 수 없고, 인계 중에 새로 연락이 온 상대를 고르면 그 대화를 시작한다.</summary>
         public void SelectContact(int index)
         {
             if (!HasContact(index)) return;
             bool meeting = _handover.Called && index == Caller;
-            if (_opened && _handover.Pending && !meeting) return;
+            if (_opened && _handover.Pending && !_handover.Started) return;
             _contact = index;
             _requested = -1;
             _opened = true;
@@ -412,7 +443,7 @@ namespace EyeMaze
             _names[index].color = Current.NameColor;
             RefreshContacts();
             for (int i = 0; i < _selection.Length; i++) _selection[i].enabled = i == index;
-            if (!_handover.Pending) RefreshReplyBox();
+            RefreshReplyBox();
             _log.Show(Current.Messages, true);
             if (meeting) _handover.MeetCaller();
         }
@@ -423,9 +454,7 @@ namespace EyeMaze
         /// <summary>인계 대화의 말 key와 시각 지점 cue를 받아, reading이 참이면 판독실의, 아니면 강연수의 대화에 예약한다. 첫 줄은 바로 오고 나머지는 그 대화를 보는 동안 온다. 다 받으면 complete를 실행한다.</summary>
         internal void ReceiveHandover(LocalizedString key, bool reading, string cue, System.Action complete)
         {
-            int index = reading ? ReadingRoom : Partner;
-            if (reading || _handover.Called) _contactButtons[index].interactable = true;
-            ReceiveLines(index, key, _reader.Day, complete, cue: cue, waits: true);
+            ReceiveLines(reading ? ReadingRoom : Partner, key, _reader.Day, complete, cue: cue, waits: true);
         }
 
         /// <summary>연락이 온 동료와 인원수를 표시하고 파견 보고 중에는 열 수 없는 대화의 안 읽은 수만 숨긴다.</summary>
@@ -480,9 +509,14 @@ namespace EyeMaze
         /// <summary>최소화했거나 다른 창에 가린 내부망 창을 맨 앞에 연다.</summary>
         internal void BringToFront() => _desktop.OpenMessenger();
 
-        /// <summary>감식반 대화를 열고 수신이 끝나면 현재 지도에서 발견한 사람마다 외표 소견을 포함한 검안 파일을 저장한다.</summary>
+        /// <summary>감식반 대화를 열고 수신이 끝나면 현재 지도에서 발견한 사람마다 외표 소견을 포함한 검안 파일을 저장한다. 실종자 조회를 받는 날이면 답장을 주고받은 뒤 프로그램까지 받는다.</summary>
         internal void OfferAutopsy()
         {
+            if (_reader.Today.SendsIdentityProgram)
+            {
+                OfferIdentityProgram();
+                return;
+            }
             int lab = System.Array.IndexOf(_contacts, LAB);
             CaseDay day = _reader.Day;
             ReceiveLines(lab, _reader.MapCase.DocumentOf(CaseFile.AUTOPSY).Message, day, () =>
@@ -495,6 +529,19 @@ namespace EyeMaze
                 else CompleteTransfer(_threads[lab], FileOf(day, CaseFile.AUTOPSY));
             }, cue: ClockCue.Offer(CaseFile.AUTOPSY));
             SelectContact(lab);
+        }
+
+        /// <summary>감식반 대화를 열고 오늘의 사건에 적힌 말을 주고받은 뒤, 검안 파일을 저장하고 실종자 조회 프로그램을 남긴다. 사건 시각을 검안 정보를 받는 때로 옮긴다.</summary>
+        private void OfferIdentityProgram()
+        {
+            CaseDay today = _reader.Today;
+            _reader.ApplyCue(today, ClockCue.Offer(CaseFile.AUTOPSY));
+            _wantedTalk.Begin(Lab, _reader, today.IdentityTalk, today.DocumentOf(CaseFile.AUTOPSY).Message, () =>
+            {
+                CompleteTransfer(_threads[Lab], FileOf(today, CaseFile.AUTOPSY));
+                SendProgram(Lab, IDENTITY_LINK, () => _desktop.IdentityProgram);
+            }, 0f);
+            SelectContact(Lab);
         }
 
         /// <summary>맞는 곳에 시신이 없어 신원 확인을 접으라는 보고를 받은 뒤, 눈 주인의 기사를 찾게 해 주는 오세림의 연락을 예약한다.</summary>
@@ -584,7 +631,7 @@ namespace EyeMaze
             }, cue: ClockCue.Offer(id));
         }
 
-        /// <summary>신원을 모두 확정하면 보던 창을 그대로 둔 채, 수배 전단을 쓰거나 까마귀를 찾는 날에만 강연수와의 대화를 예약한다. 전단은 그 대화의 끝에 받고, 까마귀를 찾는 날에는 이어서 한서진이 증거를 보낸다.</summary>
+        /// <summary>신원을 모두 확정하면 보던 창을 그대로 둔 채, 수배자 조회를 쓰거나 까마귀를 찾는 날에만 강연수와의 대화를 예약한다. 수배자 조회 프로그램은 그 대화의 끝에 받고, 까마귀를 찾는 날에는 이어서 한서진이 증거를 보낸다.</summary>
         internal void ContinueAfterIdentity()
         {
             CaseDay today = _reader.Today;
@@ -592,7 +639,7 @@ namespace EyeMaze
             else if (today.FindsCrow) _wantedTalk.Begin(Partner, _reader, today.Archive.PartnerTalk, today.Archive.PartnerLine, OfferOwnerFiles);
         }
 
-        /// <summary>강연수와의 대화를 예약하고 그 끝에 오늘의 수배 전단을 받게 한다.</summary>
+        /// <summary>강연수와의 대화를 예약하고 그 끝에 수배자 조회 프로그램을 받게 한다.</summary>
         private void OfferWanted() =>
             _wantedTalk.Begin(Partner, _reader, _reader.Today.WantedTalk, _reader.Today.DocumentOf(CaseFile.WANTED).Message, FinishWanted);
 
@@ -606,20 +653,28 @@ namespace EyeMaze
         /// <summary>오늘의 안구 기록을 쓰게 하고, 저장하면 하루를 마치게 한다.</summary>
         internal void FinishWithRecord() => _desktop.WriteLastRecord(FinishClosing);
 
-        /// <summary>경찰 자료 검색을 알려 주는 오세림과의 대화를 archive에서 읽어 예약하고, 끝나면 검색 창에 archive를 넘긴다. 오늘 처음이면 대화에 검색 프로그램을 남기고 _archiveSent를 바꾼다.</summary>
+        /// <summary>경찰 자료 검색을 알려 주는 오세림과의 대화를 archive에서 읽어 예약하고, 끝나면 검색 창에 archive를 넘긴다. 까마귀를 찾는 자료인데 모으지 못한 단서가 있으면 지난 사진을 보라는 말을 더 받는다. 오늘 처음이면 대화에 검색 프로그램을 남기고 _archiveSent를 바꾼다.</summary>
         private void CallArchive(ArchiveCase archive) =>
             _wantedTalk.Begin(ReadingRoom, _reader, archive.CallTalk, archive.CallLine, () =>
             {
-                _desktop.PrepareArchive(archive);
-                if (_archiveSent) return;
-                _archiveSent = true;
-                SendProgram(ARCHIVE_LINK, () => _desktop.ArchiveProgram);
+                if (!archive.OnePhoto && !archive.MissingLine.IsEmpty && _desktop.MissesClues)
+                    ReceiveWantedLine(ReadingRoom, archive.MissingLine, () => SendArchive(archive));
+                else SendArchive(archive);
             });
 
-        /// <summary>오세림의 대화에 누르면 실행되는 프로그램 카드를 남긴다. 카드 번호 link와 현재 언어의 파일 이름을 주는 name을 사용한다.</summary>
-        private void SendProgram(int link, System.Func<string> name)
+        /// <summary>검색 창에 자료 archive를 넘기고, 오늘 처음이면 대화에 검색 프로그램을 남긴 뒤 _archiveSent를 켠다.</summary>
+        private void SendArchive(ArchiveCase archive)
         {
-            Conversation thread = _threads[ReadingRoom];
+            _desktop.PrepareArchive(archive);
+            if (_archiveSent) return;
+            _archiveSent = true;
+            SendProgram(ReadingRoom, ARCHIVE_LINK, () => _desktop.ArchiveProgram);
+        }
+
+        /// <summary>연락처 번호 index의 대화에 누르면 실행되는 프로그램 카드를 남긴다. 카드 번호 link와 현재 언어의 파일 이름을 주는 name을 사용한다.</summary>
+        private void SendProgram(int index, int link, System.Func<string> name)
+        {
+            Conversation thread = _threads[index];
             thread.Messages.Add(() => _log.FileCard(link, name(), _textView.GetLocalizedString()));
             if (Current == thread) _log.Show(thread.Messages);
         }
@@ -640,7 +695,7 @@ namespace EyeMaze
             _wantedTalk.Begin(ReadingRoom, _reader, archive.FoundTalk, archive.FoundLine, () =>
             {
                 _desktop.BeginSubmission(archive, () => _wantedTalk.Begin(Lab, _reader, archive.ArrestTalk, archive.ArrestLine, FinishWithRecord));
-                SendProgram(SUBMISSION_LINK, () => _desktop.SubmissionProgram);
+                SendProgram(ReadingRoom, SUBMISSION_LINK, () => _desktop.SubmissionProgram);
             });
 
         /// <summary>살아 있는 눈 주인의 소지품을 한서진에게서 받은 뒤 눈 주인의 말, 오세림의 고백, 종결 기록이 차례로 오게 한다. 할 말은 오늘의 종결 자료에서 읽는다.</summary>
@@ -674,12 +729,17 @@ namespace EyeMaze
         internal void ReceiveWantedLine(int index, LocalizedString key, System.Action complete) =>
             ReceiveLines(index, key, _reader.Today, complete, canStart: () => Viewing(index) || (!Quiet && !InBriefing), waits: true);
 
-        /// <summary>강연수의 대화에 오늘의 수배 전단 파일을 저장한다.</summary>
-        private void FinishWanted() => CompleteTransfer(_threads[Partner], FileOf(_reader.Today, CaseFile.WANTED));
+        /// <summary>강연수의 대화에 수배자 조회 프로그램을 남긴다.</summary>
+        private void FinishWanted() => SendProgram(Partner, WANTED_LINK, () => _desktop.WantedProgram);
 
-        /// <summary>답장을 주고받는 대화를 보고 있으면 답장 칸을 꺼내 단계에 맞는 글을 적고, 아니면 치운다.</summary>
+        /// <summary>답장을 주고받는 대화를 보고 있으면 답장 칸을 꺼내 단계에 맞는 글을 적고, 아니면 치운다. 인계 중에는 인계 상대가 아닌 동료의 대화에서만 치운다.</summary>
         internal void RefreshReplyBox()
         {
+            if (_handover.Pending)
+            {
+                ShowReplyBox(!AwayFromHandover);
+                return;
+            }
             ShowReplyBox(TalkingWanted && _wantedTalk.HasReplies);
             if (TalkingWanted) _wantedTalk.ShowDraft();
         }
@@ -752,21 +812,32 @@ namespace EyeMaze
             else if (file == PROFILE_LINK) _desktop.OpenProfile();
             else if (file == ARCHIVE_LINK) _desktop.OpenArchive();
             else if (file == SUBMISSION_LINK) _desktop.OpenSubmission();
+            else if (file == IDENTITY_LINK) _desktop.LaunchIdentity();
+            else if (file == WANTED_LINK) _desktop.OpenWanted();
             else if (file >= LENS_LINK) _desktop.OpenLens(file - LENS_LINK);
             else _desktop.OpenReceived(_documents[file]);
         }
 
-        /// <summary>오늘 맡은 눈마다 file이 고른 파일 이름으로 첨부 카드를 표시한다. 두 눈이 같은 파일을 쓰면 한 번만 적는다. lens에 따라 망막 파일 또는 접수 기록 링크를 남긴다.</summary>
+        /// <summary>오늘 맡은 눈마다 file이 고른 파일 이름으로 첨부 카드를 표시한다. 두 눈이 같은 파일을 쓰면 한 번만 적는다. lens에 따라 망막 파일 또는 접수 기록 링크를 인계 상대의 대화에 남긴다.</summary>
         internal void AppendCaseFiles(System.Func<CaseDay, LocalizedString> file, bool lens = false)
         {
+            Conversation thread = _threads[Caller];
             for (int i = 0; i < _reader.CaseCount; i++)
             {
                 CaseDay day = _reader.CaseAt(i);
                 LocalizedString name = file(day);
                 if (i > 0 && name.TableEntryReference.Equals(file(_reader.CaseAt(i - 1)).TableEntryReference)) continue;
                 int link = !lens ? PROFILE_LINK : day.Practice ? PRACTICE_LINK : LENS_LINK + i;
-                Append(() => _log.FileCard(link, name.GetLocalizedString(), _textView.GetLocalizedString()));
+                thread.Messages.Add(() => _log.FileCard(link, name.GetLocalizedString(), _textView.GetLocalizedString()));
             }
+            if (Current == thread)
+            {
+                _log.Show(thread.Messages);
+                return;
+            }
+            // 파일이 오는 사이 다른 동료의 대화로 옮겼으면 이름 옆의 안 읽은 수로 알린다.
+            thread.Unread++;
+            RefreshContacts();
         }
 
         /// <summary>발신 지점 cue의 시각과 답장 key, 시설명 facility, 대조한 사진 수 photos를 보관해 현재 언어로 발신 기록을 표시한다.</summary>

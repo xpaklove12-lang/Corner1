@@ -596,9 +596,9 @@ MonoBehaviour:
       m_LocalVariables: []
     _file:
       m_TableReference:
-        m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
+        m_TableCollectionName: 
       m_TableEntryReference:
-        m_KeyId: 613100000000120
+        m_KeyId: 0
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0

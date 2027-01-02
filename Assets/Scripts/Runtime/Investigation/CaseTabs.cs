@@ -111,10 +111,10 @@ namespace EyeMaze
             Refresh();
         }
 
-        /// <summary>눈의 수와 단계, 바꿀 수 있는지를 읽어 단추를 갱신한다. 확대 사진에서 단서를 찾는 동안에는 안내를 가리지 않게 모두 숨긴다.</summary>
+        /// <summary>눈의 수와 단계, 바꿀 수 있는지를 읽어 단추를 갱신한다.</summary>
         private void Refresh()
         {
-            int count = _photos != null && _photos.FindingClue ? 0 : _switch.Count;
+            int count = _switch.Count;
             bool usable = count > 1 && !_switch.Locked;
             float widest = 0f, narrowest = 0f;
             for (int i = 0; i < _tabs.Length; i++)

@@ -43,7 +43,10 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _textEyePhotos;
         [Tooltip("까마귀 사진만 모은 폴더의 이름")]
         [SerializeField] private LocalizedString _textCrowPhotos;
+        [SerializeField] private LocalizedString _textAnalysis;
         private readonly LocalizedString _textMap = new("Desktop", "evidence.map");
+        // 바탕 화면의 실종자 조회 아이콘에 적힌 이름과 같은 글이다.
+        private readonly LocalizedString _textIdentityApp = new("Investigation", "scene.eyereader.approved.0");
 
         [Header("바탕 화면")]
         [SerializeField] private GameObject _terminal;
@@ -81,6 +84,7 @@ namespace EyeMaze
         [SerializeField] private EyePhotoWindow _eyePhotos;
         [Tooltip("까마귀가 찍힌 사진만 모으는 폴더")]
         [SerializeField] private EyePhotoWindow _crowPhotos;
+        [SerializeField] private PhotoAnalysisWindow _analysis;
         [Tooltip("까마귀 폴더의 아이콘. 첫 사진이 들어가기 전에는 숨긴다")]
         [SerializeField] private GameObject _crowIcon;
         [Tooltip("단서를 얻으면 까마귀 폴더의 빈자리로 날아가는 그림")]
@@ -109,8 +113,9 @@ namespace EyeMaze
         private readonly List<DesktopWindow> _minimizedTogether = new();
         private readonly List<RaycastResult> _hits = new List<RaycastResult>();
         private int _documentIndex;
-        // 오세림이 보낸 프로그램 가운데 한 번이라도 실행한 것
+        // 동료가 보낸 프로그램 가운데 한 번이라도 실행한 것
         private DesktopApps _launched;
+        private bool _identityLaunched;
         private int _closedFrame = -1;
         private int _openedFrame = -1;
         private CaseDay _identityDay;
@@ -119,6 +124,12 @@ namespace EyeMaze
         private CaseFile Profile => new CaseFile(Day, CaseFile.PROFILE, false);
         internal MessageAlert Alert => _alert;
         internal CaseDay Day => _reader.Day;
+        /// <summary>실종자 조회를 쓸 수 있는지. 프로그램을 받는 날에는 받은 것을 실행한 뒤부터 쓴다</summary>
+        private bool IdentityInstalled => _identityLaunched || !_reader.Today.SendsIdentityProgram;
+        /// <summary>대화에 적는 실종자 조회 프로그램의 파일 이름</summary>
+        internal string IdentityProgram => _textIdentityApp.GetLocalizedString() + PROGRAM;
+        /// <summary>대화에 적는 수배자 조회 프로그램의 파일 이름</summary>
+        internal string WantedProgram => _textWanted.GetLocalizedString() + PROGRAM;
         /// <summary>대화에 적는 경찰 자료 검색 프로그램의 파일 이름</summary>
         internal string ArchiveProgram => _textArchive.GetLocalizedString() + PROGRAM;
         /// <summary>대화에 적는 증거 제출 프로그램의 파일 이름</summary>
@@ -149,7 +160,7 @@ namespace EyeMaze
             foreach (CaseNotepad pad in _notepads) _windows.Add(pad.Window);
             _windows.AddRange(new[] { _photoWindow, _mapWindow, _identityWindow });
             _windows.AddRange(_belongings.Select(belongings => belongings.Window));
-            _windows.AddRange(new[] { _messengerWindow, _documentWindow, _mail.Window, _phoneBook.Window, _wanted.Window, _archive.Window, _submission.Window, _closing.Window, _record.Window, _eyePhotos.Window, _crowPhotos.Window });
+            _windows.AddRange(new[] { _messengerWindow, _documentWindow, _mail.Window, _phoneBook.Window, _wanted.Window, _archive.Window, _submission.Window, _closing.Window, _record.Window, _eyePhotos.Window, _crowPhotos.Window, _analysis.Window });
             _fileButtons = _receivedButtons.Prepend(_profileButton).ToArray();
             _fileLabels = _receivedLabels.Prepend(_profileLabel).ToArray();
             for (int i = 0; i < _fileButtons.Length; i++)
@@ -164,7 +175,7 @@ namespace EyeMaze
             }
             _reader.BindPhotoAction();
             _reader.ClueFound += KeepClue;
-            _wanted.MontageKept += from => KeepClue(_reader.Today, from);
+            _wanted.MontageKept += from => _reader.KeepClue(_reader.Today, from);
             RefreshApps();
             _comparison = _terminal.GetComponentInChildren<DesktopComparison>(true);
             _comparison.Bind(_windows, _photoWindow, _mapWindow);
@@ -191,16 +202,15 @@ namespace EyeMaze
             _terminal.SetActive(true);
         }
 
-        /// <summary>오늘 켜는 추가 기능 가운데 전화번호부는 소지품을, 수배 전단은 전단을, 경찰 자료 검색과 증거 제출은 오세림이 보낸 프로그램을 한 번 실행한 뒤에만 아이콘을 보인다. 까마귀 폴더는 사진이 들어 있을 때만 보인다. 신원을 확정하지 않거나 유품으로 밝히는 날과 시범에는 신원 확인을, 읽을 눈이 없는 날에는 수사 사진도 숨긴다. 오늘의 사건과 받은 파일을 읽어 아이콘을 켜거나 끈다.</summary>
+        /// <summary>오늘 켜는 추가 기능 가운데 전화번호부는 소지품을 받은 뒤에, 수배자 조회와 경찰 자료 검색, 증거 제출은 동료가 보낸 프로그램을 한 번 실행한 뒤에만 아이콘을 보인다. 까마귀 폴더는 사진이 들어 있을 때만 보인다. 신원을 확정하지 않거나 유품으로 밝히는 날과 시범에는 실종자 조회를 숨기고, 그 프로그램을 받는 날에는 실행한 뒤에 보인다. 오늘의 사건과 받은 파일을 읽어 아이콘을 켜거나 끈다.</summary>
         internal void RefreshApps()
         {
             DesktopApps ready = DesktopApps.None;
             if (_messenger.BelongingsReceived) ready |= DesktopApps.PhoneBook;
-            if (_messenger.WantedReceived) ready |= DesktopApps.WantedList;
             ready |= _launched;
             foreach (AppIcon icon in _appIcons) icon.Show(_reader.Today.Apps & ready);
             _crowIcon.SetActive(_crowPhotos.HasPhotos);
-            _identityIcon.SetActive(!_reader.Today.Closing && !_reader.Today.NamedByArticle && !_reader.Today.Practice);
+            _identityIcon.SetActive(!_reader.Today.Closing && !_reader.Today.NamedByArticle && !_reader.Today.Practice && IdentityInstalled);
         }
 
         void Start()
@@ -312,6 +322,7 @@ namespace EyeMaze
             _closing.Window.RefreshTitle(_textClosing.GetLocalizedString());
             _eyePhotos.Window.RefreshTitle(_textEyePhotos.GetLocalizedString());
             _crowPhotos.Window.RefreshTitle(_textCrowPhotos.GetLocalizedString());
+            _analysis.Window.RefreshTitle(_textAnalysis.GetLocalizedString());
             if (_record.Window.IsOpen) _record.Window.RefreshTitle(RecordOf(_record.Case).ShortName);
             _mail.Window.RefreshTitle(DocumentFor(MAIL).Title.GetLocalizedString());
             foreach (BelongingsWindow belongings in _belongings)
@@ -525,6 +536,14 @@ namespace EyeMaze
             ShowIdentity();
         }
 
+        /// <summary>대화의 실종자 조회 프로그램을 누르면 실행한 것으로 남겨 아이콘을 내놓고, 받은 검안서와 명단을 함께 연다.</summary>
+        internal void LaunchIdentity()
+        {
+            _identityLaunched = true;
+            RefreshApps();
+            OpenIdentity();
+        }
+
         /// <summary>현재 사건을 대조 대상으로 기억하고 기존 검색 상태를 유지한 채 실종자 조회 창을 앞으로 가져온다.</summary>
         private void ShowIdentity()
         {
@@ -532,10 +551,10 @@ namespace EyeMaze
             ShowWindow(_identityWindow, _textIdentity.GetLocalizedString());
         }
 
-        /// <summary>file이 신원 확인 전인 현재 사건의 검안서나 소지품인지 반환한다. 함께 발견한 소지품은 어느 사건에서든 대조한다. 살아 있는 눈 주인을 만나는 날에는 명단을 쓰지 않으므로 늘 거짓이다.</summary>
+        /// <summary>file이 신원 확인 전인 현재 사건의 검안서나 소지품인지 반환한다. 함께 발견한 소지품은 어느 사건에서든 대조한다. 살아 있는 눈 주인을 만나는 날과 실종자 조회를 아직 실행하지 않은 동안에는 명단을 쓰지 않으므로 늘 거짓이다.</summary>
         private bool CanCompareIdentity(CaseFile file) =>
             (file.Id is CaseFile.AUTOPSY or CaseFile.BELONGINGS) &&
-            (!file.OwnedByCase || file.Case == Day) && !_identity.Confirmed && !_reader.Today.Closing;
+            (!file.OwnedByCase || file.Case == Day) && !_identity.Confirmed && !_reader.Today.Closing && IdentityInstalled;
 
         /// <summary>단말에서 현재 사건의 신원 단서 file을 받으면 해당 자료를 열고 실종자 조회 창을 앞으로 가져온다.</summary>
         internal void IdentityFileReceived(CaseFile file)
@@ -566,9 +585,10 @@ namespace EyeMaze
             ShowWindow(_phoneBook.Window, _textPhoneBook.GetLocalizedString());
         }
 
-        /// <summary>수배 전단 아이콘이나 받은 전단 파일을 누르면 몽타주와 도장을 그대로 둔 채 수배 전단 창을 맨 앞에 연다.</summary>
+        /// <summary>수배자 조회 아이콘이나 대화의 프로그램을 누르면 몽타주와 도장을 그대로 둔 채 수배자 조회 창을 맨 앞에 연다.</summary>
         public void OpenWanted()
         {
+            Launch(DesktopApps.WantedList);
             ShowWindow(_wanted.Window, _textWanted.GetLocalizedString());
         }
 
@@ -599,6 +619,25 @@ namespace EyeMaze
         public void OpenEyePhotos()
         {
             ShowWindow(_eyePhotos.Window, _textEyePhotos.GetLocalizedString());
+        }
+
+        /// <summary>사진 분석 아이콘을 누르면 넣은 사진을 그대로 둔 채 눈 사진 폴더와 사진 분석 창을 함께 열고 분석 창을 맨 앞에 둔다.</summary>
+        public void OpenAnalysis()
+        {
+            OpenEyePhotos();
+            ShowWindow(_analysis.Window, _textAnalysis.GetLocalizedString());
+        }
+
+        /// <summary>사진 분석을 설명하는 오세림의 말을 다 받았는지</summary>
+        internal bool AnalysisTaught => _messenger.AnalysisTaught;
+        /// <summary>까마귀의 단서 가운데 아직 찾지 못한 것이 있는지</summary>
+        internal bool MissesClues => _crowPhotos.Incomplete;
+
+        /// <summary>첫날 지도로 넘어가기 전에, 오세림의 설명이 남았으면 그 대화를, 다 들었으면 사진 분석을 연다.</summary>
+        internal void OpenLesson()
+        {
+            if (AnalysisTaught) OpenAnalysis();
+            else _messenger.OpenReadingRoom();
         }
 
         /// <summary>까마귀 아이콘을 누르면 보던 사진을 그대로 둔 채 까마귀 사진의 폴더를 맨 앞에 연다.</summary>
@@ -677,11 +716,6 @@ namespace EyeMaze
             {
                 ShowIdentity();
                 OpenIdentityReference(file, true);
-                return;
-            }
-            if (file.Id == CaseFile.WANTED)
-            {
-                OpenWanted();
                 return;
             }
             if (file.Id == CaseFile.CLOSING)

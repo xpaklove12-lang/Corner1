@@ -56,8 +56,6 @@ namespace EyeMaze
         [SerializeField] private EvidenceReader _reader;
         [Tooltip("켜면 까마귀가 찍힌 사진에서 얻은 단서 그림만 모은다")]
         [SerializeField] private bool _crowOnly;
-        // 오늘 단서를 얻은 사건
-        private readonly HashSet<CaseDay> _kept = new HashSet<CaseDay>();
         // 단서 그림이 날아오는 중이라 빈자리로 보이는 사건
         private CaseDay _arriving;
 
@@ -86,6 +84,8 @@ namespace EyeMaze
         internal DesktopWindow Window => GetComponent<DesktopWindow>();
         /// <summary>폴더에 들어온 사진이 있는지</summary>
         internal bool HasPhotos => CountReceived() > 0;
+        /// <summary>이 폴더에 모으는 사진 가운데 아직 들어오지 않은 것이 있는지</summary>
+        internal bool Incomplete => CountReceived() < All.Count;
         /// <summary>사진 한 장을 크게 보고 있는지</summary>
         internal bool Viewing => _viewer.activeSelf;
         /// <summary>오늘까지 맡은 눈에서 이 폴더에 모으는 모든 사진. 아직 받지 않은 사진도 들어 있다</summary>
@@ -114,15 +114,14 @@ namespace EyeMaze
             if (!_reader.ShowingGlimpse && _shownCount != CountReceived()) Refresh();
         }
 
-        /// <summary>오늘 사건 day에서 얻은 단서를 폴더에 넣고, 그림이 날아와 들어갈 빈자리와 그 위에 적힌 단서 이름을 보이게 펼쳐 반환한다. 폴더가 열려 있을 때 쓴다.</summary>
+        /// <summary>사건 day에서 얻은 단서가 날아와 들어갈 빈자리와 그 위에 적힌 단서 이름을 보이게 펼쳐 반환한다. 폴더가 열려 있을 때 쓴다.</summary>
         internal (RectTransform slot, TMP_Text name) Keep(CaseDay day)
         {
-            _kept.Add(day);
             _arriving = day;
             CloseViewer();
             Refresh();
-            ShowLatest();
             Row row = _rows[All.First(entry => entry.Day == day).Eye - 1];
+            ScrollTo(row);
             return ((RectTransform)row.Photos[0].transform, row.Label);
         }
 
@@ -161,6 +160,14 @@ namespace EyeMaze
             _scroll.verticalNormalizedPosition = 0f;
         }
 
+        /// <summary>보이는 줄 가운데 row의 순서에 맞춰 사진 목록 _scroll을 옮긴다.</summary>
+        private void ScrollTo(Row row)
+        {
+            Canvas.ForceUpdateCanvases();
+            Row[] shown = _rows.Where(item => item.Root.activeSelf).ToArray();
+            _scroll.verticalNormalizedPosition = shown.Length < 2 ? 1f : 1f - (float)System.Array.IndexOf(shown, row) / (shown.Length - 1);
+        }
+
         /// <summary>오늘까지의 사건에서 눈마다 사진을 받는 순서대로 모아 반환한다. _crowOnly가 켜져 있으면 까마귀가 찍힌 사진만 담는다.</summary>
         private Entry[] Collect()
         {
@@ -183,10 +190,11 @@ namespace EyeMaze
         /// <summary>사건 day가 오늘 맡은 사건인지 반환한다.</summary>
         private bool IsToday(CaseDay day) => !_calendar.IsPast(day);
 
-        /// <summary>사진 entry를 받았는지 반환한다. 지난 날의 사진은 모두 받은 것으로 본다.</summary>
+        /// <summary>사진 entry를 받았는지 반환한다. 지난 날의 사진은 모두 받은 것으로 보고, 단서 그림은 찾은 것만 받은 것으로 본다.</summary>
         private bool IsReceived(Entry entry)
         {
-            return !IsToday(entry.Day) || (_crowOnly ? _kept.Contains(entry.Day) : entry.Number <= _reader.PhotosOf(entry.Day));
+            if (_crowOnly) return _reader.HasClue(entry.Day);
+            return !IsToday(entry.Day) || entry.Number <= _reader.PhotosOf(entry.Day);
         }
 
         /// <summary>받은 사진 entry를 지금 폴더에 보일지 반환한다. _todayOnly가 켜져 있으면 오늘 맡은 눈의 사진만 보인다.</summary>
@@ -220,7 +228,7 @@ namespace EyeMaze
             if (_viewer.activeSelf) ShowViewed();
         }
 
-        /// <summary>_viewed 번호의 사진을 크게 보이고 눈의 이름과 그 눈에서의 순서, 잰 키를 적는다. 지난 날의 키는 모두 잰 것으로 본다. 단서 그림이면 단서의 이름과 뜻을 적는다.</summary>
+        /// <summary>_viewed 번호의 사진을 크게 보이고 눈의 이름과 그 눈에서의 순서, 잰 키를 적는다. 단서 그림이면 단서의 이름과 뜻을 적는다.</summary>
         private void ShowViewed()
         {
             Entry entry = All[_viewed];
@@ -234,7 +242,7 @@ namespace EyeMaze
             entry.Shot.Print(_picture);
             _caption.text = $"{string.Format(_textEye.GetLocalizedString(), entry.Eye)}   {entry.Number} / {entry.Day.PhotoTotal}";
             CaseDay.Figure figure = entry.Shot.Figure;
-            _note.text = figure.Exists && (!IsToday(entry.Day) || _reader.HasMeasured(entry.Day)) ? figure.Result.GetLocalizedString() : "";
+            _note.text = figure.Exists && _reader.HasClue(entry.Day) ? figure.Result.GetLocalizedString() : "";
         }
 
         /// <summary>크게 보는 사진을 폴더에 보이는 사진 안에서 step만큼 넘기고, 끝을 넘으면 반대쪽 끝으로 잇는다.</summary>

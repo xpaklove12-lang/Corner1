@@ -896,7 +896,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613200000000001
-    m_Localized: "\uC218\uBC30 \uC804\uB2E8"
+    m_Localized: "\uC218\uBC30\uC790 \uC870\uD68C"
     m_Metadata:
       m_Items: []
   - m_Id: 613200000000002
@@ -1270,8 +1270,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002741
-    m_Localized: "\uAE4C\uB9C8\uADC0\uAC00 \uCC0D\uD614\uC2B5\uB2C8\uB2E4. \uBC94\uC778\uC758
-      \uB2E8\uC11C\uB97C \uB204\uB974\uC2ED\uC2DC\uC624."
+    m_Localized: "\uB208 \uC0AC\uC9C4 \uD3F4\uB354\uC5D0\uC11C \uC0AC\uC9C4\uC744 \uB04C\uC5B4 \uB123\uC73C\uC2ED\uC2DC\uC624."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002742
@@ -1347,12 +1346,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002761
-    m_Localized: "\uB2E8\uC11C \uCC3E\uAE30"
+    m_Localized: "\uC5F0\uB77D \uD655\uC778"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002762
-    m_Localized: "\uAE4C\uB9C8\uADC0\uAC00 \uCC0D\uD78C \uC0AC\uC9C4\uC5D0\uC11C
-      \uB2E8\uC11C\uB97C \uBA3C\uC800 \uCC3E\uC73C\uC2ED\uC2DC\uC624."
+    m_Localized: "\uC624\uC138\uB9BC\uC758 \uC5F0\uB77D\uC744 \uBA3C\uC800 \uD655\uC778\uD558\uC2ED\uC2DC\uC624."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002764
@@ -1362,6 +1360,26 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613300000002765
     m_Localized: "\uB2E4\uB978 \uC0AC\uC9C4 \uB123\uAE30"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002820
+    m_Localized: "\uC0AC\uC9C4 \uBD84\uC11D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002821
+    m_Localized: "\uC218\uC0C1\uD55C \uACF3\uC744 \uB204\uB974\uC2ED\uC2DC\uC624."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002822
+    m_Localized: "\uBD84\uC11D \uC911\uC785\uB2C8\uB2E4."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002823
+    m_Localized: "\uBD84\uC11D\uD560 \uAC83\uC774 \uC5C6\uC2B5\uB2C8\uB2E4."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002824
+    m_Localized: "\uC5B4\uB450\uC6CC\uC11C \uBD84\uC11D\uD560 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002780

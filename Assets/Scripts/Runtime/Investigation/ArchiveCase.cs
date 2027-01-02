@@ -55,6 +55,8 @@ namespace EyeMaze
         [SerializeField] private CaseDay.Exchange[] _callTalk = new CaseDay.Exchange[0];
         [Tooltip("답장을 모두 보낸 뒤 오는 오세림의 마지막 말. 이 말 뒤에 검색을 쓸 수 있다")]
         [SerializeField] private LocalizedString _callLine = new LocalizedString();
+        [Tooltip("까마귀의 단서를 다 모으지 못했을 때 이어서 오는 말. 비우면 오지 않는다")]
+        [SerializeField] private LocalizedString _missingLine = new LocalizedString();
 
         [Header("오늘의 눈으로 찾는 기사")]
         [Tooltip("오늘 받은 눈 사진 가운데 기사를 찾아 주는 사진의 순서. 1부터 센다. 0이면 까마귀 폴더의 단서로 찾고, 찾은 기사의 사진에서 단서와 같은 곳을 맞춘다")]
@@ -89,6 +91,7 @@ namespace EyeMaze
         internal LocalizedString ProofLine => _proofLine;
         internal CaseDay.Exchange[] CallTalk => _callTalk;
         internal LocalizedString CallLine => _callLine;
+        internal LocalizedString MissingLine => _missingLine;
         internal CaseDay.Exchange[] FoundTalk => _foundTalk;
         internal LocalizedString FoundLine => _foundLine;
         internal PressLine[] PressLines => _pressLines;

@@ -6728,25 +6728,7 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
-  _textNeedHeight:
-    m_TableReference:
-      m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
-    m_TableEntryReference:
-      m_KeyId: 613300000002602
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  _textMeasure:
-    m_TableReference:
-      m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
-    m_TableEntryReference:
-      m_KeyId: 613300000002600
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  _textNeedClue:
+  _textNeedTalk:
     m_TableReference:
       m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
     m_TableEntryReference:
@@ -6755,11 +6737,29 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
-  _textFindClue:
+  _textOpenTalk:
     m_TableReference:
       m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
     m_TableEntryReference:
       m_KeyId: 613300000002761
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _textNeedAnalysis:
+    m_TableReference:
+      m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
+    m_TableEntryReference:
+      m_KeyId: 613300000002602
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _textAnalyze:
+    m_TableReference:
+      m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
+    m_TableEntryReference:
+      m_KeyId: 613300000002600
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -6787,8 +6787,6 @@ MonoBehaviour:
   _zoom: {fileID: 0}
   _zoomClose: {fileID: 0}
   _enlarged: {fileID: 0}
-  _ruler: {fileID: 0}
-  _finder: {fileID: 0}
   references:
     version: 2
     RefIds: []

@@ -529,7 +529,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002600
-    m_Key: case.photo.height.measure
+    m_Key: case.photo.analysis.action
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002601
@@ -537,7 +537,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002602
-    m_Key: case.photo.height.need
+    m_Key: case.photo.analysis.need
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002603

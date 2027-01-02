@@ -88,9 +88,9 @@ namespace EyeMaze
         /// <summary>까마귀의 단서를 얻는 방법</summary>
         internal enum ClueSource
         {
-            /// <summary>사진을 받은 뒤 크게 열어 눌러 찾는다</summary>
+            /// <summary>사진 분석에 넣고 눌러 찾는다</summary>
             Photo,
-            /// <summary>사진 속 사람의 키를 재면 바로 얻는다</summary>
+            /// <summary>사진 분석에 넣고 눌러 키를 재면 얻는다</summary>
             Height,
             /// <summary>몽타주를 맞추면 얻는다</summary>
             Montage
@@ -283,6 +283,12 @@ namespace EyeMaze
         [Tooltip("판독실의 마지막 말. 이 말 뒤에 망막 파일이 온다. 비우면 판독실의 연락 없이 강연수가 망막 파일을 보낸다")]
         [SerializeField] private LocalizedString _readingLine = new LocalizedString();
 
+        [Header("사진 분석을 배우는 날")]
+        [Tooltip("사진을 모두 받은 뒤 판독실과 주고받는 말. 마지막 말이 있는 날에만 쓴다")]
+        [SerializeField] private Exchange[] _analysisTalk = new Exchange[0];
+        [Tooltip("사진 분석을 쓰라는 판독실의 마지막 말. 넣으면 이 말을 다 읽고 까마귀의 단서를 찾아야 지도로 넘어간다. 비우면 단서를 찾지 않아도 넘어간다")]
+        [SerializeField] private LocalizedString _analysisLine = new LocalizedString();
+
         [Header("시범")]
         [Tooltip("시범 사진을 모두 받은 뒤 판독실과 주고받는 말. 비우면 바로 마지막 말이 온다")]
         [SerializeField] private Exchange[] _practiceTalk = new Exchange[0];
@@ -307,6 +313,10 @@ namespace EyeMaze
         [Tooltip("전날 헛걸음을 했을 때 대신 나오는 글. {0}에 헛걸음한 횟수가 들어간다. 비우면 늘 위의 글이 나온다")]
         [SerializeField] private LocalizedString _redMessageMissed = new LocalizedString();
 
+        [Header("실종자 조회 프로그램")]
+        [Tooltip("넣으면 한서진이 검안 정보와 함께 실종자 조회 프로그램을 보내는 날이고, 실행해야 아이콘이 나온다. 프로그램을 받기 전에 주고받는 말을 적고, 마지막 말은 검안 정보 문서의 연락에 적는다. 비우면 아이콘이 처음부터 있다")]
+        [SerializeField] private Exchange[] _identityTalk = new Exchange[0];
+
         [Header("소지품")]
         [Tooltip("검안 정보를 읽은 뒤에 받는 물건. 비우면 소지품이 없는 날이다")]
         [SerializeField] private Belonging[] _belongings = new Belonging[0];
@@ -314,11 +324,11 @@ namespace EyeMaze
         [SerializeField, Min(0f)] private float _belongingsDelay;
 
         [Header("바탕 화면 추가 기능")]
-        [Tooltip("기본 아이콘 네 개 말고 이 날 바탕 화면에 더 나오는 기능. 전화번호부는 소지품을 받은 뒤, 수배 전단은 신원을 확정하고 전단을 받은 뒤에 나온다. 눈이 여럿인 날에는 첫 사건의 설정을 쓴다")]
+        [Tooltip("기본 아이콘 네 개 말고 이 날 바탕 화면에 더 나오는 기능. 전화번호부는 소지품을 받은 뒤, 수배자 조회는 신원을 확정한 뒤 받은 프로그램을 실행하면 나온다. 눈이 여럿인 날에는 첫 사건의 설정을 쓴다")]
         [SerializeField] private DesktopApps _apps;
 
         [Header("수배 전단")]
-        [Tooltip("신원을 확정한 뒤 전단을 받기 전에 강연수와 주고받는 말. 전단과 함께 오는 마지막 말은 수배 전단 문서의 연락에 적는다. 비우면 그 말만 온다")]
+        [Tooltip("신원을 확정한 뒤 수배자 조회 프로그램을 받기 전에 강연수와 주고받는 말. 프로그램과 함께 오는 마지막 말은 수배 전단 문서의 연락에 적는다. 비우면 그 말만 온다")]
         [SerializeField] private Exchange[] _wantedTalk = new Exchange[0];
         [Tooltip("수배 전단 창에서 쓰는 사진과 수배자. 추가 기능에서 수배 전단을 켠 날에만 쓴다")]
         [SerializeField] private WantedList _wantedList;
@@ -358,6 +368,10 @@ namespace EyeMaze
         internal LocalizedString[] Answers => _answers;
         internal Exchange[] ReadingTalk => _readingTalk;
         internal LocalizedString ReadingLine => _readingLine;
+        internal Exchange[] AnalysisTalk => _analysisTalk;
+        internal LocalizedString AnalysisLine => _analysisLine;
+        /// <summary>판독실이 사진 분석을 알려 주고, 단서를 찾아야 지도로 넘어가는 날인지</summary>
+        internal bool TeachesAnalysis => !_analysisLine.IsEmpty;
         internal Exchange[] PracticeTalk => _practiceTalk;
         internal LocalizedString PracticeEnd => _practiceEnd;
         /// <summary>첫날 앞에 장비를 익히는 시범인지</summary>
@@ -389,6 +403,9 @@ namespace EyeMaze
         internal Frame[] Frames => _frames;
         /// <summary>이 눈에서 까마귀가 찍힌 사진. 없으면 null이다</summary>
         internal Shot CrowShot => _frames.SelectMany(frame => frame.Photos).Take(PhotoTotal).FirstOrDefault(shot => shot.ShowsCrow);
+        internal Exchange[] IdentityTalk => _identityTalk;
+        /// <summary>실종자 조회를 처음부터 쓰지 않고 한서진에게서 프로그램으로 받는 날인지</summary>
+        internal bool SendsIdentityProgram => _identityTalk.Length > 0;
         internal Belonging[] Belongings => _belongings;
         internal float BelongingsDelay => _belongingsDelay;
         internal DesktopApps Apps => _apps;

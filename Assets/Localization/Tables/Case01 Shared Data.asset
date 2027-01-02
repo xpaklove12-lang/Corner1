@@ -739,6 +739,26 @@ MonoBehaviour:
     m_Key: practice.after.2
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000002830
+    m_Key: case.analysis.talk0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002831
+    m_Key: case.analysis.reply0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002832
+    m_Key: case.analysis.talk1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002833
+    m_Key: case.analysis.reply1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002834
+    m_Key: case.analysis.line
+    m_Metadata:
+      m_Items: []
   - m_Id: 613300000002809
     m_Key: practice.after.2.reply
     m_Metadata:

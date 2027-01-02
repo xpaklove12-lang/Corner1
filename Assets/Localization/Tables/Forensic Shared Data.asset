@@ -59,6 +59,18 @@ MonoBehaviour:
     m_Key: day5.case.autopsy.hello
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000002810
+    m_Key: day1.case.autopsy.first
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002811
+    m_Key: day1.case.autopsy.reply
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002812
+    m_Key: day1.case.autopsy.program
+    m_Metadata:
+      m_Items: []
   - m_Id: 613300000000301
     m_Key: day5.case.autopsy.body
     m_Metadata:

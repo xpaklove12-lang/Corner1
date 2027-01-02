@@ -1,6 +1,6 @@
 # 옵토그래퍼와 수사 단말
 
-접두어 `CASE` · 다음 번호 `CASE-93`
+접두어 `CASE` · 다음 번호 `CASE-95`
 
 왼쪽 옵토그래퍼로 눈 퍼즐을 풀면 오른쪽 컴퓨터가 사진을 받는다. 사진으로 시신이 있는 곳을 찾고, 눈과 시신의 단서를 합쳐 눈 주인의 신원을 밝힌다. 메신저와 사진, 지도, 신원 확인은 컴퓨터에서만 한다.
 
@@ -112,6 +112,7 @@ flowchart TD
 처음에는 강연수만 보인다. 답장은 준비된 글을 보내기만 하고 직접 쓰지 않는다. 망막 파일을 열어 인계가 끝나면 답장 칸이 사라지고 대화가 창 아래까지 이어진다. 한서진은 시신을 찾으면 외표 소견을 포함한 검안 파일을 보내며 처음 연락한다. 각 동료는 첫 연락이 도착할 때 목록에 나타난다. 강연수를 선택하면 인계 대화와 받은 망막 파일이 보인다. 파일을 다시 열면 진행 중이던 판독으로 돌아가고, 사진을 다 받은 뒤에는 수사 사진 창이 열린다.
 
 - 상대의 이름과 글은 왼쪽, 내가 보낸 글은 이름 없이 오른쪽에 표시한다. 새 글은 한 글자씩 나타나며 줄마다 알림이 울린다. 이전 기록은 바로 읽을 수 있다. 첫 글자 전이나 수신 도중 Enter 또는 숫자패드 Enter를 누르면 현재 상대의 남은 메시지가 한 번에 보인다. 이때 알림이 겹쳐 울리지 않고 준비된 답장도 전송되지 않는다.
+- 인계 중에도 이미 연락한 동료의 이름을 눌러 지난 대화를 읽을 수 있다. 답장 칸은 지금 인계하는 상대의 대화에서만 보이고, 다른 대화를 보는 동안에는 Enter를 눌러도 답장이 나가지 않는다. 돌아오면 멈췄던 곳부터 이어진다.
 - 동료별로 기록, 첨부 상태와 읽지 않은 메시지 수를 구분한다. 새 동료의 첫 메시지가 오면 그 대화를 열 때까지 이름과 안 읽은 수가 깜박인다. 제목 표시줄 바로 아래에 대화 상대와 대화 내역이 나란히 놓인다. 대화 상대는 인계 담당자부터 표시 가능한 사람만 위에서부터 붙여 나열한다. 오프라인 구분선은 마지막 사람을 따라가고, 목록이 넘치면 프로필과 사건 정보를 고정한 채 휠과 드래그로 목록만 세로로 움직인다. 대화 기록은 인계 중에는 답장 칸 위까지, 그 뒤에는 창 아래까지 이어진다. 대화가 길어 한 화면에 들어가지 않을 때만 세로 스크롤바가 나타나고 휠과 드래그로도 읽을 수 있다. 밝은 트랙 위의 회색 손잡이에 마우스를 올리거나 누르면 색이 바뀐다. 맨 아래에서는 새 글을 따라가고, 이전 글을 읽는 중에는 위치를 유지한다.
 - 동료 메시지가 끝나면 다른 대화를 보고 있어도 첨부를 발신자 대화와 사건 기록에 자동으로 저장한다. 파일이 도착한 메시지 바로 다음에 문서 아이콘과 파일명, 열기 단추가 있는 카드를 한 장씩 놓는다. 카드는 대화 내역과 함께 스크롤하고 이전 카드도 다시 열 수 있다. 별도의 수신 문구, 고정 첨부 칸, 전송 상태와 진행 막대는 표시하지 않는다. 망막 파일 카드를 누르면 해당 눈으로 전환해 판독이나 사진을 연다. 대화에서는 글만 보낼 수 있다.
 - 사진, 메신저, 문서와 실종자 조회 창은 제목 표시줄을 끌어 이동한다. 화면 크기를 바꾸거나 최소화한 창을 복원하면 작업 표시줄 위쪽 영역에 창 전체가 들어오도록 위치를 보정한다.
@@ -158,16 +159,15 @@ flowchart TD
 
 ### 뒷모습으로 키 재기 (CASE-82)
 
-1일차의 배가 매달린 작업장 사진에는 후드를 쓴 까마귀가 등을 돌리고 드럼통 옆에 서 있다. 수사관은 이 사진에서 까마귀의 키를 재야 지도에서 후보를 검색할 수 있다.
+1일차의 배가 매달린 작업장 사진에는 후드를 쓴 까마귀가 등을 돌리고 드럼통 옆에 서 있다. 사진 분석(CASE-94)에 이 사진을 넣고 그 사람을 누르면 키를 잴 수 있다.
 
-- 사진 세 장을 다 받으면 진행 단추가 "신장 재기"가 된다. 단추나 지도를 누르면 그 사진이 크게 열린다. 사진을 직접 눌러 크게 봐도 잴 수 있고, 사진을 다 받기 전에도 된다.
-- 위쪽 선을 머리끝에, 아래쪽 선을 발끝에 끌어다 놓는다. 가까워지면 달라붙어 멈춘다. 틀려서 잃는 것은 없고, 다 재기 전에 사진을 닫으면 선이 처음 자리로 돌아간다.
-- 두 선이 맞으면 드럼통 위로 같은 크기의 테두리가 쌓이고 "드럼통 높이 90cm. 신장 약 184cm."가 한 글자씩 적힌다. 진행 단추는 후보 검색으로 바뀐다.
-- 잰 키는 그 사진의 조사 글 아래와, 눈 사진 폴더에서 크게 본 사진 아래에 남는다. 다음 날부터는 폴더에 늘 나온다.
+- 위쪽 선을 머리끝에, 아래쪽 선을 발끝에 끌어다 놓는다. 가까워지면 달라붙어 멈춘다. 틀려서 잃는 것은 없고, 다 재기 전에 다른 사진을 넣으면 처음부터 다시 잰다.
+- 두 선이 맞으면 드럼통 위로 같은 크기의 테두리가 쌓이고 "드럼통 높이 90cm. 신장 약 184cm."가 한 글자씩 적힌다.
+- 잰 키는 그 사진의 조사 글 아래와, 눈 사진 폴더에서 크게 본 사진 아래에 남는다.
 
 ### 까마귀의 흔적 (CASE-83)
 
-1~5일차의 눈 사진에는 까마귀의 흔적이 찍혀 있다. 조사 글과 대화는 키를 빼면 흔적을 짚어 주지 않는다. 사진을 받은 뒤 플레이어가 눌러 단서로 모은다(CASE-87). 경찰임을 알 수 있는 것은 찍히지 않는다.
+1~5일차의 눈 사진에는 까마귀의 흔적이 찍혀 있다. 조사 글과 대화는 1일차의 사람을 빼면 흔적을 짚어 주지 않는다. 플레이어가 사진 분석에 넣고 눌러 단서로 모은다(CASE-94). 경찰임을 알 수 있는 것은 찍히지 않는다.
 
 | 눈 | 찍힌 모습 | 모으는 단서 |
 |---|---|---|
@@ -197,7 +197,7 @@ flowchart TD
 
 - 첫 판은 빛 하나를, 둘째 판은 빛 두 개를 표적에 맞춘다. 첫 판에서는 밤의 시가지와 남산의 탑, 둘째 판에서는 간판과 월드컵 현수막이 걸린 골목 사진이 나온다. 둘 다 수사실 창밖의 도시를 찍은 것이다.
 - 사진을 모두 받으면 오세림이 사진이 나왔는지 묻는다. 플레이어가 답장하면 실제 눈도 같은 방법으로 읽는다고 하고, 마지막에 곧 수사관에게서 연락이 온다고 한다. 이 말을 다 읽으면 강연수의 연락이 온다. 이름이나 Enter를 누르면 강연수의 대화로 넘어간다.
-- 시범에는 지도, 파견, 붉은 글, 안구 기록이 없다. 실종자 조회 아이콘과 강연수의 이름은 시범이 끝난 뒤에 나온다.
+- 시범에는 지도, 파견, 붉은 글, 안구 기록이 없다. 강연수의 이름은 시범이 끝난 뒤에 나온다. 실종자 조회 아이콘은 1일차에 프로그램을 받아 실행한 뒤에 나온다(CASE-93).
 - 시범 사진은 눈 사진 폴더에 들어가지 않고, 1일차가 시작되면 수사 사진 창에서도 사라진다. 대화에 남은 "시범.opt"는 그 뒤로 열리지 않는다.
 - 시계는 오후 7시 40분에 시작하고, 1일차가 시작되면 오후 8시가 된다.
 - 이어하기로 들어오면 나오지 않는다.
@@ -249,13 +249,22 @@ flowchart TD
 - 끌면 원본은 남고 복사본이 마우스를 따라온다. 사진 한 장으로 찾는 경찰 자료 검색(CASE-86, 6일차의 CASE-67)의 칸에만 넣을 수 있고, 그날 받은 사진만 들어간다.
 - 오늘의 사진과 조사 글은 "수사 사진"에서 본다.
 
-### 주요 단서 폴더와 단서 찾기 (CASE-87)
+### 사진 분석 (CASE-94)
+
+바탕 화면에 "사진 분석"이 처음부터 있다. 눈 사진 폴더에서 사진을 끌어 넣고 수상한 곳을 누르면 그 자리를 분석해, 까마귀의 단서를 찾으면 주요 단서 폴더(CASE-87)에 넣는다.
+
+- 아이콘을 누르면 눈 사진 폴더도 옆에 함께 열린다. 지난 날의 사진도 넣을 수 있다.
+- 누른 자리를 테두리가 잠깐 훑은 뒤 결과가 나온다. 단서가 없으면 "분석할 것이 없습니다."만 나오고 벌은 없다. 몽타주로 얼굴을 맞출 4일차의 사진에서는 "어두워서 분석할 수 없습니다."가 나온다. 이미 단서를 찾은 사진을 넣으면 결과가 바로 나온다.
+- 1일차에 사진 세 장을 다 받으면 오세림이 연락해 쓰는 법을 알려 준다. 그 대화를 다 읽고 분석을 마쳐야 지도에서 후보를 검색할 수 있다.
+- 다른 날에는 아무도 알려 주지 않고, 분석하지 않아도 그대로 넘어간다. 5일차에 경찰 자료 검색을 받을 때 모으지 못한 단서가 있으면 오세림이 "지난 사진도 다시 보십시오."라고 덧붙인다.
+
+### 주요 단서 폴더 (CASE-87)
 
 눈 사진에서 얻은 범인의 단서가 하루에 하나씩 "주요 단서" 폴더에 모인다. 폴더의 아이콘은 돋보기다. 5일차의 경찰 자료 검색(CASE-67)에는 이 폴더의 단서 그림을 끌어 넣는다.
 
-- 까마귀가 찍힌 사진을 받으면 진행 단추가 "단서 찾기"가 된다. 단추를 누르거나 사진을 크게 열면 찾는 화면이 나오고, 찾아야 다음 사진이나 지도로 넘어간다. 3일차에 찾지 않고 다른 눈으로 바꿨으면 지도를 검색하기 전에 그 눈으로 돌아간다.
-- 단서를 누르면 테두리가 잠깐 둘러지고 주요 단서 폴더 창이 맨 앞에 열린다. 누른 자리에서 단서 그림이 떠올라 폴더의 빈자리로 날아가고, 들어간 뒤에 단서의 이름이 그림 위쪽에 큰 글자로 나타나 제 크기로 줄며 찍힌다. 뜻은 폴더에서 그림을 눌러 본다. 잠시 보인 뒤 창은 열기 전의 모습으로 돌아간다. 키와 몽타주도 같은 모습으로 들어간다. 아닌 곳을 누르면 빨간 X만 잠깐 뜨고 벌은 없다.
-- 1일차의 키는 재는 순간, 4일차의 몽타주는 맞는 수배자가 없다고 나오면 저절로 들어간다.
+- 단서를 찾으면 주요 단서 폴더 창이 맨 앞에 열린다. 찾은 자리에서 단서 그림이 떠올라 폴더의 빈자리로 날아가고, 들어간 뒤에 단서의 이름이 그림 위쪽에 큰 글자로 나타나 제 크기로 줄며 찍힌다. 뜻은 폴더에서 그림을 눌러 본다. 잠시 보인 뒤 창은 열기 전의 모습으로 돌아간다.
+- 단서는 사진 분석(CASE-94)에서 찾고, 4일차의 몽타주는 맞는 수배자가 없다고 나오면 저절로 들어간다.
+- 찾은 단서만 폴더에 남고, 하루를 마칠 때 함께 저장되어 이어 하기에도 그대로다.
 - 첫 단서가 들어갈 때 폴더가 나오고, 날이 바뀌어도 남는다. 폴더에서 그림을 누르면 이름과 뜻을 함께 크게 본다.
 - 단서는 키, 왼손, 굵은 반지, 몽타주, 손목시계 다섯 개다.
 
@@ -278,9 +287,17 @@ flowchart TD
 - 소지품은 악보, 일정표 낱장, 보청기, 편지다. 직업은 글로 알려 주지 않는다.
 - 조건을 모두 고르면 네 명이 남고, 사라진 날, 흉터가 있는 손, 귀에 관한 신고 내용으로 한 명을 가린다.
 
+### 받은 프로그램을 실행해야 나오는 아이콘 (CASE-93)
+
+새 프로그램은 저절로 바탕 화면에 생기지 않는다. 동료가 대화로 보내 준 .exe를 눌러 실행하면 창이 열리고, 그때부터 아이콘이 남는다.
+
+- 1일차에 시신을 찾으면 한서진이 검안 정보를 보낸다고 말한다. "신원은 어떻게 찾습니까?"라고 답하면 검안 정보와 "실종자 조회.exe"를 함께 보낸다. 실행하기 전에는 검안 정보를 열어도 조회 창이 열리지 않는다. 2일차부터는 아이콘이 처음부터 있다.
+- 4일차에는 강연수가 대화 끝에 "수배자 조회.exe"를 보낸다.
+- 경찰 자료 검색(CASE-67)과 증거 제출도 같은 방식이다. 주요 단서 폴더는 프로그램이 아니라서 단서를 처음 얻을 때 나온다.
+
 ### 맞는 수배자가 없는 몽타주 (CASE-77)
 
-4일차에 눈 주인의 이름을 확정하면 강연수가 연락하고, 플레이어가 수배자 자료를 청해 받는다. 누가 찍혔느냐는 물음에는 어두워서 모르겠다고 답한다.
+4일차에 눈 주인의 이름을 확정하면 강연수가 연락하고, 플레이어가 수배자 자료를 청해 "수배자 조회.exe"를 받는다(CASE-93). 누가 찍혔느냐는 물음에는 어두워서 모르겠다고 답한다.
 
 - 마지막 사진을 스캔해 드러난 얼굴로 몽타주를 맞춘다. 바르게 맞추면 "세 곳이 모두 일치하는 수배자가 없습니다."가 나온다.
 - 이어서 강연수와 짧게 대화하면 하루가 끝난다.
@@ -430,7 +447,7 @@ flowchart TD
 
 ### 실종자 조회 (CASE-13)
 
-바탕 화면의 실종자 조회 아이콘으로 명단을 연다. 인계 중에는 강연수에게 답장해 인계를 마치라는 안내가 나온다. 인계가 끝나면 조건을 고르고 검색을 누른다. 맞는 사람이 다섯 명 이하일 때만 이름이 나온다. (2026-12-29 사용자 결정)
+바탕 화면의 실종자 조회 아이콘으로 명단을 연다. 1일차에는 프로그램을 받아 실행해야 쓸 수 있다(CASE-93). 인계 중에는 강연수에게 답장해 인계를 마치라는 안내가 나온다. 인계가 끝나면 조건을 고르고 검색을 누른다. 맞는 사람이 다섯 명 이하일 때만 이름이 나온다. (2026-12-29 사용자 결정)
 
 - 창 제목 아래에 바로 검색 조건이 나온다. 명단은 다섯 줄이다. 검색을 누르기 전에는 조건을 고르고 검색을 누르라는 안내가 나온다. 검색한 결과가 여섯 명 이상이면 이름 대신 조건을 더 고르라는 안내가 나온다.
 - 검색을 누르면 다섯 줄에 명단의 이름이 빠르게 바뀌다가 찾은 사람이 위에서부터 한 줄씩 멈춘다. 그동안 조건을 바꾸거나 사람을 고를 수 없다. 조건을 바꾸거나 초기화하면 지난 결과가 지워지고 검색을 다시 눌러야 한다. (2026-12-29 사용자 결정)
@@ -580,7 +597,7 @@ flowchart TD
 
 ### 바탕 화면 바로가기 그림 (CASE-64)
 
-바탕 화면과 메신저, 편지함에는 2002년 윈도우풍 입체 그림을 쓴다. 창 제목과 작업 표시줄은 해당 앱의 그림을 쓴다. 메신저에는 말풍선이 보인다. 검안 정보 등 첨부파일과 열린 문서는 빨간 압정이 꽂힌 종이로, 사건 기록 폴더는 노란 폴더로 표시한다. 수사 사진은 겹친 인화 사진 두 장으로 표시하고 전화번호부와 수배 전단은 각각 전용 그림을 쓴다. 작업 표시줄에서 최소화와 복원은 겹친 두 창과 방향 화살표로, 비교는 나란한 두 창으로 표시한다.
+바탕 화면과 메신저, 편지함에는 2002년 윈도우풍 입체 그림을 쓴다. 창 제목과 작업 표시줄은 해당 앱의 그림을 쓴다. 메신저에는 말풍선이 보인다. 검안 정보 등 첨부파일과 열린 문서는 빨간 압정이 꽂힌 종이로, 사건 기록 폴더는 노란 폴더로 표시한다. 수사 사진은 겹친 인화 사진 두 장으로 표시하고 전화번호부와 수배자 조회는 각각 전용 그림을 쓴다. 작업 표시줄에서 최소화와 복원은 겹친 두 창과 방향 화살표로, 비교는 나란한 두 창으로 표시한다.
 
 ### 새 연락 알림 (CASE-29)
 
@@ -641,7 +658,7 @@ flowchart TD
 오늘 맡은 사람의 신원을 모두 확인하고 필요한 보고까지 마치면 별도 단추 없이 다음 날로 넘어간다.
 
 - 1~4일차에는 그날의 안구 기록(CASE-71)을 모두 저장하면 스탠드가 꺼진다. 게시판의 종이 카드를 확대하는 장면은 없다.
-- 수배 전단이 있는 날에는 보고한 수배자가 맞다는 답이나, 맞는 수배자가 없다고 나온 뒤 강연수의 말을 끝까지 받아야 한다. 경찰 자료 검색으로 까마귀를 찾는 날에는 한서진의 체포 소식까지, 종결 기록을 고치는 날에는 한서진의 마지막 말까지 받아야 한다. 달력에 다음 날이 없으면 날짜를 넘기지 않고, 스탠드가 꺼진 뒤 타이틀 화면으로 돌아간다.
+- 수배자 조회가 있는 날에는 보고한 수배자가 맞다는 답이나, 맞는 수배자가 없다고 나온 뒤 강연수의 말을 끝까지 받아야 한다. 경찰 자료 검색으로 까마귀를 찾는 날에는 한서진의 체포 소식까지, 종결 기록을 고치는 날에는 한서진의 마지막 말까지 받아야 한다. 달력에 다음 날이 없으면 날짜를 넘기지 않고, 스탠드가 꺼진 뒤 타이틀 화면으로 돌아간다.
 - 화면이 완전히 어두워지면 다음 날을 저장하고 다음 날 책상이 밝아진다. 전환 중에는 다른 조작을 받지 않는다.
 - 게시판에는 오늘의 “신원 미상” 카드가 걸려 있다. 신원을 확인한 사람의 이름은 해당 카드에 남고 이어하기로 들어와도 지난 이름이 보인다.
 
@@ -769,6 +786,9 @@ flowchart TD
 - 사망자 기록은 결과의 맨 끝에서 늦게 멈추므로 명단의 끝에 둔다.
 - `CASE-79` 문밖의 소리 다섯 개는 SFX 뱅크가 아니라 Door 뱅크에 있다(`docs/specs/sound.md`의 구성).
 - `CASE-79` 전송은 두드릴 때의 말을 기다리지 않는다. 말이나 간격, 전송 시간을 바꾸면 마지막 두드림이 전송이 끝나기 전에 나오는지 다시 확인한다. 연락과 발소리의 때는 초가 아니라 보낸 사진의 수로 적는다.
+- `CASE-02` 인계 중에는 보고 있는 대화와 인계 상대가 다를 수 있다. 인계에서 받는 파일 카드는 보고 있는 대화가 아니라 인계 상대의 대화에 남긴다.
+- `CASE-94` 찾은 단서를 적지 않던 예전 저장과 수사실 씬만 연 재생은 지난 날의 단서를 모두 찾은 것으로 본다.
+- `CASE-94` 1일차의 오세림 대화가 끝나기 전에는 지도로 넘어가지 못한다. 메신저의 이어지는 대화는 한 번에 하나뿐이라, 먼저 넘어가면 다음 연락이 이 대화를 덮는다.
 - `CASE-87` 단서의 이름과 누르는 범위는 하루 사건 자료의 까마귀가 찍힌 사진에 적혀 있다. 사진을 다시 그리면 범위도 함께 고친다. 단서의 수가 바뀌면 검색 창의 넣는 칸과 단서 그림 칸, 증거 제출 창의 칸 수도 맞춘다.
 - `CASE-88` 낼 소지품은 `ArchiveCase05`의 대화에 번호로 적혀 있다. 5일차 소지품의 순서를 바꾸면 함께 고친다. 한서진의 연락까지 걸리는 시간은 `CaseMessenger`의 값에 대화가 끝날 때 쉬는 1초가 더해진다.
 - 특이사항에 위치가 없는 실종자는 시신의 특징과 비교해도 제외되지 않는 후보다. 위치를 새로 적으면 답이 쉬워지거나 달라질 수 있다. 신고자와 위치를 적은 특징은 `Investigation` 표의 `case.roster.reporter`, `case.roster.trait` 항목을 여러 사람이 함께 쓴다.
@@ -778,6 +798,7 @@ flowchart TD
 - `CASE-67` 기사 사진에서 누르는 자리는 `경찰 자료 검색 창.prefab`의 "까마귀 신문 면"에 있는 각 기사의 사진 아래에 있다. `NewsClosing.jpg`, `NewsDisbanding.jpg`, `NewsBriefing.jpg`, `NewsFamily.jpg`를 다시 만들면 자리를 함께 맞춘다. 오프닝은 따로 `ArchiveGroup.jpg`를 쓴다.
 - `CASE-70` 1~5일차의 경고는 문자열 표에 남아 있고 하루 사건 에셋의 Red Message 칸만 비어 있다. 다시 쓰려면 `case.red.message`, `day2.case.red.message`, `day3.case.red.message.a`, `day3.case.red.message.b`(헛걸음한 때는 `.b.missed`), `day4.piano.red`(4일차), `day4.case.red.message`(5일차)를 연결한다.
 - `CASE-92` 시범은 `CaseCalendar.asset`의 Practice 칸에 넣은 `CaseDayPractice.asset`이다. 칸을 비우면 바로 1일차가 시작된다. 사진 기록의 식별자는 다른 사건처럼 `case_lock`이어야 사진 창에 나온다.
+- 실종자 조회를 프로그램으로 받는 날은 하루 사건의 Identity Talk 칸에 대화를 넣은 날이다. 비우면 아이콘이 처음부터 나온다. 대화의 마지막 말은 검안 정보 문서의 Message에 적는다.
 - 망막 파일을 보내는 사람은 `CaseDay`의 Reading Line이 비었는지로 정한다. 비면 강연수가 보낸다.
 - TV 속보와 신문(`CaseBulletins`)은 씬에 남아 있지만 지금 사건에서는 재생하지 않는다.
 - 수사관 컴퓨터의 출동 보도에서 장면별 유지 시간, 위치, 기울기, 확대율과 겹침 시간을 설정한다. `BulletinPrint.shader`와 News 계열 머티리얼에서 디더링, 종이와 TV 질감을 조절한다.
@@ -793,6 +814,7 @@ flowchart TD
 | CASE-03 | `GameInputManager.PreviousRecordPressed`, `GameInputManager.NextRecordPressed`, `EvidenceReader.Receive`, `EvidenceReader.Confirm`, `CaseDesktop.Close`, `CaseDesktop.OpenScope`, `OptographerStation.Resume` |
 | CASE-04 | `CaseDay.Shot.ReportTitle`, `CaseDay.Shot.ReportBody`, `PhotoInvestigation.ShowSurvey`, `PhotoInvestigation.Turn`, `PhotoInvestigation.Enlarge`, `EvidenceRoute.SelectPhoto`, `EvidenceRoute.ShowPhoto`, `PhotoInvestigation.ToggleMap` |
 | CASE-92 | `CaseDay.Practice`, `CaseCalendar.EndPractice`, `CaseMessenger.OfferPracticeEnd`, `CaseDesktop.FinishPractice`, `CaseSwitch.EndPractice`, `CaseHandover.Restart`, `CaseDayPractice.asset` |
+| CASE-93 | `CaseMessenger.SendProgram`, `CaseMessenger.OfferIdentityProgram`, `CaseDesktop.LaunchIdentity`, `CaseDesktop.RefreshApps`, `CaseDay.IdentityTalk` |
 | CASE-05 | `GameInputManager.PreviousChatPressed`, `CaseHandover.ReceivePage`, `CaseHandover.Advance` |
 | CASE-68 | `CaseHandover.Advance`, `CaseMessenger.AnnounceReadingRoom`, `CaseDay`의 Reading Talk |
 | CASE-70 | `RedMessage.ShowSymbol`, `EvidencePuzzle.ShowMessage`, `MemoryGlimpse.ReturnToLens`, `CaseSave` |
@@ -801,13 +823,14 @@ flowchart TD
 | CASE-79 | `SubmissionWindow`, `DoorPressure`, `ArchiveCase`의 Press Lines, Knock Lines, Pound Lines, `CaseDesktop.BeginSubmission`, `CaseMessenger.Press`, `MessageAlert.Piling`, `DayTransition.Shade`, `증거 제출 창.prefab` |
 | CASE-80 | `EyePhotoWindow`, `EyePhotoFile`, `CaseDesktop.OpenEyePhotos`, `눈 사진 창.prefab` |
 | CASE-81 | `FaceLineup`, `ArchiveWindow.Refresh`, `ArchiveFace1.jpg`부터 `ArchiveFace6.jpg` |
-| CASE-82 | `HeightRuler`, `HeightLine`, `CaseDay.Figure`, `PhotoInvestigation.OpenHeight`, `EvidenceReader.HasMeasured`, `수사 사진 뷰어.prefab`의 신장 재기 |
+| CASE-82 | `HeightRuler`, `HeightLine`, `CaseDay.Figure`, `사진 분석 창.prefab`의 신장 재기 |
 | CASE-83 | `CaseDay.Shot.ShowsCrow`, `BoatHoist.jpg`, `BenchCarousel.jpg`, `DarkroomFigure.jpg` |
 | CASE-77 | `WantedList.NoMatch`, `WantedWindow.FinishLookup`, `CaseMessenger.FinishWithoutMatch`, `CaseDay.FindsCrow`, `ArchiveCase.Montage` |
 | CASE-76 | `ArchiveWindow.TurnArticle`, `ArchiveWindow.ShowPlainArticle` |
 | CASE-75 | `CaseDay04.asset`, `IdentityCase04.asset`, `EyeRecord05.asset`, `CasePiano` 문구 표 |
 | CASE-86 | `NewsPage`, `NewsPhoto`, `WrongMark`, `ArchiveCase.Subject`, `TattooMatch`, `ArchiveWindow.Prepare`, `CaseDay.OwnerSearch`, `CaseDay.NamedByArticle`, `CaseDay.KnownSite`, `CaseMessenger.OfferOwnerSearch`, `CaseMessenger.OfferOwnerFiles`, `IdentityWindow.ConfirmByArticle`, `CaseNameCard.Correct`, `ArchiveCase05Owner.asset` |
-| CASE-87 | `ClueFinder`, `PhotoInvestigation.OpenClue`, `EvidenceReader.KeepClue`, `PhotoDrop`, `CaseDesktop.KeepClue`, `WantedWindow.MontageKept`, `CaseDay.Clue`, `EyePhotoWindow`, `까마귀 사진 창.prefab` |
+| CASE-94 | `PhotoAnalysisWindow`, `CaseDesktop.OpenAnalysis`, `CaseMessenger.OfferAnalysis`, `CaseDay.TeachesAnalysis`, `CaseCalendar.KeepClue`, `ArchiveCase.MissingLine`, `사진 분석 창.prefab` |
+| CASE-87 | `EvidenceReader.KeepClue`, `PhotoDrop`, `CaseDesktop.KeepClue`, `WantedWindow.MontageKept`, `CaseDay.Clue`, `EyePhotoWindow`, `까마귀 사진 창.prefab` |
 | CASE-88 | `BelongingItem`, `CaseDay.Exchange.Proof`, `WantedTalk.Offer`, `CaseMessenger.OnDrop`, `CaseChatLog.Photo`, `DesktopComparison.PlaceProof` |
 | CASE-89 | `ArchiveCase.PartnerTalk`, `CaseMessenger.ContinueAfterIdentity`, `CaseMessenger.FinishArchive`, `CaseDesktop.WriteLastRecord` |
 | CASE-66 | `ClosingCase`, `CaseMessenger.MeetOwner`, `CaseDay.PartnerAbsent` |

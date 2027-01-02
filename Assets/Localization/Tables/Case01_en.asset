@@ -830,6 +830,26 @@ MonoBehaviour:
     m_Localized: Real eyes are read the same way.
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000002830
+    m_Localized: "Did all the photos come out?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002831
+    m_Localized: "Yes. In one of them, someone is standing with their back turned."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002832
+    m_Localized: "The owner of the eye saw that person before dying.\nIt could be the Crow."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002833
+    m_Localized: "I can't see the face."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002834
+    m_Localized: "Put that photo into Photo Analysis and click anything suspicious.\nWhenever the Crow appears in a photo, collect clues the same way."
+    m_Metadata:
+      m_Items: []
   - m_Id: 613300000002809
     m_Localized: When do I get one?
     m_Metadata:

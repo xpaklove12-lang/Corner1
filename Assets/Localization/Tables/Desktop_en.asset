@@ -922,7 +922,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613200000000001
-    m_Localized: Wanted List
+    m_Localized: Wanted persons
     m_Metadata:
       m_Items: []
   - m_Id: 613200000000002
@@ -1296,7 +1296,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002741
-    m_Localized: The Crow is in this photo. Click a clue to the killer.
+    m_Localized: "Drag a photo here from the Eye Photos folder."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002742
@@ -1371,11 +1371,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002761
-    m_Localized: Find Clue
+    m_Localized: "Check Message"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002762
-    m_Localized: First, find the clue in the photo of the Crow.
+    m_Localized: "Check the message from Oh Serim first."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002764
@@ -1384,6 +1384,26 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613300000002765
     m_Localized: Change Photo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002820
+    m_Localized: "Photo Analysis"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002821
+    m_Localized: "Click anything suspicious."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002822
+    m_Localized: "Analyzing."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002823
+    m_Localized: "Nothing to analyze here."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002824
+    m_Localized: "Too dark to analyze."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002780

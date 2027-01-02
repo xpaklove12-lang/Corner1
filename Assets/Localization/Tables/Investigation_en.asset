@@ -541,7 +541,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002600
-    m_Localized: Measure height
+    m_Localized: "Photo Analysis"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002601
@@ -549,7 +549,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002602
-    m_Localized: Measure the person in the photo first.
+    m_Localized: "Find the clue to the Crow in Photo Analysis first."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002603

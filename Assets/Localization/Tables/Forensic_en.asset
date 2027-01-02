@@ -101,6 +101,18 @@ MonoBehaviour:
       was in the pocket.'
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000002810
+    m_Localized: "Sending the forensic findings.\nThe body was tightly wrapped in plastic, so the marks on it remain."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002811
+    m_Localized: "How do I find out who it is?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002812
+    m_Localized: "I'm sending you a program that searches missing persons.\nPlease check it against the forensic findings."
+    m_Metadata:
+      m_Items: []
   - m_Id: 613300000000301
     m_Localized: "02-0115 \xB7 Found [date]\nLocation   [facility]\nSex & age   Male,
       est. 40\u201348 (tooth wear)\nEst. death   Jan 12, around 14:00\nCause   Ligature

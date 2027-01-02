@@ -1200,7 +1200,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002741
-    m_Key: case.record.clue.guide
+    m_Key: case.analysis.insert
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002742
@@ -1272,11 +1272,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002761
-    m_Key: case.photo.clue.action
+    m_Key: case.photo.lesson.action
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002762
-    m_Key: case.photo.clue.need
+    m_Key: case.photo.lesson.need
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002764
@@ -1285,6 +1285,26 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613300000002765
     m_Key: case.archive.owner.retry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002820
+    m_Key: case.analysis.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002821
+    m_Key: case.analysis.pick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002822
+    m_Key: case.analysis.running
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002823
+    m_Key: case.analysis.nothing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002824
+    m_Key: case.analysis.dark
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002780
