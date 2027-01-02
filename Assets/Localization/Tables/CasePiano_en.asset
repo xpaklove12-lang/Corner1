@@ -279,7 +279,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002063
-    m_Localized: "Shin Jaehong, a cleaner, was killed by the Crow in the closed Hwabong Piano Factory.\nHe was strangled in the empty building. The eye the Crow took reached the Hwabong Fire Station the next day.\nThe restrooms he was assigned to clean were never finished."
+    m_Localized: "Shin Jaehong, a cleaner, was killed by the Crow in the Hwabong Piano Factory, where he had worked for twenty years.\nHe was strangled in the empty building. The eye the Crow took reached the Hwabong Fire Station the next day.\nThe last man left to clean the factory was gone too."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002070
@@ -339,7 +339,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002084
-    m_Localized: "Went out to work on January 13 and never came back."
+    m_Localized: "His workplace of twenty years closed last month.\nWent out to work on January 13 and never came back."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002085
@@ -347,7 +347,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002086
-    m_Localized: "Finished work on January 13, left, and has not been heard from since."
+    m_Localized: "Has worked as a cleaner for thirty years.\nFinished work on January 13, left, and has not been heard from since."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002087
@@ -363,7 +363,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002090
-    m_Localized: "Left on January 13 to catch the first bus and never came back."
+    m_Localized: "Closed his restaurant last month and started cleaning.\nLeft on January 13 to catch the first bus and never came back."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002091
@@ -403,7 +403,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002100
-    m_Localized: "Went out to work on January 13 and never came back."
+    m_Localized: "Quit driving a bus after twenty years and now works as a cleaner.\nWent out to work on January 13 and never came back."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002101
@@ -598,7 +598,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002886
-    m_Localized: "The Hwabong Piano Factory closed last week. All its workers have left, and only unfinished pianos remain. Until they are sold, only one cleaner comes and goes."
+    m_Localized: "The Hwabong Piano Factory closed last week. All its workers have left except one, who worked there for twenty years and stays on as a cleaner."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002887
@@ -631,6 +631,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613300000002894
     m_Localized: "Friday, December 22, 2000   Evening Edition"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002902
+    m_Localized: "Sending the autopsy report.\nNo belongings were found."
     m_Metadata:
       m_Items: []
   references:

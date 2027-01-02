@@ -468,9 +468,9 @@ MonoBehaviour:
       m_LocalVariables: []
     _trait:
       m_TableReference:
-        m_TableCollectionName: GUID:2741d4e53447a6640958270bdcd7c9e8
+        m_TableCollectionName: 
       m_TableEntryReference:
-        m_KeyId: 613300000002081
+        m_KeyId: 0
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
@@ -588,9 +588,9 @@ MonoBehaviour:
       m_LocalVariables: []
     _trait:
       m_TableReference:
-        m_TableCollectionName: GUID:2741d4e53447a6640958270bdcd7c9e8
+        m_TableCollectionName: 
       m_TableEntryReference:
-        m_KeyId: 613300000002210
+        m_KeyId: 0
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
@@ -888,9 +888,9 @@ MonoBehaviour:
       m_LocalVariables: []
     _trait:
       m_TableReference:
-        m_TableCollectionName: GUID:2741d4e53447a6640958270bdcd7c9e8
+        m_TableCollectionName: 
       m_TableEntryReference:
-        m_KeyId: 613300000002080
+        m_KeyId: 0
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
@@ -948,9 +948,9 @@ MonoBehaviour:
       m_LocalVariables: []
     _trait:
       m_TableReference:
-        m_TableCollectionName: GUID:2741d4e53447a6640958270bdcd7c9e8
+        m_TableCollectionName: 
       m_TableEntryReference:
-        m_KeyId: 613300000002211
+        m_KeyId: 0
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
