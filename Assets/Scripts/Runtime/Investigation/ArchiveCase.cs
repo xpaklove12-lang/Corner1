@@ -64,6 +64,8 @@ namespace EyeMaze
         [Header("오늘의 눈으로 찾는 기사")]
         [Tooltip("오늘 받은 눈 사진 가운데 기사를 찾아 주는 사진의 순서. 1부터 센다. 0이면 까마귀 폴더의 단서로 찾고, 찾은 기사의 사진에서 단서와 같은 곳을 맞춘다")]
         [SerializeField, Min(0)] private int _photo;
+        [Tooltip("켜면 까마귀 폴더의 몽타주 한 장만 넣는다. 맞는 사람이 없고, 결과가 나온 뒤 아래의 \"맞는 사람을 찾은 뒤의 대화\"로 잇는다. 위의 순서는 0으로 둔다")]
+        [SerializeField] private bool _montageOnly;
         [Tooltip("찾은 뒤 기사 옆에 보일 얼굴의 자리. 왼쪽 아래가 0, 오른쪽 위가 1이다")]
         [SerializeField] private Vector2 _faceCenter = new Vector2(0.5f, 0.5f);
         [SerializeField, Range(1f, 8f)] private float _faceZoom = 1f;
@@ -105,6 +107,8 @@ namespace EyeMaze
         internal LocalizedString ArrestLine => _arrestLine;
         /// <summary>오늘 받은 눈 사진 한 장만 넣어 기사를 찾는지. 이때는 기사에서 사람을 고르지 않는다</summary>
         internal bool OnePhoto => _photo > 0;
+        /// <summary>까마귀 폴더의 몽타주 한 장만 넣는지. 이때는 늘 맞는 사람이 없다</summary>
+        internal bool MontageOnly => _montageOnly;
         /// <summary>찾은 얼굴을 보일 때 사진 재질에 넘기는 색. 빨강과 초록은 자리, 파랑은 보이는 범위다</summary>
         internal Color FaceView => new Color(_faceCenter.x, _faceCenter.y, 1f / _faceZoom, 1f);
 

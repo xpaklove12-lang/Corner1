@@ -557,6 +557,82 @@ MonoBehaviour:
     m_Localized: "Then that's enough for today."
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000002876
+    m_Localized: "This is Oh Serim from the Reading Room.\nThere's a way to find out who came and went at that factory."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002877
+    m_Localized: "How?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002878
+    m_Localized: "I'm sending a program that searches old articles in the police database with an eye photo.\nDon't tell headquarters."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002879
+    m_Localized: "There was someone in the last photo.\nEven if it's dark, Photo Analysis can show you the face."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002880
+    m_Localized: "Can I search with a face too?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002881
+    m_Localized: "Make a composite and put it in the search."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002882
+    m_Localized: "Did anyone come up?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002883
+    m_Localized: "No matching records."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002884
+    m_Localized: "Don't delete the composite.\nThere's one more eye from last year."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002885
+    m_Localized: "Hwabong Piano Factory Closes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002886
+    m_Localized: "The Hwabong Piano Factory closed last week. All its workers have left, and only unfinished pianos remain. Until they are sold, only one cleaner comes and goes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002887
+    m_Localized: "Piano Donated to School"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002888
+    m_Localized: "A Hwabong parent donated a piano to an elementary school. From spring, the children will learn songs on the new piano."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002889
+    m_Localized: "Year-End Concert at Hwabong Theater"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002890
+    m_Localized: "The Hwabong Theater will hold a year-end concert on the evening of the 30th. Tickets are sold in front of the theater."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002891
+    m_Localized: "Lumber Prices Rise in Winter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002892
+    m_Localized: "Lumber prices have risen as the cold makes wood take longer to dry."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002893
+    m_Localized: "Parcels Pile Up at Post Office"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002894
+    m_Localized: "Friday, December 22, 2000   Evening Edition"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -136,7 +136,7 @@ namespace EyeMaze
         internal bool CanSkipPuzzle => Day.Plates > 0 && !_reader.HasAllPhotos(Day) && !_reader.SiteFound;
         internal bool CanSkipSearch => _reader.Today.UsesMap && !_reader.SiteFound &&
             (!_reader.Today.TeachesAnalysis || _reader.AnalysisTaught);
-        internal bool SearchByArticle => _reader.MapCase.NamedByArticle;
+        internal bool SearchByArticle => _reader.MapCase.NamedByArticle || _reader.MapCase.SiteSearch;
 
 #endif
         /// <summary>실종자 조회를 쓸 수 있는지. 프로그램을 받는 날에는 받은 것을 실행한 뒤부터 쓴다</summary>
@@ -209,8 +209,7 @@ namespace EyeMaze
                 InvestigationAmbience.EndMusic();
                 _reader.SkipSearch();
                 OpenMessenger();
-                if (SearchByArticle) _messenger.OfferOwnerSearch();
-                else _messenger.OfferAutopsy();
+                _messenger.ContinueAfterReport();
             }
             finally
             {
@@ -270,12 +269,12 @@ namespace EyeMaze
             _terminal.SetActive(true);
         }
 
-        /// <summary>오늘 켜는 추가 기능 가운데 전화번호부는 소지품을 받은 뒤에, 수배자 조회와 경찰 자료 검색, 증거 제출은 동료가 보낸 프로그램을 한 번 실행한 뒤에만 아이콘을 보인다. 오늘의 눈으로 기사를 찾는 날에는 전날 받은 경찰 자료 검색을 처음부터 보인다. 까마귀 폴더는 사진이 들어 있을 때만 보인다. 신원을 확정하지 않거나 유품으로 밝히는 날과 시범에는 실종자 조회를 숨기고, 그 프로그램을 받는 날에는 실행한 뒤에 보인다. 오늘의 사건과 받은 파일을 읽어 아이콘을 켜거나 끈다.</summary>
+        /// <summary>오늘 켜는 추가 기능 가운데 전화번호부는 소지품을 받은 뒤에, 수배자 조회와 경찰 자료 검색, 증거 제출은 동료가 보낸 프로그램을 한 번 실행한 뒤에만 아이콘을 보인다. 기사로 눈 주인을 찾거나 오늘의 눈으로 기사를 찾는 날에는 앞서 받은 경찰 자료 검색을 처음부터 보인다. 까마귀 폴더는 사진이 들어 있을 때만 보인다. 신원을 확정하지 않거나 유품으로 밝히는 날과 시범에는 실종자 조회를 숨기고, 그 프로그램을 받는 날에는 실행한 뒤에 보인다. 오늘의 사건과 받은 파일을 읽어 아이콘을 켜거나 끈다.</summary>
         internal void RefreshApps()
         {
             DesktopApps ready = DesktopApps.None;
             if (_messenger.BelongingsReceived) ready |= DesktopApps.PhoneBook;
-            if (_reader.Today.FindsArticle) ready |= DesktopApps.Archive;
+            if (_reader.Today.FindsArticle || _reader.Today.NamedByArticle) ready |= DesktopApps.Archive;
             ready |= _launched;
             foreach (AppIcon icon in _appIcons) icon.Show(_reader.Today.Apps & ready);
             _crowIcon.SetActive(_crowPhotos.HasPhotos);
@@ -1030,7 +1029,7 @@ namespace EyeMaze
             if (!allConfirmed) yield break;
             if (_identityWindow.IsOpen) Hide(_identityWindow, true);
             if (_wanted.Window.IsOpen) Hide(_wanted.Window, true);
-            if (_reader.Today.NamedByArticle && _archive.Window.IsOpen) Hide(_archive.Window, true);
+            if ((_reader.Today.NamedByArticle || _reader.Today.SiteSearch) && _archive.Window.IsOpen) Hide(_archive.Window, true);
             if (_reader.Today.WritesRecordLast) _messenger.ContinueAfterIdentity();
             else if (BeginRecords(_identity.TryFinishDay)) OpenRecord(_reader.CaseAt(0));
         }

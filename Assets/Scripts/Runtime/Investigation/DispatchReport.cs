@@ -200,8 +200,7 @@ namespace EyeMaze
                     break;
                 case Step.Found:
                     _messenger.EndReport();
-                    if (_reader.MapCase.NamedByArticle) _messenger.OfferOwnerSearch();
-                    else _messenger.OfferAutopsy();
+                    _messenger.ContinueAfterReport();
                     break;
                 case Step.Empty:
                     ReturnToPhotos();

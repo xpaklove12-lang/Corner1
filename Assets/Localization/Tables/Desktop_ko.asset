@@ -1399,6 +1399,26 @@ MonoBehaviour:
     m_Localized: "\uCF67\uB4F1\uC5D0 \uBCA0\uC778 \uC0C1\uCC98\uAC00 \uC788\uC2B5\uB2C8\uB2E4."
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000002895
+    m_Localized: "\uD53C\uC544\uB178"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002896
+    m_Localized: "\uAC19\uC740 \uD53C\uC544\uB178\uC785\uB2C8\uB2E4."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002897
+    m_Localized: "\uB208 \uC0AC\uC9C4 \uD3F4\uB354\uC5D0\uC11C \uC81C5\uD638 \uC0AC\uC9C4 \uD55C \uC7A5\uC744 \uBE48 \uCE78\uC5D0 \uB04C\uC5B4 \uB123\uC73C\uC2ED\uC2DC\uC624."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002898
+    m_Localized: "\uC8FC\uC694 \uB2E8\uC11C \uD3F4\uB354\uC5D0\uC11C \uBABD\uD0C0\uC8FC\uB97C \uBE48 \uCE78\uC5D0 \uB04C\uC5B4 \uB123\uC73C\uC2ED\uC2DC\uC624."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002899
+    m_Localized: "\uD604\uC7A5 \uBCF4\uACE0\uB97C \uBC1B\uC740 \uB4A4\uC5D0 \uAC80\uC0C9\uD560 \uC218 \uC788\uC2B5\uB2C8\uB2E4."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

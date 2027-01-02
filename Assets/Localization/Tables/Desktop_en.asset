@@ -1427,6 +1427,26 @@ MonoBehaviour:
     m_Localized: "There is a cut across the nose."
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000002895
+    m_Localized: "piano"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002896
+    m_Localized: "It's the same piano."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002897
+    m_Localized: "From the Eye Photos folder, drag one photo from No. 5 into the slot."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002898
+    m_Localized: "From the Key Clues folder, drag the composite into the slot."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002899
+    m_Localized: "You can search after the field report arrives."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

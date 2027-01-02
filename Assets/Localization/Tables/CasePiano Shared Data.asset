@@ -511,6 +511,82 @@ MonoBehaviour:
     m_Key: day4.piano.partner.last
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000002876
+    m_Key: day4.site.call
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002877
+    m_Key: day4.site.reply
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002878
+    m_Key: day4.site.program
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002879
+    m_Key: day4.face.call
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002880
+    m_Key: day4.face.reply
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002881
+    m_Key: day4.face.guide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002882
+    m_Key: day4.face.ask
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002883
+    m_Key: day4.face.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002884
+    m_Key: day4.face.keep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002885
+    m_Key: news.factory.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002886
+    m_Key: news.factory.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002887
+    m_Key: news.school.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002888
+    m_Key: news.school.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002889
+    m_Key: news.concert.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002890
+    m_Key: news.concert.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002891
+    m_Key: news.lumber.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002892
+    m_Key: news.lumber.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002893
+    m_Key: news.post.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002894
+    m_Key: news.factory.date
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

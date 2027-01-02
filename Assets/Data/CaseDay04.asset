@@ -1781,7 +1781,7 @@ MonoBehaviour:
     _front: {fileID: 2800000, guid: 7f9cf78069d8ab4419b754ed434b92c2, type: 3}
     _back: {fileID: 2800000, guid: 63cab2b729388a34a98c145d89b35e4d, type: 3}
   _belongingsDelay: 20
-  _apps: 0
+  _apps: 4
   _wantedTalk:
   - _message:
       m_TableReference:
@@ -1813,6 +1813,8 @@ MonoBehaviour:
   _wantedList: {fileID: 11400000, guid: 0068a49386f74078bf4551e9e83388df, type: 2}
   _ownerSearch: {fileID: 0}
   _ownerTalk: []
+  _siteSearch: {fileID: 11400000, guid: 83aa6d5f2dc940f4b600121e07996ae6, type: 2}
+  _faceSearch: {fileID: 11400000, guid: b00f2577bbe9412e8248c96ec7e413d3, type: 2}
   _archive: {fileID: 0}
   _eyeRecord: {fileID: 11400000, guid: 73b2143cd97cd504da7da57f71478b4f, type: 2}
   _closing: {fileID: 0}

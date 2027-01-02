@@ -535,8 +535,17 @@ namespace EyeMaze
             SelectContact(Lab);
         }
 
-        /// <summary>맞는 곳에 시신이 없어 신원 확인을 접으라는 보고를 받은 뒤, 눈 주인의 기사를 찾게 해 주는 오세림의 연락을 예약한다.</summary>
-        internal void OfferOwnerSearch() => CallArchive(_reader.Today.OwnerSearch);
+        /// <summary>맞는 곳의 현장 보고를 받은 뒤, 기사를 먼저 찾는 날이면 오세림의 연락을 예약하고 아니면 바로 검안 정보를 받는다.</summary>
+        internal void ContinueAfterReport()
+        {
+            CaseDay today = _reader.MapCase;
+            if (today.NamedByArticle) CallArchive(today.OwnerSearch);
+            else if (today.SiteSearch) CallArchive(today.SiteSearch);
+            else OfferAutopsy();
+        }
+
+        /// <summary>기사에서 눈에 찍힌 물건을 찾은 뒤, 보던 창을 그대로 둔 채 감식반의 검안 정보를 받는다.</summary>
+        internal void FinishSiteSearch() => OfferFound(_reader.MapCase, CaseFile.AUTOPSY);
 
         /// <summary>강연수가 증거가 있는지 물은 뒤 한서진과의 대화를 예약한다. 끝나면 눈 주인의 검안 정보와 소지품을 함께 받고, 강연수가 소지품을 기다리게 한다. 반박을 마치면 오세림의 연락으로 잇는다.</summary>
         private void OfferOwnerFiles()
@@ -622,14 +631,23 @@ namespace EyeMaze
             }, cue: ClockCue.Offer(id));
         }
 
-        /// <summary>신원을 모두 확정하면 보던 창을 그대로 둔 채, 수배자 조회를 쓰거나 까마귀를 찾거나 강연수와의 대화로 마치는 날에만 그 대화를 예약한다. 수배자 조회 프로그램은 그 대화의 끝에 받고, 까마귀를 찾는 날에는 이어서 한서진이 증거를 보낸다.</summary>
+        /// <summary>신원을 모두 확정하면 보던 창을 그대로 둔 채, 수배자 조회를 쓰거나 까마귀를 찾거나 강연수와의 대화로 마치는 날에만 그 대화를 예약한다. 수배자 조회 프로그램은 그 대화의 끝에 받고, 까마귀를 찾는 날에는 이어서 한서진이 증거를 보낸다. 몽타주로 검색해 보는 날에는 오세림의 연락이 먼저 온다.</summary>
         internal void ContinueAfterIdentity()
         {
             CaseDay today = _reader.Today;
             if (today.UsesWanted) OfferWanted();
             else if (today.FindsCrow) _wantedTalk.Begin(Partner, _reader, today.Archive.PartnerTalk, today.Archive.PartnerLine, OfferOwnerFiles);
-            else if (today.EndsWithPartner) _wantedTalk.Begin(Partner, _reader, today.WantedTalk, today.PartnerLine, FinishWithRecord);
+            else if (today.FaceSearch) CallArchive(today.FaceSearch);
+            else if (today.EndsWithPartner) EndWithPartner();
         }
+
+        /// <summary>하루를 마치는 강연수와의 대화를 예약하고, 끝나면 안구 기록을 쓰게 한다.</summary>
+        private void EndWithPartner() =>
+            _wantedTalk.Begin(Partner, _reader, _reader.Today.WantedTalk, _reader.Today.PartnerLine, FinishWithRecord);
+
+        /// <summary>몽타주로 검색한 결과가 나온 뒤 archive에 적힌 오세림과의 대화를 예약하고, 이어서 강연수와의 마지막 대화로 잇는다.</summary>
+        internal void FinishFaceSearch(ArchiveCase archive) =>
+            _wantedTalk.Begin(ReadingRoom, _reader, archive.FoundTalk, archive.FoundLine, EndWithPartner);
 
         /// <summary>강연수와의 대화를 예약하고 그 끝에 수배자 조회 프로그램을 받게 한다.</summary>
         private void OfferWanted() =>
@@ -645,7 +663,7 @@ namespace EyeMaze
         /// <summary>오늘의 안구 기록을 쓰게 하고, 저장하면 하루를 마치게 한다.</summary>
         internal void FinishWithRecord() => _desktop.WriteLastRecord(FinishClosing);
 
-        /// <summary>경찰 자료 검색을 알려 주는 오세림과의 대화를 archive에서 읽어 예약하고, 끝나면 검색 창에 archive를 넘긴다. 까마귀를 찾는 자료인데 모으지 못한 단서가 있으면 지난 사진을 보라는 말을 더 받는다. 오늘 처음이면 대화에 검색 프로그램을 남기고 _archiveSent를 바꾼다.</summary>
+        /// <summary>경찰 자료 검색을 알려 주는 오세림과의 대화를 archive에서 읽어 예약하고, 끝나면 검색 창에 archive를 넘긴다. 까마귀를 찾는 자료인데 모으지 못한 단서가 있으면 지난 사진을 보라는 말을 더 받는다. 프로그램을 처음 받는 날이면 대화에 한 번 남기고 _archiveSent를 바꾼다.</summary>
         private void CallArchive(ArchiveCase archive) =>
             _wantedTalk.Begin(ReadingRoom, _reader, archive.CallTalk, archive.CallLine, () =>
             {
@@ -658,11 +676,11 @@ namespace EyeMaze
         internal void HintArchive(ArchiveCase archive) =>
             _wantedTalk.Begin(ReadingRoom, _reader, System.Array.Empty<CaseDay.Exchange>(), archive.NoneLine, () => { });
 
-        /// <summary>검색 창에 자료 archive를 넘기고, 오늘 처음이면 대화에 검색 프로그램을 남긴 뒤 _archiveSent를 켠다.</summary>
+        /// <summary>검색 창에 자료 archive를 넘기고, 프로그램을 처음 받는 날이면 대화에 한 번만 남긴 뒤 _archiveSent를 켠다.</summary>
         private void SendArchive(ArchiveCase archive)
         {
             _desktop.PrepareArchive(archive);
-            if (_archiveSent) return;
+            if (_archiveSent || !_reader.Today.SiteSearch) return;
             _archiveSent = true;
             SendProgram(ReadingRoom, ARCHIVE_LINK, () => _desktop.ArchiveProgram);
         }

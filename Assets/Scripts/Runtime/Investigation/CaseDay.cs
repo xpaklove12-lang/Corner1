@@ -358,6 +358,12 @@ namespace EyeMaze
         [Tooltip("기사로 신원을 밝힌 뒤 한서진과 주고받는 말. 마지막 말은 검안 정보 문서의 연락에 적고, 그 뒤에 검안 정보와 소지품이 함께 온다")]
         [SerializeField] private Exchange[] _ownerTalk = new Exchange[0];
 
+        [Header("경찰 자료 검색을 처음 받는 날")]
+        [Tooltip("넣으면 시신을 찾은 뒤 오세림이 검색 프로그램을 보내고, 눈 사진 한 장으로 찾은 기사에서 같은 물건을 눌러야 검안 정보가 온다. 비우면 시신을 찾은 뒤 바로 검안 정보가 온다")]
+        [SerializeField] private ArchiveCase _siteSearch;
+        [Tooltip("넣으면 신원을 확정한 뒤 몽타주로 검색해 결과를 봐야 강연수와의 마지막 대화가 온다. 비우면 바로 그 대화가 온다")]
+        [SerializeField] private ArchiveCase _faceSearch;
+
         [Header("경찰 자료 검색")]
         [Tooltip("오늘의 눈 한 장으로 기사를 찾는 자료를 넣으면 사진을 다 받은 뒤 오세림이 검색을 열어 주고, 기사를 마지막까지 보면 한서진이 연락한다. 이제까지의 눈으로 까마귀를 찾는 자료를 넣으면 안구 기록을 모두 쓴 뒤 열어 주고, 까마귀를 찾아야 하루를 마친다")]
         [SerializeField] private ArchiveCase _archive;
@@ -442,6 +448,10 @@ namespace EyeMaze
         /// <summary>실종자 명단 대신 옛 기사로 신원을 밝히는 날인지</summary>
         internal bool NamedByArticle => _ownerSearch;
         internal Exchange[] OwnerTalk => _ownerTalk;
+        /// <summary>시신을 찾은 뒤 눈 사진으로 그곳의 기사를 찾는 자료. 검색 프로그램을 처음 받는 날에만 있다</summary>
+        internal ArchiveCase SiteSearch => _siteSearch;
+        /// <summary>신원을 확정한 뒤 몽타주로 찾아보는 자료. 쓰지 않는 날이면 없다</summary>
+        internal ArchiveCase FaceSearch => _faceSearch;
         /// <summary>오늘 받은 눈 사진 한 장으로 기사를 찾는 날인지</summary>
         internal bool FindsArticle => _archive && _archive.OnePhoto;
         /// <summary>안구 기록을 모두 쓴 뒤 이제까지의 눈 사진으로 까마귀를 찾는 날인지</summary>

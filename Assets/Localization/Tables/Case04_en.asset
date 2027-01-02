@@ -65,9 +65,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002700
-    m_Localized: This is Oh Serim from the Reading Room. There's a way to find out
-      even without a body. I'm sending a program that searches old articles in the
-      police database with an eye photo. Don't tell headquarters.
+    m_Localized: "This is Oh Serim from the Reading Room.\nThere's a way to find out even without a body.\nLike yesterday, search the old articles with one of today's eye photos.\nDon't tell headquarters this time either."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000033
@@ -327,12 +325,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000160
-    m_Localized: 'I just got an alert that you accessed the police database.
-
-      I
-      never gave you that permission.
-
-      Who authorized it?'
+    m_Localized: "I just got an alert that you opened the Crow case files.\nI never gave you that access.\nWho authorized it?"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000161

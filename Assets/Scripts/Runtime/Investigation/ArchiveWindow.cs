@@ -55,6 +55,15 @@ namespace EyeMaze
         [Tooltip("찾는 얼굴을 보이는 칸의 제목")]
         [SerializeField] private LocalizedString _textFaceTitle;
 
+        [Tooltip("현장 보고를 받기 전이라 아직 검색할 수 없을 때의 안내")]
+        [SerializeField] private LocalizedString _textOwnerWaiting;
+
+        [Header("검색을 처음 쓰는 날의 문구")]
+        [Tooltip("눈 사진 한 장을 넣기 전의 안내")]
+        [SerializeField] private LocalizedString _textSiteGuide;
+        [Tooltip("몽타주를 넣기 전의 안내")]
+        [SerializeField] private LocalizedString _textMontageGuide;
+
         [Header("사건")]
         [SerializeField] private CaseCalendar _calendar;
         [SerializeField] private CaseMessenger _messenger;
@@ -131,6 +140,10 @@ namespace EyeMaze
         [SerializeField] private NewsPage _newsPage;
         [Tooltip("눈 주인을 찾는 날에 상관없는 것으로 검색하면 나오는, 눈 주인의 기사가 없는 신문 한 면")]
         [SerializeField] private NewsPage _otherPage;
+        [Tooltip("검색을 처음 쓰는 날에 나오는, 시신이 있던 곳의 기사가 실린 신문 한 면")]
+        [SerializeField] private NewsPage _sitePage;
+        [Tooltip("그 기사의 사진에서 눈에 찍힌 물건을 누르게 하는 부품")]
+        [SerializeField] private ArticleMatch _siteMatch;
         [Tooltip("찾을 수 없는 사진으로 검색을 마치면 빈 종이에 나오는 글")]
         [SerializeField] private TMP_Text _none;
         [SerializeField] private Button _previousArticle;
@@ -168,6 +181,14 @@ namespace EyeMaze
 
         private ArchiveCase Case => _case ? _case : _calendar.Today.NamedByArticle ? _calendar.Today.OwnerSearch : _calendar.Today.Archive;
         private bool ForOwner => Case == _calendar.Today.OwnerSearch;
+        /// <summary>시신이 있던 곳의 기사를 찾는지</summary>
+        private bool ForSite => Case == _calendar.Today.SiteSearch;
+        /// <summary>눈 사진 속 물건과 같은 것을 신문 한 면에서 찾는지</summary>
+        private bool ByObject => ForOwner || ForSite;
+        /// <summary>그림을 한 칸에만 넣는지</summary>
+        private bool Single => Case.OnePhoto || Case.MontageOnly;
+        /// <summary>눈 주인을 찾는 날에 아직 현장 보고를 받지 않아 검색할 수 없는지</summary>
+        private bool Waiting => ForOwner && !_case;
         /// <summary>한 장만 넣은 사진에서 찾는 것. 정해 둔 것이 없으면 null이다</summary>
         private ArchiveCase.Subject Subject => Case.SubjectOf(_folder.All[_inserted[0]].Number);
         /// <summary>까마귀가 찍힌 눈 사진과 그 눈이 몇 번째인지를 받은 순서대로 담은 목록</summary>
@@ -209,6 +230,9 @@ namespace EyeMaze
             _otherPage.Changed += Refresh;
             _retry.onClick.AddListener(Retry);
             _ownerArticle.Finished += _identity.ConfirmByArticle;
+            _sitePage.Changed += Refresh;
+            _siteMatch.Changed += EndSiteSearch;
+            _siteMatch.Finished += _messenger.FinishSiteSearch;
         }
 
         void OnEnable()
@@ -232,17 +256,27 @@ namespace EyeMaze
             _untilTurn = Mathf.Lerp(_turnSeconds.x, _turnSeconds.y, (float)_turned / _turns);
             GameSound.Play(!Stopped ? SoundCue.PhotoTurn : Empty ? SoundCue.LookupFail : SoundCue.LookupDone);
             Refresh();
-            if (!Empty || !UsesClues || _noneCalled || Case.NoneLine.IsEmpty) return;
+            if (!Empty || !UsesClues || _noneCalled) return;
+            if (Case.MontageOnly) _messenger.FinishFaceSearch(Case);
+            else if (Case.NoneLine.IsEmpty) return;
+            else _messenger.HintArchive(Case);
             _noneCalled = true;
-            _messenger.HintArchive(Case);
+        }
+
+        /// <summary>기사에서 눈에 찍힌 물건을 찾으면 더 눌러도 틀린 표시가 나오지 않게 하고 창을 갱신한다.</summary>
+        private void EndSiteSearch()
+        {
+            _sitePage.Solved = true;
+            Refresh();
         }
 
         /// <summary>이번에 찾을 자료 archive를 _case에 받는다. 앞의 검색과 다른 자료이면 검색을 처음부터 다시 하게 한다.</summary>
         internal void Prepare(ArchiveCase archive)
         {
-            if (archive == Case) return;
+            bool same = archive == Case;
             _case = archive;
-            Restart();
+            if (!same) Restart();
+            else if (isActiveAndEnabled) Refresh();
         }
 
         /// <summary>눈 주인의 기사가 없는 면이나 일치하는 자료가 없다는 글을 닫고 다른 사진을 넣게 한다. 까마귀의 단서는 넣은 그대로 남긴다.</summary>
@@ -326,10 +360,11 @@ namespace EyeMaze
             else ShowWrong(slot);
         }
 
-        /// <summary>폴더의 그림 file을 이번 검색에 쓸 수 있는지 반환한다. 까마귀를 찾을 때는 단서 그림만, 오늘의 눈으로 찾을 때는 오늘의 눈 사진만 쓸 수 있다.</summary>
+        /// <summary>폴더의 그림 file을 이번 검색에 쓸 수 있는지 반환한다. 까마귀를 찾을 때는 단서 그림만, 몽타주로 찾을 때는 몽타주만, 오늘의 눈으로 찾을 때는 오늘의 눈 사진만 쓸 수 있다.</summary>
         private bool Fits(EyePhotoFile file)
         {
             bool clue = file.Shot == null;
+            if (Case.MontageOnly) return clue && _crowFolder.All[file.Photo].Shot.Clue.Source == CaseDay.ClueSource.Montage;
             return UsesClues ? clue : !clue && _folder.All[file.Photo].Day == _calendar.Today;
         }
 
@@ -371,8 +406,8 @@ namespace EyeMaze
         private void Search()
         {
             _started = true;
-            // 상처가 그려진 몽타주까지 모아야 까마귀를 찾는다.
-            _findable = UsesClues ? CaseCalendar.WoundFound : Case.Accepts(_folder.All[_inserted[0]].Number);
+            // 상처가 그려진 몽타주까지 모아야 까마귀를 찾는다. 몽타주 한 장으로는 찾지 못한다.
+            _findable = Case.MontageOnly ? false : UsesClues ? CaseCalendar.WoundFound : Case.Accepts(_folder.All[_inserted[0]].Number);
             // 신문이 다 보이게 창을 넓히고, 크게 보기는 처음 넣은 그림부터 시작한다.
             Window.Reshape(_resultFrame, _resultName);
             _shot = _inserted[0];
@@ -383,7 +418,7 @@ namespace EyeMaze
         /// <summary>이번 검색에 쓰는 칸과 넣은 그림을 보이고, 칸이 다 찼을 때만 검색 단추를 누를 수 있게 한다.</summary>
         private void ShowPicker()
         {
-            int used = UsesClues ? _slots.Length : 1;
+            int used = Single ? 1 : _slots.Length;
             for (int i = 0; i < _slots.Length; i++)
             {
                 _slots[i].gameObject.SetActive(i < used);
@@ -395,7 +430,7 @@ namespace EyeMaze
                 else _photos[i].Show(shot);
                 _photos[i].Place(_slots[i]);
             }
-            _search.interactable = _inserted.Take(used).All(photo => photo != NONE);
+            _search.interactable = !Waiting && _inserted.Take(used).All(photo => photo != NONE);
         }
 
         /// <summary>눈 사진을 step만큼 넘기고, 끝을 넘으면 반대쪽 끝으로 잇는다.</summary>
@@ -440,27 +475,30 @@ namespace EyeMaze
             _crowSearch.Mark(viewing ? _shot : NONE);
             _crowPage.gameObject.SetActive(Stopped && UsesClues && _findable);
             _crowPage.AllowBack(!viewing && !_clueMatch.Busy);
-            bool faces = Stopped && Case.OnePhoto && !ForOwner && !Empty;
+            bool faces = Stopped && Case.OnePhoto && !ByObject && !Empty;
             _none.gameObject.SetActive(Empty);
             _none.text = _textOneNone.GetLocalizedString();
             ShowPlainArticle(faces);
             _newsPage.gameObject.SetActive(Stopped && ForOwner && _findable && !Astray);
+            _sitePage.gameObject.SetActive(Stopped && ForSite && _findable);
+            _sitePage.AllowBack(!viewing && !_siteMatch.Matched);
             _otherPage.gameObject.SetActive(Astray);
             _otherPage.AllowBack(!viewing);
-            _retry.gameObject.SetActive(Astray || Empty);
+            _retry.gameObject.SetActive(Astray || (Empty && !Case.MontageOnly));
             _newsPage.AllowBack(!viewing && !_ownerArticle.Started);
 
             _closeup.SetActive(_clueMatch.Named);
             _cover.SetActive(!_clueMatch.Named);
             _caption.text = (_clueMatch.Named ? _textCaptionFound : _textCaption).GetLocalizedString();
 
-            _faceTitle.text = (!Case.OnePhoto ? _textCluesTitle : ForOwner ? _textPhotoTitle : _textFaceTitle).GetLocalizedString();
-            _status.text = !_started ? (UsesClues ? _textCluesGuide : ForOwner ? _textOwnerGuide : _textOneGuide).GetLocalizedString()
+            _faceTitle.text = (!Case.OnePhoto ? _textCluesTitle : ByObject ? _textPhotoTitle : _textFaceTitle).GetLocalizedString();
+            _status.text = !_started ? Guide().GetLocalizedString()
                 // 결과가 없다는 글은 종이에 크게 나오므로 안내는 비운다.
                 : Empty ? ""
-                : Case.OnePhoto && !_findable ? _textSearching.GetLocalizedString()
-                : ForOwner ? _ownerArticle.Started ? _ownerArticle.StatusFor(_calendar.Today.Identity)
-                    : Stopped ? (Astray ? _otherPage : _newsPage).StatusFor(Subject.Name.GetLocalizedString()) : string.Format(_textOwnerSearching.GetLocalizedString(), Subject.Name.GetLocalizedString())
+                : Single && !_findable ? _textSearching.GetLocalizedString()
+                : ForOwner && _ownerArticle.Started ? _ownerArticle.StatusFor(_calendar.Today.Identity)
+                : ForSite && _siteMatch.Matched ? _siteMatch.Status()
+                : ByObject ? Stopped ? (Astray ? _otherPage : ForSite ? _sitePage : _newsPage).StatusFor(Subject.Name.GetLocalizedString()) : string.Format(_textOwnerSearching.GetLocalizedString(), Subject.Name.GetLocalizedString())
                 : faces && (!_faceMatch.Done || !_plainArticles[_reading].Open) ? _faceMatch.Status()
                 : faces ? string.Format(_textOneFound.GetLocalizedString(), _reading + 1, _plainArticles.Length)
                 : !Stopped ? (Case.OnePhoto ? _textSearching : _textCluesSearching).GetLocalizedString()
@@ -470,18 +508,28 @@ namespace EyeMaze
             if (viewing) ShowEye();
         }
 
-        /// <summary>까마귀를 찾을 때는 넣은 단서 그림을 늘어놓는다. 오늘의 눈으로 찾는 날에는 칸에 넣은 사진을 보이고, 찾을 수 있는 사진으로 검색하면 얼굴이나 찾는 것을 확대한다.</summary>
+        /// <summary>그림을 넣기 전에 지금 찾는 자료에 맞는 안내를 반환한다.</summary>
+        private LocalizedString Guide() =>
+            Case.MontageOnly ? _textMontageGuide : UsesClues ? _textCluesGuide
+            : Waiting ? _textOwnerWaiting : ForOwner ? _textOwnerGuide : ForSite ? _textSiteGuide : _textOneGuide;
+
+        /// <summary>까마귀를 찾을 때는 넣은 단서 그림을 늘어놓는다. 몽타주 한 장으로 찾을 때는 그 그림을 보인다. 오늘의 눈으로 찾는 날에는 칸에 넣은 사진을 보이고, 찾을 수 있는 사진으로 검색하면 얼굴이나 찾는 것을 확대한다.</summary>
         private void ShowFace()
         {
-            _crowSearch.gameObject.SetActive(!Case.OnePhoto);
-            _facePanel.SetActive(Case.OnePhoto);
-            if (UsesClues) _crowSearch.Show(_inserted, Stopped);
-            int photo = Case.OnePhoto ? _inserted[0] : NONE;
+            _crowSearch.gameObject.SetActive(!Single);
+            _facePanel.SetActive(Single);
+            if (!Single) _crowSearch.Show(_inserted, Stopped);
+            int photo = Single ? _inserted[0] : NONE;
             _face.gameObject.SetActive(photo != NONE);
             bool found = _started && _findable;
-            _faceFrame.SetActive(found && ForOwner);
+            _faceFrame.SetActive(found && ByObject);
             if (photo == NONE) return;
-            CaseDay.Shot shot = _folder.All[photo].Shot;
+            CaseDay.Shot shot = Source.All[photo].Shot;
+            if (Case.MontageOnly)
+            {
+                shot.PrintClue(_face);
+                return;
+            }
             _face.texture = PicturePrinter.Of(shot.Photo);
             _face.color = found ? Subject?.View ?? Case.FaceView : new Color(shot.Center.x, shot.Center.y, 1f / shot.Zoom, 1f);
         }
