@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.Localization;
 using UnityEngine.UI;
 
@@ -7,15 +6,13 @@ using TMPro;
 
 namespace EyeMaze
 {
-    /// <summary>눈 사진 폴더에서 끌어 온 사진에서 수상한 곳을 눌러 분석하는 컴퓨터 창. 까마귀의 단서를 찾으면 주요 단서 폴더에 넣는다.</summary>
+    /// <summary>왼쪽 목록에서 고른 사진에서 수상한 곳을 눌러 분석하는 컴퓨터 창. 까마귀의 단서를 찾으면 주요 단서 폴더에 넣는다.</summary>
     [RequireComponent(typeof(DesktopWindow))]
-    public sealed class PhotoAnalysisWindow : MonoBehaviour, IDropHandler
+    public sealed class PhotoAnalysisWindow : MonoBehaviour
     {
         private const int NONE = -1;
 
         [Header("현지화 문구")]
-        [Tooltip("사진을 넣기 전의 안내")]
-        [SerializeField] private LocalizedString _textInsert;
         [Tooltip("사진을 넣은 뒤의 안내")]
         [SerializeField] private LocalizedString _textPick;
         [SerializeField] private LocalizedString _textRunning;
@@ -24,16 +21,37 @@ namespace EyeMaze
         [Tooltip("몽타주로 얼굴을 맞춰야 하는 사진을 분석한 결과")]
         [SerializeField] private LocalizedString _textDark;
 
+        [SerializeField] private LocalizedString _textSaved;
+        [SerializeField] private LocalizedString _textPrevious;
+        [SerializeField] private LocalizedString _textNext;
+        [SerializeField] private LocalizedString _textZoom;
+        [SerializeField] private LocalizedString _textList;
+        [SerializeField] private LocalizedString _textEmpty;
+
+        [Header("목록과 이동")]
+        [SerializeField] private PhotoAnalysisList _list;
+        [SerializeField] private Button _previous;
+        [SerializeField] private Button _next;
+        [SerializeField] private Button _zoom;
+        [SerializeField] private TMP_Text _page;
+        [SerializeField] private RectTransform _normalFrame;
+        [SerializeField] private RectTransform _zoomFrame;
+        [SerializeField] private GameObject _zoomPanel;
+        [SerializeField] private TMP_Text _saved;
+        [SerializeField] private TMP_Text _zoomStatus;
+        [SerializeField] private RawImage _clue;
+
         [Header("사진")]
         [SerializeField] private EvidenceReader _reader;
-        [SerializeField] private EyePhotoWindow _folder;
         [Tooltip("넣은 사진이 보이는 자리")]
         [SerializeField] private RawImage _picture;
         [Tooltip("단서가 아닌 곳을 누른 자리를 알리는 사진")]
         [SerializeField] private NewsPhoto _photo;
         [Tooltip("단서 자리에 놓는 보이지 않는 단추")]
         [SerializeField] private Button _spot;
+        [SerializeField] private TMP_Text _guide;
         [SerializeField] private TMP_Text _status;
+        private EyePhotoCatalog.Entry[] _photos;
         private int _inserted = NONE;
 
         [Header("분석")]
@@ -44,7 +62,7 @@ namespace EyeMaze
         [Tooltip("사진 속 사람의 키를 재는 화면")]
         [SerializeField] private HeightRuler _ruler;
         [Tooltip("누른 자리를 훑는 시간(초)")]
-        [SerializeField, Min(0.1f)] private float _scanSeconds = 1.2f;
+        [SerializeField, Min(0.1f)] private float _scanSeconds = 0.35f;
         [Tooltip("단서가 아닌 곳을 눌렀을 때 분석하는 범위. 사진의 폭과 높이가 1이다")]
         [SerializeField] private Vector2 _missSize = new Vector2(0.14f, 0.18f);
         private bool _scanning;
@@ -54,36 +72,55 @@ namespace EyeMaze
         // 마지막으로 분석한 결과. 없으면 null이다.
         private LocalizedString _result;
 
-        private EyePhotoWindow.Entry Entry => _folder.All[_inserted];
-        /// <summary>넣은 사진에서 얻을 단서를 이미 찾았는지</summary>
+        private EyePhotoCatalog.Entry Entry => _photos[_inserted];
+        /// <summary>선택한 사진에서 얻을 단서를 이미 찾았는지</summary>
         private bool Found => Entry.Shot == Entry.Day.CrowShot && _reader.HasClue(Entry.Day);
-        /// <summary>넣은 사진에서 눌러 찾을 단서가 있는지. 몽타주로 얻는 단서는 여기서 찾지 못한다</summary>
+        /// <summary>선택한 사진에서 눌러 찾을 단서가 있는지. 몽타주로 얻는 단서는 여기서 찾지 못한다</summary>
         private bool Findable => Entry.Shot == Entry.Day.CrowShot && Entry.Shot.Clue.Source != CaseDay.ClueSource.Montage;
         /// <summary>넣은 사진을 눌러 분석할 수 있는지</summary>
-        private bool Ready => _inserted != NONE && !_scanning && !_measuring && !Found;
+        private bool Ready => _inserted != NONE && !_measuring && !Found;
         internal DesktopWindow Window => GetComponent<DesktopWindow>();
+
+        internal bool Zoomed => _zoomPanel.activeSelf;
 
         void Awake()
         {
+            _photos = EyePhotoCatalog.Collect(_reader.DaysSoFar, false);
+            _list.Bind(SelectPhoto);
+            _previous.onClick.AddListener(() => Turn(-1));
+            _next.onClick.AddListener(() => Turn(1));
+            _zoom.onClick.AddListener(() => SetZoom(!Zoomed));
             _photo.Missed += ScanAt;
             _spot.onClick.AddListener(ScanClue);
         }
 
         void OnEnable()
         {
-            Loc.LanguageChanged += Refresh;
-            Refresh();
+            Loc.LanguageChanged += RefreshAll;
+            RefreshAll();
         }
 
         void OnDisable()
         {
-            Loc.LanguageChanged -= Refresh;
+            Loc.LanguageChanged -= RefreshAll;
+            if (Zoomed) ExitZoom();
             // 분석하는 도중에 창을 내리면 다시 눌러 분석하게 한다.
             _scanning = false;
         }
 
+        /// <summary>현재까지 받은 사진 수를 반환해 목록 갱신 시점을 결정한다.</summary>
+        private int CountReceived()
+        {
+            int count = 0;
+            foreach (EyePhotoCatalog.Entry entry in _photos)
+                if (_reader.HasReceived(entry)) count++;
+            return count;
+        }
+
         void Update()
         {
+            if (!_reader.ShowingGlimpse && CountReceived() != _list.Count)
+                RefreshAll();
             if (!_scanning) return;
             _elapsed += PauseClock.DeltaTime;
             float height = Mathf.PingPong(_elapsed / _scanSeconds * 2f, 1f);
@@ -92,14 +129,65 @@ namespace EyeMaze
             if (_elapsed >= _scanSeconds) FinishScan();
         }
 
-        /// <summary>폴더에서 끌어 온 눈 사진을 포인터 data에서 찾아 넣는다. 단서 그림이나 분석 중에 놓은 사진은 받지 않는다.</summary>
-        public void OnDrop(PointerEventData data)
+        /// <summary>현재 목록의 사진 index로 바꾸고 이전 사진에서 진행하던 측정과 분석을 중단한다.</summary>
+        private void SelectPhoto(int index)
         {
-            if (_scanning || data.pointerDrag == null || !data.pointerDrag.TryGetComponent(out EyePhotoFile file) || file.Shot == null) return;
-            _inserted = file.Photo;
+            if (_inserted == index) return;
+            _inserted = index;
             _measuring = false;
+            _scanning = false;
             _result = null;
             GameSound.Play(SoundCue.PhotoTurn);
+            RefreshAll();
+        }
+
+        /// <summary>받은 사진 안에서 step만큼 넘기고 선택한 줄을 화면 안에 보인다.</summary>
+        private void Turn(int step)
+        {
+            SelectPhoto(_list.Move(_inserted, step));
+            _list.Reveal(_inserted);
+        }
+
+        /// <summary>확대를 풀고 같은 사진과 목록 위치를 유지한다.</summary>
+        internal void ExitZoom() => SetZoom(false);
+
+        /// <summary>zoom에 따라 사진과 분석 표시를 함께 옮기고 확대 단추의 글을 바꾼다.</summary>
+        private void SetZoom(bool zoom)
+        {
+            _picture.rectTransform.SetParent(zoom ? _zoomFrame : _normalFrame, false);
+            _zoomPanel.SetActive(zoom);
+            _zoomStatus.gameObject.SetActive(zoom);
+            RefreshZoomLabel();
+        }
+
+        /// <summary>현재 확대 여부와 언어에 맞춰 확대 단추에 복귀 방법을 표시한다.</summary>
+        private void RefreshZoomLabel()
+        {
+            _zoom.GetComponentInChildren<TMP_Text>().text = Zoomed ? _textList.GetLocalizedString() + " Esc" : _textZoom.GetLocalizedString();
+        }
+
+        /// <summary>받은 사진, 조사 이력과 현재 언어를 목록과 이동 단추에 반영하고 선택 사진을 갱신한다.</summary>
+        private void RefreshAll()
+        {
+            bool first = _inserted == NONE;
+            if (first)
+            {
+                for (int i = _photos.Length - 1; i >= 0; i--)
+                {
+                    if (!_reader.HasReceived(_photos[i])) continue;
+                    if (_inserted != NONE && _photos[i].DayNumber != Entry.DayNumber) break;
+                    _inserted = i;
+                }
+            }
+            _list.Refresh(_photos, _reader, _inserted);
+            if (first && _inserted != NONE) _list.ShowLatest();
+            _previous.interactable = _next.interactable = _list.Count > 1;
+            _zoom.interactable = _inserted != NONE;
+            _previous.GetComponentInChildren<TMP_Text>().text = _textPrevious.GetLocalizedString();
+            _next.GetComponentInChildren<TMP_Text>().text = _textNext.GetLocalizedString();
+            RefreshZoomLabel();
+            _page.text = _inserted == NONE ? "" : $"{Entry.Number} / {Entry.Day.PhotoTotal}";
+            _saved.text = _textSaved.GetLocalizedString();
             Refresh();
         }
 
@@ -136,12 +224,13 @@ namespace EyeMaze
         private void FinishScan()
         {
             _scanning = false;
+            CaseCalendar.MarkChecked(Entry.Day, Entry.Number);
             if (!_hit)
             {
                 bool dark = Entry.Shot == Entry.Day.CrowShot && !Findable;
                 _result = dark ? _textDark : _textNothing;
                 GameSound.Play(SoundCue.LookupFail);
-                Refresh();
+                RefreshAll();
                 return;
             }
             GameSound.Play(SoundCue.LookupDone);
@@ -149,7 +238,7 @@ namespace EyeMaze
             {
                 _measuring = true;
                 _ruler.Show(Entry.Shot.Figure, false, FinishHeight);
-                Refresh();
+                RefreshAll();
                 return;
             }
             KeepClue();
@@ -166,7 +255,7 @@ namespace EyeMaze
         private void KeepClue()
         {
             _reader.KeepClue(Entry.Day, _frame.TransformPoint(_frame.rect.center));
-            Refresh();
+            RefreshAll();
         }
 
         /// <summary>넣은 사진과 분석한 정도에 맞춰 사진, 테두리, 키 재는 화면을 보이고 안내를 현재 언어로 적는다.</summary>
@@ -174,14 +263,19 @@ namespace EyeMaze
         {
             bool inserted = _inserted != NONE;
             _picture.gameObject.SetActive(inserted);
+            bool found = inserted && Found;
+            _guide.gameObject.SetActive(!found);
+            _status.gameObject.SetActive(found);
+            _clue.gameObject.SetActive(found);
+            _saved.gameObject.SetActive(found);
+            if (found) Entry.Shot.PrintClue(_clue);
             if (!inserted)
             {
-                _status.text = _textInsert.GetLocalizedString();
+                _guide.text = _textEmpty.GetLocalizedString();
                 return;
             }
             CaseDay.Shot shot = Entry.Shot;
             shot.Print(_picture);
-            bool found = Found;
             _spot.gameObject.SetActive(Ready && Findable);
             if (Findable) Surround((RectTransform)_spot.transform, shot.Clue.Area);
             if (found) Surround(_frame, shot.Clue.Area);
@@ -190,11 +284,16 @@ namespace EyeMaze
             _sweep.gameObject.SetActive(_scanning);
             if (height && found) _ruler.Show(shot.Figure, true, null);
             else if (!height) _ruler.gameObject.SetActive(false);
-            _status.text = _scanning ? _textRunning.GetLocalizedString()
-                // 키를 재는 동안에는 사진 위에 안내가 나온다.
-                : _measuring ? ""
-                : found ? shot.Clue.Describe()
-                : (_result ?? _textPick).GetLocalizedString();
+            if (found)
+            {
+                string name = shot.Clue.Name.GetLocalizedString();
+                _status.text = $"<color=#10397E>{name}</color>\n{shot.Clue.Meaning.GetLocalizedString()}";
+                _zoomStatus.text = $"{name} · {_saved.text}";
+                return;
+            }
+            _guide.text = _scanning ? _textRunning.GetLocalizedString()
+                : _measuring ? "" : (_result ?? _textPick).GetLocalizedString();
+            _zoomStatus.text = _guide.text;
         }
 
         /// <summary>사진 안의 비율로 적힌 범위 area에 target을 맞춘다.</summary>

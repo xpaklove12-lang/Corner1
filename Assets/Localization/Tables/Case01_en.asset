@@ -816,7 +816,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002834
-    m_Localized: "Put that photo into Photo Analysis and click anything suspicious.\nWhenever the Crow appears in a photo, collect clues the same way."
+    m_Localized: "Select that photo in Photo Analysis and click anything suspicious.\nWhenever the Crow appears in a photo, collect clues the same way."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002809
