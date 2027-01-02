@@ -131,6 +131,15 @@ CC BY 4.0  https://creativecommons.org/licenses/by/4.0
 https://commons.wikimedia.org/wiki/File:문화비축기지_T3.jpg
 
 ============================================================
+소리 / Sounds
+============================================================
+잘라서 높낮이를 다듬고 다른 소리와 섞었습니다. It was trimmed, equalized, and mixed with other sounds.
+
+squeaky door © inchadney
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0
+https://freesound.org/people/inchadney/sounds/147213/
+
+============================================================
 3D 모델 / 3D Models
 ============================================================
 모두 색을 고치고 일부를 잘라 썼습니다. All were recolored and partly cropped.
@@ -201,6 +210,12 @@ https://sketchfab.com/3d-models/663a0953c038434a918cb85725c88ffa
 
 Taiwanese Level Crossing signal concepts © Signalrenders
 https://sketchfab.com/3d-models/5903423baefa4092b9b9683ca025f16e
+
+PB135 Shoe Hi © SCANIMAT (pbr-scans)
+https://sketchfab.com/3d-models/46f13865d272442e95295884206afeb2
+
+Materials Variants Shoe © 2021 Shopify
+https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MaterialsVariantsShoe
 
 ============================================================
 Newtonsoft.Json

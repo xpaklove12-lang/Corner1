@@ -47,6 +47,7 @@ namespace EyeMaze
         [SerializeField] private OptographerAperture _aperture = new OptographerAperture();
         [SerializeField] private OptographerFans _fans = new OptographerFans();
         [SerializeField] private LensNotice _notice;
+        [SerializeField] private IrisDigits _digits = new IrisDigits();
 
         [Header("책상 조작 안내")]
         [SerializeField] private DeskHighlightSettings _highlights;
@@ -167,7 +168,11 @@ namespace EyeMaze
             UpdateHints(ready);
         }
 
-        void OnDestroy() => _projection.Release();
+        void OnDestroy()
+        {
+            _digits.Release();
+            _projection.Release();
+        }
 
         void OnDisable()
         {
@@ -235,7 +240,7 @@ namespace EyeMaze
             return (_seatPosition, _seatRotation, _seatFov);
         }
 
-        /// <summary>저장된 이동 시간과 곡선으로 카메라를 이동하고 장비에 다가갈 때는 조리개까지 열린 뒤 입력을 허용한다. 판독할 망막 데이터가 없으면 조리개에 맞춰 렌즈 안의 글과 불을 밝히고 다 열리면 안내음을 낸다.</summary>
+        /// <summary>저장된 이동 시간과 곡선으로 카메라를 이동하고 장비에 다가갈 때는 조리개까지 열린 뒤 입력을 허용한다. 판독할 망막 데이터가 없으면 조리개에 맞춰 렌즈 안의 글과 불을 밝히고 다 열리면 안내음을 낸다. 처음 보는 눈이면 조리개가 열린 뒤 눈이 숫자로 바뀌었다가 퍼즐이 되는 연출까지 마친다.</summary>
         private void MoveView()
         {
             _elapsed += Time.unscaledDeltaTime;
@@ -248,6 +253,11 @@ namespace EyeMaze
                 arrived &= _quickReturn
                     ? _aperture.Open(_elapsed, _moveTime, _returnSeconds)
                     : _aperture.Open(_elapsed, _moveTime);
+                if (arrived && _digits.Playing)
+                {
+                    arrived = _digits.Advance(Time.unscaledDeltaTime);
+                    if (arrived) _puzzle.MarkRead();
+                }
             }
             else if (_approachEmpty)
             {
@@ -318,9 +328,12 @@ namespace EyeMaze
             // 컴퓨터 앞에서는 판독이 멈추므로 막 받은 사진을 먼저 사진 창으로 넘긴다.
             if (destination == View.Monitor) _puzzle.PassToComputer();
             EnableControls(false);
+            // 연출 도중에 자리를 옮기면 남은 연출을 거두고, 다시 들어갈 때 처음부터 보여 준다.
+            _digits.Finish();
             if (_approachLens)
             {
                 _puzzle.PrepareReading();
+                if (!_puzzle.EyeRead) _digits.Prepare();
                 _aperture.Open(0f, _moveTime);
                 _puzzle.PlayScopeOpen(SoundCue.ScopeOpen);
             }

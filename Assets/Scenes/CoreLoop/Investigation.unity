@@ -26168,6 +26168,15 @@ MonoBehaviour:
     _slowPitch: 0.45
     _loudnessCurve: 1.6
   _notice: {fileID: 1063314353}
+  _digits:
+    _eye: {fileID: 791927622}
+    _puzzle: {fileID: 1764001985}
+    _reveal: {fileID: 2100000, guid: fed7410a69024c54382a0126cc8336c5, type: 2}
+    _holdSeconds: 0.4
+    _spreadSeconds: 0.85
+    _keepSeconds: 0.3
+    _clearSeconds: 0.8
+    _soundLead: 0.11
   _highlights: {fileID: 6197052199}
   _deviceParts:
   - {fileID: 6197052100}

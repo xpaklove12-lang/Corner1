@@ -1,6 +1,6 @@
 # [완료] 오세림의 시범 데이터로 시작한다
 
-대상: CASE-91 · 영역: [옵토그래퍼와 수사 단말](../../specs/investigation.md)
+대상: CASE-92 · 영역: [옵토그래퍼와 수사 단말](../../specs/investigation.md)
 
 > 작업 문서다. 진행 상태와 승인은 여기서 관리하고, 완료된 기능은 영역 스펙에 옮긴다. 지금 게임이 어떻게 동작하는지는 영역 스펙이 기준이다.
 >
@@ -10,7 +10,7 @@
 
 ## 무엇을 만드나
 
-### 오세림의 시범 데이터 (CASE-91)
+### 오세림의 시범 데이터 (CASE-92)
 
 새 게임을 시작하면 강연수보다 오세림이 먼저 연락한다. 사건과 상관없는 눈 하나를 읽어 보고 나면 강연수의 연락이 오고 1일차가 시작된다.
 
@@ -77,7 +77,7 @@
 
 ## 결과
 
-- CASE-91은 `CaseCalendar`가 새 게임의 첫날에 `CaseDayPractice.asset`을 먼저 내주고, `CaseMessenger.OfferPracticeEnd`가 오세림의 마지막 말을 보낸 뒤 `CaseSwitch.EndPractice`와 `CaseHandover.Restart`가 1일차로 바꾼다.
+- CASE-92은 `CaseCalendar`가 새 게임의 첫날에 `CaseDayPractice.asset`을 먼저 내주고, `CaseMessenger.OfferPracticeEnd`가 오세림의 마지막 말을 보낸 뒤 `CaseSwitch.EndPractice`와 `CaseHandover.Restart`가 1일차로 바꾼다.
 - Unity를 배치 모드로 재생해 오세림의 첫 연락부터 1일차의 첫 판까지 코드로 진행했다. 두 판은 시작할 때 풀려 있지 않고, 정한 회전에서 풀렸다. 사진 창에 사진과 글이 나오고 지도 창은 열리지 않았다. 강연수의 인계와 "망막 0111.opt"가 이어졌고, 1일차에 시범 사진이 남지 않았다. "시범.opt"를 다시 눌러도 열리지 않았다.
 - 시범이 끝난 직후 답장 칸에 오세림이 입력 중이라는 글이 남아 `CaseHandover.Restart`에서 비웠다. 이 수정은 컴파일만 확인했다.
 - 확인하지 못한 것: 마우스와 키로 직접 한 플레이, 렌즈 안에 사진이 떠오르는 장면의 구도, 이어하기, 영어와 일본어 화면, 마지막 말을 읽자마자 책상으로 나간 경우.

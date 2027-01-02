@@ -1,6 +1,6 @@
 # [완료] 시범의 대화를 한마디씩 주고받게 한다
 
-대상: CASE-91 · 영역: [옵토그래퍼와 수사 단말](../../specs/investigation.md)
+대상: CASE-92 · 영역: [옵토그래퍼와 수사 단말](../../specs/investigation.md)
 
 > 작업 문서다. 진행 상태와 승인은 여기서 관리하고, 완료된 기능은 영역 스펙에 옮긴다. 지금 게임이 어떻게 동작하는지는 영역 스펙이 기준이다.
 >
@@ -8,7 +8,7 @@
 
 ## 무엇을 만드나
 
-### 오세림의 시범 데이터 (CASE-91)
+### 오세림의 시범 데이터 (CASE-92)
 
 오세림이 설명을 이어서 말하지 않고, 플레이어와 한마디씩 주고받는다.
 
@@ -56,6 +56,6 @@
 
 ## 결과
 
-- CASE-91은 `CaseDayPractice.asset`의 Reading Talk와 Practice Talk, `CaseMessenger.OfferPracticeEnd`가 맡는다.
+- CASE-92은 `CaseDayPractice.asset`의 Reading Talk와 Practice Talk, `CaseMessenger.OfferPracticeEnd`가 맡는다.
 - 스크립트 컴파일과 자산이 가리키는 글이 세 언어에 모두 있는지 확인했다.
 - 확인하지 못한 것: Play에서 따라 한 진행, 영어와 일본어 화면.
