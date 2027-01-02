@@ -9,7 +9,7 @@ namespace EyeMaze
 {
     /// <summary>
     /// 지도에서 수사관을 보낸 뒤 보고가 올 때 화면을 덮고 재생하는 짧은 캠코더 영상. 시신을 찾은 장면과 헛걸음 장면이 같이 쓴다.
-    /// 화면을 어둡게 한 뒤 고른 장소의 영상을 보이고, 끝나면 다시 밝아지며 닫힌다. 끝까지 본 적이 있는 영상은 아이콘을 표시하고, Esc(패드 B)를 누르고 있으면 건너뛴다.
+    /// 화면을 어둡게 한 뒤 고른 장소의 영상을 보이고, 끝나면 다시 밝아지며 닫힌다. 건너뛰기 아이콘이 보일 때 Esc(패드 B)를 누르고 있으면 건너뛴다.
     /// 장면 동안에는 방에 깔린 소리를 가라앉히고 그 장소의 현장 소리를 낸다.
     /// </summary>
     // 장면에 가려진 방과 컴퓨터보다 먼저 실행해 그쪽의 마우스와 키 입력을 막는다.
@@ -84,7 +84,7 @@ namespace EyeMaze
         private float _time;
         // 게임 창을 벗어나 있는지 기억하는 값 추가
         private bool _away;
-        // 전에 끝까지 본 영상이라 건너뛸 수 있는지
+        // 이번 재생에서 건너뛸 수 있는지
         private bool _skippable;
         // 건너뛰기를 끝까지 눌렀는지 기억하는 값 추가. 어두워지는 도중이면 다 어두워진 뒤에 건너뛴다.
         private bool _skipped;
@@ -187,7 +187,7 @@ namespace EyeMaze
         /// <summary>
         /// 장소 번호 block의 장면을 처음부터 재생하고 아래 UI의 입력을 막는다.
         /// _places에서 고른 장소를 _place에 두고 그 영상을 _player에 넣어 미리 불러온 뒤, 화면이 어두워지는 단계부터 시작한다.
-        /// 처음 보는 영상이면 건너뛰기를 막고 안내도 띄우지 않는다. 전용 영상이 없는 장소면 영상 없이 어두워졌다가 돌아온다.
+        /// 에디터에서는 첫 영상부터 건너뛸 수 있다. 전용 영상이 없는 장소면 영상 없이 어두워졌다가 돌아온다.
         /// covered는 화면이 다 가려졌을 때 한 번 부른다.
         /// </summary>
         // 화면이 다 가려진 때를 알리는 covered 추가
@@ -196,7 +196,7 @@ namespace EyeMaze
             _place = Array.Find(_places, p => p.Block == block);
             _covered = covered;
             _skipped = false;
-            _skippable = _place != null && SeenScenes.Has(_place.Video.name);
+            _skippable = _place != null && SeenScenes.CanSkip(_place.Video.name);
             // 화면이 어두워지는 동안 영상을 미리 불러온다.
             if (_place != null)
             {

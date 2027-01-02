@@ -1,6 +1,7 @@
+using UnityEngine;
+
 using UnityEngine.Localization;
 using UnityEngine.UI;
-using UnityEngine;
 
 using TMPro;
 
@@ -28,6 +29,7 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _textOperationRetry;
         [SerializeField] private LocalizedString _textOperationPhotos;
         [SerializeField] private LocalizedString _textOperationRemoved;
+        private readonly LocalizedString _textCounts = new("Game", "case.counts");
 
         [Header("대화와 출동")]
         [SerializeField] private CaseMessenger _messenger;
@@ -73,12 +75,22 @@ namespace EyeMaze
 
         void OnDisable() => Loc.LanguageChanged -= RefreshLanguage;
 
-        /// <summary>저장한 답장과 동작 키로 출동 단계의 안내를 다시 표시하고 입력 대기 시간은 유지한다.</summary>
+        /// <summary>저장한 답장과 동작 키로 안내를 갱신하고 파견 결정 단계에는 선택한 시설과 남은 출동 횟수를 표시한다.</summary>
         private void RefreshLanguage()
         {
             _reply.text = _replyKey == null ? "" : Line(_replyKey);
             _action.text = _replyKey == null ? _textChatReceiving.GetLocalizedString() : Line(_actionKey);
-            _status.text = _replyKey == null ? _textChatWaiting.GetLocalizedString() : Line(_reader.Day.BeforeDispatch);
+            if (_replyKey == null)
+                _status.text = _textChatWaiting.GetLocalizedString();
+            else if (_step == Step.Deploy)
+            {
+                // 지도와 공유하는 문구의 앞 세 자리는 사진과 후보 정보이고 뒤 두 자리가 시설과 출동 횟수다.
+                _status.text = string.Format(_textCounts.GetLocalizedString(), null, null, null,
+                    _facility.GetLocalizedString(), _reader.AttemptsLeft);
+            }
+            else
+                _status.text = Line(_reader.Day.BeforeDispatch);
+            _messenger.GetComponent<MessengerLayout>().InvalidateLayout();
         }
 
         // 영상이 나오는 중인지 알려 주는 프로퍼티 추가

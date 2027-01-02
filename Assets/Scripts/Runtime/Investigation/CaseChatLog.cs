@@ -16,6 +16,8 @@ namespace EyeMaze
         private const int NO_FILE = -1;
         private const string STAMP_LINK = "time";
         private const string PHOTO_LINK = "photo";
+        private const string CARD_GAP = "\n\u200B\n\u200B\n";
+        private const string GROUPED_CARD_GAP = "\n\u200B\n<line-height=10>\u200B\n</line-height>";
 
         [Header("대화 기록")]
         [SerializeField] private ScrollRect _scroll;
@@ -41,6 +43,8 @@ namespace EyeMaze
         private readonly List<Vector2> _rows = new();
         private readonly List<int> _files = new List<int>();
         private List<Func<string>> _lines;
+        private string _lastSender;
+        private int _bodySuffixLength;
         private int _characters;
         private int _incoming;
         private float _startedAt;
@@ -77,7 +81,7 @@ namespace EyeMaze
         void LateUpdate()
         {
             // 창 크기가 바뀌면 줄 수가 달라지므로 대화 높이를 다시 잰다.
-            Vector2 size = ((RectTransform)_scroll.transform).rect.size;
+            Vector2 size = _scroll.viewport.rect.size;
             // 닫혀 있는 동안 다른 크기로 쓴 글은 창이 닫기 전 크기로 열려도 다시 나눈다.
             if (size != _size || size != _drawnSize) Refit(size);
             // 창을 키워 끝까지 보이게 된 것은 끝을 읽는 것으로 치지 않는다.
@@ -102,7 +106,8 @@ namespace EyeMaze
             RectTransform area = (RectTransform)_scroll.transform;
             if (!Mathf.Approximately(area.offsetMin.y, bottom))
                 area.offsetMin = new Vector2(area.offsetMin.x, bottom);
-            if (area.rect.size != _size || area.rect.size != _drawnSize) Refit(area.rect.size);
+            Vector2 size = _scroll.viewport.rect.size;
+            if (size != _size || size != _drawnSize) Refit(size);
         }
 
         /// <summary>창 크기가 바뀌어도 되찾을 수 있게 지금 맨 위에 보이는 글자와 끝을 읽는 중인지를 기억한다.</summary>
@@ -132,9 +137,18 @@ namespace EyeMaze
             _text.maxVisibleCharacters = int.MaxValue;
         }
 
-        /// <summary>상대 이름 sender와 수신한 line을 왼쪽에 배치하고 이름을 파란색으로 표시한 문장을 반환한다.</summary>
-        internal static string Incoming(string sender, string line) =>
-            $"<align=left> <b><color=#082D78>{sender}</color></b>    {line}</align>";
+        /// <summary>수신 본문 body 위에 시각 clock과 묶음의 첫 발신자 sender를 붙인 글을 반환하고 타이핑할 본문 범위를 기록한다.</summary>
+        internal string Incoming(string sender, string body, string clock)
+        {
+            _bodySuffixLength = 0;
+            if (body == null) return "";
+            string heading = clock != null || sender != _lastSender
+                ? $"<color=#082D78>{sender}</color>\n" : "";
+            _lastSender = sender;
+            _bodySuffixLength = body.Length + "</align>".Length;
+            string shown = $"<align=left>{heading}{body}</align>";
+            return clock == null ? shown : Stamped(shown, clock);
+        }
 
         // 시각 줄을 대화 위에 넣는 메서드 추가
         /// <summary>대화 한 줄 line의 위에 주고받은 시각 clock만 적은 줄을 더해 반환한다. 시각 오른쪽의 선은 PlaceCards가 이 줄에 맞춰 놓는다.</summary>
@@ -146,8 +160,11 @@ namespace EyeMaze
         }
 
         /// <summary>답장 line의 입력 문자를 보존하고 이름 없이 오른쪽에 표시할 대화 한 줄을 반환한다.</summary>
-        internal static string Outgoing(string line) =>
-            $"<align=right><b><color=#006064>{line.Replace("<", "<\u200B")}</color></b></align>";
+        internal string Outgoing(string line)
+        {
+            _lastSender = null;
+            return $"<align=right><b><color=#006064>{line.Replace("<", "<\u200B")}</color></b></align>";
+        }
 
         /// <summary>이어서 보낸 내 글 line의 위에 _replyGap 크기의 빈 줄을 더해 반환한다.</summary>
         internal string Spaced(string line) => $"<size={Mathf.RoundToInt(_replyGap)}>\u200B</size>\n{line}";
@@ -155,6 +172,7 @@ namespace EyeMaze
         /// <summary>파일 번호 file, 이름 name과 열기 문구 open을 받아 카드 한 장의 본문과 위아래 여백을 반환한다.</summary>
         internal string FileCard(int file, string name, string open)
         {
+            _lastSender = null;
             float width = _text.rectTransform.rect.width;
             float button = width + (_scroll.content.rect.width - width) * 0.5f + _openArea.anchoredPosition.x;
             int left = Mathf.RoundToInt(button - _text.GetPreferredValues(open, Mathf.Infinity, Mathf.Infinity).x * 0.5f);
@@ -166,6 +184,7 @@ namespace EyeMaze
         /// <summary>번호 index의 사진 자리에 picture를 넣고, 그 사진을 오른쪽에 보일 만큼 비운 대화 한 줄을 반환한다.</summary>
         internal string Photo(int index, Texture picture)
         {
+            _lastSender = null;
             _photoLayers[index].GetComponent<RawImage>().texture = picture;
             int size = Mathf.RoundToInt(_photoSpace * _text.font.faceInfo.pointSize / _text.font.faceInfo.lineHeight);
             return $"<align=right><link=\"{PHOTO_LINK}{index}\"><size={size}>\u00A0</size></link></align>";
@@ -217,17 +236,21 @@ namespace EyeMaze
             for (int i = 0; i < photos.Length; i++) _photoLayers[i].Place(photos[i]);
         }
 
-        /// <summary>대화 lines와 첨부 높이 footer에 맞춰 스크롤을 갱신한다. 새로 수신한 끝의 incoming 글자만 duration 동안 표시한다.</summary>
-        internal void Show(List<Func<string>> lines, bool reset = false, float footer = 0f, int incoming = 0, float duration = 0f)
+        /// <summary>대화 lines와 첨부 높이 footer에 맞춰 스크롤을 갱신하고 reset이면 끝으로 이동한다. 마지막 수신 본문만 duration 동안 표시한다.</summary>
+        internal void Show(List<Func<string>> lines, bool reset = false, float footer = 0f, float duration = 0f)
         {
             bool follow = reset || AtEnd;
             FinishTyping();
             Render(lines, footer);
-            if (duration > 0f && incoming > 0 && isActiveAndEnabled)
+            if (duration > 0f && _bodySuffixLength > 0 && isActiveAndEnabled)
             {
                 _text.ForceMeshUpdate();
                 _characters = _text.textInfo.characterCount;
-                _incoming = Mathf.Min(incoming, _characters);
+                // 번역과 서식 태그를 적용한 뒤 실제로 보일 본문 글자만 센다.
+                int start = _text.text.Length - _bodySuffixLength;
+                _incoming = 0;
+                while (_incoming < _characters && _text.textInfo.characterInfo[_characters - _incoming - 1].index >= start)
+                    _incoming++;
                 _text.maxVisibleCharacters = _characters - _incoming;
                 _startedAt = Time.unscaledTime;
                 _duration = duration;
@@ -249,8 +272,12 @@ namespace EyeMaze
         private void Render(List<Func<string>> lines, float footer)
         {
             _lines = lines;
-            _drawnSize = ((RectTransform)_scroll.transform).rect.size;
-            _text.text = string.Join("\n", lines.Select(render => render()).Where(line => line.Length > 0));
+            _drawnSize = _scroll.viewport.rect.size;
+            _lastSender = null;
+            _bodySuffixLength = 0;
+            // 두 첨부가 이어질 때만 카드 사이의 두 번째 빈 줄을 낮춘다.
+            _text.text = string.Join("\n", lines.Select(render => render()).Where(line => line.Length > 0))
+                .Replace(CARD_GAP, GROUPED_CARD_GAP);
             _footer = footer;
             PlaceCards();
             FitHeight();
