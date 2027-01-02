@@ -35,10 +35,6 @@ namespace EyeMaze
         internal static bool TurnLeft => Active(TURN_LEFT) || Active(Key.LeftArrow);
         internal static bool TurnRight => Active(TURN_RIGHT) || Active(Key.RightArrow);
 
-#if UNITY_EDITOR
-        internal static bool CompletePlatePressed => Pressed(Key.F1);
-#endif
-
         /// <summary>현재 키보드에서 key를 이번 프레임에 눌렀는지 반환한다.</summary>
         private static bool Pressed(Key key) => Keyboard.current?[key].wasPressedThisFrame == true;
 

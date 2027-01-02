@@ -87,6 +87,9 @@ namespace EyeMaze
             // 게임 창을 벗어난 동안에는 소리가 멈춰 있으므로 그 시간을 장면에 더하지 않는다.
             float dt = _awayTime.DeltaTime();
             _time += dt;
+#if UNITY_EDITOR
+            if (_phase < Phase.Cut && GameInputManager.TryConsumeConfirm()) Enter(Phase.Cut);
+#endif
             if (_skippable && _phase < Phase.Cut && _hint.ReadHold(dt, _skipHoldSeconds)) Enter(Phase.Cut);
             switch (_phase)
             {

@@ -249,6 +249,13 @@ namespace EyeMaze
             var to = _approachLens ? LensFraming() : Framing(_destination);
             if (_approachLens)
             {
+#if UNITY_EDITOR
+                if (_digits.Playing && GameInputManager.TryConsumeConfirm())
+                {
+                    _digits.Finish();
+                    _puzzle.MarkRead();
+                }
+#endif
                 _puzzle.Scope.FollowApproach(t);
                 arrived &= _quickReturn
                     ? _aperture.Open(_elapsed, _moveTime, _returnSeconds)

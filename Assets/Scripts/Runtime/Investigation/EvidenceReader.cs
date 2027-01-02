@@ -379,9 +379,39 @@ namespace EyeMaze
         internal void SelectGroup(int stage) => _browser.SelectFile(stage);
 
         /// <summary>고른 후보에 시신이 있는지 확인한다. 맞으면 출동 기록을 추가하고 틀리면 남은 기회를 줄이며, 시신을 찾았는지 반환한다.</summary>
-        internal bool Search()
+        internal bool Search() => ApplySearchResult(_search.Covers(Site));
+
+#if UNITY_EDITOR
+        /// <summary>현재 눈의 남은 판을 순서대로 수신해 사진과 사건 시간, 관련 연락을 갱신한다.</summary>
+        internal void CollectRemainingPhotos()
         {
-            bool found = _search.Covers(Site);
+            for (int plate = PhotoCount + 1; plate <= Day.Plates; plate++) Receive(plate);
+        }
+
+        /// <summary>현재 사건을 정답 구역에서 수색한 것으로 처리하고 출동 시간과 문서 창을 갱신한다.</summary>
+        internal void SkipSearch()
+        {
+            if (SharedMap)
+            {
+                int original = _calendar.CaseIndex;
+                for (int index = 0; index < CaseCount; index++)
+                {
+                    if (!ChooseCase(index)) continue;
+                    CollectRemainingPhotos();
+                }
+                ChooseCase(original);
+            }
+            ApplyCue(Day, ClockCue.SEARCH);
+            ApplySearchResult(true);
+            FinishTrip();
+            ApplyCue(Day, ClockCue.FOUND);
+            ApplyCue(Day, ClockCue.AUTOPSY);
+        }
+#endif
+
+        /// <summary>수색 성공 여부 found에 따라 발견 기록 또는 헛걸음 횟수를 갱신하고 성공 여부를 반환한다.</summary>
+        private bool ApplySearchResult(bool found)
+        {
             if (found)
             {
                 Trip.Found = true;

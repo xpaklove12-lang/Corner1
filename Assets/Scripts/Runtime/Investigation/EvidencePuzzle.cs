@@ -216,6 +216,13 @@ namespace EyeMaze
         /// <summary>붉은 글을 진행하고 확인 키를 누르면 넘긴다. 글이 다 사라지면 글을 비우고 가라앉힌 소리를 되돌린다.</summary>
         private void ShowMessage()
         {
+#if UNITY_EDITOR
+            if (GameInputManager.TryConsumeConfirm())
+            {
+                DropMessage();
+                return;
+            }
+#endif
             if (!_message.Playing) _message.Begin();
             else if (GameInputManager.TryConsumeConfirm()) _message.Continue();
             _message.Advance(Time.unscaledDeltaTime);
@@ -264,6 +271,25 @@ namespace EyeMaze
             _reader.Arrive();
         }
 
+#if UNITY_EDITOR
+        internal bool CanDebugPlate => isActiveAndEnabled && InScope && !_scope.IsZooming &&
+            !Browsing && !Now.Solved && !OptionsWindow.Showing;
+
+        /// <summary>판독 중 앞 판의 사진을 받고 plate번째 판을 준비한다. complete가 참이면 해당 판의 정답 연출을 시작한다.</summary>
+        internal void JumpToPlate(int plate, bool complete)
+        {
+            if (!CanDebugPlate || plate < Plate || plate > PlateCount) return;
+            if (plate > Plate)
+            {
+                for (int previous = Plate; previous < plate; previous++)
+                    _reader.Receive(previous);
+                Now.Index = plate - 1;
+                Begin();
+            }
+            if (complete) CompletePlate();
+        }
+#endif
+
         void Update()
         {
             if (OptionsWindow.BlocksInput) return;
@@ -290,6 +316,14 @@ namespace EyeMaze
             if (Now.Solved)
             {
                 if (Finished) return;
+#if UNITY_EDITOR
+                if (AwaitingMemory && InScope && GameInputManager.TryConsumeConfirm())
+                {
+                    Now.Glimpsed = true;
+                    Now.NextAt = Time.unscaledTime;
+                    _glimpse.RestoreSound();
+                }
+#endif
                 // 빛이 모이는 동안 방 소리도 함께 가라앉힌다.
                 if (AwaitingMemory && InScope && _overlay.Gathering) _glimpse.QuietEarly(_overlay.GatherSeconds);
                 if (Time.unscaledTime < Now.NextAt) return;
@@ -322,13 +356,6 @@ namespace EyeMaze
                     EnterScope();
                 return;
             }
-#if UNITY_EDITOR
-            if (GameInputManager.CompletePlatePressed)
-            {
-                CompletePlate();
-                return;
-            }
-#endif
             ReadInput();
             if (Now.Dial.Turning)
             {
