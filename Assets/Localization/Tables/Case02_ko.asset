@@ -396,9 +396,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 197007391961088
-    m_Localized: "\uC724\uD0DC\uD638 \uC528 \uAC00\uC871\uC5D0\uAC8C \uC5B4\uC81C
-      \uC5F0\uB77D\uD588\uC2B5\uB2C8\uB2E4.\n\uC77C \uB144 \uB9CC\uC5D0 \uC7A5\uB840\uB97C
-      \uCE58\uB978\uB2F5\uB2C8\uB2E4."
+    m_Localized: "\uC724\uD0DC\uD638 \uC528 \uAC00\uC871\uC5D0\uAC8C \uC5B4\uC81C \uC5F0\uB77D\uD588\uC2B5\uB2C8\uB2E4.\n\uC77C \uB144 \uBC18 \uB9CC\uC5D0 \uC7A5\uB840\uB97C \uCE58\uB978\uB2F5\uB2C8\uB2E4."
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904128
@@ -445,12 +443,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904139
-    m_Localized: "02-0112_\uC811\uC218\uAE30\uB85D.txt"
+    m_Localized: "01-0112_\uC811\uC218\uAE30\uB85D.txt"
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904140
     m_Localized: "\uAE4C\uB9C8\uADC0 \uC0AC\uAC74     /     \uD2B9\uBCC4\uC218\uC0AC\uBCF8\uBD80   
-      02-0112\n\n\uC811\uC218    2001\uB144 1\uC6D4 12\uC77C. \uC2DC\uCCAD\uC73C\uB85C
+      01-0112\n\n\uC811\uC218    2001\uB144 1\uC6D4 12\uC77C. \uC2DC\uCCAD\uC73C\uB85C
       \uC628 \uC18C\uD3EC.\n\uB0B4\uC6A9    \uC0AC\uB78C\uC758 \uB208.\n\uC8FC\uC778   
       \uC2E0\uC6D0 \uBBF8\uC0C1. \uC724\uD0DC\uD638 \uC544\uB2D8.\n\uC2DC\uC2E0   
       \uBC1C\uACAC\uB418\uC9C0 \uC54A\uC74C."
@@ -470,7 +468,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904145
-    m_Localized: "\uC0AC\uAC74 02-0112     /     \uD604\uC7A5 \uCD9C\uB3D9 \uD611\uC758"
+    m_Localized: "\uC0AC\uAC74 01-0112     /     \uD604\uC7A5 \uCD9C\uB3D9 \uD611\uC758"
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904146
@@ -487,7 +485,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 197007433908243
-    m_Localized: 02-0112
+    m_Localized: 01-0112
     m_Metadata:
       m_Items: []
   - m_Id: 197007433908244

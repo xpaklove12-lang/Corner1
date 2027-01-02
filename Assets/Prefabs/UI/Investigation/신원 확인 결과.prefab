@@ -541,7 +541,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "02-0113-A"
+  m_text: "01-0113-A"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c7cb364a95687c54bb0796ee5ea796ba, type: 2}
   m_sharedMaterial: {fileID: 5242039324831758767, guid: c7cb364a95687c54bb0796ee5ea796ba, type: 2}
@@ -1466,7 +1466,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "2002년 1월 13일"
+  m_text: "2002년 6월 22일"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c7cb364a95687c54bb0796ee5ea796ba, type: 2}
   m_sharedMaterial: {fileID: 5242039324831758767, guid: c7cb364a95687c54bb0796ee5ea796ba, type: 2}

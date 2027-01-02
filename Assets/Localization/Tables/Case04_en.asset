@@ -137,11 +137,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000011
-    m_Localized: Retina 0115.opt
+    m_Localized: Retina 0203.opt
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000012
-    m_Localized: 02-0115 / Dispatch
+    m_Localized: 01-0203 / Dispatch
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000013
@@ -226,7 +226,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000031
-    m_Localized: Winter closure, 1 staff  /  Costume rental, portraits
+    m_Localized: "Days, 1 staff  /  Costume rental, portraits"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000060

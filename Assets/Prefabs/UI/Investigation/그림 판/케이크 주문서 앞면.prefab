@@ -1164,7 +1164,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6151760699465107378, guid: 84384c8a5fa71a4408ed4b84dbb4c54f, type: 3}
       propertyPath: m_text
-      value: 02-0112
+      value: 01-0112
       objectReference: {fileID: 0}
     - target: {fileID: 6835485244014062153, guid: 84384c8a5fa71a4408ed4b84dbb4c54f, type: 3}
       propertyPath: _text.m_TableEntryReference.m_KeyId

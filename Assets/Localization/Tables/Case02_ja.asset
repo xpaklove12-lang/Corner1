@@ -347,7 +347,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 197007391961088
-    m_Localized: "\u6628\u65E5\u3001\u30E6\u30F3\u30FB\u30C6\u30DB\u3055\u3093\u306E\u3054\u5BB6\u65CF\u306B\u9023\u7D61\u3057\u307E\u3057\u305F\u3002\n\u4E00\u5E74\u8D8A\u3057\u306B\u846C\u5100\u3092\u3059\u308B\u305D\u3046\u3067\u3059\u3002"
+    m_Localized: "\u6628\u65E5\u3001\u30E6\u30F3\u30FB\u30C6\u30DB\u3055\u3093\u306E\u3054\u5BB6\u65CF\u306B\u9023\u7D61\u3057\u307E\u3057\u305F\u3002\n\u4E00\u5E74\u534A\u8D8A\u3057\u306B\u846C\u5100\u3092\u3059\u308B\u305D\u3046\u3067\u3059\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904128
@@ -379,11 +379,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904139
-    m_Localized: "02-0112_\u53D7\u9818\u8A18\u9332.txt"
+    m_Localized: "01-0112_\u53D7\u9818\u8A18\u9332.txt"
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904140
-    m_Localized: "\u30AB\u30E9\u30B9\u4E8B\u4EF6\uFF0F\u7279\u5225\u635C\u67FB\u672C\u90E8\u300002-0112\n\n\u53D7\u9818\u30002001\u5E741\u670812\u65E5\u3001\u5E02\u5E81\u5B9B\u306E\u5C0F\u5305\n\u5185\u5BB9\u3000\u4EBA\u9593\u306E\u76EE\n\u8EAB\u5143\u3000\u4E0D\u660E\u3002\u30E6\u30F3\u30FB\u30C6\u30DB\u3067\u306F\u306A\u3044\n\u907A\u4F53\u3000\u672A\u767A\u898B"
+    m_Localized: "\u30AB\u30E9\u30B9\u4E8B\u4EF6\uFF0F\u7279\u5225\u635C\u67FB\u672C\u90E8\u300001-0112\n\n\u53D7\u9818\u30002001\u5E741\u670812\u65E5\u3001\u5E02\u5E81\u5B9B\u306E\u5C0F\u5305\n\u5185\u5BB9\u3000\u4EBA\u9593\u306E\u76EE\n\u8EAB\u5143\u3000\u4E0D\u660E\u3002\u30E6\u30F3\u30FB\u30C6\u30DB\u3067\u306F\u306A\u3044\n\u907A\u4F53\u3000\u672A\u767A\u898B"
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904141
@@ -396,7 +396,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904145
-    m_Localized: "02-0112\uFF0F\u51FA\u52D5\u5354\u8B70"
+    m_Localized: "01-0112\uFF0F\u51FA\u52D5\u5354\u8B70"
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904146
@@ -408,7 +408,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 197007433908243
-    m_Localized: 02-0112
+    m_Localized: 01-0112
     m_Metadata:
       m_Items: []
   - m_Id: 197007433908244

@@ -249,7 +249,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010983
-    m_Localized: Closed for winter, 1 staff / Saplings, plastic greenhouse
+    m_Localized: "Day shift, 1 staff / Saplings, plastic greenhouse"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010984
@@ -273,7 +273,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010989
-    m_Localized: Closed for winter, 0 staff / Flowers, glass greenhouse
+    m_Localized: "Idle since 2000, 0 staff / Flowers, glass greenhouse"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010990
@@ -281,7 +281,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010991
-    m_Localized: Closed for winter, 0 staff / Outdoor golf, turf soil storage
+    m_Localized: "Idle since 2000, 0 staff / Outdoor golf, turf soil storage"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010992
@@ -289,7 +289,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010993
-    m_Localized: Closed for winter, 0 staff / Swimming, glass roof
+    m_Localized: "Idle since 2000, 0 staff / Swimming, glass roof"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010994
@@ -363,7 +363,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893195
-    m_Localized: 02-0113-A, 02-0113-B / Dispatch
+    m_Localized: 01-0113-A, 01-0113-B / Dispatch
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893196
@@ -383,7 +383,7 @@ MonoBehaviour:
 
 
       Please
-      find two more victims of the Crow case: 02-0113-A, 02-0113-B.
+      find two more victims of the Crow case: 01-0113-A, 01-0113-B.
 
       Reply
       to Kang Yeonsu in Messenger.
@@ -392,11 +392,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893198
-    m_Localized: 02-0113_Intake.txt
+    m_Localized: 01-0113_Intake.txt
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893199
-    m_Localized: 'The Crow / Special Unit   02-0113-A, 02-0113-B
+    m_Localized: 'The Crow / Special Unit   01-0113-A, 01-0113-B
 
 
       Received  
@@ -563,7 +563,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 367256699514880
-    m_Localized: Closed for winter, 1 staff / Bonsai, soil storage
+    m_Localized: "Day shift, 1 staff / Bonsai, soil storage"
     m_Metadata:
       m_Items: []
   - m_Id: 367256699514881
@@ -571,7 +571,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 367256699514882
-    m_Localized: Closed for winter, 0 staff / Fallen leaves, compost
+    m_Localized: "Idle since 2000, 0 staff / Fallen leaves, compost"
     m_Metadata:
       m_Items: []
   - m_Id: 367256699514883
@@ -579,7 +579,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 367256699514884
-    m_Localized: Closed for winter, 2 staff / Vegetables, soil storage
+    m_Localized: "Day shift, 2 staff / Vegetables, soil storage"
     m_Metadata:
       m_Items: []
   - m_Id: 367256699514885
@@ -611,7 +611,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 367256699514892
-    m_Localized: Closed for winter, 0 staff / Glass craft, glass roof
+    m_Localized: "Idle since 2000, 0 staff / Glass craft, glass roof"
     m_Metadata:
       m_Items: []
   - m_Id: 367256699514893
@@ -619,7 +619,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 367256699514894
-    m_Localized: Closed for winter, 1 staff / Paintings, glass ceiling
+    m_Localized: "Weekends, 1 staff / Paintings, glass ceiling"
     m_Metadata:
       m_Items: []
   - m_Id: 367256699514895
@@ -663,7 +663,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 367256699519000
-    m_Localized: 02-0113
+    m_Localized: 01-0113
     m_Metadata:
       m_Items: []
   - m_Id: 367256699519001

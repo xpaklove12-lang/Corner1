@@ -12,14 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b82bcb973ae4c76ab374d370751061a, type: 3}
   m_Name: CaseDay06
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CaseDay
-  _number: 02-0116
+  _number: 02-0617
   _identity: {fileID: 11400000, guid: fd5c02fa1e5bcb323d5dd8b45f9b3382, type: 2}
   _records: {fileID: 11400000, guid: 3ca982d522eef7cb7bc8de7aeaece632, type: 2}
   _others: []
   _sharedMap: 0
   _year: 2002
-  _month: 1
-  _day: 16
+  _month: 6
+  _day: 25
   _hour: 20
   _minute: 0
   _schedule:

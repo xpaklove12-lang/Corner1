@@ -218,7 +218,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000053
-    m_Localized: Photos  -  02-0111
+    m_Localized: Photos  -  01-0111
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000054
@@ -377,7 +377,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000131
-    m_Localized: Sat, Jan 12, 2002
+    m_Localized: "Fri, Jun 21, 2002"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000132
@@ -404,7 +404,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000135
-    m_Localized: Mon, Jan 14, 2002
+    m_Localized: "Sun, Jun 23, 2002"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000137

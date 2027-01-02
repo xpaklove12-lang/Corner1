@@ -30,7 +30,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049897
-    m_Localized: "02-0111 \xB7 [date] \uBC1C\uACAC\n\uBC1C\uACAC \uC7A5\uC18C   [facility]\n\uC2E0\uCCB4  
+    m_Localized: "01-0111 \xB7 [date] \uBC1C\uACAC\n\uBC1C\uACAC \uC7A5\uC18C   [facility]\n\uC2E0\uCCB4  
       \uB0A8\uC131 \xB7 28~36\uC138 \uCD94\uC815 (\uCE58\uC544 \uB9C8\uBAA8)\n\uC0AC\uB9DD
       \uCD94\uC815   2001\uB144 1\uC6D4 9\uC77C \uBC24~10\uC77C \uC0C8\uBCBD\n\uC0AC\uC778  
       \uB048\uC5D0 \uC758\uD55C \uBAA9 \uC878\uB9BC \xB7 \uD0C0\uC0B4\n\uD2B9\uC774\uC0AC\uD56D  
@@ -47,7 +47,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 193686530797568
-    m_Localized: "02-0112 \xB7 [date] \uBC1C\uACAC\n\uBC1C\uACAC \uC7A5\uC18C   [facility]\n\uC2E0\uCCB4  
+    m_Localized: "01-0112 \xB7 [date] \uBC1C\uACAC\n\uBC1C\uACAC \uC7A5\uC18C   [facility]\n\uC2E0\uCCB4  
       \uB0A8\uC131 \xB7 40~48\uC138 \uCD94\uC815 (\uCE58\uC544 \uB9C8\uBAA8)\n\uC0AC\uB9DD
       \uCD94\uC815   2001\uB144 1\uC6D4 11\uC77C \uBC24\n\uC0AC\uC778   \uB048\uC5D0
       \uC758\uD55C \uBAA9 \uC878\uB9BC \xB7 \uD0C0\uC0B4\n\uD2B9\uC774\uC0AC\uD56D  
@@ -64,7 +64,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893205
-    m_Localized: "02-0113-A \xB7 [date] \uBC1C\uACAC\n\uBC1C\uACAC \uC7A5\uC18C  
+    m_Localized: "01-0113-A \xB7 [date] \uBC1C\uACAC\n\uBC1C\uACAC \uC7A5\uC18C  
       [facility]\n\uC2E0\uCCB4   \uB0A8\uC131 \xB7 30~36\uC138 \uCD94\uC815 (\uCE58\uC544
       \uB9C8\uBAA8)\n\uC0AC\uB9DD \uCD94\uC815   2001\uB144 1\uC6D4 12\uC77C 22\uC2DC
       \uC774\uC804\n\uC0AC\uC778   \uB048\uC5D0 \uC758\uD55C \uBAA9 \uC878\uB9BC
@@ -74,7 +74,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893206
-    m_Localized: "02-0113-B \xB7 [date] \uBC1C\uACAC\n\uBC1C\uACAC \uC7A5\uC18C  
+    m_Localized: "01-0113-B \xB7 [date] \uBC1C\uACAC\n\uBC1C\uACAC \uC7A5\uC18C  
       [facility]\n\uC2E0\uCCB4   \uC5EC\uC131 \xB7 24~29\uC138 \uCD94\uC815 (\uCE58\uC544
       \uB9C8\uBAA8)\n\uC0AC\uB9DD \uCD94\uC815   2001\uB144 1\uC6D4 13\uC77C 0\uC2DC
       \uC804\uD6C4\n\uC0AC\uC778   \uB048\uC5D0 \uC758\uD55C \uBAA9 \uC878\uB9BC
@@ -115,7 +115,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000301
-    m_Localized: "02-0115 \xB7 [date] \uBC1C\uACAC\n\uBC1C\uACAC \uC7A5\uC18C   [facility]\n\uC2E0\uCCB4  
+    m_Localized: "01-0203 \xB7 [date] \uBC1C\uACAC\n\uBC1C\uACAC \uC7A5\uC18C   [facility]\n\uC2E0\uCCB4  
       \uB0A8\uC131 \xB7 40~48\uC138 \uCD94\uC815 (\uCE58\uC544 \uB9C8\uBAA8)\n\uC0AC\uB9DD
       \uCD94\uC815   1\uC6D4 12\uC77C 14\uC2DC \uC804\uD6C4\n\uC0AC\uC778   \uB048\uC5D0
       \uC758\uD55C \uBAA9 \uC878\uB9BC \xB7 \uD0C0\uC0B4\n\uD2B9\uC774\uC0AC\uD56D  

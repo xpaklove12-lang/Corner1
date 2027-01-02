@@ -59,7 +59,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002010
-    m_Localized: "02-0114\uFF0F\u51FA\u52D5\u5354\u8B70"
+    m_Localized: "01-0114\uFF0F\u51FA\u52D5\u5354\u8B70"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002011
@@ -167,7 +167,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002037
-    m_Localized: "02-0114\u30FB[date]\u767A\u898B\n\u767A\u898B\u5834\u6240   [facility]\n\u6027\u5225\u30FB\u5E74\u9F62  
+    m_Localized: "01-0114\u30FB[date]\u767A\u898B\n\u767A\u898B\u5834\u6240   [facility]\n\u6027\u5225\u30FB\u5E74\u9F62  
       \u7537\u6027\u30FB\u63A8\u5B9A52\uFF5E60\u6B73\uFF08\u6B6F\u306E\u6469\u8017\uFF09\n\u6B7B\u4EA1\u63A8\u5B9A\u6642\u523B  
       2001\u5E741\u670813\u65E5\u591C\n\u6B7B\u56E0   \u3072\u3082\u306B\u3088\u308B\u7D5E\u6BBA\uFF08\u4ED6\u6BBA\uFF09\n\u7279\u8A18\u4E8B\u9805  
       \u53F3\u624B\u306E\u7532\u306B\u53E4\u3044\u706B\u50B7\u306E\u50B7\u75D5"

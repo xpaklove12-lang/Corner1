@@ -65,7 +65,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6265232914208823500, guid: 6608f19a8f1dbd149b1984a3f3b43e5e, type: 3}
       propertyPath: m_text
-      value: 02-0113
+      value: 01-0113
       objectReference: {fileID: 0}
     - target: {fileID: 8915070136332516378, guid: 6608f19a8f1dbd149b1984a3f3b43e5e, type: 3}
       propertyPath: m_Pivot.x

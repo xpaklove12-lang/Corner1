@@ -417,10 +417,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 197007391961088
-    m_Localized: 'I contacted Yun Taeho''s family yesterday.
-
-      After a year,
-      they can finally hold a funeral.'
+    m_Localized: "I contacted Yun Taeho's family yesterday. After a year and a half, they can finally hold a funeral."
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904128
@@ -462,11 +459,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904139
-    m_Localized: 02-0112_Intake.txt
+    m_Localized: 01-0112_Intake.txt
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904140
-    m_Localized: 'The Crow / Special Unit   02-0112
+    m_Localized: 'The Crow / Special Unit   01-0112
 
 
       Received   City Hall,
@@ -503,7 +500,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904145
-    m_Localized: 02-0112 / Dispatch
+    m_Localized: 01-0112 / Dispatch
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904146
@@ -524,7 +521,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 197007433908243
-    m_Localized: 02-0112
+    m_Localized: 01-0112
     m_Metadata:
       m_Items: []
   - m_Id: 197007433908244
