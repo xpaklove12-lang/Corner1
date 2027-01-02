@@ -175,54 +175,6 @@ MonoBehaviour:
     m_Key: day4.piano.body1
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000002040
-    m_Key: day4.piano.belongings.hello
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002041
-    m_Key: day4.piano.belonging0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002042
-    m_Key: day4.piano.belonging0.front
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002043
-    m_Key: day4.piano.belonging0.back
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002044
-    m_Key: day4.piano.belonging1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002045
-    m_Key: day4.piano.belonging1.front
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002046
-    m_Key: day4.piano.belonging1.back
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002054
-    m_Key: day4.piano.write.date
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002055
-    m_Key: day4.piano.write.areas
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002056
-    m_Key: day4.piano.write.green
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002057
-    m_Key: day4.piano.write.title
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002058
-    m_Key: day4.piano.write.rule
-    m_Metadata:
-      m_Items: []
   - m_Id: 613300000002059
     m_Key: day4.piano.red
     m_Metadata:
@@ -281,14 +233,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613300000002079
     m_Key: day4.piano.work.store
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002080
-    m_Key: day4.piano.trait.colorblind
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002081
-    m_Key: day4.piano.trait.asthma
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002082
@@ -455,10 +399,6 @@ MonoBehaviour:
     m_Key: day4.piano.person19.note
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000002190
-    m_Key: day4.piano.write.red
-    m_Metadata:
-      m_Items: []
   - m_Id: 613300000002200
     m_Key: day4.piano.wanted.talk0
     m_Metadata:
@@ -497,14 +437,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613300000002209
     m_Key: day4.piano.work.bus
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002210
-    m_Key: day4.piano.trait.diabetes
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002211
-    m_Key: day4.piano.trait.ear
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002874

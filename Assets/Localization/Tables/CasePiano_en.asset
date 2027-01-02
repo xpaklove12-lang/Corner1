@@ -211,54 +211,6 @@ MonoBehaviour:
     m_Localized: "Hand<indent=3em>Right hand calluses</indent>"
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000002040
-    m_Localized: "We finished examining his belongings.\nThere were two items in the inner pocket.\nI'm sending the photos and forensic notes."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002041
-    m_Localized: "Board markers"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002042
-    m_Localized: "Three board markers: red, green, and black."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002043
-    m_Localized: "Only two of them have handwriting.\n\"Red\", \"Green\""
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002044
-    m_Localized: "Cleaning area checklist"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002045
-    m_Localized: "\"Hwabong Piano, Sat, Jan 13\nStairs \u25CB / Restrooms \u00D7\"\n\"Done in green, not done in red\""
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002046
-    m_Localized: "Blank."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002054
-    m_Localized: "Sat, Jan 13"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002055
-    m_Localized: "Stairs\nRestrooms"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002056
-    m_Localized: "Green"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002057
-    m_Localized: "Hwabong Piano"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002058
-    m_Localized: "Done in green, not done in red"
-    m_Metadata:
-      m_Items: []
   - m_Id: 613300000002059
     m_Localized: 'Did you see the face?
 
@@ -320,14 +272,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613300000002079
     m_Localized: "Department store"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002080
-    m_Localized: "Has red-green color blindness."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002081
-    m_Localized: "Has asthma."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002082
@@ -494,10 +438,6 @@ MonoBehaviour:
     m_Localized: "Went out for dawn exercise and never came back."
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000002190
-    m_Localized: "Red"
-    m_Metadata:
-      m_Items: []
   - m_Id: 613300000002200
     m_Localized: 'I hear No. 5 belonged to Shin Jaehong.
 
@@ -543,14 +483,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613300000002209
     m_Localized: "Bus company"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002210
-    m_Localized: "Has diabetes."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002211
-    m_Localized: "Hard of hearing in the left ear."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002874
