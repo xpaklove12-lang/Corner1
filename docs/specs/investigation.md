@@ -202,11 +202,11 @@ flowchart TD
 
 ### 눈 안의 붉은 글 (CASE-70)
 
-눈 하나의 마지막 사진을 보고 넘기면 렌즈 안의 광경이 0과 1로 흩어지고, 퍼즐 없이 눈만 남은 렌즈가 다시 밝아지며 붉은 글이 한 글자씩 크게 떠오른다. 글이 번지듯 사라지면 카메라가 컴퓨터로 옮겨 가고 사진이 생겨난다. 플레이어의 방과 어제 한 일을 아는 듯이 말하며, 까마귀를 봤다는 것을 강연수에게 알리지 말라고 한다. 6일차의 글만 다르다.
+눈 하나의 마지막 사진을 보고 넘기면 렌즈 안의 광경이 0과 1로 흩어지고, 퍼즐 없이 눈만 남은 렌즈가 다시 밝아지며 붉은 글이 한 글자씩 크게 떠오른다. 글이 번지듯 사라지면 카메라가 컴퓨터로 옮겨 가고 사진이 생겨난다. 지금은 6일차의 눈에서만 나온다.
 
 - 맨 끝 글자의 자리에서 기호가 여덟 번 빠르게 바뀐 뒤 제 글자가 밝게 나타나 붉은색으로 가라앉고 다음 글자로 넘어간다. 같은 줄의 뒤 두 자리에서도 기호가 옅게 들끓는다. 기호는 바뀔 때마다 크기, 기울기, 위치와 밝기가 튀고 한 번에 같은 기호가 겹치지 않는다. 띄어쓰기와 문장 부호는 뒤섞지 않는다. 이미 나온 글자는 흔들리지 않는다.
-- 눈마다 다른 글이 한 번만 나온다. 앞의 판을 맞췄을 때나 다시 판독할 때는 나오지 않고 기록에도 남지 않는다.
-- 3일차의 두 번째 눈은 전날 헛걸음한 횟수를 말하고, 헛걸음이 없었으면 다른 글이 나온다. 이어하기로 들어와도 횟수가 같다.
+- 글은 한 번만 나온다. 앞의 판을 맞췄을 때나 다시 판독할 때는 나오지 않고 기록에도 남지 않는다.
+- 1~5일차에는 경고하는 글이 나오지 않고, 마지막 사진 뒤에 바로 컴퓨터로 옮겨 간다.
 - 사진을 거두는 동안 깔리던 소리가 거의 들리지 않게 가라앉고, 글이 끝나면 되돌아온다.
 - 확인 키를 누르거나 렌즈를 클릭하면 글이 한 번에 나오고, 한 번 더 누르면 사라진다. 사진을 Esc로 넘겨도 글은 나오고, 글이 끝날 때까지 렌즈를 떠날 수 없다.
 
@@ -767,6 +767,7 @@ flowchart TD
 | CASE-01 | `OptographerStation.MonitorHit`, `OptographerStation.UpdateHints`, `DeskSilhouette.Project`, `DeskHighlightSettings.ApplyStyle`, `DeskHint.SetStyle`, `DeskHint.Show`, `DeskHint.DrawParts`, `DeskProjection.SourcePixel`, `DeskHint.shader`, `GameInputManager.TryEnterScope`, `GameInputManager.TurnLeft`, `GameInputManager.TurnRight`, `GameInputManager.TryConsumeConfirm`, `OptographerStation.Update`, `OptographerStation.MoveView`, `OptographerAperture.Open`, `OptographerFans.Advance`, `EvidencePuzzle.PrepareReading`, `OptographerStation.LensFraming`, `IrisScope.FollowApproach`, `CaseDesktop.AttachScreen`, `DesktopWorkspace.FitWorkspace`, `CrtSurface.ModifyMesh`, `CrtDisplay.Awake`, `CrtDisplay.TryPixel`, `CrtDisplay.ScreenPoint`, `CrtRaycaster.Raycast`, `CrtScrollRect.OnDrag`, `CrtScrollbar.OnDrag`, `MemoryGlimpse.PhotoPoint`, `EvidencePuzzle.EnterScope`, `IrisScope.Open`, `IrisScope.Advance`, `OptographerStation.ZoomLens`, `IrisOverlay.Radius`, `IrisOverlay.Beam`, `IrisDial.Advance`, `EvidencePuzzle.BoardPoint`, `IrisScan.shader` |
 | CASE-02 | `메신저창.prefab`의 ContactViewport와 ContactList, `CrtScrollRect`, `CaseDesktop.RefreshReceived`, `CaseDesktop.OpenMonitor`, `DesktopWorkspace.FitWorkspace`, `DesktopTitleBar.KeepVisible`, `CaseMessageFeed.Enqueue`, `CaseMessageFeed.Reveal`, `EvidenceReader.Receive`, `CaseMessenger.ReceiveFirstContact`, `CaseMessenger.HasContact`, `DialogueFlow.Attachments`, `CaseMessenger.ReceiveLines`, `CaseMessenger.RefreshContacts`, `CaseMessenger.CompleteTransfer`, `CaseMessenger.OpenLinked`, `CaseChatLog.Incoming`, `CaseChatLog.Outgoing`, `CaseChatLog.FileCard`, `ChatCardLayer.ModifyMesh`, `CaseMessenger.EnsureConversations`, `CaseMessenger.BlinkFirstContacts`, `CaseChatLog.Show`, `CaseMessenger.ShowReplyBox`, `MessengerLayout.Arrange`, `Scrollbar.prefab` |
 | CASE-03 | `GameInputManager.PreviousRecordPressed`, `GameInputManager.NextRecordPressed`, `EvidenceReader.Receive`, `EvidenceReader.Confirm`, `CaseDesktop.Close`, `CaseDesktop.OpenScope`, `OptographerStation.Resume` |
+- `CASE-70` 1~5일차의 경고는 문자열 표에 남아 있고 하루 사건 에셋의 Red Message 칸만 비어 있다. 다시 쓰려면 `case.red.message`, `day2.case.red.message`, `day3.case.red.message.a`, `day3.case.red.message.b`(헛걸음한 때는 `.b.missed`), `day4.piano.red`(4일차), `day4.case.red.message`(5일차)를 연결한다.
 | CASE-04 | `CaseDay.Shot.ReportTitle`, `CaseDay.Shot.ReportBody`, `PhotoInvestigation.ShowSurvey`, `PhotoInvestigation.Turn`, `PhotoInvestigation.Enlarge`, `EvidenceRoute.SelectPhoto`, `EvidenceRoute.ShowPhoto`, `PhotoInvestigation.ToggleMap` |
 | CASE-05 | `GameInputManager.PreviousChatPressed`, `CaseHandover.ReceivePage`, `CaseHandover.Advance` |
 | CASE-68 | `CaseHandover.Advance`, `CaseMessenger.AnnounceReadingRoom`, `CaseDay`의 Reading Talk |
