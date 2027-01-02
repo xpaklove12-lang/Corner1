@@ -476,6 +476,9 @@ namespace EyeMaze
             return _switch.Index == index;
         }
 
+        /// <summary>시범을 마치고 1일차의 사건으로 바꾼다.</summary>
+        internal void EndPractice() => _switch.EndPractice();
+
         /// <summary>오늘 맡은 눈 가운데 사진을 다 받지 않은 첫 눈으로 바꾸고 옵토그래퍼로 돌아간다. 눈을 바꿀 수 없을 때는 아무것도 하지 않는다.</summary>
         private void ReadOther()
         {

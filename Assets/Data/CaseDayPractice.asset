@@ -1,0 +1,799 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b82bcb973ae4c76ab374d370751061a, type: 3}
+  m_Name: CaseDayPractice
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CaseDay
+  _number: DEMO
+  _identity: {fileID: 11400000, guid: f83b487aa88af3c46a83c2a80c142777, type: 2}
+  _records: {fileID: 11400000, guid: ef5068b158a6436e8f2a6742601297d5, type: 2}
+  _others: []
+  _sharedMap: 0
+  _year: 2002
+  _month: 1
+  _day: 11
+  _hour: 19
+  _minute: 40
+  _schedule:
+    _firstReading:
+      _dayOffset: 0
+      _hour: 19
+      _minute: 45
+    _dispatch:
+      _dayOffset: 0
+      _hour: 19
+      _minute: 50
+    _discovery:
+      _dayOffset: 0
+      _hour: 19
+      _minute: 52
+    _autopsyReceived:
+      _dayOffset: 0
+      _hour: 19
+      _minute: 54
+  _photoGaps: 
+  _endHour: 19
+  _endMinute: 55
+  _clockNodes: []
+  _date:
+    m_TableReference:
+      m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
+    m_TableEntryReference:
+      m_KeyId: 56524434944000
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _clockFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
+    m_TableEntryReference:
+      m_KeyId: 250510000000003
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _messages: []
+  _answers: []
+  _beforeDispatch:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _foundReport:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _knownSiteNote:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _knownSiteReply:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _documents:
+  - _id: case.computer
+    _title:
+      m_TableReference:
+        m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
+      m_TableEntryReference:
+        m_KeyId: 4090855477
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _file:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _body:
+      m_TableReference:
+        m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
+      m_TableEntryReference:
+        m_KeyId: 4090855478
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _message:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - _id: case.files
+    _title:
+      m_TableReference:
+        m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
+      m_TableEntryReference:
+        m_KeyId: 4090855479
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _file:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _body:
+      m_TableReference:
+        m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
+      m_TableEntryReference:
+        m_KeyId: 4090855480
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _message:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - _id: case.network
+    _title:
+      m_TableReference:
+        m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
+      m_TableEntryReference:
+        m_KeyId: 4090855481
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _file:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _body:
+      m_TableReference:
+        m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
+      m_TableEntryReference:
+        m_KeyId: 4090855482
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _message:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - _id: case.bin
+    _title:
+      m_TableReference:
+        m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
+      m_TableEntryReference:
+        m_KeyId: 4090855483
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _file:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _body:
+      m_TableReference:
+        m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
+      m_TableEntryReference:
+        m_KeyId: 4090855484
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _message:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - _id: case.mail
+    _title:
+      m_TableReference:
+        m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
+      m_TableEntryReference:
+        m_KeyId: 4090855485
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _file:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _body:
+      m_TableReference:
+        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
+      m_TableEntryReference:
+        m_KeyId: 4090855486
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _message:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - _id: case.reading
+    _title:
+      m_TableReference:
+        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
+      m_TableEntryReference:
+        m_KeyId: 613000000000100
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _file:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _body:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _message:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - _id: case.brief
+    _title:
+      m_TableReference:
+        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
+      m_TableEntryReference:
+        m_KeyId: 4095049779
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _file:
+      m_TableReference:
+        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
+      m_TableEntryReference:
+        m_KeyId: 613300000002792
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _body:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _message:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - _id: case.field
+    _title:
+      m_TableReference:
+        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableEntryReference:
+        m_KeyId: 4090855499
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _file:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _body:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _message:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - _id: case.lab
+    _title:
+      m_TableReference:
+        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableEntryReference:
+        m_KeyId: 4095049728
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _file:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _body:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _message:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  _mails: []
+  _sendsProfile: 0
+  _sendsFieldReport: 0
+  _readingTalk: []
+  _readingLine:
+    m_TableReference:
+      m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
+    m_TableEntryReference:
+      m_KeyId: 613300000002790
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _practiceEnd:
+    m_TableReference:
+      m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
+    m_TableEntryReference:
+      m_KeyId: 613300000002791
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _plates: 2
+  _instructions:
+  - m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4090855492
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  - m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4090855492
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _stages:
+  - _layout:
+      _sectors: 8
+      _rings:
+      - _gaps: 
+        _walls: 
+        _startTurn: 0
+      - _gaps: 
+        _walls: 
+        _startTurn: 0
+      _nodes:
+      - _kind: 0
+        _ring: 0
+        _sector: 1
+        _direction: 0
+        _oneShot: 0
+      _warps: []
+      _startNode: 0
+    _goals: 07000000
+    _prismSector: 0
+    _prismSpread: 0
+    _deflectorRing: 0
+    _deflectorSector: 0
+    _exitOffset: 0
+    _lenses: []
+    _coreColor: 0
+    _coreOther: 0
+    _coreSector: 0
+    _goalColors: 
+  - _layout:
+      _sectors: 8
+      _rings:
+      - _gaps: 
+        _walls: 03000000
+        _startTurn: 0
+      - _gaps: 
+        _walls: 01000000
+        _startTurn: 0
+      _nodes:
+      - _kind: 0
+        _ring: 0
+        _sector: 5
+        _direction: 0
+        _oneShot: 0
+      - _kind: 0
+        _ring: 1
+        _sector: 6
+        _direction: 0
+        _oneShot: 0
+      _warps: []
+      _startNode: 0
+    _goals: 0100000003000000
+    _prismSector: 0
+    _prismSpread: 0
+    _deflectorRing: 0
+    _deflectorSector: 0
+    _exitOffset: 0
+    _lenses: []
+    _coreColor: 0
+    _coreOther: 0
+    _coreSector: 0
+    _goalColors: 
+  _groups: 1
+  _frames:
+  - _flag: case_lock
+    _photos:
+    - _survey:
+        m_TableReference:
+          m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
+        m_TableEntryReference:
+          m_KeyId: 613300000002794
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      _reportTitle:
+        m_TableReference:
+          m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
+        m_TableEntryReference:
+          m_KeyId: 613300000002795
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      _reportBody:
+        m_TableReference:
+          m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
+        m_TableEntryReference:
+          m_KeyId: 613300000002796
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      _range:
+        m_TableReference:
+          m_TableCollectionName: 
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      _photo: {fileID: 2800000, guid: 73768dc4674942ee93dca762d82c49f5, type: 3}
+      _center: {x: 0.5, y: 0.5}
+      _zoom: 1
+      _looks:
+      - _center: {x: 0.44, y: 0.89}
+        _size: 0.45
+        _pullSeconds: 0
+        _closeSeconds: 0
+        _shutSeconds: 0
+        _openSeconds: 0.45
+        _focusSeconds: 0.5
+        _glare: 0.75
+        _holdSeconds: 0.85
+      - _center: {x: 0.25, y: 0.55}
+        _size: 0.55
+        _pullSeconds: 0
+        _closeSeconds: 0.17
+        _shutSeconds: 0.13
+        _openSeconds: 0.3
+        _focusSeconds: 0.35
+        _glare: 0.35
+        _holdSeconds: 0.9
+      - _center: {x: 0.5, y: 0.5}
+        _size: 1
+        _pullSeconds: 1.4
+        _closeSeconds: 0
+        _shutSeconds: 0
+        _openSeconds: 0.3
+        _focusSeconds: 0.35
+        _glare: 0
+        _holdSeconds: 0.5
+      _showsCrow: 0
+      _clue:
+        _source: 0
+        _name:
+          m_TableReference:
+            m_TableCollectionName: 
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        _meaning:
+          m_TableReference:
+            m_TableCollectionName: 
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        _picture: {fileID: 0}
+        _area:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+      _figure:
+        _head: 0
+        _feet: 0
+        _marker:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+        _result:
+          m_TableReference:
+            m_TableCollectionName: 
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+    - _survey:
+        m_TableReference:
+          m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
+        m_TableEntryReference:
+          m_KeyId: 613300000002797
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      _reportTitle:
+        m_TableReference:
+          m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
+        m_TableEntryReference:
+          m_KeyId: 613300000002798
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      _reportBody:
+        m_TableReference:
+          m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
+        m_TableEntryReference:
+          m_KeyId: 613300000002799
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      _range:
+        m_TableReference:
+          m_TableCollectionName: 
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      _photo: {fileID: 2800000, guid: cabaa5f7a9914926978bbea3c1edcba1, type: 3}
+      _center: {x: 0.5, y: 0.5}
+      _zoom: 1
+      _looks:
+      - _center: {x: 0.36, y: 0.47}
+        _size: 0.5
+        _pullSeconds: 0
+        _closeSeconds: 0
+        _shutSeconds: 0
+        _openSeconds: 0.45
+        _focusSeconds: 0.5
+        _glare: 0.75
+        _holdSeconds: 0.85
+      - _center: {x: 0.78, y: 0.62}
+        _size: 0.55
+        _pullSeconds: 0
+        _closeSeconds: 0.17
+        _shutSeconds: 0.13
+        _openSeconds: 0.3
+        _focusSeconds: 0.35
+        _glare: 0.35
+        _holdSeconds: 0.9
+      - _center: {x: 0.5, y: 0.5}
+        _size: 1
+        _pullSeconds: 1.4
+        _closeSeconds: 0
+        _shutSeconds: 0
+        _openSeconds: 0.3
+        _focusSeconds: 0.35
+        _glare: 0
+        _holdSeconds: 0.5
+      _showsCrow: 0
+      _clue:
+        _source: 0
+        _name:
+          m_TableReference:
+            m_TableCollectionName: 
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        _meaning:
+          m_TableReference:
+            m_TableCollectionName: 
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        _picture: {fileID: 0}
+        _area:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+      _figure:
+        _head: 0
+        _feet: 0
+        _marker:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+        _result:
+          m_TableReference:
+            m_TableCollectionName: 
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+    _point: {x: 0, y: 0}
+  _redMessage:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _redMessageMissed:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _belongings: []
+  _belongingsDelay: 0
+  _apps: 0
+  _wantedTalk: []
+  _wantedList: {fileID: 0}
+  _ownerSearch: {fileID: 0}
+  _ownerTalk: []
+  _archive: {fileID: 0}
+  _eyeRecord: {fileID: 0}
+  _closing: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []

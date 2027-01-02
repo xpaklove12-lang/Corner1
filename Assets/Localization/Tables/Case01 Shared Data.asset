@@ -663,6 +663,46 @@ MonoBehaviour:
     m_Key: case.record.report7
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000002790
+    m_Key: practice.before
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002791
+    m_Key: practice.after
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002792
+    m_Key: practice.file
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002793
+    m_Key: practice.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002794
+    m_Key: practice.city.survey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002795
+    m_Key: practice.city.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002796
+    m_Key: practice.city.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002797
+    m_Key: practice.alley.survey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002798
+    m_Key: practice.alley.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002799
+    m_Key: practice.alley.body
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

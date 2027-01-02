@@ -16,7 +16,7 @@ namespace EyeMaze
             int slot = 0;
             foreach (CaseDay day in _calendar.DaysSoFar)
             {
-                bool past = day != _calendar.Today;
+                bool past = _calendar.IsPast(day);
                 _cards[slot++].Show(day, past);
                 foreach (CaseDay other in day.Others) _cards[slot++].Show(other, past);
             }

@@ -743,6 +743,46 @@ MonoBehaviour:
       \uB193\uC778 \uC791\uC5C5\uC7A5\uC5D0\uC11C \uC0B4\uD574\uB2F9\uD588\uB2E4."
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000002790
+    m_Localized: "\uD310\uB3C5\uC2E4 \uC624\uC138\uB9BC\uC785\uB2C8\uB2E4. \uC7AC\uC218\uC0AC\uB97C \uB9E1\uC73C\uC168\uB2E4\uACE0 \uB4E4\uC5C8\uC2B5\uB2C8\uB2E4.\n\uCC45\uC0C1\uC758 \uC7A5\uBE44\uB294 \uC635\uD1A0\uADF8\uB798\uD37C\uC785\uB2C8\uB2E4. \uB208\uC5D0 \uB0A8\uC740 \uC7A5\uBA74\uC744 \uC0AC\uC9C4\uC73C\uB85C \uAEBC\uB0C5\uB2C8\uB2E4.\n\uC2DC\uBC94\uC6A9 \uB370\uC774\uD130\uB97C \uBCF4\uB0C5\uB2C8\uB2E4. \uC0AC\uB78C\uC758 \uB208\uC774 \uC544\uB2C8\uB77C \uC81C\uAC00 \uB9CC\uB4E0 \uAC83\uC785\uB2C8\uB2E4."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002791
+    m_Localized: "\uC2E4\uC81C \uB208\uB3C4 \uAC19\uC740 \uBC29\uBC95\uC73C\uB85C \uC77D\uC2B5\uB2C8\uB2E4.\n\uACE7 \uB2F4\uB2F9 \uC218\uC0AC\uAD00\uC5D0\uAC8C\uC11C \uC5F0\uB77D\uC774 \uC62C \uAC81\uB2C8\uB2E4."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002792
+    m_Localized: "\uC2DC\uBC94.opt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002793
+    m_Localized: "\uC2DC\uBC94 \uB370\uC774\uD130"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002794
+    m_Localized: "\uAC74\uBB3C\uB9C8\uB2E4 \uBD88\uC774 \uCF1C\uC838 \uC788\uB2E4.\n\uBA40\uB9AC \uC0B0 \uC704\uC5D0 \uD0D1\uC774 \uBCF4\uC778\uB2E4."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002795
+    m_Localized: "\uBC24\uC758 \uC2DC\uAC00\uC9C0"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002796
+    m_Localized: "\uAC74\uBB3C\uB9C8\uB2E4 \uBD88\uC774 \uCF1C\uC838 \uC788\uB2E4. \uBA40\uB9AC \uC0B0 \uC704\uC5D0 \uD0D1\uC774 \uC11C \uC788\uB2E4."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002797
+    m_Localized: "\uACE8\uBAA9\uC5D0 \uAC04\uD310\uC774 \uAC00\uB4DD\uD558\uB2E4.\n\uADF8 \uC0AC\uC774\uC5D0 \uD604\uC218\uB9C9\uC774 \uAC78\uB824 \uC788\uB2E4."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002798
+    m_Localized: "\uAC04\uD310\uC774 \uB298\uC5B4\uC120 \uACE8\uBAA9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002799
+    m_Localized: "\uACE8\uBAA9 \uC591\uCABD\uC5D0 \uAC04\uD310\uC774 \uAC00\uB4DD\uD558\uB2E4. \uAC74\uBB3C \uC0AC\uC774\uC5D0 \uC751\uC6D0 \uD604\uC218\uB9C9\uC774 \uC5EC\uB7EC \uC7A5 \uAC78\uB824 \uC788\uB2E4."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

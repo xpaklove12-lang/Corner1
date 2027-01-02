@@ -181,7 +181,7 @@ namespace EyeMaze
         }
 
         /// <summary>사건 day가 오늘 맡은 사건인지 반환한다.</summary>
-        private bool IsToday(CaseDay day) => day == _calendar.Today || _calendar.Today.Others.Contains(day);
+        private bool IsToday(CaseDay day) => !_calendar.IsPast(day);
 
         /// <summary>사진 entry를 받았는지 반환한다. 지난 날의 사진은 모두 받은 것으로 본다.</summary>
         private bool IsReceived(Entry entry)

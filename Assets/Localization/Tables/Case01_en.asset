@@ -754,6 +754,46 @@ MonoBehaviour:
       workshop with gas cylinders.
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000002790
+    m_Localized: "This is Oh Serim, Reading Room. I hear you've taken over the reinvestigation.\nThe device on your desk is the Optographer. It turns the scenes left in an eye into photos.\nI'm sending you a demo file. It isn't a human eye. I made it myself."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002791
+    m_Localized: "Real eyes are read the same way.\nThe investigator in charge will contact you soon."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002792
+    m_Localized: "Demo.opt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002793
+    m_Localized: "Demo data"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002794
+    m_Localized: "Lights are on in every building.\nA tower stands on a distant hill."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002795
+    m_Localized: "City at night"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002796
+    m_Localized: "Lights are on in every building. A tower stands on a distant hill."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002797
+    m_Localized: "The alley is full of signs.\nBanners hang between them."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002798
+    m_Localized: "Alley lined with signs"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002799
+    m_Localized: "Both sides of the alley are full of signs. Several cheering banners hang between the buildings."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

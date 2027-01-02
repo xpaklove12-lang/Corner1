@@ -49,6 +49,18 @@ namespace EyeMaze
             if (_handover.Pending) _messenger.RefreshLens(true);
         }
 
+        /// <summary>시범을 마치고 오늘의 사건을 1일차로 바꾼다. 사진, 퍼즐, 신원 확인을 1일차의 눈으로 바꾸고 인계를 처음부터 다시 시작한다.</summary>
+        internal void EndPractice()
+        {
+            _reader.Leave();
+            _calendar.EndPractice();
+            _reader.Enter(false);
+            _puzzle.ShowCase();
+            _identity.ShowCase();
+            _handover.Restart();
+            _desktop.UpdateDocument();
+        }
+
         /// <summary>번호 index의 눈 주인 이름표를 반환한다.</summary>
         internal string NameOf(int index) => _calendar.CaseAt(index).Victim;
 

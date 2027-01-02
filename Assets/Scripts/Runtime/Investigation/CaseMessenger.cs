@@ -16,6 +16,7 @@ namespace EyeMaze
         private const string LAB = "case.lab";
         private const string READING = "case.reading";
         // 대화 속 망막 파일의 번호. 이 번호부터 눈의 순서대로 매겨 받은 문서의 번호와 구분한다.
+        private const int PRACTICE_LINK = 998;
         private const int PROFILE_LINK = 999;
         private const int LENS_LINK = 1000;
         // 대화 속 프로그램의 번호. 망막 파일의 번호보다 뒤에 둔다.
@@ -140,6 +141,8 @@ namespace EyeMaze
         private int Partner => System.Array.IndexOf(_contacts, CaseHandover.CONTACT);
         private int Lab => System.Array.IndexOf(_contacts, LAB);
         private int ReadingRoom => System.Array.IndexOf(_contacts, READING);
+        /// <summary>지금 인계 대화를 하는 연락처의 번호</summary>
+        private int Caller => _handover.WithReadingRoom ? ReadingRoom : Partner;
         /// <summary>판독하는 동안이라 알림을 띄우지 않는지</summary>
         internal bool Quiet => _feed.Quiet;
         private bool TalkingWanted => _wantedTalk.Active && _contact == _wantedTalk.Contact;
@@ -169,7 +172,7 @@ namespace EyeMaze
             {
                 _threads[i] = new Conversation { NameColor = _names[i].color };
             }
-            if (_reader.Today.PartnerAbsent)
+            if (_reader.Today.PartnerAbsent && !_reader.Today.Practice)
             {
                 DimPartner();
                 _contactButtons[Partner].interactable = false;
@@ -193,6 +196,7 @@ namespace EyeMaze
         {
             _reader.PhotoReceived -= ReceiveFirstContact;
             _reader.PhotoReceived -= OfferArticle;
+            _reader.PhotoReceived -= OfferPracticeEnd;
         }
 
         /// <summary>강연수의 이름을 흐리게 하고 깜박임과 쌓인 알림을 거둔다. 이미 받은 글은 그대로 열어 볼 수 있다.</summary>
@@ -287,6 +291,15 @@ namespace EyeMaze
             ShowReplyBox(false);
             if (_reader.Today.SendsFieldReport) _reader.PhotoReceived += ReceiveFirstContact;
             if (_reader.Today.FindsArticle) _reader.PhotoReceived += OfferArticle;
+            if (_reader.Today.Practice) _reader.PhotoReceived += OfferPracticeEnd;
+        }
+
+        /// <summary>시범 사진을 다 받으면 오세림의 마지막 말을 한 번만 예약하고, 그 말을 다 읽으면 시범을 마친다.</summary>
+        private void OfferPracticeEnd()
+        {
+            if (!_reader.HasAllPhotos(_reader.Today)) return;
+            _reader.PhotoReceived -= OfferPracticeEnd;
+            _wantedTalk.Begin(ReadingRoom, _reader, System.Array.Empty<CaseDay.Exchange>(), _reader.Today.PracticeEnd, _desktop.FinishPractice);
         }
 
         /// <summary>오늘의 눈 사진을 다 받으면 오세림의 연락을 한 번만 예약하고, 그 말을 다 읽으면 경찰 자료 검색 아이콘을 내놓는다.</summary>
@@ -380,16 +393,16 @@ namespace EyeMaze
             thread.Messages.Add(() => _log.FileCard(number, file.Name, _textView.GetLocalizedString()));
         }
 
-        /// <summary>index의 동료에게 대화 요청이나 메시지를 받았는지 반환한다.</summary>
+        /// <summary>index의 동료에게 대화 요청이나 메시지를 받았는지 반환한다. 강연수는 시범을 하는 동안에만 아직 연락하지 않은 것으로 본다.</summary>
         private bool HasContact(int index) =>
-            _contacts[index] == CaseHandover.CONTACT || _threads[index].Opened || _threads[index].Messages.Count > 0 ||
-            (_contacts[index] is LAB or READING && _threads[index].Pending > 0) || (_contacts[index] == READING && _handover.Called);
+            (_contacts[index] == CaseHandover.CONTACT && !_reader.Today.Practice) || _threads[index].Opened || _threads[index].Messages.Count > 0 ||
+            (_contacts[index] is LAB or READING && _threads[index].Pending > 0) || (_handover.Called && index == Caller);
 
-        /// <summary>연락처 번호 index를 선택하고 그 동료의 대화와 파일 상태를 복원한다. 인계 중에는 연락이 온 판독실만 고를 수 있고, 고르면 그 대화를 시작한다.</summary>
+        /// <summary>연락처 번호 index를 선택하고 그 동료의 대화와 파일 상태를 복원한다. 인계 중에는 새로 연락이 온 상대만 고를 수 있고, 고르면 그 대화를 시작한다.</summary>
         public void SelectContact(int index)
         {
             if (!HasContact(index)) return;
-            bool meeting = _handover.Called && index == ReadingRoom;
+            bool meeting = _handover.Called && index == Caller;
             if (_opened && _handover.Pending && !meeting) return;
             _contact = index;
             _requested = -1;
@@ -401,17 +414,18 @@ namespace EyeMaze
             for (int i = 0; i < _selection.Length; i++) _selection[i].enabled = i == index;
             if (!_handover.Pending) RefreshReplyBox();
             _log.Show(Current.Messages, true);
-            if (meeting) _handover.MeetReadingRoom();
+            if (meeting) _handover.MeetCaller();
         }
 
-        /// <summary>판독실의 대화를 연다.</summary>
-        internal void OpenReadingRoom() => SelectContact(ReadingRoom);
+        /// <summary>새로 연락이 온 인계 상대의 대화를 연다.</summary>
+        internal void OpenCaller() => SelectContact(Caller);
 
         /// <summary>인계 대화의 말 key와 시각 지점 cue를 받아, reading이 참이면 판독실의, 아니면 강연수의 대화에 예약한다. 첫 줄은 바로 오고 나머지는 그 대화를 보는 동안 온다. 다 받으면 complete를 실행한다.</summary>
         internal void ReceiveHandover(LocalizedString key, bool reading, string cue, System.Action complete)
         {
-            if (reading) _contactButtons[ReadingRoom].interactable = true;
-            ReceiveLines(reading ? ReadingRoom : Partner, key, _reader.Day, complete, cue: cue, waits: true);
+            int index = reading ? ReadingRoom : Partner;
+            if (reading || _handover.Called) _contactButtons[index].interactable = true;
+            ReceiveLines(index, key, _reader.Day, complete, cue: cue, waits: true);
         }
 
         /// <summary>연락이 온 동료와 인원수를 표시하고 파견 보고 중에는 열 수 없는 대화의 안 읽은 수만 숨긴다.</summary>
@@ -730,7 +744,12 @@ namespace EyeMaze
         /// <summary>대화에서 누른 파일 번호 file의 문서를 연다. 망막 파일이면 그 눈의 판독이나 사진으로 가고, 프로그램이면 그 창을 연다.</summary>
         private void OpenLinked(int file)
         {
-            if (file == PROFILE_LINK) _desktop.OpenProfile();
+            if (file == PRACTICE_LINK)
+            {
+                // 시범을 마친 뒤에는 남은 카드를 눌러도 그날의 눈이 열리지 않게 한다.
+                if (_reader.Today.Practice) _desktop.OpenLens(0);
+            }
+            else if (file == PROFILE_LINK) _desktop.OpenProfile();
             else if (file == ARCHIVE_LINK) _desktop.OpenArchive();
             else if (file == SUBMISSION_LINK) _desktop.OpenSubmission();
             else if (file >= LENS_LINK) _desktop.OpenLens(file - LENS_LINK);
@@ -745,7 +764,7 @@ namespace EyeMaze
                 CaseDay day = _reader.CaseAt(i);
                 LocalizedString name = file(day);
                 if (i > 0 && name.TableEntryReference.Equals(file(_reader.CaseAt(i - 1)).TableEntryReference)) continue;
-                int link = lens ? LENS_LINK + i : PROFILE_LINK;
+                int link = !lens ? PROFILE_LINK : day.Practice ? PRACTICE_LINK : LENS_LINK + i;
                 Append(() => _log.FileCard(link, name.GetLocalizedString(), _textView.GetLocalizedString()));
             }
         }

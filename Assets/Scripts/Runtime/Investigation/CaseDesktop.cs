@@ -191,7 +191,7 @@ namespace EyeMaze
             _terminal.SetActive(true);
         }
 
-        /// <summary>오늘 켜는 추가 기능 가운데 전화번호부는 소지품을, 수배 전단은 전단을, 경찰 자료 검색과 증거 제출은 오세림이 보낸 프로그램을 한 번 실행한 뒤에만 아이콘을 보인다. 까마귀 폴더는 사진이 들어 있을 때만 보인다. 신원을 확정하지 않거나 유품으로 밝히는 날에는 신원 확인을, 읽을 눈이 없는 날에는 수사 사진도 숨긴다. 오늘의 사건과 받은 파일을 읽어 아이콘을 켜거나 끈다.</summary>
+        /// <summary>오늘 켜는 추가 기능 가운데 전화번호부는 소지품을, 수배 전단은 전단을, 경찰 자료 검색과 증거 제출은 오세림이 보낸 프로그램을 한 번 실행한 뒤에만 아이콘을 보인다. 까마귀 폴더는 사진이 들어 있을 때만 보인다. 신원을 확정하지 않거나 유품으로 밝히는 날과 시범에는 신원 확인을, 읽을 눈이 없는 날에는 수사 사진도 숨긴다. 오늘의 사건과 받은 파일을 읽어 아이콘을 켜거나 끈다.</summary>
         internal void RefreshApps()
         {
             DesktopApps ready = DesktopApps.None;
@@ -200,7 +200,7 @@ namespace EyeMaze
             ready |= _launched;
             foreach (AppIcon icon in _appIcons) icon.Show(_reader.Today.Apps & ready);
             _crowIcon.SetActive(_crowPhotos.HasPhotos);
-            _identityIcon.SetActive(!_reader.Today.Closing && !_reader.Today.NamedByArticle);
+            _identityIcon.SetActive(!_reader.Today.Closing && !_reader.Today.NamedByArticle && !_reader.Today.Practice);
         }
 
         void Start()
@@ -863,6 +863,20 @@ namespace EyeMaze
             _reader.HideFiles(true);
             if (_photoWindow.IsOpen) Hide(_photoWindow, true);
             if (_mapWindow.IsOpen) Hide(_mapWindow, true);
+        }
+
+        /// <summary>시범이 끝나면 판독 동안 깔리던 음악을 줄여 끄고, 시범 사진을 닫은 뒤 1일차를 시작한다.</summary>
+        internal void FinishPractice() => StartCoroutine(StartFirstDay());
+
+        /// <summary>책상이나 장비 앞으로 나갔으면 컴퓨터로 돌아올 때까지 기다렸다가 시범을 마치고 1일차로 바꾼다.</summary>
+        private IEnumerator StartFirstDay()
+        {
+            // 장비를 들여다보는 중에 판독기를 잠그지 않게 한다.
+            yield return new WaitUntil(() => _station.DesktopReady);
+            InvestigationAmbience.EndMusic();
+            CloseEvidence();
+            _reader.EndPractice();
+            RefreshApps();
         }
 
         /// <summary>전환 화면 transition으로 제출 결과 result를 보여 주고 판정에 맞는 후속 처리를 시작한다.</summary>

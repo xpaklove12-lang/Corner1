@@ -19,5 +19,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 5179248398d2b814eb12adfa0239e98a, type: 2}
   - {fileID: 11400000, guid: ac9f9e57654b41f3973d40da203b0d1e, type: 2}
   - {fileID: 11400000, guid: 77af389ddbf58298c459632625e90d5b, type: 2}
+  _practice: {fileID: 11400000, guid: 5556d25f3b3844aa90f168876e168165, type: 2}
   _startDay: 1
   _trialDay: {fileID: 0}

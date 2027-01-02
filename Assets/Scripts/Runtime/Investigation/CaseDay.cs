@@ -283,6 +283,10 @@ namespace EyeMaze
         [Tooltip("판독실의 마지막 말. 이 말 뒤에 망막 파일이 온다. 비우면 판독실의 연락 없이 강연수가 망막 파일을 보낸다")]
         [SerializeField] private LocalizedString _readingLine = new LocalizedString();
 
+        [Header("시범")]
+        [Tooltip("시범 사진을 모두 받은 뒤 판독실이 하는 말. 넣으면 사건이 아니라 첫날 앞에 장비를 익히는 시범이고, 지도를 쓰지 않는다. 비우면 평소의 날이다")]
+        [SerializeField] private LocalizedString _practiceEnd = new LocalizedString();
+
         [Header("눈 퍼즐")]
         [Tooltip("이 날 푸는 판 수. 한 판에 사진 한 장을 받으며 나머지 판은 열리지 않는다")]
         [SerializeField, Min(1)] private int _plates = 3;
@@ -352,6 +356,9 @@ namespace EyeMaze
         internal LocalizedString[] Answers => _answers;
         internal Exchange[] ReadingTalk => _readingTalk;
         internal LocalizedString ReadingLine => _readingLine;
+        internal LocalizedString PracticeEnd => _practiceEnd;
+        /// <summary>첫날 앞에 장비를 익히는 시범인지</summary>
+        internal bool Practice => !_practiceEnd.IsEmpty;
         internal bool HasRedMessage => !_redMessage.IsEmpty;
 
         /// <summary>전날 헛걸음한 횟수 misses에 맞는 붉은 글을 현재 언어로 반환한다.</summary>
@@ -401,8 +408,8 @@ namespace EyeMaze
         internal bool WritesRecordLast => UsesWanted || FindsCrow;
         internal EyeRecord EyeRecord => _eyeRecord;
         internal ClosingCase Closing => _closing;
-        /// <summary>사진을 지도에 대조해 수사팀을 보내는 날인지. 산 사람을 찾는 날에는 지도를 쓰지 않는다</summary>
-        internal bool UsesMap => !_closing;
+        /// <summary>사진을 지도에 대조해 수사팀을 보내는 날인지. 산 사람을 찾는 날과 시범에는 지도를 쓰지 않는다</summary>
+        internal bool UsesMap => !_closing && !Practice;
         /// <summary>신원 확정이나 수배자 보고가 아니라 마지막 대화로 하루를 마치는 날인지</summary>
         internal bool EndsWithTalk => _closing || FindsCrow || (UsesWanted && _wantedList.NoMatch);
         /// <summary>강연수의 인계 없이 판독실의 연락으로 시작하는 날인지. 이날은 강연수와 대화할 수 없다</summary>

@@ -39,6 +39,8 @@ namespace EyeMaze
         private bool _reading;
         private int _handledFrame = -1;
         private bool _started;
+        // 시범을 마쳐 강연수가 판독실보다 나중에 연락하는지
+        private bool _afterPractice;
         private bool _typing;
         private float _elapsed;
         private System.DateTime _messageTime;
@@ -46,7 +48,7 @@ namespace EyeMaze
         // 인계 대화는 눈이 여럿이어도 그날의 첫 사건 글을 쓴다.
         private CaseDay Day => _reader.Today;
         internal bool ProfileReceived { get; private set; }
-        /// <summary>판독실의 연락이 왔고 아직 그 대화를 열지 않았는지</summary>
+        /// <summary>판독실이나, 시범을 마친 뒤 강연수의 연락이 왔고 아직 그 대화를 열지 않았는지</summary>
         internal bool Called { get; private set; }
         /// <summary>망막 파일을 모두 받아 눈을 고를 수 있는지</summary>
         internal bool LensReady => ProfileReceived && !ReceivingLens;
@@ -58,6 +60,8 @@ namespace EyeMaze
         private LocalizedString Reply => _reading ? Day.ReadingTalk[_sent].Answer : Day.Answers[_sent];
         /// <summary>지금 대화에 보낼 답장이 남았는지</summary>
         private bool Answering => _sent < (_reading ? Day.ReadingTalk.Length : Day.Replies);
+        /// <summary>지금 인계 대화의 상대가 판독실인지</summary>
+        internal bool WithReadingRoom => _reading;
         /// <summary>지금 상대가 글을 쓰는 동안 나오는 글</summary>
         private string TypingText => (_reading ? _textReadingTyping : _textTyping).GetLocalizedString();
         // 시각 지점은 강연수의 대화에만 있다.
@@ -100,21 +104,40 @@ namespace EyeMaze
             if (_started) return;
             _started = true;
             _reading = Day.PartnerAbsent;
+            // 판독실의 대화를 보고 있으므로 강연수의 대화도 직접 열게 한다.
+            Called = _afterPractice;
             ReceivePage();
+        }
+
+        /// <summary>시범을 마치고 바뀐 오늘의 인계를 처음부터 다시 시작한다. 판독기를 다시 잠그고 강연수의 첫 연락까지의 시간을 재기 시작한다.</summary>
+        internal void Restart()
+        {
+            _afterPractice = true;
+            _started = _reading = _typing = ProfileReceived = false;
+            _sent = 0;
+            _elapsed = 0f;
+            _display.SetActive(false);
+            _controls.blocksRaycasts = false;
+            _preview.SetActive(true);
+            _previewTask.SetActive(true);
+            // 앞 대화가 남긴 글을 비우고 첫 연락을 기다린다.
+            _messenger.ShowReply("", true, false);
+            Prepare();
+            AwaitContact();
         }
 
         /// <summary>현재 답장 순번에 연결된 발신 시각을 미리 적용한 문구를 반환한다.</summary>
         private string ReplyText() => Day.Text(Reply, Day.ClockAt(ReplyCue, _reader.ClockOf(Day)));
 
-        /// <summary>판독실의 연락이 왔다는 글을 책상의 미리보기와 답장 칸에 현재 언어로 적는다.</summary>
+        /// <summary>판독실이나 강연수의 연락이 왔다는 글을 책상의 미리보기와 답장 칸에 현재 언어로 적는다.</summary>
         private void ShowCall()
         {
-            _previewMessage.text = _textCalled.GetLocalizedString();
+            _previewMessage.text = (_reading ? _textCalled : _textInvite).GetLocalizedString();
             _messenger.ShowReply(_previewMessage.text, true);
         }
 
-        /// <summary>판독실의 대화를 처음 열면 연락이 왔다는 글을 지우고 남은 말을 기다리는 글을 적는다.</summary>
-        internal void MeetReadingRoom()
+        /// <summary>연락한 상대의 대화를 처음 열면 연락이 왔다는 글을 지우고 남은 말을 기다리는 글을 적는다.</summary>
+        internal void MeetCaller()
         {
             Called = false;
             ShowTyping();
@@ -182,14 +205,14 @@ namespace EyeMaze
             else if (GameInputManager.PreviousChatPressed) _messenger.Previous();
         }
 
-        /// <summary>현재 수신을 마저 표시하거나 준비된 답장을 보낸다. 판독실의 연락이 왔으면 그 대화를 열고, 받은 망막 파일을 열면 장비를 해제한다.</summary>
+        /// <summary>현재 수신을 마저 표시하거나 준비된 답장을 보낸다. 새 상대의 연락이 왔으면 그 대화를 열고, 받은 망막 파일을 열면 장비를 해제한다.</summary>
         internal void Advance()
         {
             if (!_started || !Pending || !isActiveAndEnabled || Time.frameCount == _handledFrame) return;
             _handledFrame = Time.frameCount;
             if (Called)
             {
-                _messenger.OpenReadingRoom();
+                _messenger.OpenCaller();
                 return;
             }
             if (_typing)

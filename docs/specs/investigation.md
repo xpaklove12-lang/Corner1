@@ -1,6 +1,6 @@
 # 옵토그래퍼와 수사 단말
 
-접두어 `CASE` · 다음 번호 `CASE-91`
+접두어 `CASE` · 다음 번호 `CASE-92`
 
 왼쪽 옵토그래퍼로 눈 퍼즐을 풀면 오른쪽 컴퓨터가 사진을 받는다. 사진으로 시신이 있는 곳을 찾고, 눈과 시신의 단서를 합쳐 눈 주인의 신원을 밝힌다. 메신저와 사진, 지도, 신원 확인은 컴퓨터에서만 한다.
 
@@ -11,7 +11,9 @@ flowchart TD
     A[책상 전경 CASE-01] <-->|Enter / Esc| B[옵토그래퍼 앞]
     A <-->|모니터 클릭 / Esc| PC[전체 화면 바탕 화면]
     B -->|모니터 클릭| PC
-    PC -->|화면 보호기를 깨움 CASE-50, 첫 연락| J[강연수의 인계 CASE-05]
+    PC -->|화면 보호기를 깨움 CASE-50, 새 게임의 첫 연락| D[오세림의 시범 데이터 CASE-91]
+    D -->|시범이 끝남| J[강연수의 인계 CASE-05]
+    PC -->|2일차부터| J
     J --> L[판독실이 망막 파일을 보냄 CASE-68]
     L -->|망막 파일 열기| C[눈 판독 한 판]
     C -->|떠오르는 기억 CASE-19| P[새 사진과 지도 열람 CASE-04]
@@ -86,7 +88,7 @@ flowchart TD
 
 ### 화면 보호기를 깨우고 첫 연락 받기 (CASE-50)
 
-하루를 시작하면 모니터에 어스름이 내린 청록빛 도시를 그린 화면 보호기가 떠 있다. 수사 사진처럼 점무늬로 찍힌 도시는 멈춰 있지 않다. 구름이 천천히 흐르고, 옥상 굴뚝에서 김이 피어올라 바람에 눕는다. 창문 불은 형광등처럼 두어 번 깜빡이다 켜지거나 같은 층을 따라 옆 창으로 차례로 꺼지고, 텔레비전을 켜 둔 방은 빛이 일렁인다. 높은 건물의 안테나 끝에서는 붉은 경고등이 천천히 켜졌다 꺼지고, 가끔 비행기 불빛 한 점이 하늘을 가로지른다. 하늘에는 그날의 날짜와 요일이, 그 아래 건물 위에는 "로그인"이 보인다. 모니터 앞에서 아무 키나 누르거나 클릭하면 바로 창이 하나도 없는 바탕 화면이 나오고, 2초 뒤 강연수의 첫 메시지가 온다.
+하루를 시작하면 모니터에 어스름이 내린 청록빛 도시를 그린 화면 보호기가 떠 있다. 수사 사진처럼 점무늬로 찍힌 도시는 멈춰 있지 않다. 구름이 천천히 흐르고, 옥상 굴뚝에서 김이 피어올라 바람에 눕는다. 창문 불은 형광등처럼 두어 번 깜빡이다 켜지거나 같은 층을 따라 옆 창으로 차례로 꺼지고, 텔레비전을 켜 둔 방은 빛이 일렁인다. 높은 건물의 안테나 끝에서는 붉은 경고등이 천천히 켜졌다 꺼지고, 가끔 비행기 불빛 한 점이 하늘을 가로지른다. 하늘에는 그날의 날짜와 요일이, 그 아래 건물 위에는 "로그인"이 보인다. 모니터 앞에서 아무 키나 누르거나 클릭하면 바로 창이 하나도 없는 바탕 화면이 나오고, 2초 뒤 강연수의 첫 메시지가 온다. 새 게임의 첫날에는 오세림의 메시지가 먼저 온다(CASE-91).
 
 - 기다리는 시간이 없다. 수사실이 열리면 바로 모니터로 다가가 깨울 수 있다. 비밀번호나 로그온 창은 없다. Esc는 책상으로 돌아간다.
 - 날짜는 그날의 사건 날짜를 따르고 선택한 언어로 적힌다. 게임 속 시각은 보여 주지 않는다.
@@ -179,6 +181,17 @@ flowchart TD
 - 틀린 후보는 사진 한 장과 꼭 어긋난다. 무엇이 어긋나는지는 알려 주지 않고, 맞는지는 수사팀을 보내야 안다.
 - 목록 아래에는 남은 출동 횟수와 선택 안내가 보인다. 후보를 고르면 시설명이 표시되고 "수사팀 파견" 단추나 Enter로 강연수에게 보고한다. 목록을 스크롤해도 이 영역은 움직이지 않는다.
 - 헛걸음한 곳은 선택이 풀리고 회색 행의 "확인" 표시와 X가 그어진 핀으로 남아 다시 고를 수 없다. 시신을 찾으면 범위가 사라지고 발견한 핀만 또렷하게 남는다. 후보 목록과 파견 영역은 접히고 지도를 다시 열어도 나타나지 않는다.
+
+### 오세림의 시범 데이터 (CASE-91)
+
+새 게임을 시작하면 강연수보다 오세림이 먼저 연락한다. 오세림은 옵토그래퍼를 설명하고 자신이 만든 "시범.opt"를 보낸다. 이것을 읽고 나면 강연수의 연락이 오고 1일차가 시작된다.
+
+- 첫 판은 빛 하나를, 둘째 판은 빛 두 개를 표적에 맞춘다. 첫 판에서는 밤의 시가지와 남산의 탑, 둘째 판에서는 간판과 월드컵 현수막이 걸린 골목 사진이 나온다. 둘 다 수사실 창밖의 도시를 찍은 것이다.
+- 사진을 모두 받으면 오세림이 실제 눈도 같은 방법으로 읽는다고 하고, 곧 수사관에게서 연락이 온다고 한다. 이 말을 다 읽으면 강연수의 연락이 온다. 이름이나 Enter를 누르면 강연수의 대화로 넘어간다.
+- 시범에는 지도, 파견, 붉은 글, 안구 기록이 없다. 실종자 조회 아이콘과 강연수의 이름은 시범이 끝난 뒤에 나온다.
+- 시범 사진은 눈 사진 폴더에 들어가지 않고, 1일차가 시작되면 수사 사진 창에서도 사라진다. 대화에 남은 "시범.opt"는 그 뒤로 열리지 않는다.
+- 시계는 오후 7시 40분에 시작하고, 1일차가 시작되면 오후 8시가 된다.
+- 이어하기로 들어오면 나오지 않는다.
 
 ### 강연수의 업무 인계와 첫 사건 (CASE-05)
 
@@ -754,6 +767,8 @@ flowchart TD
 - `CASE-82` 머리끝, 발끝, 드럼통의 자리는 1일차 자료에 사진의 비율로 적혀 있다. `BoatHoist.jpg`를 다시 그리면 함께 고친다.
 - `CASE-83` 눈 사진은 가로 216개의 점으로 표시된다. 흔적은 원본에서 너비 100픽셀(가로 1440 기준) 이상으로 단순하게 그려야 알아볼 수 있다.
 - `CASE-67` 기사 사진에서 누르는 자리는 `경찰 자료 검색 창.prefab`의 "까마귀 신문 면"에 있는 각 기사의 사진 아래에 있다. `NewsClosing.jpg`, `NewsDisbanding.jpg`, `NewsBriefing.jpg`, `NewsFamily.jpg`를 다시 만들면 자리를 함께 맞춘다. 오프닝은 따로 `ArchiveGroup.jpg`를 쓴다.
+- `CASE-70` 1~5일차의 경고는 문자열 표에 남아 있고 하루 사건 에셋의 Red Message 칸만 비어 있다. 다시 쓰려면 `case.red.message`, `day2.case.red.message`, `day3.case.red.message.a`, `day3.case.red.message.b`(헛걸음한 때는 `.b.missed`), `day4.piano.red`(4일차), `day4.case.red.message`(5일차)를 연결한다.
+- `CASE-91` 시범은 `CaseCalendar.asset`의 Practice 칸에 넣은 `CaseDayPractice.asset`이다. 칸을 비우면 바로 1일차가 시작된다. 사진 기록의 식별자는 다른 사건처럼 `case_lock`이어야 사진 창에 나온다.
 - 망막 파일을 보내는 사람은 `CaseDay`의 Reading Line이 비었는지로 정한다. 비면 강연수가 보낸다.
 - TV 속보와 신문(`CaseBulletins`)은 씬에 남아 있지만 지금 사건에서는 재생하지 않는다.
 - 수사관 컴퓨터의 출동 보도에서 장면별 유지 시간, 위치, 기울기, 확대율과 겹침 시간을 설정한다. `BulletinPrint.shader`와 News 계열 머티리얼에서 디더링, 종이와 TV 질감을 조절한다.
@@ -767,8 +782,8 @@ flowchart TD
 | CASE-01 | `OptographerStation.MonitorHit`, `OptographerStation.UpdateHints`, `DeskSilhouette.Project`, `DeskHighlightSettings.ApplyStyle`, `DeskHint.SetStyle`, `DeskHint.Show`, `DeskHint.DrawParts`, `DeskProjection.SourcePixel`, `DeskHint.shader`, `GameInputManager.TryEnterScope`, `GameInputManager.TurnLeft`, `GameInputManager.TurnRight`, `GameInputManager.TryConsumeConfirm`, `OptographerStation.Update`, `OptographerStation.MoveView`, `OptographerAperture.Open`, `OptographerFans.Advance`, `EvidencePuzzle.PrepareReading`, `OptographerStation.LensFraming`, `IrisScope.FollowApproach`, `CaseDesktop.AttachScreen`, `DesktopWorkspace.FitWorkspace`, `CrtSurface.ModifyMesh`, `CrtDisplay.Awake`, `CrtDisplay.TryPixel`, `CrtDisplay.ScreenPoint`, `CrtRaycaster.Raycast`, `CrtScrollRect.OnDrag`, `CrtScrollbar.OnDrag`, `MemoryGlimpse.PhotoPoint`, `EvidencePuzzle.EnterScope`, `IrisScope.Open`, `IrisScope.Advance`, `OptographerStation.ZoomLens`, `IrisOverlay.Radius`, `IrisOverlay.Beam`, `IrisDial.Advance`, `EvidencePuzzle.BoardPoint`, `IrisScan.shader` |
 | CASE-02 | `메신저창.prefab`의 ContactViewport와 ContactList, `CrtScrollRect`, `CaseDesktop.RefreshReceived`, `CaseDesktop.OpenMonitor`, `DesktopWorkspace.FitWorkspace`, `DesktopTitleBar.KeepVisible`, `CaseMessageFeed.Enqueue`, `CaseMessageFeed.Reveal`, `EvidenceReader.Receive`, `CaseMessenger.ReceiveFirstContact`, `CaseMessenger.HasContact`, `DialogueFlow.Attachments`, `CaseMessenger.ReceiveLines`, `CaseMessenger.RefreshContacts`, `CaseMessenger.CompleteTransfer`, `CaseMessenger.OpenLinked`, `CaseChatLog.Incoming`, `CaseChatLog.Outgoing`, `CaseChatLog.FileCard`, `ChatCardLayer.ModifyMesh`, `CaseMessenger.EnsureConversations`, `CaseMessenger.BlinkFirstContacts`, `CaseChatLog.Show`, `CaseMessenger.ShowReplyBox`, `MessengerLayout.Arrange`, `Scrollbar.prefab` |
 | CASE-03 | `GameInputManager.PreviousRecordPressed`, `GameInputManager.NextRecordPressed`, `EvidenceReader.Receive`, `EvidenceReader.Confirm`, `CaseDesktop.Close`, `CaseDesktop.OpenScope`, `OptographerStation.Resume` |
-- `CASE-70` 1~5일차의 경고는 문자열 표에 남아 있고 하루 사건 에셋의 Red Message 칸만 비어 있다. 다시 쓰려면 `case.red.message`, `day2.case.red.message`, `day3.case.red.message.a`, `day3.case.red.message.b`(헛걸음한 때는 `.b.missed`), `day4.piano.red`(4일차), `day4.case.red.message`(5일차)를 연결한다.
 | CASE-04 | `CaseDay.Shot.ReportTitle`, `CaseDay.Shot.ReportBody`, `PhotoInvestigation.ShowSurvey`, `PhotoInvestigation.Turn`, `PhotoInvestigation.Enlarge`, `EvidenceRoute.SelectPhoto`, `EvidenceRoute.ShowPhoto`, `PhotoInvestigation.ToggleMap` |
+| CASE-91 | `CaseDay.Practice`, `CaseCalendar.EndPractice`, `CaseMessenger.OfferPracticeEnd`, `CaseDesktop.FinishPractice`, `CaseSwitch.EndPractice`, `CaseHandover.Restart`, `CaseDayPractice.asset` |
 | CASE-05 | `GameInputManager.PreviousChatPressed`, `CaseHandover.ReceivePage`, `CaseHandover.Advance` |
 | CASE-68 | `CaseHandover.Advance`, `CaseMessenger.AnnounceReadingRoom`, `CaseDay`의 Reading Talk |
 | CASE-70 | `RedMessage.ShowSymbol`, `EvidencePuzzle.ShowMessage`, `MemoryGlimpse.ReturnToLens`, `CaseSave` |
