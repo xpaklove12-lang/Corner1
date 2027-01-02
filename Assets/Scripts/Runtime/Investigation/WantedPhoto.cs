@@ -59,16 +59,40 @@ namespace EyeMaze
         {
             _photo = GetComponent<RawImage>();
             _band = GetComponent<WantedScanBand>();
-            _photo.texture = List.Photo;
             // 가공 중인 사진만 바뀌도록 다른 사진과 함께 쓰는 재질을 복사해 쓴다.
             _photoMaterial = new Material(_photo.material);
             _passMaterial = new Material(_photo.material);
             _photo.material = _photoMaterial;
-            _band.enabled = false;
+            Restart();
         }
 
-        /// <summary>창을 처음 열기 전에 확대할 사진이 든 자료 list를 _list에 정한다.</summary>
-        internal void Load(WantedList list) => _list = list;
+        /// <summary>확대할 사진이 든 자료 list를 _list에 정한다. 이미 다른 사진을 보이던 중이면 처음부터 다시 보인다.</summary>
+        internal void Load(WantedList list)
+        {
+            if (_list == list) return;
+            _list = list;
+            if (_photo) Restart();
+        }
+
+        /// <summary>_list의 사진을 처음 상태로 되돌린다. 스캔하지 않는 사진이면 얼굴을 바로 크게 보이고 Ready를 켠 뒤 Finished로 알린다.</summary>
+        private void Restart()
+        {
+            _photo.texture = List.Photo;
+            _started = false;
+            _elapsed = 0f;
+            _band.enabled = false;
+            Ready = !List.NeedsScan;
+            _scanButton.SetActive(!Ready);
+            if (!Ready)
+            {
+                Draw();
+                return;
+            }
+            _photo.color = List.View;
+            Develop(_photoMaterial, 0f, 0f);
+            _band.Reveal(List.Photo, List.View, _passMaterial, 0f);
+            Finished?.Invoke();
+        }
 
         void OnEnable()
         {

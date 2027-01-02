@@ -18,7 +18,7 @@ MonoBehaviour:
   _zoom: 7.4
   _partSheet: {fileID: 2800000, guid: 3fa2c81d5e7b4906a1d4b7c0e86f9235, type: 3}
   _features:
-  - _answer: 2
+  - _answer: 1
     _count: 5
     _bottom: 0.591304
     _height: 0.408696

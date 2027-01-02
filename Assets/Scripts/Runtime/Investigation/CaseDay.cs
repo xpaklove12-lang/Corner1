@@ -61,7 +61,7 @@ namespace EyeMaze
             [SerializeField] private bool _showsCrow;
             [Tooltip("까마귀가 찍힌 사진에서 얻는 범인의 단서")]
             [SerializeField] private Clue _clue = new Clue();
-            [Tooltip("범인의 얼굴에 새로 난 상처를 찾을 때 누르는 범위. 찾으면 몽타주에 상처가 그려진다. 크기가 0이면 상처가 없는 사진이다")]
+            [Tooltip("범인의 얼굴에 새로 난 상처를 찾을 때 누르는 범위. 누르면 이 눈의 얼굴로 몽타주를 고치고, 맞추면 몽타주에 상처가 그려진다. 크기가 0이면 상처가 없는 사진이다")]
             [SerializeField] private Rect _woundArea;
             [Tooltip("키를 잴 사람. 결과 글을 비우면 재지 않는 사진이다")]
             [SerializeField] private Figure _figure = new Figure();
@@ -349,7 +349,7 @@ namespace EyeMaze
         [SerializeField] private Exchange[] _wantedTalk = new Exchange[0];
         [Tooltip("수배자 조회를 쓰지 않는 날에 위의 대화를 마치는 강연수의 말. 다 읽으면 안구 기록을 쓰고 하루를 마친다. 비우면 이 대화가 없다")]
         [SerializeField] private LocalizedString _partnerLine = new LocalizedString();
-        [Tooltip("몽타주를 맞출 사진과 부위, 수배 전단 창에서 쓰는 수배자. 이 눈의 사진으로 몽타주를 만들 때 쓴다")]
+        [Tooltip("몽타주를 맞출 사진과 부위, 수배 전단 창에서 쓰는 수배자. 이 눈의 사진으로 몽타주를 만들거나 고칠 때 쓴다")]
         [SerializeField] private WantedList _wantedList;
 
         [Header("기사로 눈 주인을 찾는 날")]
@@ -428,6 +428,8 @@ namespace EyeMaze
         internal Frame[] Frames => _frames;
         /// <summary>이 눈에서 까마귀가 찍힌 사진. 없으면 null이다</summary>
         internal Shot CrowShot => _frames.SelectMany(frame => frame.Photos).Take(PhotoTotal).FirstOrDefault(shot => shot.ShowsCrow);
+        /// <summary>범인의 얼굴에 새로 난 상처가 찍힌 눈인지</summary>
+        internal bool ShowsWound => _frames.SelectMany(frame => frame.Photos).Take(PhotoTotal).Any(shot => shot.HasWound);
         internal Exchange[] IdentityTalk => _identityTalk;
         /// <summary>실종자 조회를 처음부터 쓰지 않고 한서진에게서 프로그램으로 받는 날인지</summary>
         internal bool SendsIdentityProgram => _identityTalk.Length > 0;

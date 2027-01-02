@@ -9,7 +9,7 @@ using TMPro;
 
 namespace EyeMaze
 {
-    /// <summary>눈 사진에 찍힌 얼굴을 스캔하며 눈썹, 콧대, 턱을 골라 몽타주를 만드는 창. 사진과 같으면 몽타주를 주요 단서로 남긴다.</summary>
+    /// <summary>눈 사진에 찍힌 얼굴을 스캔하며 눈썹, 콧대, 턱을 골라 몽타주를 만들거나, 만든 몽타주를 새 사진에 맞게 고치는 창. 사진과 같으면 몽타주를 주요 단서로 남긴다.</summary>
     public sealed class MontageWindow : MonoBehaviour
     {
         [Header("현지화 문구")]
@@ -21,12 +21,19 @@ namespace EyeMaze
         [Tooltip("몽타주를 단서로 남긴 뒤의 안내")]
         [SerializeField] private LocalizedString _textDone;
 
+        [Header("만든 몽타주를 고칠 때의 문구")]
+        [Tooltip("사진 아래에 적는, 앞서 만든 몽타주라는 안내")]
+        [SerializeField] private LocalizedString _textMade;
+        [SerializeField] private LocalizedString _textFix;
+
         [Header("얼굴이 찍힌 사진")]
         [SerializeField] private WantedPhoto _photo;
         [SerializeField] private TMP_Text _notes;
 
         [Header("몽타주")]
         [SerializeField] private WantedFace _montage;
+        [Tooltip("상처를 더해 다시 완성한 몽타주. 고친 뒤에 몽타주 위에 덮는다")]
+        [SerializeField] private GameObject _wounded;
         [Tooltip("부위를 바꾸는 화살표 단추")]
         [SerializeField] private Button[] _arrows;
         [Tooltip("고른 얼굴을 사진과 견주는 단추")]
@@ -37,6 +44,8 @@ namespace EyeMaze
         private int[] _parts;
         private bool _wrong;
         private bool _done;
+        // 앞서 만든 몽타주를 고치는 중인지
+        private bool _fixing;
 
         private WantedList List => _day.WantedList;
         internal DesktopWindow Window => GetComponent<DesktopWindow>();
@@ -56,13 +65,16 @@ namespace EyeMaze
             Loc.LanguageChanged -= Refresh;
         }
 
-        /// <summary>창을 열기 전에 얼굴을 맞출 눈 day를 정한다. 같은 눈이면 맞추던 얼굴을 그대로 둔다.</summary>
-        internal void Prepare(CaseDay day)
+        /// <summary>창을 열기 전에 얼굴을 맞출 눈 day를 정한다. 앞서 만든 얼굴 made가 있으면 그 얼굴부터 고치고, null이면 빈 얼굴부터 만든다. 같은 눈이면 맞추던 얼굴을 그대로 둔다.</summary>
+        internal void Prepare(CaseDay day, int[] made)
         {
             if (_day == day) return;
             _day = day;
-            _parts = new int[List.Features.Length];
+            _fixing = made != null;
+            _parts = made ?? new int[List.Features.Length];
+            _wrong = _done = false;
             _photo.Load(List);
+            if (isActiveAndEnabled) Refresh();
         }
 
         /// <summary>부위 순서 feature의 칸을 다음 부위로 바꾼다.</summary>
@@ -96,12 +108,15 @@ namespace EyeMaze
         {
             bool usable = _photo.Ready && !_done;
             // 확대와 가공을 마치기 전에는 스캔하거나 얼굴을 맞출 수 없으므로 안내를 비워 둔다.
-            _notes.text = _photo.Ready ? _textNotes.GetLocalizedString() : string.Empty;
+            _notes.text = !_photo.Ready ? string.Empty
+                : _fixing ? _textMade.GetLocalizedString()
+                : List.NeedsScan ? _textNotes.GetLocalizedString() : string.Empty;
             _montage.Show(List, _parts);
+            _wounded.SetActive(_done && _day.ShowsWound);
             foreach (Button arrow in _arrows) arrow.interactable = usable;
             _finish.interactable = usable && !_wrong && _parts.All(part => part > 0);
             _status.text = !_photo.Ready ? string.Empty
-                : (_done ? _textDone : _wrong ? _textWrong : _textGuide).GetLocalizedString();
+                : (_done ? _textDone : _wrong ? _textWrong : _fixing ? _textFix : _textGuide).GetLocalizedString();
         }
     }
 }

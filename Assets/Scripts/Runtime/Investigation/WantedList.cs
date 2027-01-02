@@ -47,7 +47,7 @@ namespace EyeMaze
 
         [Header("용의자가 찍힌 사진")]
         [SerializeField] private Texture2D _photo;
-        [Tooltip("스캔 띠 안에 보이는 밝힌 사진. 어두운 사진과 구도가 같아야 한다")]
+        [Tooltip("스캔 띠 안에 보이는 밝힌 사진. 어두운 사진과 구도가 같아야 한다. 비우면 스캔하지 않고 얼굴을 바로 크게 보인다")]
         [SerializeField] private Texture2D _scannedPhoto;
         [Tooltip("사진에서 확대해 보여 줄 곳의 가운데. 왼쪽 아래가 0, 오른쪽 위가 1")]
         [SerializeField] private Vector2 _center = new Vector2(0.5f, 0.5f);
@@ -83,6 +83,8 @@ namespace EyeMaze
 
         internal Texture2D Photo => _photo;
         internal Texture2D ScannedPhoto => _scannedPhoto;
+        /// <summary>어두워서 스캔해야 얼굴이 보이는 사진인지</summary>
+        internal bool NeedsScan => _scannedPhoto;
         /// <summary>사진 필터에 넘기는 색. 빨강과 초록은 확대할 자리, 파랑은 보이는 범위다</summary>
         internal Color View => ViewAt(1f);
         internal Texture2D PartSheet => _partSheet;

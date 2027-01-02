@@ -259,12 +259,19 @@ namespace EyeMaze
             RefreshAnalysis();
         }
 
-        /// <summary>범인의 얼굴에서 상처를 찾은 것으로 남긴다. 몽타주를 이미 얻었으면 상처가 그려진 몽타주가 월드 좌표 from에서 폴더로 떠나게 알린다.</summary>
+        /// <summary>이미 단서로 얻은 몽타주의 눈을 반환한다. 아직 얻지 않았으면 null이다.</summary>
+        internal CaseDay MadeMontage()
+        {
+            CaseDay montage = _calendar.MontageDay();
+            return montage != null && HasClue(montage) ? montage : null;
+        }
+
+        /// <summary>몽타주에 범인의 상처를 더한 것으로 남긴다. 상처가 그려진 몽타주가 월드 좌표 from에서 폴더로 떠나게 알린다.</summary>
         internal void KeepWound(Vector3 from)
         {
             _calendar.KeepWound();
             CaseDay montage = _calendar.MontageDay();
-            if (montage != null && HasClue(montage)) ClueFound?.Invoke(montage, from);
+            if (montage != null) KeepClue(montage, from);
         }
 
         /// <summary>단서를 찾았거나 오세림의 설명이 끝난 것에 맞춰 사진 창의 안내와 진행 단추를 갱신한다.</summary>

@@ -23,7 +23,7 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _textRunning;
         [Tooltip("단서가 아닌 곳을 분석한 결과")]
         [SerializeField] private LocalizedString _textNothing;
-        [Tooltip("범인의 얼굴에서 상처를 찾은 결과")]
+        [Tooltip("범인의 얼굴에서 상처를 찾아 몽타주를 고친 결과")]
         [SerializeField] private LocalizedString _textWound;
 
         [Header("사진")]
@@ -66,7 +66,7 @@ namespace EyeMaze
         /// <summary>넣은 사진을 눌러 분석할 수 있는지</summary>
         private bool Ready => _inserted != NONE && !_scanning && !_measuring && !Found;
         internal DesktopWindow Window => GetComponent<DesktopWindow>();
-        /// <summary>얼굴을 몽타주로 맞춰야 하는 사람을 누르면 그 사진의 눈을 알린다.</summary>
+        /// <summary>얼굴을 몽타주로 맞춰야 하는 사람이나 새로 난 상처를 누르면 그 사진의 눈을 알린다.</summary>
         internal event Action<CaseDay> MontageAsked;
 
         void Awake()
@@ -138,7 +138,7 @@ namespace EyeMaze
             Refresh();
         }
 
-        /// <summary>훑기를 마치면 단서를 남기거나 키를 재게 하거나 몽타주를 맞추게 하고, 아무것도 없는 곳이면 결과 글만 적는다.</summary>
+        /// <summary>훑기를 마치면 단서를 남기거나 키를 재게 하거나 몽타주를 맞추고 고치게 하고, 아무것도 없는 곳이면 결과 글만 적는다.</summary>
         private void FinishScan()
         {
             _scanning = false;
@@ -150,13 +150,7 @@ namespace EyeMaze
                 return;
             }
             GameSound.Play(SoundCue.LookupDone);
-            if (Entry.Shot.HasWound)
-            {
-                _reader.KeepWound(_frame.TransformPoint(_frame.rect.center));
-                Refresh();
-                return;
-            }
-            if (Entry.Shot.Clue.Source == CaseDay.ClueSource.Montage)
+            if (Entry.Shot.HasWound || Entry.Shot.Clue.Source == CaseDay.ClueSource.Montage)
             {
                 Refresh();
                 MontageAsked?.Invoke(Entry.Day);

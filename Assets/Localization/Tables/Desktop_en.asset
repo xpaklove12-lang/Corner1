@@ -1424,7 +1424,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002873
-    m_Localized: "There is a cut across the nose."
+    m_Localized: "There is a cut from the brow to the nose."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002895
@@ -1445,6 +1445,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613300000002899
     m_Localized: "You can search after the field report arrives."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002900
+    m_Localized: "Change what doesn't match the photo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002901
+    m_Localized: "Yesterday's composite."
     m_Metadata:
       m_Items: []
   references:

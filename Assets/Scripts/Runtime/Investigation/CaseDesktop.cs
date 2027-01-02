@@ -697,17 +697,19 @@ namespace EyeMaze
             ShowWindow(_analysis.Window, _textAnalysis.GetLocalizedString());
         }
 
-        /// <summary>눈 day의 사진에 찍힌 얼굴로 몽타주를 만드는 창을 맞추던 그대로 맨 앞에 연다.</summary>
+        /// <summary>눈 day의 사진에 찍힌 얼굴로 몽타주를 만드는 창을 맞추던 그대로 맨 앞에 연다. 앞선 눈에서 만든 몽타주가 있으면 그 얼굴을 고치게 한다.</summary>
         private void OpenMontage(CaseDay day)
         {
-            _montage.Prepare(day);
+            CaseDay made = _reader.MadeMontage();
+            _montage.Prepare(day, made == null || made == day ? null : made.WantedList.Answer);
             ShowWindow(_montage.Window, _textMontage.GetLocalizedString());
         }
 
-        /// <summary>눈 day의 얼굴로 완성한 몽타주를 월드 좌표 from에서 주요 단서 폴더로 보내고, 사진 분석의 안내를 갱신한다.</summary>
+        /// <summary>눈 day의 얼굴로 완성하거나 고친 몽타주를 월드 좌표 from에서 주요 단서 폴더로 보내고, 사진 분석의 안내를 갱신한다.</summary>
         private void KeepMontage(CaseDay day, Vector3 from)
         {
-            _reader.KeepClue(day, from);
+            if (day.ShowsWound) _reader.KeepWound(from);
+            else _reader.KeepClue(day, from);
             if (_analysis.isActiveAndEnabled) _analysis.Refresh();
         }
 
