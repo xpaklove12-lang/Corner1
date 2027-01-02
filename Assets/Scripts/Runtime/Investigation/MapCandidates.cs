@@ -155,9 +155,9 @@ namespace EyeMaze
 
         [Tooltip("범위를 그리는 구역 한 칸의 점 수")]
         [SerializeField, Range(4, 36)] private int _dotsPerBlock = 24;
-        [Tooltip("두 사진의 범위가 겹쳐 남는 곳의 색")]
+        [Tooltip("첫 범위와 대조 뒤 남은 공통 구역의 색")]
         [SerializeField] private Color32 _overlapColor = new Color32(0, 150, 255, 180);
-        [Tooltip("한 사진의 범위에만 든 곳의 색")]
+        [Tooltip("새로 펼치는 범위 중 이전 구역 밖에 있는 부분의 색")]
         [SerializeField] private Color32 _outsideColor = new Color32(0, 150, 255, 75);
         [Tooltip("겹치지 않아 지워지는 순간의 색")]
         [SerializeField] private Color32 _eraseColor = new Color32(90, 90, 105, 170);
@@ -178,15 +178,6 @@ namespace EyeMaze
         [SerializeField, Min(0f)] private float _holdSeconds = 0.4f;
         [Tooltip("핀을 하나 꽂고 다음 핀을 꽂기까지의 시간")]
         [SerializeField, Min(0.01f)] private float _pinSeconds = 0.25f;
-        // 지도 순서에 따라 청록, 주황, 보라, 분홍을 사용한다.
-        private static readonly Color32[] PhotoColors =
-        {
-            new Color32(0, 126, 154, 255), new Color32(218, 99, 0, 255),
-            new Color32(111, 68, 202, 255), new Color32(195, 38, 101, 255)
-        };
-
-        /// <summary>사진 번호 photo에 맞는 지도 범위의 색을 반환한다.</summary>
-        private static Color32 PhotoColor(int photo) => PhotoColors[photo % PhotoColors.Length];
 
         private Texture2D _texture;
         private Rect _visibleMap;
@@ -579,12 +570,9 @@ namespace EyeMaze
             {
                 int photo = board.Photos[i];
                 float width = photo == board.Selected ? _edgeWidth * 1.7f : _edgeWidth;
-                if (board.Depths[photo][dot] < width) return count > 1 ? _edgeColor : PhotoColor(photo);
+                if (board.Depths[photo][dot] < width) return _edgeColor;
             }
-            if (count > 1) return _overlapColor;
-            Color32 tint = PhotoColor(board.Photos[0]);
-            tint.a = _outsideColor.a;
-            return tint;
+            return _overlapColor;
         }
 
         /// <summary>범위 board에서 점 dot의 색을 반환한다. 겹친 순서로 앞 사진 count장을 거쳐 남은 곳에, sweep만큼 칠하고 erase만큼 지운 다음 사진의 범위를 겹친다. 진행률은 0에서 1까지이고, 양쪽에 다 든 곳만 지워지지 않는다.</summary>
@@ -604,8 +592,7 @@ namespace EyeMaze
             float depth = board.Depths[next][dot];
             bool now = depth >= 0f && board.Orders[next][dot] <= sweep;
             if (!before && !now) return Color.clear;
-            if (before && now) return KeptColor(board, dot, count + 1);
-            if (before && erase <= 0f) return KeptColor(board, dot, count);
+            if (now && (count == 0 || before)) return KeptColor(board, dot, count + 1);
             if (erase > 0f)
             {
                 // 조각마다 차례가 오면 잠깐 색이 바뀌었다가 사라진다.
@@ -613,9 +600,8 @@ namespace EyeMaze
                 if (left <= 0f) return Color.clear;
                 if (left <= ERASE_FLASH) return _eraseColor;
             }
-            Color32 tint = PhotoColor(now ? next : board.Photos[count - 1]);
-            if ((now ? depth : kept) >= _edgeWidth) tint.a = _outsideColor.a;
-            return tint;
+            if (before) return KeptColor(board, dot, count);
+            return depth < _edgeWidth ? _edgeColor : _outsideColor;
         }
     }
 }
