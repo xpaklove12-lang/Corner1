@@ -139,7 +139,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000422
-    m_Localized: "Yes. Her name is Chae Sundeok. She's alive.\nShe chose to have the eye removed, at a place that operates in secret."
+    m_Localized: "Yes. Her name is Chae Sundeok. She's alive.\nShe chose to have one eye surgically removed, at an unlicensed clinic."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000423
@@ -224,55 +224,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001128
-    m_Localized: 'Chae Sundeok saw the photos hanging in a red room.
-
-      She gave
-      this eye willingly, to reopen her son''s case.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001129
-    m_Localized: 'Chae Sundeok saw her own face in a mirror.
-
-      She gave this
-      eye willingly, to reopen her son''s case.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001130
-    m_Localized: 'Chae Sundeok saw the photos hanging in a red room and saw her own
-      face in a mirror.
-
-      She gave this eye willingly, to reopen her son''s
-      case.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001131
-    m_Localized: 'Chae Sundeok lay looking up at a round light.
-
-      She gave this
-      eye willingly, to reopen her son''s case.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001132
-    m_Localized: 'Chae Sundeok saw the photos hanging in a red room and lay looking
-      up at a round light.
-
-      She gave this eye willingly, to reopen her son''s
-      case.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001133
-    m_Localized: 'Chae Sundeok saw her own face in a mirror and lay looking up at
-      a round light.
-
-      She gave this eye willingly, to reopen her son''s case.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001134
-    m_Localized: 'Chae Sundeok saw the photos hanging in a red room, saw her own
-      face in a mirror, and lay looking up at a round light.
-
-      She gave this
-      eye willingly, to reopen her son''s case.'
+    m_Localized: "Chae Sundeok, Ju Hamin's mother, chose to have one eye surgically removed at an unlicensed clinic.\nThe eye reached Special Investigations in a box, as if the Crow had sent it.\nShe stood outside headquarters for sixteen months. No one stopped to listen."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001801

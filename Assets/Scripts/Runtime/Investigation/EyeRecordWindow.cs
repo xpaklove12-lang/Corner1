@@ -10,7 +10,7 @@ using TMPro;
 
 namespace EyeMaze
 {
-    /// <summary>쓸 때가 되면 저절로 열리고, 그날의 눈 사진을 칸에 넣고 작성을 시작하면, 넣은 사진의 내용만 안구 기록에 적고 도장을 찍어 저장하는 컴퓨터 창. 눈마다 쓴 정도를 따로 보관한다.</summary>
+    /// <summary>쓸 때가 되면 저절로 열리고, 그날의 눈 사진을 칸에 넣고 작성을 시작하면, 넣은 사진을 안구 기록에 붙이고 결론을 적은 뒤 도장을 찍어 저장하는 컴퓨터 창. 눈마다 쓴 정도를 따로 보관한다.</summary>
     [RequireComponent(typeof(DesktopWindow))]
     public sealed class EyeRecordWindow : MonoBehaviour
     {
@@ -40,6 +40,10 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _received;
         [SerializeField] private TMP_Text _culprit;
         [SerializeField] private TMP_Text _owner;
+        [Tooltip("글을 적는 동안부터 아래로 늘어나는 종이와 그 테두리. 위쪽 끝을 기준점으로 둔다")]
+        [SerializeField] private RectTransform[] _papers;
+        [Tooltip("넣은 사진이 붙을 자리를 내려고 종이를 늘리는 길이")]
+        [SerializeField, Min(0f)] private float _paperExtra = 96f;
         [Tooltip("넣은 사진에 따라 글이 적히는 자리")]
         [SerializeField] private TMP_Text _report;
         [Tooltip("한 글자 적는 데 걸리는 시간(초)")]
@@ -47,6 +51,7 @@ namespace EyeMaze
         [Tooltip("이 글자 수마다 적는 소리를 한 번 낸다")]
         [SerializeField, Min(1)] private int _lettersPerSound = 2;
         private readonly CaseStates<Progress> _progress = new CaseStates<Progress>();
+        private bool _stretched;
         // 아직 써서 저장하지 않은 눈
         private readonly List<CaseDay> _remaining = new List<CaseDay>();
         private Action _complete;
@@ -58,6 +63,8 @@ namespace EyeMaze
         [Header("눈 사진")]
         [Tooltip("사진을 넣는 칸")]
         [SerializeField] private RectTransform[] _slots;
+        [Tooltip("글을 적기 시작하면 넣은 사진이 앞에서부터 붙는 자리. 사진을 넣는 칸의 수만큼 둔다")]
+        [SerializeField] private RectTransform[] _attached;
         [Tooltip("하루에 받는 눈 사진 수만큼 둔다")]
         [SerializeField] private RecordPhoto[] _photos;
         [Tooltip("사진을 넣은 뒤 누르는 단추")]
@@ -219,6 +226,7 @@ namespace EyeMaze
             _owner.text = Record.Owner.IsEmpty ? _day.Identity.OwnerName : Record.Owner.GetLocalizedString();
             _report.text = Now.Written ? Record.ReportOf(Now.Placed.Values.Select(index => _shots[index].order)).GetLocalizedString() : "";
             _report.maxVisibleCharacters = _typing ? _shown : int.MaxValue;
+            StretchPapers(Now.Written);
             RefreshPhotos();
             RefreshStatus();
             _write.gameObject.SetActive(Choosing);
@@ -231,18 +239,27 @@ namespace EyeMaze
             _stampLabel.color = _stampFrame.color = Record.StampColor;
         }
 
-        /// <summary>사진을 넣는 동안에만 이 눈의 사진 수만큼 칸을 켜고, 오늘 받은 사진을 넣은 칸이나 처음 자리에 놓는다.</summary>
+        /// <summary>written이면 종이를 _paperExtra만큼 아래로 늘리고, 아니면 처음 길이로 되돌린다.</summary>
+        private void StretchPapers(bool written)
+        {
+            if (_stretched == written) return;
+            _stretched = written;
+            foreach (RectTransform paper in _papers) paper.sizeDelta += new Vector2(0f, written ? _paperExtra : -_paperExtra);
+        }
+
+        /// <summary>사진을 넣는 동안에는 이 눈의 사진 수만큼 칸을 켜고 오늘 받은 사진을 넣은 칸이나 처음 자리에 놓는다. 글을 적기 시작하면 넣은 사진만 칸 차례대로 기록에 붙이고 움직이지 못하게 한다.</summary>
         private void RefreshPhotos()
         {
             for (int i = 0; i < _slots.Length; i++) _slots[i].gameObject.SetActive(Choosing && i < _day.PhotoTotal);
             for (int i = 0; i < _photos.Length; i++)
             {
-                bool shown = Choosing && i < _shots.Count;
+                int slot = SlotOf(i);
+                bool shown = i < _shots.Count && (Choosing || Now.Written && slot != NONE);
                 _photos[i].gameObject.SetActive(shown);
                 if (!shown) continue;
                 _photos[i].Show(_shots[i].shot);
-                int slot = SlotOf(i);
-                _photos[i].Place(slot == NONE ? null : _slots[slot]);
+                _photos[i].Movable = Choosing;
+                _photos[i].Place(slot == NONE ? null : Choosing ? _slots[slot] : _attached[Now.Placed.Keys.Count(other => other < slot)]);
             }
         }
 

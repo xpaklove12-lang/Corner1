@@ -19,6 +19,12 @@ namespace EyeMaze
         private Vector2 _offset;
         private bool _dragging;
 
+        /// <summary>사진을 누르고 끌 수 있는지. 끄면 그 자리에 붙은 그림으로만 보인다.</summary>
+        internal bool Movable
+        {
+            set => enabled = GetComponent<Button>().enabled = value;
+        }
+
         internal event Action<RecordPhoto> Clicked;
         internal event Action<RecordPhoto> Dropped;
 
