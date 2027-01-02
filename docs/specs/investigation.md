@@ -148,7 +148,7 @@ flowchart TD
 
 ### 수사관의 지도 대조 (CASE-06)
 
-사진을 한 장 받을 때마다 그 사진의 단서와 일치하는 범위를 지도에 반투명하게 칠한다. 지도 제목 줄에는 검색 중인 단서 설명만 잠시 표시하고 사진 번호와 장수는 적지 않는다. 수사 사진 창에서 사진을 바꾸면 지도에서 그 범위의 테두리를 굵게 그린다. 새 사진의 범위가 펼쳐진 뒤 이전 범위와 겹치지 않는 곳은 사라지고 공통 구역만 남는다. 같은 사진을 다시 열어도 연출을 반복하지 않는다.
+사진을 한 장 받을 때마다 그 사진의 단서와 일치하는 범위를 지도에 반투명하게 칠한다. 지도 제목 줄에는 검색 중인 단서 설명만 잠시 표시하고 사진 번호와 장수는 적지 않는다. 수사 사진 창에서 사진을 바꾸면 지도에서 그 범위의 테두리를 굵게 그린다. 새 사진의 범위가 펼쳐진 뒤 이전 범위와 겹치지 않는 곳은 사라지고 공통 구역만 남는다. 사진 번호에 따라 청록, 주황, 보라, 분홍으로 범위와 테두리를 그린다. 첫 장은 사진 색을 유지한다. 다음 사진을 펼치는 동안 이전 구역과 겹친 곳은 새 사진 색으로 진하게 칠한다. 지우기 시작하면 공통 구역은 파란색으로 채우고 경계는 진한 파란색으로 그린다. 선택한 사진의 경계는 선 굵기로 구분한다. 같은 사진을 다시 열어도 연출을 반복하지 않는다.
 
 - 지도에 필요한 사진을 모두 받기 전에는 후보 검색을 시작할 수 없다. 3일차에는 두 피해자의 사진을 두 장씩, 모두 네 장 받아야 한다.
 - 사진과 지도를 오가도 고른 후보는 유지된다. 3일차에 현재 눈의 사진이 한 장뿐이면 다른 눈의 사진이 모두 있어도 다음 판독으로 이어진다.
@@ -184,7 +184,7 @@ flowchart TD
 - 두 번째 사진부터는 다 칠한 뒤 앞 사진과 겹치지 않는 조각이 하나씩 회색으로 바뀌었다가 사라진다. 겹친 곳은 진하게, 한쪽에만 든 곳은 연하게 보인다.
 - 1일차에는 사진 세 장으로 여섯 곳까지 좁힌다. 창 제목 바로 아래에 전체 지도가 보인다. 시신을 발견하면 발견 구역을 알리는 범례가 나온다. 목록에는 번호, 시설명, 작업 내용, 근무와 인원이 나온다. 시설명은 굵게, 마우스를 올린 줄은 연한 파란색, 선택한 줄은 남색으로 표시한다.
 - 다른 창을 보거나 지도를 닫아도 검색은 이어진다. 수사 사진 창에서 지도를 다시 열면 결과도 함께 보인다. 헛걸음하거나 다시 하기를 눌러도 범위와 핀은 남고 다시 검색하지 않는다.
-- 지도에서 격자 번호를 숨기고 시설 핀으로 위치를 표시한다. 내부 좌표는 수색 판정과 현장 장면 선택에 사용한다. 시설 기록이나 대조 지도의 핀을 누르면 고르고, 다시 누르면 해제된다. 핀과 같은 번호의 행이 함께 강조되고 가려진 행은 보이는 곳까지 스크롤된다. 고른 핀은 파랗게 커지고 그 옆에 시설명이 표시된다. 선택을 풀면 이름표가 사라지고 시신 발견 후에는 발견 시설명을 표시한다.
+- 지도에서 격자 번호를 숨기고 시설 핀으로 위치를 표시한다. 핀 머리 가운데와 후보 목록에 같은 번호를 앞자리 0 없이 표시한다. 내부 좌표는 수색 판정과 현장 장면 선택에 사용한다. 시설 기록이나 대조 지도의 핀을 누르면 고르고, 다시 누르면 해제된다. 핀이나 목록 행을 가리키는 동안 해당 핀이 다른 핀 앞에 보이고 마우스를 떼면 원래 순서로 돌아간다. 핀과 같은 번호의 행이 함께 강조되고 가려진 행은 보이는 곳까지 스크롤된다. 고른 핀은 파랗게 커지고 그 옆에 시설명이 표시된다. 선택을 풀면 이름표가 사라지고 시신 발견 후에는 발견 시설명을 표시한다.
 - 틀린 후보는 사진 한 장과 꼭 어긋난다. 무엇이 어긋나는지는 알려 주지 않고, 맞는지는 수사팀을 보내야 안다.
 - 목록 아래에는 남은 출동 횟수와 선택 안내가 보인다. 후보를 고르면 시설명이 표시되고 "수사팀 파견" 단추나 Enter로 강연수에게 보고한다. 목록을 스크롤해도 이 영역은 움직이지 않는다.
 - 헛걸음한 곳은 선택이 풀리고 회색 행의 "확인" 표시와 X가 그어진 핀으로 남아 다시 고를 수 없다. 시신을 찾으면 범위가 사라지고 발견한 핀만 또렷하게 남는다. 후보 목록과 파견 영역은 접히고 지도를 다시 열어도 나타나지 않는다.
@@ -452,7 +452,7 @@ flowchart TD
 
 바탕 화면의 실종자 조회 아이콘으로 명단을 연다. 1일차에는 프로그램을 받아 실행해야 쓸 수 있다(CASE-93). 인계 중에는 강연수에게 답장해 인계를 마치라는 안내가 나온다. 인계가 끝나면 조건을 고르고 검색을 누른다. 맞는 사람이 다섯 명 이하일 때만 이름이 나온다. (2026-12-29 사용자 결정)
 
-- 창 제목 아래에 바로 검색 조건이 나온다. 명단은 다섯 줄이다. 검색을 누르기 전에는 조건을 고르고 검색을 누르라는 안내가 나온다. 검색한 결과가 여섯 명 이상이면 이름 대신 조건을 더 고르라는 안내가 나온다.
+- 창 제목 아래에 바로 검색 조건이 나온다. 3일차에는 두 피해자 명단 모두 미용사, 목수, 미용실을 3일차 번역표에서 읽는다. 명단은 다섯 줄이다. 검색을 누르기 전에는 조건을 고르고 검색을 누르라는 안내가 나온다. 검색한 결과가 여섯 명 이상이면 이름 대신 조건을 더 고르라는 안내가 나온다.
 - 검색을 누르면 다섯 줄에 명단의 이름이 빠르게 바뀌다가 찾은 사람이 위에서부터 한 줄씩 멈춘다. 그동안 조건을 바꾸거나 사람을 고를 수 없다. 조건을 바꾸거나 초기화하면 지난 결과가 지워지고 검색을 다시 눌러야 한다. (2026-12-29 사용자 결정)
 - 성별, 주 사용 손(왼손·오른손), 나이대, 특이사항(흉터·손가락 결손·문신), 직업 중 원하는 조건을 고르고 검색을 누르면 모두 일치하는 사람을 찾는다. 특이사항을 고르지 않으면 특징이 기재되지 않은 사람도 포함한다. 같은 값을 다시 누르면 해당 조건만 풀리고 다른 값을 누르면 교체된다. 특이사항만은 여러 개를 함께 고를 수 있고, 고른 것을 모두 가진 사람을 찾는다. 수술과 화상으로 남은 자국도 흉터로 찾는다. (2026-12-29 사용자 결정) 하단 왼쪽 초기화는 직접 제외한 표시를 유지한 채 조건을 모두 푼다. 검색 단추는 초기화 오른쪽에 있다.
 - 검안 정보를 받아야 직업 조회를 시작할 수 있다. 조회하는 동안 다른 조건을 바꿀 수 없다. 한 번 조회하면 같은 날 맡은 모든 피해자에게 직업 조건이 열린다. 직업의 표시 순서가 언어에 따라 달라져도 선택한 직업은 유지한다.
@@ -845,7 +845,7 @@ flowchart TD
 | CASE-78 | `CaseDay.UsesMap`, `CaseMessenger.FinishArticle`, `PhotoInvestigation`, `EvidenceReader.Confirm` |
 | CASE-71 | `EyeRecordWindow`, `EyeRecordWindow.Rewrite`, `RecordPhoto`, `EyeRecord.ReportOf`, `CaseDesktop.BeginRecords`, `안구 기록 창.prefab` |
 | CASE-69 | `ClosingRecordWindow`, `CaseMessenger.FinishRecord`, `IdentityWindow.PinToday`, `종결 기록 창.prefab` |
-| CASE-06 | `PhotoInvestigation.RefreshSearch`, `MapCandidates.AdvancePreview` |
+| CASE-06 | `PhotoInvestigation.RefreshSearch`, `MapCandidates.AdvancePreview`, `MapCandidates.PhotoColor`, `MapCandidates.KeptColor` |
 | CASE-07 | `SkipIndicator.ReadHold`, `DispatchReport.Advance`, `DispatchReport.Depart`, `EvidenceReader.Search`, `EvidenceReader.FinishTrip`, `CaseDesktop.CloseEvidence`, `FoundCutscene.Play` |
 | CASE-08 | `IrisBeamStage.TraceBranch`, `IrisBeamStage.TraceExit`, `EvidencePuzzle.GuideRefraction` |
 | CASE-09 | `DispatchReport.Conclude`, `DispatchReport.RetryFromMap`, `EvidenceReader.PrepareRetry`, `EvidenceReader.Reopen` |
@@ -853,11 +853,11 @@ flowchart TD
 | CASE-11 | `IdentityWindow.Submit`, `DayTransition.Confirm`, `IdentityConfirmation.Show`, `CaseDesktop.CloseIdentityAfterResult`, `IdentityWindowLayout.Arrange`, `IdentityCase.IsOwner`, `Scrollbar.prefab` |
 | CASE-51 | `IdentityWindow.TryFinishDay`, `WantedWindow.ReceiveAnswer`, `DayTransition.Begin`, `CaseBoard.Record`, `CaseCalendar.Advance` |
 | CASE-12 | `EvidenceReader.Receive`, `PhotoInvestigation.ReceivedIn` |
-| CASE-13 | `IdentityWindow.Search`, `IdentityWindow.TickSearch`, `IdentityWindow.ApplyFilter`, `IdentityWindow.ResetFilters`, `IdentityWindow.FilterPeople`, `IdentityWindow.ScrollTo`, `IdentityWindowLayout.ArrangeFilters`, `IdentityCase.Matches`, `IdentityCase.TraitsOf`, `CaseDesktop.OpenIdentity`, `CaseDesktop.IdentityFileReceived`, `CaseDesktop.OpenReceived` |
+| CASE-13 | `IdentityCase03.asset`, `IdentityCase03Partner.asset`, `IdentityWindow.Search`, `IdentityWindow.TickSearch`, `IdentityWindow.ApplyFilter`, `IdentityWindow.ResetFilters`, `IdentityWindow.FilterPeople`, `IdentityWindow.ScrollTo`, `IdentityWindowLayout.ArrangeFilters`, `IdentityCase.Matches`, `IdentityCase.TraitsOf`, `CaseDesktop.OpenIdentity`, `CaseDesktop.IdentityFileReceived`, `CaseDesktop.OpenReceived` |
 | CASE-14 | `CaseNotepad.Read`, `CrtDocumentField.ShowText`, `CrtDocumentField.CopySelection`, `Scrollbar.prefab` |
 | CASE-18 | `DispatchReport.Reconsider`, `EvidenceReader.Resume` |
 | CASE-19 | `MemoryGlimpse.Play`, `MemoryGlimpse.Continue`, `MemoryGlimpse.DarkenLens`, `MemoryGlimpse.ReturnToLens`, `PhotoDigits.Show`, `EvidenceRoute.ShowDecoding`, 셰이더 `Investigation/GlimpseDark`와 `Investigation/Optogram`, `EvidencePuzzle.Glimpse`, `EvidencePuzzle.PassToComputer` |
-| CASE-21 | `MapWindowLayout.ShowCandidates`, `MapCandidates.FitMap`, `MapCandidates.RevealSelection`, `CandidateWindowLayout.Place`, `Scrollbar.prefab` |
+| CASE-21 | `MapCandidates.ClearHover`, `수사 지도.prefab`, `MapCandidates.ShowPin`, `MapWindowLayout.ShowCandidates`, `MapCandidates.FitMap`, `MapCandidates.RevealSelection`, `CandidateWindowLayout.Place`, `Scrollbar.prefab` |
 | CASE-22 | `CaseDesktop.ToggleDesktop`, `DesktopTaskbar.RefreshLabels`, `TaskbarHint.SetAction`, `작업 표시줄.prefab`, `CaseDesktop.OpenSearchWindows`, `DesktopComparison.PlaceInitialMap`, `DesktopComparison.Arrange`, `DesktopWindow.Bind`, `DesktopWindow.SetFront`, `DesktopTitleBar.Bind` |
 | CASE-23 | `DesktopIcon.OnEndDrag`, `DesktopIcon.BringInside` |
 | CASE-39 | `DesktopTitleBar.ToggleMaximize`, `DesktopResizer.SetMaximized`, `MapWindowLayout.Arrange`, `DesktopComparison.Bind`, `DesktopResizer.FitContentHeight`, `DesktopFrames.Store`, `DesktopComparison.Allocate`, `PhotoWindowLayout.Arrange`, `DesktopResizer.OnDrag`, `DesktopResizer.CursorAt`, `MessengerLayout.Arrange`, `CaseChatLog.Refit`, `CompactWindowLayout.SetCompact`, `BelongingsWindow.Show`, `DesktopResizer.FitCell`, `DesktopTitleBar.KeepVisible` |
