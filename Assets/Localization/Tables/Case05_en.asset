@@ -143,11 +143,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000423
-    m_Localized: Were the red messages yours too?
+    m_Localized: "Did you also request Ju Hamin's information in my name?"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000424
-    m_Localized: "Yes. I had to know whether you were on Kang Yeonsu's side.\nI also requested Ju Hamin's information. I used your name.\nI'm sorry I frightened you."
+    m_Localized: "Yes. If I had requested it, Kang Yeonsu would have noticed.\nI'm sorry I used your name without asking."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000425
