@@ -502,7 +502,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002879
-    m_Localized: "There was someone in the last photo.\nEven if it's dark, Photo Analysis can show you the face."
+    m_Localized: "There was someone in the last photo.\nEven if it's dark, click them in Photo Analysis to see the face."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002880

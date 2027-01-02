@@ -22492,17 +22492,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 726009612}
   m_Mesh: {fileID: 4300000, guid: 94f5509988cf4ad49b58f9bee7a7d753, type: 2}
---- !u!114 &729533159 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1707263147175832767, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
-  m_PrefabInstance: {fileID: 6814652162629258360}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a40c0ff49773d734e88fc60d853178bc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.EyePhotoWindow
 --- !u!1 &731752423
 GameObject:
   m_ObjectHideFlags: 0
@@ -25966,15 +25955,6 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
-  _textEyePhotos:
-    m_TableReference:
-      m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
-    m_TableEntryReference:
-      m_KeyId: 613300000002500
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
   _textCrowPhotos:
     m_TableReference:
       m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
@@ -26029,7 +26009,6 @@ MonoBehaviour:
   _submission: {fileID: 1891857311}
   _closing: {fileID: 777045233}
   _record: {fileID: 1283504867}
-  _eyePhotos: {fileID: 729533159}
   _crowPhotos: {fileID: 1192405574}
   _analysis: {fileID: 982053816}
   _montage: {fileID: 820693584}
@@ -87299,22 +87278,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: OpenAnalysis
       objectReference: {fileID: 0}
-    - target: {fileID: 800209766532824618, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 817630170}
-    - target: {fileID: 800209766532824618, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: OpenEyePhotos
-      objectReference: {fileID: 0}
     - target: {fileID: 1685754325020286956, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 817630170}
-    - target: {fileID: 1707263147175832767, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
-      propertyPath: _reader
-      value: 
-      objectReference: {fileID: 515693987}
     - target: {fileID: 1790328234292709277, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
       value: 1

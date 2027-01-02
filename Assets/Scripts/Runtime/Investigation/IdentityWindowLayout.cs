@@ -105,6 +105,10 @@ namespace EyeMaze
             float notice = TextHeight(_jobNotice, space, 32f);
             SetRect(_jobNotice.rectTransform, CHOICE_LEFT, top, space, notice);
             top = _jobs[0].gameObject.activeSelf ? PlaceChoices(_jobs, CHOICE_LEFT, top, space, stacked ? 2 : 3) : top + notice + 6f;
+            float searchLeft = width + 1f - _search.sizeDelta.x;
+            SetRect(_reset, searchLeft - 6f - _reset.sizeDelta.x, top, _reset.sizeDelta.x, 43f);
+            SetRect(_search, searchLeft, top, _search.sizeDelta.x, 43f);
+            top += 43f + 6f;
             SetRect(_filterPaper, 9f, 10f, width, top - 8f);
             return top + 10f;
         }
@@ -195,10 +199,9 @@ namespace EyeMaze
             float top = height - 53f;
             SetRect(_footerLine, 10f, top - status - 4f, width - 20f, 1f);
             SetRect(_status.rectTransform, 10f, top - status - 3f, width - 20f, status);
-            SetRect(_reset, 9f, top, 76f, 43f);
-            SetRect(_search, 90f, top, 76f, 43f);
-            SetRect(_exclude, 171f, top, 121f, 43f);
-            SetRect(_submit, width - 165f, top, 156f, 43f);
+            float submitLeft = width - 9f - _submit.sizeDelta.x;
+            SetRect(_exclude, submitLeft - 6f - _exclude.sizeDelta.x, top, _exclude.sizeDelta.x, 43f);
+            SetRect(_submit, submitLeft, top, _submit.sizeDelta.x, 43f);
             return status + 60f;
         }
 

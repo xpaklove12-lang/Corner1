@@ -10,7 +10,7 @@ using TMPro;
 
 namespace EyeMaze
 {
-    /// <summary>폴더에서 그림을 칸에 끌어 넣어 경찰 자료를 검색하는 컴퓨터 창. 까마귀를 찾을 때는 까마귀 폴더의 단서 그림을 모두 넣고, 찾은 신문 면의 사진들에서 단서와 같은 곳을 모두 누르면 범인이 드러난다. 오늘의 눈으로 찾을 때는 오늘의 눈 사진을 한 장만 넣는다.</summary>
+    /// <summary>폴더에서 그림을 칸에 끌어 넣어 경찰 자료를 검색하는 컴퓨터 창. 까마귀를 찾을 때는 까마귀 폴더의 단서 그림을 모두 넣고, 찾은 신문 면의 사진들에서 단서와 같은 곳을 모두 누르면 범인이 드러난다. 오늘의 눈으로 찾을 때는 검색 창에 나온 사진을 한 장 고른다.</summary>
     [RequireComponent(typeof(DesktopWindow))]
     public sealed class ArchiveWindow : MonoBehaviour, IDropHandler
     {
@@ -84,11 +84,10 @@ namespace EyeMaze
         [Header("사진 넣기")]
         [Tooltip("기사를 찾기 전에만 보인다")]
         [SerializeField] private GameObject _picker;
-        [Tooltip("그림을 넣는 칸. 까마귀를 찾을 때는 단서마다 하나씩 모두 쓰고, 오늘의 눈으로 찾을 때는 첫 칸만 쓴다")]
+        [Tooltip("그림을 넣는 칸. 까마귀를 찾을 때는 단서마다 하나씩 모두 쓰고, 오늘의 눈으로 찾을 때는 받은 사진을 순서대로 놓는다")]
         [SerializeField] private RectTransform[] _slots = new RectTransform[0];
         [Tooltip("칸에 넣은 그림. 칸의 순서대로 하나씩 쓰고, 칸 밖으로 끌면 빠진다")]
         [SerializeField] private RecordPhoto[] _photos = new RecordPhoto[0];
-        [SerializeField] private EyePhotoWindow _folder;
         [SerializeField] private Button _search;
         [Tooltip("칸에 넣을 수 없는 그림을 놓으면 칸 위에 나오는 X")]
         [SerializeField] private WrongMark _wrong;
@@ -179,6 +178,9 @@ namespace EyeMaze
         private bool _readAll;
         private bool _solved;
 
+        private EyePhotoCatalog.Entry[] _eyeShots;
+        private int[] _todayPhotos;
+
         private ArchiveCase Case => _case ? _case : _calendar.Today.NamedByArticle ? _calendar.Today.OwnerSearch : _calendar.Today.Archive;
         private bool ForOwner => Case == _calendar.Today.OwnerSearch;
         /// <summary>시신이 있던 곳의 기사를 찾는지</summary>
@@ -190,12 +192,12 @@ namespace EyeMaze
         /// <summary>눈 주인을 찾는 날에 아직 현장 보고를 받지 않아 검색할 수 없는지</summary>
         private bool Waiting => ForOwner && !_case;
         /// <summary>한 장만 넣은 사진에서 찾는 것. 정해 둔 것이 없으면 null이다</summary>
-        private ArchiveCase.Subject Subject => Case.SubjectOf(_folder.All[_inserted[0]].Number);
+        private ArchiveCase.Subject Subject => Case.SubjectOf(_eyeShots[_inserted[0]].Number);
         /// <summary>까마귀가 찍힌 눈 사진과 그 눈이 몇 번째인지를 받은 순서대로 담은 목록</summary>
         internal IReadOnlyList<(int eye, CaseDay.Shot shot)> Evidence =>
             _crowFolder.All.Select(entry => (entry.Eye, entry.Shot)).ToArray();
-        /// <summary>칸에 넣을 그림을 꺼내는 폴더. 까마귀를 찾을 때는 단서 그림이 든 까마귀 폴더다</summary>
-        private EyePhotoWindow Source => Case.OnePhoto ? _folder : _crowFolder;
+        /// <summary>현재 검색에 쓰는 눈 사진 또는 주요 단서 목록.</summary>
+        private IReadOnlyList<EyePhotoCatalog.Entry> Source => Case.OnePhoto ? _eyeShots : _crowFolder.All;
         /// <summary>까마귀 폴더의 단서 그림으로 찾는지</summary>
         internal bool UsesClues => !Case.OnePhoto;
         /// <summary>그림을 넣고 검색해 신문을 넘기기 시작했는지</summary>
@@ -210,9 +212,11 @@ namespace EyeMaze
         void Awake()
         {
             Clear();
+            _eyeShots = EyePhotoCatalog.Collect(_calendar.DaysSoFar, false);
+            _todayPhotos = Enumerable.Range(0, _eyeShots.Length).Where(i => _eyeShots[i].Day == _calendar.Today).ToArray();
             foreach (RecordPhoto photo in _photos)
             {
-                photo.Clicked += clicked => Source.Enlarge(_inserted[System.Array.IndexOf(_photos, clicked)]);
+                photo.Clicked += Pick;
                 photo.Dropped += Move;
             }
             _crowSearch.Picked += ViewClue;
@@ -244,7 +248,6 @@ namespace EyeMaze
         void OnDisable()
         {
             Loc.LanguageChanged -= Refresh;
-            _folder.LimitToToday(false);
         }
 
         void Update()
@@ -360,17 +363,26 @@ namespace EyeMaze
             else ShowWrong(slot);
         }
 
-        /// <summary>폴더의 그림 file을 이번 검색에 쓸 수 있는지 반환한다. 까마귀를 찾을 때는 단서 그림만, 몽타주로 찾을 때는 몽타주만, 오늘의 눈으로 찾을 때는 오늘의 눈 사진만 쓸 수 있다.</summary>
-        private bool Fits(EyePhotoFile file)
+        /// <summary>주요 단서 폴더의 그림 file을 이번 검색에 쓸 수 있는지 반환한다. 몽타주로 찾을 때는 몽타주만, 오늘의 눈 사진으로 찾을 때는 아무 그림도 쓸 수 없다.</summary>
+        private bool Fits(EyePhotoFile file) =>
+            UsesClues && (!Case.MontageOnly || _crowFolder.All[file.Photo].Shot.Clue.Source == CaseDay.ClueSource.Montage);
+
+        /// <summary>사진 photo를 누르면 오늘의 검색 대상으로 선택하고, 단서 그림이면 주요 단서 폴더에서 크게 보인다.</summary>
+        private void Pick(RecordPhoto photo)
         {
-            bool clue = file.Shot == null;
-            if (Case.MontageOnly) return clue && _crowFolder.All[file.Photo].Shot.Clue.Source == CaseDay.ClueSource.Montage;
-            return UsesClues ? clue : !clue && _folder.All[file.Photo].Day == _calendar.Today;
+            int index = System.Array.IndexOf(_photos, photo);
+            if (UsesClues) _crowFolder.Enlarge(_inserted[index]);
+            else Insert(0, _todayPhotos[index]);
         }
 
         /// <summary>칸에서 끌어낸 그림 photo를 놓은 자리의 칸으로 옮기고, 칸 밖이면 뺀다.</summary>
         private void Move(RecordPhoto photo)
         {
+            if (!UsesClues)
+            {
+                Pick(photo);
+                return;
+            }
             int from = System.Array.IndexOf(_photos, photo);
             int slot = System.Array.FindIndex(_slots, rect => rect.gameObject.activeSelf && photo.IsOver(rect));
             if (slot != NONE)
@@ -407,7 +419,7 @@ namespace EyeMaze
         {
             _started = true;
             // 상처가 그려진 몽타주까지 모아야 까마귀를 찾는다. 몽타주 한 장으로는 찾지 못한다.
-            _findable = Case.MontageOnly ? false : UsesClues ? CaseCalendar.WoundFound : Case.Accepts(_folder.All[_inserted[0]].Number);
+            _findable = Case.MontageOnly ? false : UsesClues ? CaseCalendar.WoundFound : Case.Accepts(_eyeShots[_inserted[0]].Number);
             // 신문이 다 보이게 창을 넓히고, 크게 보기는 처음 넣은 그림부터 시작한다.
             Window.Reshape(_resultFrame, _resultName);
             _shot = _inserted[0];
@@ -415,28 +427,40 @@ namespace EyeMaze
             GameSound.Play(SoundCue.LookupStart);
         }
 
-        /// <summary>이번 검색에 쓰는 칸과 넣은 그림을 보이고, 칸이 다 찼을 때만 검색 단추를 누를 수 있게 한다.</summary>
+        /// <summary>검색 방식에 맞춰 오늘 사진이나 단서 칸을 보이고 사진을 고르거나 단서를 다 채우면 검색을 켠다.</summary>
         private void ShowPicker()
         {
-            int used = Single ? 1 : _slots.Length;
+            int used = !UsesClues ? _todayPhotos.Length : Single ? 1 : _slots.Length;
             for (int i = 0; i < _slots.Length; i++)
             {
                 _slots[i].gameObject.SetActive(i < used);
+                if (!UsesClues)
+                {
+                    // 현장 보고를 받기 전에는 아직 받지 않은 사진이 있을 수 있어 빈 칸만 보인다.
+                    bool shown = i < used && !Waiting;
+                    _photos[i].gameObject.SetActive(shown);
+                    if (!shown) continue;
+                    _photos[i].Show(_eyeShots[_todayPhotos[i]].Shot);
+                    _photos[i].Place(_slots[i]);
+                    _photos[i].GetComponent<Button>().image.color = _todayPhotos[i] == _inserted[0]
+                        ? new Color32(16, 57, 126, 255) : Color.white;
+                    continue;
+                }
                 bool filled = _inserted[i] != NONE;
                 _photos[i].gameObject.SetActive(filled);
                 if (!filled) continue;
-                CaseDay.Shot shot = Source.All[_inserted[i]].Shot;
-                if (UsesClues) _photos[i].ShowClue(shot);
-                else _photos[i].Show(shot);
+                CaseDay.Shot shot = Source[_inserted[i]].Shot;
+                _photos[i].GetComponent<Button>().image.color = Color.white;
+                _photos[i].ShowClue(shot);
                 _photos[i].Place(_slots[i]);
             }
-            _search.interactable = !Waiting && _inserted.Take(used).All(photo => photo != NONE);
+            _search.interactable = !Waiting && (UsesClues ? _inserted.Take(used).All(photo => photo != NONE) : _inserted[0] != NONE);
         }
 
         /// <summary>눈 사진을 step만큼 넘기고, 끝을 넘으면 반대쪽 끝으로 잇는다.</summary>
         private void TurnEye(int step)
         {
-            _shot = (_shot + step + Source.All.Count) % Source.All.Count;
+            _shot = (_shot + step + Source.Count) % Source.Count;
             GameSound.Play(SoundCue.PhotoTurn);
             Refresh();
         }
@@ -462,8 +486,6 @@ namespace EyeMaze
         internal void Refresh()
         {
             bool viewing = _eyePanel.activeSelf;
-            // 눈 사진을 고르는 동안에는 넣을 수 있는 오늘의 사진만 폴더에 보인다.
-            _folder.LimitToToday(Case.OnePhoto && !_started);
             ShowFace();
             _picker.SetActive(!_started);
             foreach (GameObject part in _paper) part.SetActive(_started);
@@ -524,7 +546,7 @@ namespace EyeMaze
             bool found = _started && _findable;
             _faceFrame.SetActive(found && ByObject);
             if (photo == NONE) return;
-            CaseDay.Shot shot = Source.All[photo].Shot;
+            CaseDay.Shot shot = Source[photo].Shot;
             if (Case.MontageOnly)
             {
                 shot.PrintClue(_face);
@@ -551,7 +573,7 @@ namespace EyeMaze
         /// <summary>_shot 순서의 눈 사진을 판독 사진과 같은 자리와 배율로 보이고, 사건 번호와 그 눈의 사진 순서를 적는다. 까마귀를 찾을 때는 단서 그림과 그 이름, 뜻을 보인다.</summary>
         private void ShowEye()
         {
-            EyePhotoWindow.Entry entry = Source.All[_shot];
+            EyePhotoCatalog.Entry entry = Source[_shot];
             if (!Case.OnePhoto)
             {
                 entry.Shot.PrintClue(_eyePhoto);

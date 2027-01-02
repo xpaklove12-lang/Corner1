@@ -1351,6 +1351,38 @@ MonoBehaviour:
     m_Key: case.montage.made
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000003100
+    m_Key: case.analysis.checked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000003101
+    m_Key: case.analysis.found
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000003102
+    m_Key: case.analysis.saved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000003103
+    m_Key: case.analysis.zoom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000003104
+    m_Key: case.analysis.list
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000003105
+    m_Key: case.analysis.previous
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000003106
+    m_Key: case.analysis.next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000003108
+    m_Key: case.analysis.day
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

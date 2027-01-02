@@ -371,7 +371,7 @@ MonoBehaviour:
     _age: 24
     _job:
       m_TableReference:
-        m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
+        m_TableCollectionName: GUID:b3fed1be48d14018817a858928297c8c
       m_TableEntryReference:
         m_KeyId: 340410285010945
         m_Key: 
@@ -380,7 +380,7 @@ MonoBehaviour:
       m_LocalVariables: []
     _workplace:
       m_TableReference:
-        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
+        m_TableCollectionName: GUID:b3fed1be48d14018817a858928297c8c
       m_TableEntryReference:
         m_KeyId: 6542196801017
         m_Key: 
@@ -548,7 +548,7 @@ MonoBehaviour:
     _age: 35
     _job:
       m_TableReference:
-        m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
+        m_TableCollectionName: GUID:b3fed1be48d14018817a858928297c8c
       m_TableEntryReference:
         m_KeyId: 340410285010944
         m_Key: 

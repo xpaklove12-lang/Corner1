@@ -25,6 +25,7 @@ namespace EyeMaze
         private static bool _practiced;
         // 이제까지 단서를 찾은 눈의 사건 번호.
         private static readonly HashSet<string> _clues = new HashSet<string>();
+        private static readonly HashSet<string> _checkedPhotos = new HashSet<string>();
         // 찾은 단서를 적지 않던 저장이나 수사실 씬만 연 재생처럼, 지난 날의 단서를 모두 찾은 것으로 볼지.
         private static bool _pastCluesKept = true;
 #if UNITY_EDITOR
@@ -75,6 +76,7 @@ namespace EyeMaze
             _case = _misses = _missesYesterday = 0;
             _practiced = false;
             _clues.Clear();
+            _checkedPhotos.Clear();
             _pastCluesKept = true;
         }
 
@@ -87,6 +89,7 @@ namespace EyeMaze
             _today = _case = _misses = _missesYesterday = 0;
             _practiced = false;
             _clues.Clear();
+            _checkedPhotos.Clear();
             _pastCluesKept = false;
         }
 
@@ -106,7 +109,7 @@ namespace EyeMaze
         /// </summary>
         internal static void ContinueSaved()
         {
-            if (!CaseSave.TryLoad(out int day, out int misses, out string[] clues)) return;
+            if (!CaseSave.TryLoad(out int day, out int misses, out string[] clues, out string[] checkedPhotos)) return;
 #if UNITY_EDITOR
             _debugSession = false;
 #endif
@@ -114,8 +117,10 @@ namespace EyeMaze
             _case = _misses = 0;
             _missesYesterday = misses;
             _clues.Clear();
+            _checkedPhotos.Clear();
             _pastCluesKept = clues == null;
             if (clues != null) _clues.UnionWith(clues);
+            if (checkedPhotos != null) _checkedPhotos.UnionWith(checkedPhotos);
         }
 
         /// <summary>눈 day에서 까마귀의 단서를 찾았으면 참을 반환한다.</summary>
@@ -130,6 +135,12 @@ namespace EyeMaze
         /// <summary>오늘까지의 눈 가운데 몽타주를 얻는 눈을 반환한다. 없으면 null이다.</summary>
         internal CaseDay MontageDay() => DaysSoFar.SelectMany(day => day.Others.Prepend(day))
             .FirstOrDefault(day => day.CrowShot?.Clue.Source == CaseDay.ClueSource.Montage);
+
+        /// <summary>사건 day의 number번째 사진에서 분석을 마친 적이 있는지 반환한다.</summary>
+        internal static bool WasChecked(CaseDay day, int number) => _checkedPhotos.Contains($"{day.Number}/{number}");
+
+        /// <summary>사건 day의 number번째 사진을 조사한 것으로 기록한다.</summary>
+        internal static void MarkChecked(CaseDay day, int number) => _checkedPhotos.Add($"{day.Number}/{number}");
 
         /// <summary>오늘 헛걸음한 횟수에 change를 더한다. 수사를 다시 하면 음수로 되돌린다.</summary>
         internal void CountMisses(int change) => _misses += change;
@@ -148,7 +159,7 @@ namespace EyeMaze
 #if UNITY_EDITOR
             if (_debugSession) return;
 #endif
-            if (!trial) CaseSave.Store(_today, _missesYesterday, _clues.ToArray());
+            if (!trial) CaseSave.Store(_today, _missesYesterday, _clues.ToArray(), _checkedPhotos.ToArray());
         }
 
 #if UNITY_EDITOR

@@ -40,7 +40,6 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _textArchive;
         [SerializeField] private LocalizedString _textSubmission;
         [SerializeField] private LocalizedString _textClosing;
-        [SerializeField] private LocalizedString _textEyePhotos;
         [Tooltip("까마귀 사진만 모은 폴더의 이름")]
         [SerializeField] private LocalizedString _textCrowPhotos;
         [SerializeField] private LocalizedString _textAnalysis;
@@ -82,7 +81,6 @@ namespace EyeMaze
         [SerializeField] private SubmissionWindow _submission;
         [SerializeField] private ClosingRecordWindow _closing;
         [SerializeField] private EyeRecordWindow _record;
-        [SerializeField] private EyePhotoWindow _eyePhotos;
         [Tooltip("까마귀가 찍힌 사진만 모으는 폴더")]
         [SerializeField] private EyePhotoWindow _crowPhotos;
         [SerializeField] private PhotoAnalysisWindow _analysis;
@@ -225,7 +223,7 @@ namespace EyeMaze
             foreach (CaseNotepad pad in _notepads) _windows.Add(pad.Window);
             _windows.AddRange(new[] { _photoWindow, _mapWindow, _identityWindow });
             _windows.AddRange(_belongings.Select(belongings => belongings.Window));
-            _windows.AddRange(new[] { _messengerWindow, _documentWindow, _mail.Window, _phoneBook.Window, _wanted.Window, _archive.Window, _submission.Window, _closing.Window, _record.Window, _eyePhotos.Window, _crowPhotos.Window, _analysis.Window, _montage.Window });
+            _windows.AddRange(new[] { _messengerWindow, _documentWindow, _mail.Window, _phoneBook.Window, _wanted.Window, _archive.Window, _submission.Window, _closing.Window, _record.Window, _crowPhotos.Window, _analysis.Window, _montage.Window });
             _fileButtons = _receivedButtons.Prepend(_profileButton).ToArray();
             _fileLabels = _receivedLabels.Prepend(_profileLabel).ToArray();
             for (int i = 0; i < _fileButtons.Length; i++)
@@ -349,6 +347,7 @@ namespace EyeMaze
             {
                 if (GameInputManager.EscapePressed) OptionsWindow.ConsumeEscape();
                 if (_menu.activeSelf) _menu.SetActive(false);
+                else if (Front == _analysis.Window && _analysis.Zoomed) _analysis.ExitZoom();
                 else if (_notepads.Any(pad => pad.Window == Front)) CloseWindow();
                 else Close();
                 return;
@@ -388,7 +387,6 @@ namespace EyeMaze
             _archive.Window.RefreshTitle(_textArchive.GetLocalizedString());
             _submission.Window.RefreshTitle(_textSubmission.GetLocalizedString());
             _closing.Window.RefreshTitle(_textClosing.GetLocalizedString());
-            _eyePhotos.Window.RefreshTitle(_textEyePhotos.GetLocalizedString());
             _crowPhotos.Window.RefreshTitle(_textCrowPhotos.GetLocalizedString());
             _analysis.Window.RefreshTitle(_textAnalysis.GetLocalizedString());
             _montage.Window.RefreshTitle(_textMontage.GetLocalizedString());
@@ -666,11 +664,6 @@ namespace EyeMaze
         {
             Launch(DesktopApps.Archive);
             if (!_archive.Started && _archive.UsesClues) OpenCrowPhotos();
-            else if (!_archive.Started)
-            {
-                OpenEyePhotos();
-                _eyePhotos.ShowLatest();
-            }
             ShowWindow(_archive.Window, _textArchive.GetLocalizedString());
         }
 
@@ -684,16 +677,9 @@ namespace EyeMaze
         /// <summary>경찰 자료 검색 창에 이번에 찾을 자료 archive를 넘긴다.</summary>
         internal void PrepareArchive(ArchiveCase archive) => _archive.Prepare(archive);
 
-        /// <summary>눈 사진 아이콘을 누르면 보던 사진을 그대로 둔 채 이제까지 받은 눈 사진의 폴더를 맨 앞에 연다.</summary>
-        public void OpenEyePhotos()
-        {
-            ShowWindow(_eyePhotos.Window, _textEyePhotos.GetLocalizedString());
-        }
-
-        /// <summary>사진 분석 아이콘을 누르면 넣은 사진을 그대로 둔 채 눈 사진 폴더와 사진 분석 창을 함께 열고 분석 창을 맨 앞에 둔다.</summary>
+        /// <summary>사진 분석 아이콘을 누르면 목록과 선택한 사진을 한 창에 보인다.</summary>
         public void OpenAnalysis()
         {
-            OpenEyePhotos();
             ShowWindow(_analysis.Window, _textAnalysis.GetLocalizedString());
         }
 
@@ -705,12 +691,12 @@ namespace EyeMaze
             ShowWindow(_montage.Window, _textMontage.GetLocalizedString());
         }
 
-        /// <summary>눈 day의 얼굴로 완성하거나 고친 몽타주를 월드 좌표 from에서 주요 단서 폴더로 보내고, 사진 분석의 안내를 갱신한다.</summary>
+        /// <summary>눈 day의 얼굴로 완성하거나 고친 몽타주를 월드 좌표 from에서 주요 단서 폴더로 보내고, 사진 분석의 목록과 안내를 갱신한다.</summary>
         private void KeepMontage(CaseDay day, Vector3 from)
         {
             if (day.ShowsWound) _reader.KeepWound(from);
             else _reader.KeepClue(day, from);
-            if (_analysis.isActiveAndEnabled) _analysis.Refresh();
+            if (_analysis.isActiveAndEnabled) _analysis.RefreshAll();
         }
 
         /// <summary>사진 분석을 설명하는 오세림의 말을 다 받았는지</summary>
@@ -731,7 +717,7 @@ namespace EyeMaze
             ShowWindow(_crowPhotos.Window, _textCrowPhotos.GetLocalizedString());
         }
 
-        /// <summary>눈 day에서 얻은 까마귀의 단서를 폴더에 넣는다. 폴더 창을 맨 앞에 열고 단서 그림을 월드 좌표 from에서 창의 빈자리로 날려 보내 이름까지 적은 뒤, 열기 전의 모습으로 되돌린다.</summary>
+        /// <summary>눈 day의 단서를 폴더에 반영한다. 몽타주만 월드 좌표 from에서 폴더로 날리고 사진 분석은 현재 창을 유지한다.</summary>
         private void KeepClue(CaseDay day, Vector3 from)
         {
             DesktopWindow folder = _crowPhotos.Window;
@@ -739,6 +725,11 @@ namespace EyeMaze
             bool shown = folder.IsShown;
             DesktopWindow oldest = _shown.FirstOrDefault();
             _crowIcon.SetActive(true);
+            if (day.CrowShot.Clue.Source != CaseDay.ClueSource.Montage)
+            {
+                if (shown) _crowPhotos.Refresh();
+                return;
+            }
             OpenCrowPhotos();
             // 함께 보일 수를 넘어 폴더 대신 내려간 창은 폴더를 닫을 때 다시 보인다.
             DesktopWindow pushed = oldest != null && !oldest.IsShown ? oldest : null;

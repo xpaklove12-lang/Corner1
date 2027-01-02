@@ -146,7 +146,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000014
-    m_Localized: HQ / Case handover
+    m_Localized: HQ
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000015
@@ -166,7 +166,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000022
-    m_Localized: Case   {0}
+    m_Localized: Case {0}
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000024
@@ -1187,8 +1187,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001840
-    m_Localized: From the Eye Photos folder, drag the photo that shows a face into
-      the slot.
+    m_Localized: "Select the photo showing a face, then press Search."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001841
@@ -1246,7 +1245,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002710
-    m_Localized: From the Eye Photos folder, drag one photo from No. 6 into the slot.
+    m_Localized: "Select a photo from No. 6, then press Search."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002711
@@ -1296,7 +1295,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002741
-    m_Localized: "Drag a photo here from the Eye Photos folder."
+    m_Localized: "Select a photo from the list on the left."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002742
@@ -1436,7 +1435,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002897
-    m_Localized: "From the Eye Photos folder, drag one photo from No. 5 into the slot."
+    m_Localized: "Select a photo from No. 5, then press Search."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002898
@@ -1453,6 +1452,38 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613300000002901
     m_Localized: "Yesterday's composite."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000003100
+    m_Localized: "Examined"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000003101
+    m_Localized: "Clue found"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000003102
+    m_Localized: "Saved to Key Clues"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000003103
+    m_Localized: "Zoom in"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000003104
+    m_Localized: "Back to list"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000003105
+    m_Localized: "Previous"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000003106
+    m_Localized: "Next"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000003108
+    m_Localized: "Day {0}"
     m_Metadata:
       m_Items: []
   references:

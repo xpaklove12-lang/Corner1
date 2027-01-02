@@ -101,6 +101,8 @@ namespace EyeMaze
         [SerializeField] private Color _absentColor = new Color32(135, 135, 135, 255);
         [SerializeField] private Button _sendText;
         [SerializeField] private TMP_Text _sendLabel;
+        [SerializeField] private Color _replyColor = new Color32(0, 96, 100, 255);
+        private Color _nextColor;
         private Conversation[] _threads;
         private int _contact;
         private bool _opened;
@@ -145,14 +147,18 @@ namespace EyeMaze
         private int ReadingRoom => System.Array.IndexOf(_contacts, READING);
         /// <summary>지금 인계 대화를 하는 연락처의 번호</summary>
         private int Caller => _handover.WithReadingRoom ? ReadingRoom : Partner;
-        /// <summary>인계 중에 인계 상대가 아닌 동료의 대화를 보고 있는지. 새 상대의 연락을 열기 전에는 어느 대화에서든 그 연락을 알린다</summary>
+        /// <summary>인계 중에 인계 상대가 아닌 동료의 대화를 보고 있는지. 새 연락은 대화 상대 목록에서 직접 선택한다</summary>
         internal bool AwayFromHandover => _handover.Pending && _handover.Started && !_handover.Called && _contact != Caller;
         /// <summary>판독하는 동안이라 알림을 띄우지 않는지</summary>
         internal bool Quiet => _feed.Quiet;
         private bool TalkingWanted => _wantedTalk.Active && _contact == _wantedTalk.Contact;
         private string Contact => _contacts[_contact];
 
-        void Awake() => EnsureConversations();
+        void Awake()
+        {
+            _nextColor = _sendLabel.color;
+            EnsureConversations();
+        }
 
         /// <summary>보고 있는 대화에서 상대가 소지품을 내기를 기다리는지</summary>
         internal bool AsksProof => TalkingWanted && _wantedTalk.AsksProof;
@@ -232,7 +238,7 @@ namespace EyeMaze
             _log.RefreshLanguage(Current.Messages);
             RefreshContacts();
             if (_handover.Pending) _handover.RefreshLanguage();
-            else if (TalkingWanted) _wantedTalk.ShowDraft();
+            else RefreshReplyBox();
         }
 
         /// <summary>인계를 시작하기 전에 답장 칸을 꺼내고, 자리를 비운 강연수를 뺀 동료의 이름을 누를 수 있게 한다.</summary>
@@ -266,7 +272,17 @@ namespace EyeMaze
         {
             _input.SetTextWithoutNotify(draft);
             _sendText.interactable = ready;
+            _sendLabel.color = ready && !waiting ? _replyColor : _nextColor;
+            _sendLabel.alpha = ready ? 1f : .55f;
             _sendLabel.text = (waiting ? _textBriefNext : _textBriefSend).GetLocalizedString();
+            _layout.InvalidateLayout();
+        }
+
+        /// <summary>보낼 답장이 없으면 빈 입력란과 비활성 보내기 단추를 유지한다. 출동 보고 중에는 보고 조작부에 자리를 내준다.</summary>
+        private void ShowIdleReply()
+        {
+            ShowReplyBox(!InBriefing);
+            ShowReply("", false, false);
         }
 
         /// <summary>마지막 연락 뒤 망막 수신을 시작하고 입력란을 대기 상태로 바꾼다.</summary>
@@ -275,12 +291,18 @@ namespace EyeMaze
             UpdateLensTransfer(0f);
         }
 
-        /// <summary>답장 칸에 지금 보는 눈의 망막 파일 이름을 적고, 수신 완료 여부 ready에 맞춰 단추 문구를 바꾼다.</summary>
+        /// <summary>수신 중에는 망막 파일 이름과 수신 상태를 표시하고 ready이면 첨부에서 열도록 답장 칸을 비운다.</summary>
         internal void RefreshLens(bool ready)
         {
+            if (ready || AwayFromHandover)
+            {
+                ShowIdleReply();
+                return;
+            }
             LocalizedString file = _reader.Day.DocumentOf(CaseHandover.CONTACT).File;
+            _sendLabel.color = _nextColor;
             _input.SetTextWithoutNotify(string.Format(_textBriefTarget.GetLocalizedString(), file.GetLocalizedString()));
-            _sendLabel.text = (ready ? _textView : _textReceiving).GetLocalizedString();
+            _sendLabel.text = _textReceiving.GetLocalizedString();
         }
 
         /// <summary>망막 수신 비율 progress를 확인하고 수신이 끝나면 받은 파일과 열기 동작을 등록한다.</summary>
@@ -288,18 +310,17 @@ namespace EyeMaze
         {
             bool ready = progress >= 1f;
             if (progress > 0f && !ready) return;
-            _sendText.interactable = ready;
+            _sendText.interactable = false;
             RefreshLens(ready);
             if (!ready) return;
             AppendCaseFiles(day => day.DocumentOf(CaseHandover.CONTACT).File, true);
         }
 
-        /// <summary>인계 기록을 유지하고 답장 칸을 치운 뒤 새 사진 수신에 맞춰 동료의 첫 연락을 받도록 연결한다.</summary>
+        /// <summary>인계 기록을 유지하고 답장 칸을 비운 뒤 새 사진 수신에 맞춰 동료의 첫 연락을 받도록 연결한다.</summary>
         internal void FinishHandover()
         {
             EnableContacts();
-            _input.SetTextWithoutNotify("");
-            ShowReplyBox(false);
+            ShowIdleReply();
             if (_reader.Today.SendsFieldReport) _reader.PhotoReceived += ReceiveFirstContact;
             if (_reader.Today.Practice) _reader.PhotoReceived += OfferPracticeEnd;
             if (_reader.Today.TeachesAnalysis) _reader.PhotoReceived += OfferAnalysis;
@@ -476,14 +497,16 @@ namespace EyeMaze
             _threads[reporter].Opened = true;
             SelectContact(reporter);
             _desktop.Alert.Hide();
+            ShowReplyBox(false);
             _report.Begin(district);
             RefreshContacts();
         }
 
-        /// <summary>파견 보고의 입력 가림막을 내리고 대화 칸을 창 아래까지 되돌린 뒤 각 대화에 쌓인 안 읽은 수를 다시 표시한다.</summary>
+        /// <summary>파견 보고의 입력 가림막을 내리고 일반 답장 칸과 각 대화에 쌓인 안 읽은 수를 다시 표시한다.</summary>
         internal void EndReport()
         {
             _report.gameObject.SetActive(false);
+            RefreshReplyBox();
             RefreshContacts();
         }
 
@@ -740,16 +763,27 @@ namespace EyeMaze
         /// <summary>강연수의 대화에 수배자 조회 프로그램을 남긴다.</summary>
         private void FinishWanted() => SendProgram(Partner, WANTED_LINK, () => _desktop.WantedProgram);
 
-        /// <summary>답장을 주고받는 대화를 보고 있으면 답장 칸을 꺼내 단계에 맞는 글을 적고, 아니면 치운다. 인계 중에는 인계 상대가 아닌 동료의 대화에서만 치운다.</summary>
+        /// <summary>출동 보고, 인계와 수배 대화 상태에 따라 답장 칸을 갱신하고 대화가 끝나면 보내기를 비활성화한다.</summary>
         internal void RefreshReplyBox()
         {
-            if (_handover.Pending)
+            if (InBriefing)
             {
-                ShowReplyBox(!AwayFromHandover);
+                ShowReplyBox(false);
                 return;
             }
-            ShowReplyBox(TalkingWanted && _wantedTalk.HasReplies);
-            if (TalkingWanted) _wantedTalk.ShowDraft();
+            if (_handover.Pending)
+            {
+                ShowReplyBox(true);
+                if (_handover.Called || AwayFromHandover || _handover.LensReady) ShowIdleReply();
+                else if (_handover.Started) _handover.RestoreReply();
+                return;
+            }
+            if (TalkingWanted && _wantedTalk.HasReplies)
+            {
+                ShowReplyBox(true);
+                _wantedTalk.ShowDraft();
+            }
+            else ShowIdleReply();
         }
 
         /// <summary>메신저에서 누른 확인 키를 받아, 수배 전단 대화 중이면 답장을 진행하고 아니면 수신 중인 글을 모두 표시한다.</summary>
@@ -805,6 +839,7 @@ namespace EyeMaze
         /// <summary>보내기 단추를 누르면 인계나 수배 전단 대화에서 준비된 답장을 보내거나 다음 단계로 넘긴다.</summary>
         public void SendMessageText()
         {
+            if (!_sendText.interactable || AwayFromHandover) return;
             if (_handover.Pending) _handover.Advance();
             else Confirm();
         }
@@ -877,7 +912,7 @@ namespace EyeMaze
             bool alerted = false;
             bool stamped = false;
             thread.Pending++;
-            _feed.Enqueue(contact, text, (line, duration) =>
+            _feed.Enqueue(contact, text, (_, duration) =>
             {
                 int row = delivered++;
                 if (row == 0)
@@ -888,12 +923,12 @@ namespace EyeMaze
                 bool stamp = stamped && row == 0;
                 System.Func<string> message = () =>
                 {
-                    string shown = RenderIncoming(day, time, sender, key, filler, row, row == last);
-                    return stamp ? _log.Stamped(shown, day.TimeAt(time).Clock) : shown;
+                    string body = RenderIncoming(day, time, key, filler, row, row == last);
+                    return _log.Incoming(sender.GetLocalizedString(), body, stamp ? day.TimeAt(time).Clock : null);
                 };
                 thread.Add(message, time);
                 report?.Add(message);
-                if (Current == thread) _log.Show(thread.Messages, incoming: line.Length, duration: duration);
+                if (Current == thread) _log.Show(thread.Messages, duration: duration);
                 else if (thread.Messages.Count == 1) thread.FirstMessageUnread = true;
                 if (Current == thread && InFront) return;
                 thread.FirstMessageUnread |= waits;
@@ -931,16 +966,11 @@ namespace EyeMaze
         }
 
         /// <summary>수신 당시 사건 day와 시각 time, 현재 언어로 읽은 filler를 대사 key에 넣어 row를 번역하고 마지막 줄이면 남은 번역도 포함한다.</summary>
-        private static string RenderIncoming(CaseDay day, System.DateTime time, LocalizedString contact, LocalizedString key, System.Func<string> filler, int row, bool last)
+        private static string RenderIncoming(CaseDay day, System.DateTime time, LocalizedString key, System.Func<string> filler, int row, bool last)
         {
             string[] lines = LinesOf(day, time, key, filler);
-            if (row >= lines.Length) return "";
-            string sender = contact.GetLocalizedString();
-            string result = CaseChatLog.Incoming(sender, lines[row]);
-            if (last)
-                for (int i = row + 1; i < lines.Length; i++)
-                    result += "\n" + CaseChatLog.Incoming(sender, lines[i]);
-            return result;
+            if (row >= lines.Length) return null;
+            return last ? string.Join("\n", lines, row, lines.Length - row) : lines[row];
         }
 
         // 보낸 글에도 시각 줄을 넣는 메서드 추가
@@ -951,7 +981,7 @@ namespace EyeMaze
             bool follows = Current.Messages.Count > 0 && Current.Messages[^1] == Current.Sent;
             System.Func<string> message = () =>
             {
-                string shown = CaseChatLog.Outgoing(reply());
+                string shown = _log.Outgoing(reply());
                 if (follows) shown = _log.Spaced(shown);
                 return stamp ? _log.Stamped(shown, day.TimeAt(time).Clock) : shown;
             };
