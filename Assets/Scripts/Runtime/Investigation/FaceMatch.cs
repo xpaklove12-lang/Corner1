@@ -16,7 +16,7 @@ namespace EyeMaze
         private enum Step { Waiting, Zooming, Opening, Matching, Same, Done }
 
         [Header("현지화 문구")]
-        [Tooltip("얼굴을 누르기 전의 안내")]
+        [Tooltip("얼굴을 누르기 전과, 다른 신문에서 그 얼굴의 기사를 펴기 전의 안내")]
         [SerializeField] private LocalizedString _textChoose;
         [SerializeField] private LocalizedString _textMatching;
         [SerializeField] private LocalizedString _textSame;
@@ -93,7 +93,7 @@ namespace EyeMaze
 
         /// <summary>대조가 진행된 정도 _step에 맞는 안내를 현재 언어로 반환한다.</summary>
         internal string Status() =>
-            (_step == Step.Waiting ? _textChoose : _step < Step.Same ? _textMatching : _textSame).GetLocalizedString();
+            (_step is Step.Waiting or Step.Done ? _textChoose : _step < Step.Same ? _textMatching : _textSame).GetLocalizedString();
 
         /// <summary>얼굴을 누르면 기사 사진을 확대하기 시작한다. 한 번 시작하면 다시 누를 수 없다.</summary>
         private void Begin()

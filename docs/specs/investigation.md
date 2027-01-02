@@ -317,19 +317,21 @@ flowchart TD
 
 - 5일차에 받은 프로그램이므로 아이콘이 처음부터 바탕 화면에 있다. 오세림은 검색을 쓰라고 연락하지 않고, 플레이어가 스스로 떠올려 쓴다. (2027-01-02 사용자 결정)
 - 눈 사진을 다 받기 전에도 검색할 수 있다. 어머니의 기사를 먼저 끝까지 보면 남은 사진을 모두 받은 뒤에 오세림이 연락한다.
-- 이름이 없는 빈 칸 하나에 눈 사진 폴더의 오늘 사진 가운데 한 장을 끌어 넣고 검색한다. 검색 창이 떠 있고 아직 기사를 찾지 않은 동안에는 눈 사진 폴더에 오늘의 눈만 보이고, 기사를 찾거나 창을 닫거나 내리면 다시 모두 보인다. 눈의 주인을 찾는 검색(CASE-86)도 같아 제6호만 보인다. 거울 사진이면 신문이 넘어가다 어머니의 첫 기사에서 멈추고, 그 사진에서 얼굴을 대조한다(CASE-96). 다른 사진이면 신문이 똑같이 끝까지 넘어간 뒤 빈 종이에 "일치하는 자료가 없습니다."가 크게 나온다. "다른 사진 넣기"로 다시 넣을 수 있고 벌은 없다.
+- 이름이 없는 빈 칸 하나에 눈 사진 폴더의 오늘 사진 가운데 한 장을 끌어 넣고 검색한다. 검색 창이 떠 있고 아직 기사를 찾지 않은 동안에는 눈 사진 폴더에 오늘의 눈만 보이고, 기사를 찾거나 창을 닫거나 내리면 다시 모두 보인다. 눈의 주인을 찾는 검색(CASE-86)도 같아 제6호만 보인다. 거울 사진이면 신문이 넘어가다 어머니의 첫 기사가 실린 면에서 멈추고, 그 기사의 사진에서 얼굴을 대조한다(CASE-96). 다른 사진이면 신문이 똑같이 끝까지 넘어간 뒤 빈 종이에 "일치하는 자료가 없습니다."가 크게 나온다. "다른 사진 넣기"로 다시 넣을 수 있고 벌은 없다.
 
 ### 기사 속 얼굴 대조하기 (CASE-96)
 
-6일차에 거울 사진으로 검색하면 어머니의 첫 기사가 나온다. 기사 사진에서 거울 속 얼굴과 같은 사람을 눌러 눈의 주인을 확인한다.
+6일차에 거울 사진으로 검색하면 어머니의 첫 기사가 구석에 실린 신문 한 면이 나온다(CASE-76). 기사를 펴고 사진에서 거울 속 얼굴과 같은 사람을 눌러 눈의 주인을 확인한다.
 
 - 얼굴을 누르면 기사 사진이 얼굴까지 확대되고 거울 속 얼굴이 옆에 나란히 놓인다. "같은 사람입니다."가 나온 뒤 기사로 돌아온다.
-- 대조를 마쳐야 다음 기사로 넘기는 단추가 나온다. 다른 곳을 눌러도 아무 일이 없고 벌도 없다.
+- 대조를 마쳐야 다음 기사로 넘기는 단추가 나온다. 다른 곳을 눌러도 아무 일이 없고 벌도 없다. 대조하는 동안에는 기사를 닫을 수 없다.
 
 ### 어머니의 기사 세 개 (CASE-76)
 
-- 어머니의 기사는 세 개다. 가장 오래된 기사부터 나오고 신문 양옆의 화살표로 넘긴다. 안내에 몇 번째 기사인지 보인다. 마지막 기사에서는 어머니가 한쪽 눈에 안대를 하고 있다.
-- 마지막 기사까지 보면 오세림이 연락한다(CASE-78).
+- 어머니의 기사는 세 개다. 가장 오래된 기사부터 나오고 신문 양옆의 화살표로 넘긴다. 기사를 펴면 안내에 몇 번째 기사인지 보인다.
+- 기사마다 신문 한 면이 통째로 나온다. 큰 자리는 다른 소식(새 학기 문구점, 강변 벚꽃, 월드컵 16강전)이 차지하고, 어머니의 기사는 구석에 작은 사진과 짧은 제목으로만 실린다. 뒤의 신문일수록 자리가 더 작다. 관심을 거의 받지 못했다는 뜻이다. (2027-01-02 사용자 결정)
+- 작은 사진을 누르면 그 기사만 오려 낸 쪽지로 커져 글을 읽을 수 있고, 쪽지 밖을 누르면 면으로 돌아간다. 큰 기사는 눌리지 않는다. 마지막 기사에서는 어머니가 한쪽 눈에 안대를 하고 있다.
+- 마지막 신문에서 어머니의 기사를 펴면 오세림이 연락한다(CASE-78).
 
 ### 새로 온 눈의 주인 (CASE-66)
 
@@ -832,7 +834,7 @@ flowchart TD
 | CASE-82 | `HeightRuler`, `HeightLine`, `CaseDay.Figure`, `사진 분석 창.prefab`의 신장 재기 |
 | CASE-83 | `CaseDay.Shot.ShowsCrow`, `BoatHoist.jpg`, `BenchCarousel.jpg`, `DarkroomFigure.jpg` |
 | CASE-77 | `WantedList.NoMatch`, `WantedWindow.FinishLookup`, `CaseMessenger.FinishWithoutMatch`, `CaseDay.FindsCrow`, `ArchiveCase.Montage` |
-| CASE-76 | `ArchiveWindow.TurnArticle`, `ArchiveWindow.ShowPlainArticle` |
+| CASE-76 | `NewsClipping`, `ArchiveWindow.TurnArticle`, `ArchiveWindow.ReadClipping`, `ArchiveWindow.ShowPlainArticle`, `경찰 자료 검색 창.prefab` |
 | CASE-75 | `CaseDay04.asset`, `IdentityCase04.asset`, `EyeRecord05.asset`, `CasePiano` 문구 표 |
 | CASE-86 | `NewsPage`, `NewsPhoto`, `WrongMark`, `ArchiveCase.Subject`, `TattooMatch`, `ArchiveWindow.Prepare`, `CaseDay.OwnerSearch`, `CaseDay.NamedByArticle`, `CaseDay.KnownSite`, `CaseMessenger.OfferOwnerSearch`, `CaseMessenger.OfferOwnerFiles`, `IdentityWindow.ConfirmByArticle`, `CaseNameCard.Correct`, `ArchiveCase05Owner.asset` |
 | CASE-94 | `PhotoAnalysisWindow`, `CaseDesktop.OpenAnalysis`, `CaseMessenger.OfferAnalysis`, `CaseDay.TeachesAnalysis`, `CaseCalendar.KeepClue`, `ArchiveCase.MissingLine`, `사진 분석 창.prefab` |

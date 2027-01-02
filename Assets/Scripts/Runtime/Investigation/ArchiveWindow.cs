@@ -117,8 +117,8 @@ namespace EyeMaze
         [SerializeField] private Vector2 _turnSeconds = new Vector2(0.07f, 0.34f);
 
         [Header("찾은 기사")]
-        [Tooltip("오늘의 눈으로 찾는 날에 나오는, 사람을 고르지 않는 기사들. 오래된 것부터 넣는다")]
-        [SerializeField] private GameObject[] _plainArticles = new GameObject[0];
+        [Tooltip("오늘의 눈으로 찾는 날에 나오는, 눈 주인의 기사가 구석에 작게 실린 신문 면들. 오래된 것부터 넣는다")]
+        [SerializeField] private NewsClipping[] _plainArticles = new NewsClipping[0];
         [Tooltip("오늘의 눈으로 찾은 첫 기사의 사진에서 눈 주인의 얼굴을 거울 속 얼굴과 대조하는 부품")]
         [SerializeField] private FaceMatch _faceMatch;
         [Tooltip("눈 주인을 찾는 날에 나오는, 사진 속 문신을 눈 사진과 대조하는 기사")]
@@ -200,6 +200,7 @@ namespace EyeMaze
             _previousArticle.onClick.AddListener(() => TurnArticle(-1));
             _nextArticle.onClick.AddListener(() => TurnArticle(1));
             _faceMatch.Changed += Refresh;
+            foreach (NewsClipping article in _plainArticles) article.Changed += ReadClipping;
             _ownerArticle.Changed += Refresh;
             _newsPage.Changed += Refresh;
             _crowPage.Changed += Refresh;
@@ -394,12 +395,18 @@ namespace EyeMaze
             Refresh();
         }
 
-        /// <summary>찾은 기사를 step만큼 넘긴다. 마지막 기사를 처음 보면 _readAll을 켜고 오세림의 연락을 예약한다.</summary>
+        /// <summary>찾은 기사가 실린 신문을 step만큼 넘긴다.</summary>
         private void TurnArticle(int step)
         {
             _reading += step;
             GameSound.Play(SoundCue.PhotoTurn);
-            bool finished = !_readAll && _reading == _plainArticles.Length - 1;
+            Refresh();
+        }
+
+        /// <summary>쪽지를 펴거나 닫은 것에 맞춰 창을 갱신한다. 마지막 신문의 쪽지를 처음 펴면 _readAll을 켜고 오세림의 연락을 예약한다.</summary>
+        private void ReadClipping()
+        {
+            bool finished = !_readAll && _reading == _plainArticles.Length - 1 && _plainArticles[_reading].Open;
             _readAll |= finished;
             Refresh();
             if (finished) _messenger.FinishArticle();
@@ -443,7 +450,7 @@ namespace EyeMaze
                 : !Findable ? _textSearching.GetLocalizedString()
                 : ForOwner ? _ownerArticle.Started ? _ownerArticle.StatusFor(_calendar.Today.Identity)
                     : Stopped ? (Astray ? _otherPage : _newsPage).StatusFor(Subject.Name.GetLocalizedString()) : string.Format(_textOwnerSearching.GetLocalizedString(), Subject.Name.GetLocalizedString())
-                : faces && !_faceMatch.Done ? _faceMatch.Status()
+                : faces && (!_faceMatch.Done || !_plainArticles[_reading].Open) ? _faceMatch.Status()
                 : faces ? string.Format(_textOneFound.GetLocalizedString(), _reading + 1, _plainArticles.Length)
                 : !Stopped ? (Case.OnePhoto ? _textSearching : _textCluesSearching).GetLocalizedString()
                 : _solved ? _textDone.GetLocalizedString() : _clueMatch.Status();
@@ -468,10 +475,14 @@ namespace EyeMaze
             _face.color = found ? Subject?.View ?? Case.FaceView : new Color(shot.Center.x, shot.Center.y, 1f / shot.Zoom, 1f);
         }
 
-        /// <summary>shown이 참이면 _reading 순서의 기사 하나만 보이고, 첫 기사에서 얼굴을 대조한 뒤부터 더 넘길 기사가 있는 쪽의 단추만 누를 수 있게 한다.</summary>
+        /// <summary>shown이 참이면 _reading 순서의 신문 하나만 보이고, 첫 기사에서 얼굴을 대조한 뒤부터 더 넘길 기사가 있는 쪽의 단추만 누를 수 있게 한다.</summary>
         private void ShowPlainArticle(bool shown)
         {
-            for (int i = 0; i < _plainArticles.Length; i++) _plainArticles[i].SetActive(shown && i == _reading);
+            for (int i = 0; i < _plainArticles.Length; i++)
+            {
+                _plainArticles[i].Show(shown && i == _reading);
+                _plainArticles[i].AllowClose(!_faceMatch.Busy);
+            }
             _previousArticle.gameObject.SetActive(shown && _faceMatch.Done);
             _nextArticle.gameObject.SetActive(shown && _faceMatch.Done);
             _previousArticle.interactable = _reading > 0;

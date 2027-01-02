@@ -283,6 +283,18 @@ MonoBehaviour:
     m_Key: day6.case.archive.last.lead
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000002840
+    m_Key: day6.case.archive.first.main
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002841
+    m_Key: day6.case.archive.main
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002842
+    m_Key: day6.case.archive.last.main
+    m_Metadata:
+      m_Items: []
   - m_Id: 613300000002313
     m_Key: day6.case.archive.last.body
     m_Metadata:
