@@ -47,8 +47,8 @@ namespace EyeMaze
             _picture.color = new Color(shot.Center.x, shot.Center.y, 1f / shot.Zoom, 1f);
         }
 
-        /// <summary>눈 사진 대신 거기서 얻은 단서 그림 clue를 보인다.</summary>
-        internal void Show(CaseDay.Clue clue) => clue.Print(_picture);
+        /// <summary>눈 사진 shot 대신 거기서 얻은 단서 그림을 보인다.</summary>
+        internal void ShowClue(CaseDay.Shot shot) => shot.PrintClue(_picture);
 
         /// <summary>사진을 칸 slot에 맞춰 넣는다. slot이 없으면 처음 자리와 크기로 돌려놓는다.</summary>
         internal void Place(RectTransform slot)

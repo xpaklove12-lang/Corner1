@@ -63,12 +63,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800214
-    m_Localized: Pots on the floor
+    m_Localized: "A woman backing away"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800215
-    m_Localized: A sunflower stands beside a broken pot. The view is close to the
-      floor.
+    m_Localized: "Seen from the ground. Past a broken pot, a woman backs away from someone blocking her path."
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800216
@@ -80,11 +79,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800218
-    m_Localized: Through broken glass
+    m_Localized: "A hand reaching out"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800219
-    m_Localized: The moon is clear through broken glass. The view angles upward.
+    m_Localized: "Someone reaches out. Behind them a man lies on the ground, and the moon shows through the broken glass roof."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010944
@@ -510,10 +509,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893242
-    m_Localized: 'A broken pot and a pot holding a sunflower lie on the ground.
-
-      The
-      view is close to the ground.'
+    m_Localized: "Past the broken pot, a woman is backing away.\nSomeone stands in her way. The view is close to the ground."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893244
@@ -524,7 +520,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893246
-    m_Localized: The moon shows clearly through the broken glass.
+    m_Localized: "Someone blocks the way and reaches out.\nBehind them, a man lies on the ground. The moon shows through the broken roof."
     m_Metadata:
       m_Items: []
   - m_Id: 350316559970304
@@ -740,7 +736,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001118
-    m_Localized: "Park Eunju, a hairstylist, was killed by the Crow in the Park Greenhouse.\nThe Crow killed Cho Hyeonsik first, then strangled her. Their eyes reached the TV station in one box.\nShe had left home beaming, saying she was meeting someone."
+    m_Localized: "Park Eunju, a hairstylist, was killed by the Crow in the Park Greenhouse.\nThe Crow strangled her in front of Cho Hyeonsik. Their eyes reached the TV station in one box.\nShe had left home beaming, saying she was meeting someone."
     m_Metadata:
       m_Items: []
   references:

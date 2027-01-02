@@ -61,7 +61,7 @@ namespace EyeMaze
                 bool shown = Array.IndexOf(inserted, i) >= 0;
                 _cards[i].Button.gameObject.SetActive(shown);
                 _cards[i].Button.interactable = usable;
-                if (shown) _folder.All[i].Shot.Clue.Print(_cards[i].Picture);
+                if (shown) _folder.All[i].Shot.PrintClue(_cards[i].Picture);
             }
         }
     }

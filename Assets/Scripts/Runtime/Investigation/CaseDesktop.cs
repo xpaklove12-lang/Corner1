@@ -722,7 +722,7 @@ namespace EyeMaze
             // 함께 보일 수를 넘어 폴더 대신 내려간 창은 폴더를 닫을 때 다시 보인다.
             DesktopWindow pushed = oldest != null && !oldest.IsShown ? oldest : null;
             (RectTransform slot, TMP_Text name) = _crowPhotos.Keep(day);
-            _crowDrop.Fly(day.CrowShot.Clue, from, slot, name, _crowPhotos.Land, () =>
+            _crowDrop.Fly(day.CrowShot, from, slot, name, _crowPhotos.Land, () =>
             {
                 if (!shown) LeaveCrowPhotos(!opened, pushed);
             });

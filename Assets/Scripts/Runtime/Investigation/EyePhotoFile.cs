@@ -38,12 +38,12 @@ namespace EyeMaze
             shot.Print(_picture);
         }
 
-        /// <summary>단서 그림 clue를 보이고 목록의 번호 photo를 저장한다. 눈 사진과 구별되게 Shot은 비운다.</summary>
-        internal void Show(CaseDay.Clue clue, int photo)
+        /// <summary>눈 사진 shot에서 얻은 단서 그림을 보이고 목록의 번호 photo를 저장한다. 눈 사진과 구별되게 Shot은 비운다.</summary>
+        internal void ShowClue(CaseDay.Shot shot, int photo)
         {
             Photo = photo;
             Shot = null;
-            clue.Print(_picture);
+            shot.PrintClue(_picture);
         }
 
         /// <summary>shown에 따라 자리는 그대로 둔 채 그림만 보이거나 숨긴다.</summary>

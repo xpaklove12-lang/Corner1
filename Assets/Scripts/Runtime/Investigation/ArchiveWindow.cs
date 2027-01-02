@@ -380,7 +380,7 @@ namespace EyeMaze
                 _photos[i].gameObject.SetActive(filled);
                 if (!filled) continue;
                 CaseDay.Shot shot = Source.All[_inserted[i]].Shot;
-                if (UsesClues) _photos[i].Show(shot.Clue);
+                if (UsesClues) _photos[i].ShowClue(shot);
                 else _photos[i].Show(shot);
                 _photos[i].Place(_slots[i]);
             }
@@ -495,7 +495,7 @@ namespace EyeMaze
             EyePhotoWindow.Entry entry = Source.All[_shot];
             if (!Case.OnePhoto)
             {
-                entry.Shot.Clue.Print(_eyePhoto);
+                entry.Shot.PrintClue(_eyePhoto);
                 _eyeCaption.text = entry.Shot.Clue.Describe();
                 return;
             }

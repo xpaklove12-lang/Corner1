@@ -219,7 +219,7 @@ namespace EyeMaze
                     row.Photos[slot].gameObject.SetActive(slot < photos.Length);
                     if (slot >= photos.Length) continue;
                     CaseDay.Shot shot = All[photos[slot]].Shot;
-                    if (_crowOnly) row.Photos[slot].Show(shot.Clue, photos[slot]);
+                    if (_crowOnly) row.Photos[slot].ShowClue(shot, photos[slot]);
                     else row.Photos[slot].Show(shot, photos[slot]);
                     row.Photos[slot].Reveal(All[photos[slot]].Day != _arriving);
                 }
@@ -234,7 +234,7 @@ namespace EyeMaze
             Entry entry = All[_viewed];
             if (_crowOnly)
             {
-                entry.Shot.Clue.Print(_picture);
+                entry.Shot.PrintClue(_picture);
                 _caption.text = entry.Shot.Clue.Name.GetLocalizedString();
                 _note.text = entry.Shot.Clue.Meaning.GetLocalizedString();
                 return;

@@ -68,12 +68,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800210
-    m_Localized: A lone warning light
+    m_Localized: "Legs up close"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800211
-    m_Localized: Only the crossing signal shines in the dark. Low workshops line
-      the railway tracks.
+    m_Localized: "Seen from the ground. Someone stands close, and the railway crossing signal is lit behind them."
     m_Metadata:
       m_Items: []
   - m_Id: 56524472692736
@@ -221,10 +220,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 192128741126145
-    m_Localized: 'A dark night. Only the crossing signal is lit.
-
-      Low workshops
-      line the railway tracks.'
+    m_Localized: "Seen from the ground: the legs of someone standing close.\nBehind them, the railway crossing signal is lit."
     m_Metadata:
       m_Items: []
   - m_Id: 194586624241664

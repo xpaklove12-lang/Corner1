@@ -83,6 +83,20 @@ namespace EyeMaze
                 // 사진 재질은 색을 보여 줄 자리와 배율로 읽는다.
                 picture.color = new Color(_center.x, _center.y, 1f / _zoom, 1f);
             }
+
+            /// <summary>이 사진에서 얻은 단서 그림을 picture에 보인다. 단서에 따로 정한 그림이 없으면 사진에서 단서가 있는 부분을 오려 낸다.</summary>
+            internal void PrintClue(RawImage picture)
+            {
+                if (_clue.Picture)
+                {
+                    picture.texture = _clue.Picture;
+                    picture.color = new Color(.5f, .5f, 1f, 1f);
+                    return;
+                }
+                picture.texture = PicturePrinter.Of(_photo);
+                Vector3 view = _clue.View;
+                picture.color = new Color(view.x, view.y, view.z, 1f);
+            }
         }
 
         /// <summary>까마귀의 단서를 얻는 방법</summary>
@@ -104,26 +118,23 @@ namespace EyeMaze
             [SerializeField] private LocalizedString _name = new LocalizedString();
             [Tooltip("범인에 대해 알려 주는 것")]
             [SerializeField] private LocalizedString _meaning = new LocalizedString();
-            [Tooltip("폴더에 들어가는 단서 그림")]
+            [Tooltip("폴더에 들어가는 단서 그림. 비우면 사진에서 누르는 범위를 오려 쓴다")]
             [SerializeField] private Texture2D _picture;
             [Tooltip("사진에서 찾을 때 누르는 범위. 사진의 왼쪽 아래가 (0, 0), 오른쪽 위가 (1, 1)이다")]
             [SerializeField] private Rect _area;
+            [Tooltip("사진에서 오려 낼 때 누르는 범위보다 얼마나 넓게 담을지")]
+            [SerializeField, Range(1f, 3f)] private float _margin = 1.1f;
 
             internal ClueSource Source => _source;
             internal LocalizedString Name => _name;
             internal LocalizedString Meaning => _meaning;
+            internal Texture2D Picture => _picture;
             internal Rect Area => _area;
+            /// <summary>사진에서 오려 낼 부분의 가운데(x, y)와 사진에 대한 크기(z)</summary>
+            internal Vector3 View => new Vector3(_area.center.x, _area.center.y, Mathf.Min(1f, Mathf.Max(_area.width, _area.height) * _margin));
 
             /// <summary>단서의 이름과 뜻을 현재 언어의 한 줄로 이어 반환한다.</summary>
             internal string Describe() => $"{_name.GetLocalizedString()} - {_meaning.GetLocalizedString()}";
-
-            /// <summary>단서 그림 전체를 picture에 보인다.</summary>
-            internal void Print(RawImage picture)
-            {
-                picture.texture = _picture;
-                // 사진 재질은 색을 보여 줄 자리와 배율로 읽는다.
-                picture.color = new Color(.5f, .5f, 1f, 1f);
-            }
         }
 
         /// <summary>사진에서 키를 잴 사람과 옆에 놓인 높이를 아는 물건의 자리. 사진의 왼쪽 아래가 (0, 0), 오른쪽 위가 (1, 1)이다</summary>

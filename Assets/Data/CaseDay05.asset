@@ -1117,7 +1117,7 @@ MonoBehaviour:
           m_FallbackState: 0
           m_WaitForCompletion: 0
           m_LocalVariables: []
-        _picture: {fileID: 2800000, guid: 973bf43eca9a4fc580ba56e30bea88c5, type: 3}
+        _picture: {fileID: 0}
         _area:
           serializedVersion: 2
           x: 0.353

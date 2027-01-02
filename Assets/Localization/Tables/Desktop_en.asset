@@ -1308,7 +1308,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002744
-    m_Localized: Left hand
+    m_Localized: "Missing finger"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002745
@@ -1328,11 +1328,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002750
-    m_Localized: Holds things in the left hand.
+    m_Localized: "The right ring finger is missing."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002751
-    m_Localized: Wears a thick ring.
+    m_Localized: "Wears a thick ring on the left ring finger."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002752

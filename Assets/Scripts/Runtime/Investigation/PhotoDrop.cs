@@ -53,10 +53,10 @@ namespace EyeMaze
             _finished();
         }
 
-        /// <summary>단서 그림 clue를 월드 좌표 from에서 폴더의 빈자리 slot까지 날려 보내기 시작한다. 들어가면 landed를 실행한 뒤 숨겨 둔 이름 name을 찍고, 다 보이면 finished를 실행한다.</summary>
-        internal void Fly(CaseDay.Clue clue, Vector3 from, RectTransform slot, TMP_Text name, Action landed, Action finished)
+        /// <summary>눈 사진 shot에서 얻은 단서 그림을 월드 좌표 from에서 폴더의 빈자리 slot까지 날려 보내기 시작한다. 들어가면 landed를 실행한 뒤 숨겨 둔 이름 name을 찍고, 다 보이면 finished를 실행한다.</summary>
+        internal void Fly(CaseDay.Shot shot, Vector3 from, RectTransform slot, TMP_Text name, Action landed, Action finished)
         {
-            clue.Print(Picture);
+            shot.PrintClue(Picture);
             Picture.enabled = true;
             _from = from;
             _slot = slot;
