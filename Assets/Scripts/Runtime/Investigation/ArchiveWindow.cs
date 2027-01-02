@@ -44,10 +44,6 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _textOneNone;
         [Tooltip("기사를 찾은 뒤의 안내. {0}에 보는 기사의 순서가, {1}에 기사의 수가 들어간다")]
         [SerializeField] private LocalizedString _textOneFound;
-        [Tooltip("닮은 얼굴들 가운데 고르기 전의 안내")]
-        [SerializeField] private LocalizedString _textChooseFace;
-        [Tooltip("다른 사람의 얼굴을 고른 뒤의 안내")]
-        [SerializeField] private LocalizedString _textOtherFace;
 
         [Header("눈 주인의 기사를 찾는 날의 문구")]
         [Tooltip("사진을 넣기 전의 안내")]
@@ -123,8 +119,8 @@ namespace EyeMaze
         [Header("찾은 기사")]
         [Tooltip("오늘의 눈으로 찾는 날에 나오는, 사람을 고르지 않는 기사들. 오래된 것부터 넣는다")]
         [SerializeField] private GameObject[] _plainArticles = new GameObject[0];
-        [Tooltip("오늘의 눈으로 찾는 날에 기사보다 먼저 나오는 닮은 얼굴들")]
-        [SerializeField] private FaceLineup _lineup;
+        [Tooltip("오늘의 눈으로 찾은 첫 기사의 사진에서 눈 주인의 얼굴을 거울 속 얼굴과 대조하는 부품")]
+        [SerializeField] private FaceMatch _faceMatch;
         [Tooltip("눈 주인을 찾는 날에 나오는, 사진 속 문신을 눈 사진과 대조하는 기사")]
         [SerializeField] private TattooMatch _ownerArticle;
         [Tooltip("눈 주인을 찾는 날에 나오는, 눈 주인의 기사와 다른 기사들이 함께 실린 신문 한 면")]
@@ -203,7 +199,7 @@ namespace EyeMaze
             _search.onClick.AddListener(Search);
             _previousArticle.onClick.AddListener(() => TurnArticle(-1));
             _nextArticle.onClick.AddListener(() => TurnArticle(1));
-            _lineup.Changed += Refresh;
+            _faceMatch.Changed += Refresh;
             _ownerArticle.Changed += Refresh;
             _newsPage.Changed += Refresh;
             _crowPage.Changed += Refresh;
@@ -398,7 +394,7 @@ namespace EyeMaze
             Refresh();
         }
 
-        /// <summary>찾은 기사를 step만큼 넘긴다. 마지막 기사를 처음 보면 _readAll을 켜고 한서진의 연락을 예약한다.</summary>
+        /// <summary>찾은 기사를 step만큼 넘긴다. 마지막 기사를 처음 보면 _readAll을 켜고 오세림의 연락을 예약한다.</summary>
         private void TurnArticle(int step)
         {
             _reading += step;
@@ -429,8 +425,7 @@ namespace EyeMaze
             bool faces = Stopped && Case.OnePhoto && !ForOwner && !Empty;
             _none.gameObject.SetActive(Empty);
             _none.text = _textOneNone.GetLocalizedString();
-            _lineup.gameObject.SetActive(faces && !_lineup.Done);
-            ShowPlainArticle(faces && _lineup.Done);
+            ShowPlainArticle(faces);
             _newsPage.gameObject.SetActive(Stopped && ForOwner && Findable && !Astray);
             _otherPage.gameObject.SetActive(Astray);
             _otherPage.AllowBack(!viewing);
@@ -448,11 +443,11 @@ namespace EyeMaze
                 : !Findable ? _textSearching.GetLocalizedString()
                 : ForOwner ? _ownerArticle.Started ? _ownerArticle.StatusFor(_calendar.Today.Identity)
                     : Stopped ? (Astray ? _otherPage : _newsPage).StatusFor(Subject.Name.GetLocalizedString()) : string.Format(_textOwnerSearching.GetLocalizedString(), Subject.Name.GetLocalizedString())
-                : faces && !_lineup.Done ? (_lineup.Missed ? _textOtherFace : _textChooseFace).GetLocalizedString()
+                : faces && !_faceMatch.Done ? _faceMatch.Status()
                 : faces ? string.Format(_textOneFound.GetLocalizedString(), _reading + 1, _plainArticles.Length)
                 : !Stopped ? (Case.OnePhoto ? _textSearching : _textCluesSearching).GetLocalizedString()
                 : _solved ? _textDone.GetLocalizedString() : _clueMatch.Status();
-            _eyes.interactable = Stopped && !_ownerArticle.Busy;
+            _eyes.interactable = Stopped && !_ownerArticle.Busy && !_faceMatch.Busy;
             _eyesLabel.text = (viewing ? _textArticle : Case.OnePhoto ? _textEyes : _textClues).GetLocalizedString();
             if (viewing) ShowEye();
         }
@@ -473,12 +468,12 @@ namespace EyeMaze
             _face.color = found ? Subject?.View ?? Case.FaceView : new Color(shot.Center.x, shot.Center.y, 1f / shot.Zoom, 1f);
         }
 
-        /// <summary>shown이 참이면 _reading 순서의 기사 하나만 보이고, 더 넘길 기사가 있는 쪽의 단추만 누를 수 있게 한다.</summary>
+        /// <summary>shown이 참이면 _reading 순서의 기사 하나만 보이고, 첫 기사에서 얼굴을 대조한 뒤부터 더 넘길 기사가 있는 쪽의 단추만 누를 수 있게 한다.</summary>
         private void ShowPlainArticle(bool shown)
         {
             for (int i = 0; i < _plainArticles.Length; i++) _plainArticles[i].SetActive(shown && i == _reading);
-            _previousArticle.gameObject.SetActive(shown);
-            _nextArticle.gameObject.SetActive(shown);
+            _previousArticle.gameObject.SetActive(shown && _faceMatch.Done);
+            _nextArticle.gameObject.SetActive(shown && _faceMatch.Done);
             _previousArticle.interactable = _reading > 0;
             _nextArticle.interactable = _reading < _plainArticles.Length - 1;
         }

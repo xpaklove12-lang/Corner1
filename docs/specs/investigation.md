@@ -1,6 +1,6 @@
 # 옵토그래퍼와 수사 단말
 
-접두어 `CASE` · 다음 번호 `CASE-96`
+접두어 `CASE` · 다음 번호 `CASE-97`
 
 왼쪽 옵토그래퍼로 눈 퍼즐을 풀면 오른쪽 컴퓨터가 사진을 받는다. 사진으로 시신이 있는 곳을 찾고, 눈과 시신의 단서를 합쳐 눈 주인의 신원을 밝힌다. 메신저와 사진, 지도, 신원 확인은 컴퓨터에서만 한다.
 
@@ -45,7 +45,7 @@ flowchart TD
     E -->|5일차, 강연수의 추궁 CASE-89| Q[경찰 자료 검색 CASE-67]
     Q -->|강연수를 찾음| R[증거 제출 CASE-79]
     R -->|다 보냄, 체포 소식 CASE-74| B1
-    P -->|6일차, 사진을 모두 받음| Q6[어머니의 기사 찾기 CASE-67]
+    P -->|6일차| Q6[어머니의 기사 찾기 CASE-67]
     Q6 -->|마지막 기사까지 봄 CASE-78| V[살아 있는 눈의 주인 CASE-66]
     V --> B2[제7호 쓰기 CASE-71]
     B2 --> Y[종결 기록 고치기 CASE-69]
@@ -315,30 +315,30 @@ flowchart TD
 
 6일차에는 같은 창에서 어머니의 기사를 찾는다.
 
-- 눈 사진 세 장을 모두 받으면 오세림이 연락하고 대화에 "경찰 자료 검색.exe"를 보낸다.
-- 이름이 없는 빈 칸 하나에 눈 사진 폴더의 오늘 사진 가운데 한 장을 끌어 넣고 검색한다. 검색 창이 떠 있고 아직 기사를 찾지 않은 동안에는 눈 사진 폴더에 오늘의 눈만 보이고, 기사를 찾거나 창을 닫거나 내리면 다시 모두 보인다. 눈의 주인을 찾는 검색(CASE-86)도 같아 제6호만 보인다. 거울 사진이면 신문이 넘어가다 멈추고 닮은 얼굴 여섯이 나온다. 같은 사람을 찾으면(CASE-81) 어머니의 기사로 이어진다. 다른 사진이면 신문이 똑같이 끝까지 넘어간 뒤 빈 종이에 "일치하는 자료가 없습니다."가 크게 나온다. "다른 사진 넣기"로 다시 넣을 수 있고 벌은 없다.
+- 5일차에 받은 프로그램이므로 아이콘이 처음부터 바탕 화면에 있다. 오세림은 검색을 쓰라고 연락하지 않고, 플레이어가 스스로 떠올려 쓴다. (2027-01-02 사용자 결정)
+- 눈 사진을 다 받기 전에도 검색할 수 있다. 어머니의 기사를 먼저 끝까지 보면 남은 사진을 모두 받은 뒤에 오세림이 연락한다.
+- 이름이 없는 빈 칸 하나에 눈 사진 폴더의 오늘 사진 가운데 한 장을 끌어 넣고 검색한다. 검색 창이 떠 있고 아직 기사를 찾지 않은 동안에는 눈 사진 폴더에 오늘의 눈만 보이고, 기사를 찾거나 창을 닫거나 내리면 다시 모두 보인다. 눈의 주인을 찾는 검색(CASE-86)도 같아 제6호만 보인다. 거울 사진이면 신문이 넘어가다 어머니의 첫 기사에서 멈추고, 그 사진에서 얼굴을 대조한다(CASE-96). 다른 사진이면 신문이 똑같이 끝까지 넘어간 뒤 빈 종이에 "일치하는 자료가 없습니다."가 크게 나온다. "다른 사진 넣기"로 다시 넣을 수 있고 벌은 없다.
 
-### 같은 얼굴 고르기 (CASE-81)
+### 기사 속 얼굴 대조하기 (CASE-96)
 
-6일차에 거울 사진으로 검색하면 어머니의 기사보다 먼저 옛 신문에 실린 닮은 얼굴 여섯이 나온다. 왼쪽에 크게 나온 거울 속 얼굴과 견주어 같은 사람을 누른다.
+6일차에 거울 사진으로 검색하면 어머니의 첫 기사가 나온다. 기사 사진에서 거울 속 얼굴과 같은 사람을 눌러 눈의 주인을 확인한다.
 
-- 다섯 명은 안경, 머리 모양, 얼굴형 가운데 한 가지가 어머니와 다르다. 이름은 적혀 있지 않다.
-- 틀리면 그 얼굴만 흐려져 다시 누를 수 없고 "다른 사람입니다. 다시 고르십시오."가 나온다. 벌은 없다.
-- 맞으면 그 얼굴이 커졌다가 어머니의 첫 기사로 이어진다(CASE-76). 확정 단추는 없다.
-- 창을 닫았다 열어도 흐려진 얼굴은 그대로다. 고르는 동안에도 눈 사진을 다시 볼 수 있다.
+- 얼굴을 누르면 기사 사진이 얼굴까지 확대되고 거울 속 얼굴이 옆에 나란히 놓인다. "같은 사람입니다."가 나온 뒤 기사로 돌아온다.
+- 대조를 마쳐야 다음 기사로 넘기는 단추가 나온다. 다른 곳을 눌러도 아무 일이 없고 벌도 없다.
 
 ### 어머니의 기사 세 개 (CASE-76)
 
 - 어머니의 기사는 세 개다. 가장 오래된 기사부터 나오고 신문 양옆의 화살표로 넘긴다. 안내에 몇 번째 기사인지 보인다. 마지막 기사에서는 어머니가 한쪽 눈에 안대를 하고 있다.
-- 마지막 기사까지 보면 한서진이 연락한다(CASE-78).
+- 마지막 기사까지 보면 오세림이 연락한다(CASE-78).
 
 ### 새로 온 눈의 주인 (CASE-66)
 
 6일차에는 시신이 아니라 살아 있는 사람을 찾는다. 강연수는 전날 체포되어 대화 상대에 회색으로 남고 누를 수 없다.
 
 - 플레이어가 발령받기 전에 온 눈이 누구의 것이냐고 묻고, 오세림이 추출이 끝났다며 망막 파일을 보낸다. 사진은 붉은 방, 거울을 보는 여자, 누워서 올려다본 수술등 세 장이다. 붉은 방의 줄에는 주하민이 강연수를 멀리서 몰래 찍은 사진이 걸려 있고, 얼굴은 보이지 않는다. 눈 판독은 앞날과 같고, 사진을 지도에 대조하는 일은 없다(CASE-78).
-- 어머니의 기사를 마지막까지 보면 한서진이 본부 앞에서 채순덕을 만났다고 알리고 열쇠 사진을 보낸다. 이어서 채순덕의 말을 옮겨 적어 보낸다. 채순덕은 몰래 수술해 주는 곳에서 눈을 떼었고, 그 눈을 본부로 보낸 사람은 오세림이라고 말한다.
-- 그 말이 끝나면 오세림이 새 눈의 진실과 붉은 글을 심은 까닭을 털어놓고 사과한 뒤 종결 기록을 보내고, 안구 기록 제7호가 저절로 열린다. 대화 도중 메신저를 닫거나 언어를 바꿔도 멈춘 곳에서 이어진다.
+- 어머니의 기사를 마지막까지 보면 오세림이 눈의 주인을 찾았는지 묻는다. 플레이어가 주하민의 어머니라고 답하면, 오세림은 채순덕이 살아 있고 몰래 수술해 주는 곳에서 스스로 눈을 떼었으며 그 눈을 자기가 상자에 넣었다고 털어놓는다.
+- 이어서 주하민이 까마귀로 몰린 까닭과 붉은 글을 심은 까닭을 말하고 사과한 뒤 종결 기록을 보내고, 안구 기록 제7호가 저절로 열린다. 대화 도중 메신저를 닫거나 언어를 바꿔도 멈춘 곳에서 이어진다.
+- 6일차에는 한서진의 연락과 소지품이 없다.
 - 검안 정보와 실종자 조회가 없고 신원 확인 아이콘도 나오지 않는다.
 
 ### 지도와 출동이 없는 마지막 날 (CASE-78)
@@ -346,7 +346,7 @@ flowchart TD
 6일차에는 수사 지도가 열리지 않고 수사팀을 보내지 않는다. 헛걸음이 없으므로 수사에서 제외되는 일도 없다.
 
 - 사진 창에는 지도로 가는 단추와 미리보기 지도가 없다. 사진을 모두 받으면 아래 단추가 "닫기"로 바뀌고 누르면 사진 창이 닫힌다.
-- 어머니의 기사를 마지막까지 보면 배경 음악이 잦아들고 한서진의 연락이 온다.
+- 어머니의 기사를 마지막까지 보면 배경 음악이 잦아들고 오세림의 연락이 온다.
 
 ### 눈 사진으로 안구 기록 쓰기 (CASE-71)
 
@@ -368,7 +368,7 @@ flowchart TD
 
 - 까마귀의 이름 "주하민"을 누르면 "강연수"로, 주하민의 "피의자"를 누르면 "피해자"로 바뀐다. 옛 글에 줄이 그어지고 새 글이 한 글자씩 적힌다. 틀리는 선택은 없다.
 - 안구 기록 제7호를 저장하기 전에는 고칠 수 없고 "제7호를 먼저 채우십시오."가 나온다.
-- 두 곳을 모두 고쳐야 "기록 저장"이 나온다. 저장하면 게시판에 채순덕의 카드가 "생존"으로 걸리고 주하민의 카드에 적힌 "피의자"가 "피해자"로 바뀐다. 이어서 한서진이 어머니의 마지막 말을 전한 뒤 하루가 끝난다.
+- 두 곳을 모두 고쳐야 "기록 저장"이 나온다. 저장하면 게시판에 채순덕의 카드가 "생존"으로 걸리고 주하민의 카드에 적힌 "피의자"가 "피해자"로 바뀐다. 이어서 오세림이 어머니의 마지막 말을 전한 뒤 하루가 끝난다.
 
 ### 수사팀 파견과 수색 결과 (CASE-07)
 
@@ -469,7 +469,7 @@ flowchart TD
 - 2001년 2월 2일 면에는 사진이 있는 기사 다섯 개가 실려 있고, 비슷한 것이 이 면에 있다고만 알려 준다. 사진을 누르면 그 기사가 크게 나오고 "신문 전체 보기"로 면에 돌아온다. 크게 본 사진에서 찾는 것이 아닌 곳을 누르면 누른 자리에 빨간 X만 잠깐 뜬다. 다른 사람의 꽃무늬 셔츠와 사진관의 의자도 마찬가지다. 눈의 주인은 문신을 눌러야 밝혀진다.
 - 사진관 기사 속 시신의 문신을 누르면 기사 사진이 그 문신까지 확대되고, 확대된 자리에 기사의 문신이 또렷하게 떠오른 뒤 눈 사진이 옆에 나온다. 기사의 문신을 본뜬 선이 눈 사진으로 옮겨 가 겹치고, "같은 문신입니다."와 "제6호 눈의 주인: 주하민"이 차례로 적힌 뒤 신원 기록표가 뜬다. 게시판의 카드에는 이름과 함께 "피의자"가 적힌다.
 - 확정하면 강연수가 데이터베이스 접속을 추궁하는 연락이 온다(CASE-89). 주하민의 검안서와 유품은 강연수가 증거를 물은 뒤에 한서진이 함께 보낸다(CASE-88). 요청은 그날 아침 플레이어의 이름으로 왔다. 요청한 사람이 오세림이라는 것은 6일차에 밝혀진다.
-- 문신은 어머니의 자수를 본뜬 물망초 한 줄기다. 꽃 하나는 꽃잎이 하나 빠져 있다. 6일차의 거울 속 어머니의 카디건과 열쇠 밑의 손수건에 같은 꽃이 수놓여 있고, 글로는 알려 주지 않는다.
+- 문신은 어머니의 자수를 본뜬 물망초 한 줄기다. 꽃 하나는 꽃잎이 하나 빠져 있다. 6일차의 거울 속 어머니의 카디건에 같은 꽃이 수놓여 있고, 글로는 알려 주지 않는다.
 - 이 날에는 신원 확인 아이콘이 나오지 않는다.
 - 까마귀의 단서로 찾는 검색(CASE-67)을 시작할 때 같은 창의 칸과 기사를 비우고 창을 처음 크기로 되돌린다.
 
@@ -698,6 +698,10 @@ flowchart TD
 
 ## 레거시
 
+### 같은 얼굴 고르기 (CASE-81)
+
+기사 속 얼굴 대조하기(CASE-96)가 대신한다. 6일차에 옛 신문의 닮은 얼굴 여섯 가운데 거울 속 얼굴과 같은 사람을 고르던 방식이다.
+
 ### 손목시계로 눈의 주인 밝히기 (CASE-84)
 
 기사와 문신으로 눈의 주인 밝히기(CASE-86)가 대신한다. 유품의 손목시계에 눈 사진을 끌어다 놓아 같은 시계임을 밝히던 방식이다.
@@ -824,7 +828,7 @@ flowchart TD
 | CASE-74 | `ArchiveCase`의 Arrest Talk, `CaseMessenger.FinishArchive`, `CaseMessenger.DimPartner`, `CaseDay.EndsWithTalk` |
 | CASE-79 | `SubmissionWindow`, `DoorPressure`, `ArchiveCase`의 Press Lines, Knock Lines, Pound Lines, `CaseDesktop.BeginSubmission`, `CaseMessenger.Press`, `MessageAlert.Piling`, `DayTransition.Shade`, `증거 제출 창.prefab` |
 | CASE-80 | `EyePhotoWindow`, `EyePhotoFile`, `CaseDesktop.OpenEyePhotos`, `눈 사진 창.prefab` |
-| CASE-81 | `FaceLineup`, `ArchiveWindow.Refresh`, `ArchiveFace1.jpg`부터 `ArchiveFace6.jpg` |
+| CASE-96 | `FaceMatch`, `ArchiveWindow.ShowPlainArticle`, `경찰 자료 검색 창.prefab` |
 | CASE-82 | `HeightRuler`, `HeightLine`, `CaseDay.Figure`, `사진 분석 창.prefab`의 신장 재기 |
 | CASE-83 | `CaseDay.Shot.ShowsCrow`, `BoatHoist.jpg`, `BenchCarousel.jpg`, `DarkroomFigure.jpg` |
 | CASE-77 | `WantedList.NoMatch`, `WantedWindow.FinishLookup`, `CaseMessenger.FinishWithoutMatch`, `CaseDay.FindsCrow`, `ArchiveCase.Montage` |
@@ -835,8 +839,8 @@ flowchart TD
 | CASE-87 | `EvidenceReader.KeepClue`, `PhotoDrop`, `CaseDesktop.KeepClue`, `WantedWindow.MontageKept`, `CaseDay.Clue`, `EyePhotoWindow`, `까마귀 사진 창.prefab` |
 | CASE-88 | `BelongingItem`, `CaseDay.Exchange.Proof`, `WantedTalk.Offer`, `CaseMessenger.OnDrop`, `CaseChatLog.Photo`, `DesktopComparison.PlaceProof` |
 | CASE-89 | `ArchiveCase.PartnerTalk`, `CaseMessenger.ContinueAfterIdentity`, `CaseMessenger.FinishArchive`, `CaseDesktop.WriteLastRecord` |
-| CASE-66 | `ClosingCase`, `CaseMessenger.MeetOwner`, `CaseDay.PartnerAbsent` |
-| CASE-78 | `CaseDay.UsesMap`, `CaseMessenger.FinishArticle`, `ClosingCase.MeetTalk`, `PhotoInvestigation`, `EvidenceReader.Confirm` |
+| CASE-66 | `ClosingCase`, `ClosingCase.Confession`, `CaseDay.PartnerAbsent` |
+| CASE-78 | `CaseDay.UsesMap`, `CaseMessenger.FinishArticle`, `PhotoInvestigation`, `EvidenceReader.Confirm` |
 | CASE-71 | `EyeRecordWindow`, `EyeRecordWindow.Rewrite`, `RecordPhoto`, `EyeRecord.ReportOf`, `CaseDesktop.BeginRecords`, `안구 기록 창.prefab` |
 | CASE-69 | `ClosingRecordWindow`, `CaseMessenger.FinishRecord`, `IdentityWindow.PinToday`, `종결 기록 창.prefab` |
 | CASE-06 | `PhotoInvestigation.RefreshSearch`, `MapCandidates.AdvancePreview` |

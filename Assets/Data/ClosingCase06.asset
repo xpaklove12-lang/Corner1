@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e52c672895dac74bb59e1bf028d9ad0, type: 3}
   m_Name: ClosingCase06
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.ClosingCase
-  _meetTalk:
+  _confession:
   - _message:
       m_TableReference:
         m_TableCollectionName: GUID:c6ef18652fcf021e6ec53aa6627746e6
       m_TableEntryReference:
-        m_KeyId: 613300000000208
+        m_KeyId: 613300000000420
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
@@ -26,17 +26,16 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: GUID:c6ef18652fcf021e6ec53aa6627746e6
       m_TableEntryReference:
-        m_KeyId: 613300000000411
+        m_KeyId: 613300000000421
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-  _ownerTalk:
   - _message:
       m_TableReference:
         m_TableCollectionName: GUID:c6ef18652fcf021e6ec53aa6627746e6
       m_TableEntryReference:
-        m_KeyId: 613300000000413
+        m_KeyId: 613300000000422
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
@@ -73,52 +72,6 @@ MonoBehaviour:
         m_TableCollectionName: GUID:c6ef18652fcf021e6ec53aa6627746e6
       m_TableEntryReference:
         m_KeyId: 613300000000417
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _answer:
-      m_TableReference:
-        m_TableCollectionName: GUID:c6ef18652fcf021e6ec53aa6627746e6
-      m_TableEntryReference:
-        m_KeyId: 613300000000418
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-  _ownerLine:
-    m_TableReference:
-      m_TableCollectionName: GUID:c6ef18652fcf021e6ec53aa6627746e6
-    m_TableEntryReference:
-      m_KeyId: 613300000000419
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  _confession:
-  - _message:
-      m_TableReference:
-        m_TableCollectionName: GUID:c6ef18652fcf021e6ec53aa6627746e6
-      m_TableEntryReference:
-        m_KeyId: 613300000000420
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _answer:
-      m_TableReference:
-        m_TableCollectionName: GUID:c6ef18652fcf021e6ec53aa6627746e6
-      m_TableEntryReference:
-        m_KeyId: 613300000000421
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-  - _message:
-      m_TableReference:
-        m_TableCollectionName: GUID:c6ef18652fcf021e6ec53aa6627746e6
-      m_TableEntryReference:
-        m_KeyId: 613300000000422
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0

@@ -23,10 +23,6 @@ MonoBehaviour:
     m_Key: day5.case.brief.file
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000000208
-    m_Key: day6.case.meet.line0
-    m_Metadata:
-      m_Items: []
   - m_Id: 613300000000209
     m_Key: day5.case_lock.survey0
     m_Metadata:
@@ -63,22 +59,6 @@ MonoBehaviour:
     m_Key: day5.case.report2.body
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000000218
-    m_Key: day5.case.belongings.hello
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000219
-    m_Key: day5.case.belonging0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000220
-    m_Key: day5.case.belonging0.front
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000221
-    m_Key: day5.case.belonging0.back
-    m_Metadata:
-      m_Items: []
   - m_Id: 613300000000400
     m_Key: day5.case.mail.body
     m_Metadata:
@@ -107,64 +87,48 @@ MonoBehaviour:
     m_Key: day5.case.red
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000000411
-    m_Key: day6.case.meet.reply0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000413
-    m_Key: day5.case.owner.line0
-    m_Metadata:
-      m_Items: []
   - m_Id: 613300000000414
-    m_Key: day5.case.owner.reply0
+    m_Key: day6.case.confess.reply1
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000415
-    m_Key: day5.case.owner.line1
+    m_Key: day6.case.confess.line2
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000416
-    m_Key: day5.case.owner.reply1
+    m_Key: day6.case.confess.reply2
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000417
-    m_Key: day5.case.owner.line2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000418
-    m_Key: day5.case.owner.reply2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000419
-    m_Key: day5.case.owner.line3
+    m_Key: day6.case.confess.line3
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000420
-    m_Key: day5.case.confess.line0
+    m_Key: day6.case.confess.line0
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000421
-    m_Key: day5.case.confess.reply0
+    m_Key: day6.case.confess.reply0
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000422
-    m_Key: day5.case.confess.line1
+    m_Key: day6.case.confess.line1
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000423
-    m_Key: day5.case.confess.reply1
+    m_Key: day6.case.confess.reply3
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000424
-    m_Key: day5.case.confess.line2
+    m_Key: day6.case.confess.line4
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000425
-    m_Key: day5.case.confess.reply2
+    m_Key: day6.case.confess.reply4
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000426
-    m_Key: day5.case.confess.line3
+    m_Key: day6.case.confess.line5
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000427
@@ -269,10 +233,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613300000001833
     m_Key: day5.case.arrest.line1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001834
-    m_Key: day6.case.archive.call
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001835

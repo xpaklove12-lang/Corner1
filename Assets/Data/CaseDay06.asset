@@ -433,43 +433,6 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-  - _id: case.belongings
-    _title:
-      m_TableReference:
-        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
-      m_TableEntryReference:
-        m_KeyId: 188871687909376
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _file:
-      m_TableReference:
-        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
-      m_TableEntryReference:
-        m_KeyId: 188871729852416
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _body:
-      m_TableReference:
-        m_TableCollectionName: 
-      m_TableEntryReference:
-        m_KeyId: 0
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _message:
-      m_TableReference:
-        m_TableCollectionName: GUID:c6ef18652fcf021e6ec53aa6627746e6
-      m_TableEntryReference:
-        m_KeyId: 613300000000218
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
   - _id: case.closing
     _title:
       m_TableReference:
@@ -1026,36 +989,7 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
-  _belongings:
-  - _name:
-      m_TableReference:
-        m_TableCollectionName: GUID:c6ef18652fcf021e6ec53aa6627746e6
-      m_TableEntryReference:
-        m_KeyId: 613300000000219
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _frontNote:
-      m_TableReference:
-        m_TableCollectionName: GUID:c6ef18652fcf021e6ec53aa6627746e6
-      m_TableEntryReference:
-        m_KeyId: 613300000000220
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _backNote:
-      m_TableReference:
-        m_TableCollectionName: GUID:c6ef18652fcf021e6ec53aa6627746e6
-      m_TableEntryReference:
-        m_KeyId: 613300000000221
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _front: {fileID: 2800000, guid: 11446f1c69c545df8f2c7c718e9f1691, type: 3}
-    _back: {fileID: 2800000, guid: b8d4760fa11f42ebbb60a897a716bf33, type: 3}
+  _belongings: []
   _belongingsDelay: 20
   _apps: 4
   _wantedTalk: []

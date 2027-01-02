@@ -26,13 +26,6 @@ MonoBehaviour:
     m_Localized: Retina 0617.opt
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000000208
-    m_Localized: 'The mother from that article is outside headquarters.
-
-      She''s
-      wearing an eyepatch over one eye.'
-    m_Metadata:
-      m_Items: []
   - m_Id: 613300000000209
     m_Localized: "The whole room is red. Water drips from paper hung on a line.\nSeveral sheets show the same man, taken from far away."
     m_Metadata:
@@ -75,29 +68,6 @@ MonoBehaviour:
   - m_Id: 613300000000217
     m_Localized: Lying down, looking up at a round light. Someone in a mask stands
       close by. There is a box by the feet.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000218
-    m_Localized: 'Yes. Chae Sundeok, 63, in good health.
-
-      She''s holding a
-      key.
-
-      She says it''s to her son''s photo studio.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000219
-    m_Localized: Tagged key
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000220
-    m_Localized: The tag reads "Saebit Photo Studio".
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000221
-    m_Localized: 'The tag reads "Back door".
-
-      The writing is faded from handling.'
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000400
@@ -144,77 +114,32 @@ MonoBehaviour:
     m_Localized: Please look at my son.
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000000411
-    m_Localized: Is she Ju Hamin's mother?
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000413
-    m_Localized: 'She has something to say. These are her words.
-
-      "That eye
-      is mine. I had it removed at a place that operates in secret."'
-    m_Metadata:
-      m_Items: []
   - m_Id: 613300000000414
-    m_Localized: Who sent that eye to headquarters?
+    m_Localized: "Why did that eye come to headquarters?"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000415
-    m_Localized: '"Oh Serim, from the Reading Room."
-
-      "I asked her to make
-      it look like the Crow was back."
-
-      "It was the only way they would look
-      at Hamin''s case again."'
+    m_Localized: "I put it in the box.\nShe asked me to make it look like the Crow was back.\nIt was the only way to reopen her son's case."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000416
-    m_Localized: Why was your son accused of being the Crow?
+    m_Localized: "Why was Ju Hamin accused of being the Crow?"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000417
-    m_Localized: '"Hamin had been secretly photographing a detective."
-
-      "That
-      night he never came home from his studio."
-
-      "The next day the police
-      went to arrest him, and he was already dead."'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000418
-    m_Localized: Who took the pictures in the red room?
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000000419
-    m_Localized: '"Hamin did."
-
-      "He said that detective was the Crow. Even
-      I didn''t believe him."
-
-      "That''s why Hamin is dead."'
+    m_Localized: "He suspected Kang Yeonsu and was secretly photographing him.\nThose are the pictures hanging in the red room.\nKang Yeonsu killed him and buried the case in a single day."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000420
-    m_Localized: 'So you''ve met her.
-
-      The Crow didn''t send the new eye. I
-      put it in the box.'
+    m_Localized: "Did you find out whose eye it is?"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000421
-    m_Localized: Why did you do that?
+    m_Localized: "Ju Hamin's mother.\nIn the last article, she's wearing an eyepatch over one eye."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000422
-    m_Localized: 'Kang Yeonsu buried last year''s case in a single day.
-
-      I
-      suspected him from then on. I built the Optographer to find the real killer.
-
-      But
-      the case could only be reopened if the Crow came back.'
+    m_Localized: "Yes. Her name is Chae Sundeok. She's alive.\nShe chose to have the eye removed, at a place that operates in secret."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000423
@@ -222,10 +147,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000424
-    m_Localized: Yes. I had to know whether you were on Kang Yeonsu's side. If you
-      had given him the clues, he would have hidden them and buried the case again.
-      I also requested Ju Hamin's information. I used your name. I'm sorry I frightened
-      you.
+    m_Localized: "Yes. I had to know whether you were on Kang Yeonsu's side.\nI also requested Ju Hamin's information. I used your name.\nI'm sorry I frightened you."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000425
@@ -376,13 +298,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613300000001833
     m_Localized: He didn't say a word.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001834
-    m_Localized: 'I''m sending you the police archive search program again.
-
-      Try
-      the photo that shows a face.'
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001835

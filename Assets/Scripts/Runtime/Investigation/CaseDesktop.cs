@@ -202,11 +202,12 @@ namespace EyeMaze
             _terminal.SetActive(true);
         }
 
-        /// <summary>오늘 켜는 추가 기능 가운데 전화번호부는 소지품을 받은 뒤에, 수배자 조회와 경찰 자료 검색, 증거 제출은 동료가 보낸 프로그램을 한 번 실행한 뒤에만 아이콘을 보인다. 까마귀 폴더는 사진이 들어 있을 때만 보인다. 신원을 확정하지 않거나 유품으로 밝히는 날과 시범에는 실종자 조회를 숨기고, 그 프로그램을 받는 날에는 실행한 뒤에 보인다. 오늘의 사건과 받은 파일을 읽어 아이콘을 켜거나 끈다.</summary>
+        /// <summary>오늘 켜는 추가 기능 가운데 전화번호부는 소지품을 받은 뒤에, 수배자 조회와 경찰 자료 검색, 증거 제출은 동료가 보낸 프로그램을 한 번 실행한 뒤에만 아이콘을 보인다. 오늘의 눈으로 기사를 찾는 날에는 전날 받은 경찰 자료 검색을 처음부터 보인다. 까마귀 폴더는 사진이 들어 있을 때만 보인다. 신원을 확정하지 않거나 유품으로 밝히는 날과 시범에는 실종자 조회를 숨기고, 그 프로그램을 받는 날에는 실행한 뒤에 보인다. 오늘의 사건과 받은 파일을 읽어 아이콘을 켜거나 끈다.</summary>
         internal void RefreshApps()
         {
             DesktopApps ready = DesktopApps.None;
             if (_messenger.BelongingsReceived) ready |= DesktopApps.PhoneBook;
+            if (_reader.Today.FindsArticle) ready |= DesktopApps.Archive;
             ready |= _launched;
             foreach (AppIcon icon in _appIcons) icon.Show(_reader.Today.Apps & ready);
             _crowIcon.SetActive(_crowPhotos.HasPhotos);

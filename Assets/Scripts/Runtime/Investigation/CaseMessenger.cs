@@ -199,7 +199,7 @@ namespace EyeMaze
         void OnDestroy()
         {
             _reader.PhotoReceived -= ReceiveFirstContact;
-            _reader.PhotoReceived -= OfferArticle;
+            _reader.PhotoReceived -= FinishArticle;
             _reader.PhotoReceived -= OfferPracticeEnd;
             _reader.PhotoReceived -= OfferAnalysis;
         }
@@ -301,7 +301,6 @@ namespace EyeMaze
             _input.SetTextWithoutNotify("");
             ShowReplyBox(false);
             if (_reader.Today.SendsFieldReport) _reader.PhotoReceived += ReceiveFirstContact;
-            if (_reader.Today.FindsArticle) _reader.PhotoReceived += OfferArticle;
             if (_reader.Today.Practice) _reader.PhotoReceived += OfferPracticeEnd;
             if (_reader.Today.TeachesAnalysis) _reader.PhotoReceived += OfferAnalysis;
         }
@@ -331,14 +330,6 @@ namespace EyeMaze
         {
             BringToFront();
             SelectContact(ReadingRoom);
-        }
-
-        /// <summary>오늘의 눈 사진을 다 받으면 오세림의 연락을 한 번만 예약하고, 그 말을 다 읽으면 경찰 자료 검색 아이콘을 내놓는다.</summary>
-        private void OfferArticle()
-        {
-            if (!_reader.HasAllPhotos(_reader.Today)) return;
-            _reader.PhotoReceived -= OfferArticle;
-            CallArchive(_reader.Today.Archive);
         }
 
         /// <summary>첫 사진 수신 시 현장팀의 연락을 한 번만 예약하고 사진 수신 구독을 해제한다.</summary>
@@ -683,11 +674,18 @@ namespace EyeMaze
         internal void FinishWithoutMatch(WantedList list) =>
             _wantedTalk.Begin(Partner, _reader, list.MissingTalk, list.MissingLine, FinishWithRecord);
 
-        /// <summary>오늘의 눈으로 찾은 기사를 마지막까지 보면 판독 동안 깔리던 음악을 줄여 끄고, 눈 주인을 만났다는 한서진의 연락을 예약한다.</summary>
+        /// <summary>오늘의 눈으로 찾은 기사를 마지막까지 보면 판독 동안 깔리던 음악을 줄여 끄고, 새 눈의 진실을 털어놓는 오세림과의 대화를 예약한다. 대화가 끝나면 종결 기록을 받는다. 아직 받지 않은 눈 사진이 있으면 모두 받을 때까지 미룬다.</summary>
         internal void FinishArticle()
         {
+            _reader.PhotoReceived -= FinishArticle;
+            if (!_reader.HasAllPhotos(_reader.Today))
+            {
+                _reader.PhotoReceived += FinishArticle;
+                return;
+            }
             InvestigationAmbience.EndMusic();
-            _wantedTalk.Begin(Lab, _reader, _reader.Today.Closing.MeetTalk, new LocalizedString(), MeetOwner);
+            ClosingCase closing = _reader.Today.Closing;
+            _wantedTalk.Begin(ReadingRoom, _reader, closing.Confession, closing.ConfessionLine, OfferClosing);
         }
 
         /// <summary>경찰 자료에서 맞는 사람을 찾은 뒤 archive에 적힌 오세림과의 대화를 예약하고, 이어서 대화에 남긴 프로그램으로 증거를 제출하고 한서진의 체포 소식을 받은 뒤 안구 기록을 쓰고 하루를 마치게 한다.</summary>
@@ -698,19 +696,6 @@ namespace EyeMaze
                 SendProgram(ReadingRoom, SUBMISSION_LINK, () => _desktop.SubmissionProgram);
             });
 
-        /// <summary>살아 있는 눈 주인의 소지품을 한서진에게서 받은 뒤 눈 주인의 말, 오세림의 고백, 종결 기록이 차례로 오게 한다. 할 말은 오늘의 종결 자료에서 읽는다.</summary>
-        private void MeetOwner()
-        {
-            CaseDay day = _reader.Today;
-            ClosingCase closing = day.Closing;
-            ReceiveLines(Lab, day.DocumentOf(CaseFile.BELONGINGS).Message, day, () =>
-            {
-                CompleteTransfer(_threads[Lab], FileOf(day, CaseFile.BELONGINGS));
-                _wantedTalk.Begin(Lab, _reader, closing.OwnerTalk, closing.OwnerLine, () =>
-                    _wantedTalk.Begin(ReadingRoom, _reader, closing.Confession, closing.ConfessionLine, OfferClosing));
-            }, cue: ClockCue.Offer(CaseFile.BELONGINGS));
-        }
-
         /// <summary>오세림의 대화에 종결 기록을 남기고 오늘의 안구 기록을 연다. 안구 기록을 다 채우면 종결 기록을 고칠 수 있게 한다.</summary>
         private void OfferClosing()
         {
@@ -718,11 +703,11 @@ namespace EyeMaze
             _desktop.WriteLastRecord(_desktop.UnlockClosing);
         }
 
-        /// <summary>고친 종결 기록을 저장하면 오늘의 카드를 게시판에 걸고, 한서진의 마지막 말을 받은 뒤 하루를 마치게 한다.</summary>
+        /// <summary>고친 종결 기록을 저장하면 오늘의 카드를 게시판에 걸고, 오세림의 마지막 말을 받은 뒤 하루를 마치게 한다.</summary>
         internal void FinishRecord()
         {
             _identity.PinToday();
-            _wantedTalk.Begin(Lab, _reader, System.Array.Empty<CaseDay.Exchange>(), _reader.Today.Closing.LastLine, FinishClosing);
+            _wantedTalk.Begin(ReadingRoom, _reader, System.Array.Empty<CaseDay.Exchange>(), _reader.Today.Closing.LastLine, FinishClosing);
         }
 
         /// <summary>보던 창을 그대로 둔 채 연락처 번호 index의 말 key를 예약한다. 첫 줄은 바로 오고 나머지는 그 대화를 보는 동안 온다. 수신이 끝나면 complete를 실행한다.</summary>

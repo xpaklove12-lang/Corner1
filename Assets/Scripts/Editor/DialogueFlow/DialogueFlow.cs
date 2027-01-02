@@ -225,16 +225,12 @@ namespace EyeMaze
             Line($"{speaker}  ·  수신 {lines.arraySize + 1}", "WantedTalk.Begin", _closing.FindProperty(last));
         }
 
-        /// <summary>발견 보고 뒤에 이어지는 눈 주인의 말, 오세림의 고백, 기록 저장 뒤의 말을 순서대로 추가한다.</summary>
+        /// <summary>눈 주인의 기사를 찾은 뒤에 이어지는 오세림의 고백, 기록 저장 뒤의 말을 순서대로 추가한다.</summary>
         private void MeetOwner()
         {
-            Line("한서진  ·  소지품 도착", CHAT + "MeetOwner", Document("case.belongings", "_message"), cue: ClockCue.Offer("case.belongings"));
-            _stage = CaseStage.AutopsyReceived;
-            TimeNode();
-            ClosingTalk("한서진", "_ownerTalk", "_ownerLine");
             ClosingTalk("오세림", "_confession", "_confessionLine");
             Line("안구 기록과 종결 기록 저장", CHAT + "FinishRecord");
-            Line("한서진  ·  마지막 말", CHAT + "FinishRecord", _closing.FindProperty("_lastLine"));
+            Line("오세림  ·  마지막 말", CHAT + "FinishRecord", _closing.FindProperty("_lastLine"));
         }
 
         /// <summary>기사로 눈 주인을 찾는 날에 자료 search를 알리는 오세림의 말과, 신원을 밝힌 뒤 강연수의 물음, 한서진의 자료 도착, 소지품으로 반박하는 말을 순서대로 추가한다.</summary>

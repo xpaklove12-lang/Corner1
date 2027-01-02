@@ -1238,11 +1238,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002510
-    m_Localized: Six similar faces found. Select the same person.
+    m_Localized: "Find the face from the mirror in the article photo and select it."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002511
-    m_Localized: Not the same person. Select again.
+    m_Localized: "It's the same person."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002710
