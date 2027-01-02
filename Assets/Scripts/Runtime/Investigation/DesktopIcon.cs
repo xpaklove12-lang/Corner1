@@ -126,10 +126,16 @@ namespace EyeMaze
         private void MoveToFree(Vector2 cell)
         {
             // 위로 올라가며 빈 칸을 찾고, 그 열이 다 찼으면 왼쪽 열의 맨 아래부터 찾는다.
+            float step = -_cellSize.x;
+            bool fromBottom = false;
             while (IsTaken(cell))
             {
                 cell.y += _cellSize.y;
-                if (cell.y > _firstCell.y + 1f) cell = NearestCell(new Vector2(cell.x - _cellSize.x, -_area.y));
+                if (cell.y <= _firstCell.y + 1f) continue;
+                // 첫 열까지 맨 아래부터 다 찼으면 오른쪽 열로 넘어가 같은 칸을 되풀이하지 않는다.
+                if (fromBottom && cell.x < _firstCell.x + 1f) step = _cellSize.x;
+                fromBottom = true;
+                cell = NearestCell(new Vector2(cell.x + step, -_desktop.rect.height));
             }
             _home = cell;
             _rect.anchoredPosition = _home;
