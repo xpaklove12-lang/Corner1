@@ -1213,7 +1213,7 @@ MonoBehaviour:
         _focusSeconds: 0.5
         _glare: 0.75
         _holdSeconds: 0.85
-      - _center: {x: 0.776, y: 0.3103}
+      - _center: {x: 0.5208, y: 0.21}
         _size: 0.5
         _pullSeconds: 0
         _closeSeconds: 0.1
@@ -1222,7 +1222,7 @@ MonoBehaviour:
         _focusSeconds: 0.35
         _glare: 0.35
         _holdSeconds: 0.9
-      - _center: {x: 0.5208, y: 0.21}
+      - _center: {x: 0.275, y: 0.24}
         _size: 0.5
         _pullSeconds: 0
         _closeSeconds: 0.23
@@ -1230,9 +1230,9 @@ MonoBehaviour:
         _openSeconds: 0.42
         _focusSeconds: 0.4
         _glare: 0.35
-        _holdSeconds: 0.8
-      - _center: {x: 0.6068, y: 0.5}
-        _size: 1
+        _holdSeconds: 1.2
+      - _center: {x: 0.42, y: 0.382}
+        _size: 0.8
         _pullSeconds: 1.4
         _closeSeconds: 0
         _shutSeconds: 0
