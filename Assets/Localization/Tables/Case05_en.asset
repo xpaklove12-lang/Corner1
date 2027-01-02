@@ -34,10 +34,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000209
-    m_Localized: 'The whole room is red. Water drips from paper hung on a line.
-
-      Every
-      sheet shows the same building.'
+    m_Localized: "The whole room is red. Water drips from paper hung on a line.\nSeveral sheets show the same man, taken from far away."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000210
@@ -59,8 +56,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000213
-    m_Localized: A red lamp lights the room. Paper hangs from a line, dripping water.
-      Every sheet shows the same building.
+    m_Localized: "A red lamp lights the room. Paper hangs from a line, dripping water. Several sheets show the same man, taken from far away."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000214
