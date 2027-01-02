@@ -135,7 +135,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000421
-    m_Localized: "Ju Hamin's mother.\nIn the last article, she's wearing an eyepatch over one eye."
+    m_Localized: "Ju Hamin's mother.\nIn the last article, she has gauze taped over one eye."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000422
@@ -319,7 +319,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002313
-    m_Localized: "The mother of Ju Hamin, outside headquarters for a sixteenth month, came with a patch over one eye. She did not answer when asked how she hurt it."
+    m_Localized: "The mother of Ju Hamin, outside headquarters for a sixteenth month, came with gauze taped over one eye. She did not answer when asked how she hurt it."
     m_Metadata:
       m_Items: []
   references:
