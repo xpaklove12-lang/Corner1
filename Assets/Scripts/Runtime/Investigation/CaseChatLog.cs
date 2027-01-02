@@ -96,14 +96,13 @@ namespace EyeMaze
             _placedAt = _scroll.content.anchoredPosition.y;
         }
 
-        /// <summary>답장 또는 보고 영역에 필요한 bottom만큼 여백을 두고, 새 폭에서 전체 대화에 필요한 높이를 반환한다.</summary>
-        internal float FitArea(float bottom)
+        /// <summary>답장 또는 보고 영역에 bottom만큼 여백을 두고 남은 공간에 맞춰 대화와 스크롤 위치를 갱신한다.</summary>
+        internal void FitArea(float bottom)
         {
             RectTransform area = (RectTransform)_scroll.transform;
             if (!Mathf.Approximately(area.offsetMin.y, bottom))
                 area.offsetMin = new Vector2(area.offsetMin.x, bottom);
             if (area.rect.size != _size || area.rect.size != _drawnSize) Refit(area.rect.size);
-            return _scroll.content.rect.height + bottom - area.offsetMax.y;
         }
 
         /// <summary>창 크기가 바뀌어도 되찾을 수 있게 지금 맨 위에 보이는 글자와 끝을 읽는 중인지를 기억한다.</summary>

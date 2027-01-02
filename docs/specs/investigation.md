@@ -59,7 +59,7 @@ flowchart TD
 
 옵토그래퍼에 접근하면 기판의 두 냉각 팬이 각자의 중심축으로 가속하고, 책상이나 단말로 돌아가면 서서히 멈춘다. 각 팬의 분당 회전 수와 방향, 공통 가속·감속 시간을 인스펙터에서 정한다. 본체와 기판은 수사실 조명 아래에서 URP용 색상, 노멀, 금속도와 평활도를 반영한다. [모델과 텍스처를 갱신하는 절차](../art/optographer-painter.md)를 따른다.
 
-수사 장비와 창에서 쓰는 키보드 단축키는 한 곳에서 관리한다. 진행과 확인에는 Enter 또는 숫자패드 Enter를 쓴다. 한 번의 확인 입력은 한 단계에만 적용한다. Space는 진행에 사용하지 않는다.
+수사 장비와 창에서 쓰는 키보드 단축키는 한 곳에서 관리한다. 진행과 확인에는 Enter 또는 숫자패드 Enter를 쓴다. 한 번의 확인 입력은 한 단계에만 적용한다. Space는 진행에 사용하지 않는다. Unity 에디터 재생 중에는 Enter 또는 숫자패드 Enter로 눈의 데이터 변환(CASE-91), 기억과 조사 글(CASE-19), 붉은 글(CASE-70), 시신 발견·헛걸음·수사 제외 장면(CASE-90)을 한 단계씩 넘길 수 있다. 이때 처음 보는 영상도 넘길 수 있고 시청 완료 기록은 남지 않는다. 빌드에서는 각 기능의 기존 입력 규칙을 따른다.
 
 앉은 수사관이 책상과 장비의 정면을 본다. 책상 위에 옵토그래퍼와 CRT 컴퓨터가 떨어져 있다. 수사실을 열면 착석 위치에서 모니터의 화면 보호기가 보인다. 옵토그래퍼는 홍채 퍼즐 전용으로 렌즈 아래에는 선택 버튼과 회전 다이얼만 있다.
 
@@ -69,7 +69,7 @@ flowchart TD
 - 망막 파일을 열거나 사진 확인 후 다음 판을 받으면 카메라가 실제 렌즈로 다가간다. 눈금 링이 돌면서 조리개가 중앙부터 열려 홍채와 광선이 드러난다. 처음 보는 눈이면 눈이 숫자로 바뀌는 장면을 먼저 거친다(CASE-91). 조리개가 열리면 별도 확인 없이 고리를 조작한다. 이때 A는 첫 입력부터 고리를 돌린다.
 - 판독과 사진 확인을 마친 눈에 다시 진입하면 조리개가 열리고 첫 판에서 재판독한다. 이전 사진, 수색 결과와 확정한 신원은 남는다. 링의 검은 눈금은 금속 본체와 따로 빛을 받아 반사광 아래에서도 구분된다.
 - Esc로 직접 축소하면 장비 구도를 유지한다. 렌즈 클릭이나 A, Enter로 다시 확대해도 고리 각도가 유지된다. 수동 확대에 쓴 키는 놓은 뒤부터 회전에 쓴다.
-- Unity 에디터에서만 렌즈를 확대한 뒤 홍채 퍼즐을 푸는 동안 F1로 현재 판을 완료할 수 있다. 사진은 정답을 맞혔을 때와 똑같이 받는다.
+- Unity 에디터에서만 렌즈를 확대한 뒤 홍채 퍼즐을 푸는 동안 F1로 연 수사 명령 목록에서 "현재 판 완료"를 누를 수 있다(DBG-02). 사진은 정답을 맞혔을 때와 똑같이 받는다.
 - 컴퓨터에는 판독으로 바로 가는 아이콘이 없다. 책상의 장비로 가거나 메신저에서 망막 파일을 연다.
 - 선택 키와 W/S로 고리를 고르고, 다이얼과 A/D로 회전한다. 민트색 고리가 선택 상태를 표시한다. 전자 광선은 표적에 닿으면 제 색 그대로 굵고 밝아지고 끝에서 빛이 일렁인다. 모든 표적을 맞춘 채 고리를 놓아 판이 풀리면 표적부터 민트색으로 바뀌고, 민트색이 빛을 거슬러 발사점까지 번진다. 방향키와 렌즈 드래그, 휠도 쓸 수 있다. R로 현재 판을 초기화한다. 마지막 판을 마친 뒤 다시 시작해도 수집 이력이 유지된다.
 - 지금 사건은 세 판이다. 두 광선, 세 광선을 차례로 연결한 뒤 삼각 프리즘에서 갈라진 빛의 색을 맞춘다. 남겨 둔 세 판은 갈라지는 각도가 다른 프리즘 판, 굴절 벽 판, 프리즘에서 나온 빛을 굴절시키는 판이다.
@@ -534,7 +534,8 @@ flowchart TD
 - 제목 표시줄 오른쪽의 가운데 단추를 누르면 작업 표시줄 위의 바탕 화면을 채운다. 단추가 겹친 사각형으로 바뀌고 다시 누르면 원래 크기와 위치로 돌아온다. 내용이 바뀐 경우에는 복원한 너비에서 기존 자동 높이 규칙을 적용한다.
 - 최대화한 창은 이동과 테두리 조절을 잠그고 모서리 빗금을 숨긴다. 최소화 후 다시 표시하면 최대화를 유지한다. 닫고 다시 열면 최대화 이전의 일반 창으로 돌아온다.
 - 기록 열람, 메모장, 메신저는 새 너비에 맞춰 글 줄을 다시 나누고, 높이만큼 더 많거나 적은 줄을 보인다. 메신저는 마지막 줄을 보고 있었으면 계속 마지막 줄을, 지난 대화를 읽고 있었으면 맨 위에 보이던 글을 그대로 보인다.
-- 메신저, 수사 사진, 수사 지도와 실종자 조회는 글자 크기를 유지한 채 현재 창 너비에 맞춰 내용을 배치한다. 필요한 만큼 창 높이를 맞추고 작업 표시줄과 화면 위쪽 경계에 닿으면 본문을 스크롤한다. 사용자가 직접 높이를 정했거나 비교 배치 중이면 정해진 높이를 우선한다. 창 너비만 조절하면 자동 높이를 유지한다.
+- 메신저는 메시지가 늘거나 답장 칸이 나타나고 사라져도 창 높이를 유지한다. 대화가 길면 창 안에서 스크롤한다.
+- 수사 사진, 수사 지도와 실종자 조회는 글자 크기를 유지한 채 현재 창 너비에 맞춰 내용을 배치한다. 필요한 만큼 창 높이를 맞추고 작업 표시줄과 화면 위쪽 경계에 닿으면 본문을 스크롤한다. 사용자가 직접 높이를 정했거나 비교 배치 중이면 정해진 높이를 우선한다. 창 너비만 조절하면 자동 높이를 유지한다.
 - 메신저는 폭 740 미만이거나 높이 340 미만일 때 연락처를 위쪽 탭으로 바꾼다. 출동 보고 중에는 좁은 창의 연락처 탭을 접고 아래쪽에 회신과 파견 단추를 둔다.
 - 수사 사진은 폭 740 이상에서 사진과 조사 글을 좌우에 놓고, 더 좁으면 위아래로 놓는다. 사진의 비율을 지키고 사진 이동과 진행 단추는 스크롤 영역 밖에 둔다.
 - 수사 지도는 처음에 화면 절반보다 작게 열린다. 검색이 끝나면 지도의 윗선과 크기를 유지하며 창의 아랫변만 내린다. 작업 표시줄에 닿으면 필요한 만큼 창을 위로 옮긴다.
@@ -858,7 +859,7 @@ flowchart TD
 | CASE-21 | `MapWindowLayout.ShowCandidates`, `MapCandidates.FitMap`, `MapCandidates.RevealSelection`, `CandidateWindowLayout.Place`, `Scrollbar.prefab` |
 | CASE-22 | `CaseDesktop.ToggleDesktop`, `DesktopTaskbar.RefreshLabels`, `TaskbarHint.SetAction`, `작업 표시줄.prefab`, `CaseDesktop.OpenSearchWindows`, `DesktopComparison.PlaceInitialMap`, `DesktopComparison.Arrange`, `DesktopWindow.Bind`, `DesktopWindow.SetFront`, `DesktopTitleBar.Bind` |
 | CASE-23 | `DesktopIcon.OnEndDrag`, `DesktopIcon.BringInside` |
-| CASE-39 | `DesktopTitleBar.ToggleMaximize`, `DesktopResizer.SetMaximized`, `MapWindowLayout.Arrange`, `DesktopComparison.Bind`, `DesktopResizer.FitContentHeight`, `DesktopFrames.Store`, `DesktopComparison.Allocate`, `PhotoWindowLayout.Arrange`, `DesktopResizer.OnDrag`, `DesktopResizer.CursorAt`, `CaseChatLog.Refit`, `CompactWindowLayout.SetCompact`, `BelongingsWindow.Show`, `DesktopResizer.FitCell`, `DesktopTitleBar.KeepVisible` |
+| CASE-39 | `DesktopTitleBar.ToggleMaximize`, `DesktopResizer.SetMaximized`, `MapWindowLayout.Arrange`, `DesktopComparison.Bind`, `DesktopResizer.FitContentHeight`, `DesktopFrames.Store`, `DesktopComparison.Allocate`, `PhotoWindowLayout.Arrange`, `DesktopResizer.OnDrag`, `DesktopResizer.CursorAt`, `MessengerLayout.Arrange`, `CaseChatLog.Refit`, `CompactWindowLayout.SetCompact`, `BelongingsWindow.Show`, `DesktopResizer.FitCell`, `DesktopTitleBar.KeepVisible` |
 | CASE-40 | `DesktopVolume.Toggle`, `CrtSlider.OnDrag`, `SoundVolume.ToggleMute` |
 | CASE-41 | `MailWindow.Receive`, `CaseCalendar.DaysSoFar`, `MailWindow.FitList` |
 | CASE-43 | `IrisLens`, `IrisBeamStage.Dye`, `IrisPainter.Marble` |

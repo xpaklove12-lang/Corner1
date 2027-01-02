@@ -14,6 +14,7 @@ namespace EyeMaze
         private readonly Dictionary<TMP_Text, string> _shown = new();
         private bool _dirty;
         protected DesktopResizer Resizer => _resizer;
+        protected virtual bool FitHeightToContent => true;
         internal virtual float? MinimumHeight => null;
 
         protected virtual void OnEnable()
@@ -49,7 +50,7 @@ namespace EyeMaze
             RectTransform window = (RectTransform)transform;
             Rect rect = window.rect;
             float desired = Arrange(rect.width, rect.height);
-            if (_resizer.FitContentHeight(desired))
+            if (FitHeightToContent && _resizer.FitContentHeight(desired))
             {
                 _dirty = false;
                 Arrange(window.rect.width, window.rect.height);

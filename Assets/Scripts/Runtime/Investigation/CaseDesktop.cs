@@ -124,6 +124,18 @@ namespace EyeMaze
         private CaseFile Profile => new CaseFile(Day, CaseFile.PROFILE, false);
         internal MessageAlert Alert => _alert;
         internal CaseDay Day => _reader.Day;
+#if UNITY_EDITOR
+        internal enum SkipTarget { Puzzle, Photos, Report }
+
+        private bool _skipping;
+        internal bool CanSkip => !_skipping && !OptionsWindow.Showing && !_messenger.InBriefing &&
+            !_messenger.Filming && !_reader.ShowingGlimpse && !_reader.Searching && !_identity.Busy;
+        internal bool CanSkipPuzzle => Day.Plates > 0 && !_reader.HasAllPhotos(Day) && !_reader.SiteFound;
+        internal bool CanSkipSearch => _reader.Today.UsesMap && !_reader.SiteFound &&
+            (!_reader.Today.TeachesAnalysis || _reader.AnalysisTaught);
+        internal bool SearchByArticle => _reader.MapCase.NamedByArticle;
+
+#endif
         /// <summary>실종자 조회를 쓸 수 있는지. 프로그램을 받는 날에는 받은 것을 실행한 뒤부터 쓴다</summary>
         private bool IdentityInstalled => _identityLaunched || !_reader.Today.SendsIdentityProgram;
         /// <summary>대화에 적는 실종자 조회 프로그램의 파일 이름</summary>
@@ -152,6 +164,57 @@ namespace EyeMaze
         /// <summary>window가 같은 수사 기록을 공유하는 사진 창이나 지도 창인지 반환한다.</summary>
         private bool IsEvidence(DesktopWindow window) =>
             window == _photoWindow || window == _mapWindow;
+
+#if UNITY_EDITOR
+        /// <summary>선택한 target까지 현재 수사를 진행한다. 단말 이동과 인계 중에는 중복 실행을 막는다.</summary>
+        internal IEnumerator SkipTo(SkipTarget target)
+        {
+            if (!CanSkip) yield break;
+            _skipping = true;
+            try
+            {
+                yield return null;
+                EnterComputer();
+                float deadline = Time.realtimeSinceStartup + 10f;
+                while (!_station.DesktopReady)
+                {
+                    if (Time.realtimeSinceStartup > deadline) yield break;
+                    yield return null;
+                }
+                if (!_saver.Woken) _saver.Wake();
+                if (_handover.Pending) OpenMessenger();
+                while (_handover.Pending)
+                {
+                    if (Time.realtimeSinceStartup > deadline) yield break;
+                    _handover.SkipHandoverStep();
+                    yield return null;
+                }
+                if (target == SkipTarget.Puzzle)
+                {
+                    OpenScope();
+                    yield break;
+                }
+
+                CloseEvidence();
+                _reader.CollectRemainingPhotos();
+                if (target == SkipTarget.Photos)
+                {
+                    _reader.Begin();
+                    yield break;
+                }
+                if (!CanSkipSearch) yield break;
+                InvestigationAmbience.EndMusic();
+                _reader.SkipSearch();
+                OpenMessenger();
+                if (SearchByArticle) _messenger.OfferOwnerSearch();
+                else _messenger.OfferAutopsy();
+            }
+            finally
+            {
+                _skipping = false;
+            }
+        }
+#endif
 
         void Awake()
         {

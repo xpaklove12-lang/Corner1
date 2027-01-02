@@ -229,13 +229,7 @@ namespace EyeMaze
             if (ProfileReceived)
             {
                 if (_elapsed < _receiveSeconds) return;
-                _reader.ApplyCue(Day, ClockCue.FINISH);
-                _preview.SetActive(false);
-                _previewTask.SetActive(false);
-                _display.SetActive(true);
-                _controls.blocksRaycasts = true;
-                _desktop.UpdateDocument();
-                _messenger.FinishHandover();
+                FinishHandover();
                 _desktop.Open(-1);
                 return;
             }
@@ -244,5 +238,37 @@ namespace EyeMaze
             GameSound.Play(SoundCue.ChatSend);
             ReceivePage();
         }
+
+        /// <summary>현재 사건의 인계를 닫고 단말 조작과 사진 수신을 시작한다.</summary>
+        private void FinishHandover()
+        {
+            _reader.ApplyCue(Day, ClockCue.FINISH);
+            _preview.SetActive(false);
+            _previewTask.SetActive(false);
+            _display.SetActive(true);
+            _controls.blocksRaycasts = true;
+            _desktop.UpdateDocument();
+            _messenger.FinishHandover();
+        }
+
+#if UNITY_EDITOR
+        /// <summary>현재 인계 대화를 한 단계 진행하고 망막 파일을 받으면 전송을 끝내 단말을 연다.</summary>
+        internal void SkipHandoverStep()
+        {
+            Connect();
+            if (!ProfileReceived)
+            {
+                if (Called || _messenger.AwayFromHandover) _messenger.OpenCaller();
+                Advance();
+                return;
+            }
+            if (ReceivingLens)
+            {
+                _elapsed = _receiveSeconds;
+                _messenger.UpdateLensTransfer(1f);
+            }
+            FinishHandover();
+        }
+#endif
     }
 }

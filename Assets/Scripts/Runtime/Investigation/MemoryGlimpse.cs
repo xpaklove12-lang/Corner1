@@ -139,6 +139,13 @@ namespace EyeMaze
 
         void Update()
         {
+#if UNITY_EDITOR
+            if ((Holding || _leaving) && !OptionsWindow.BlocksInput && GameInputManager.TryConsumeConfirm())
+            {
+                Stop();
+                return;
+            }
+#endif
             if (_leaving)
             {
                 ShowLeaving();
