@@ -271,6 +271,9 @@ namespace EyeMaze
         /// <summary>사건 day에서 받은 사진 수를 반환한다.</summary>
         internal int PhotosOf(CaseDay day) => _cases.Of(day).Photos;
 
+        /// <summary>지난 사건이거나 오늘 받은 순서에 포함되는 사진 entry이면 참을 반환한다.</summary>
+        internal bool HasReceived(EyePhotoCatalog.Entry entry) => _calendar.IsPast(entry.Day) || entry.Number <= PhotosOf(entry.Day);
+
         /// <summary>사건 day에서 마지막으로 적용한 시각 또는 시작 일시를 반환한다. 지도를 함께 쓰는 날에는 모든 눈의 시각이 같다.</summary>
         internal System.DateTime ClockOf(CaseDay day) => _outings.Of(_calendar.MapCaseOf(day)).Clock ?? day.StartTime;
 

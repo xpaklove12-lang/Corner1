@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace EyeMaze
 {
-    /// <summary>눈 사진 폴더에 놓인 사진 한 장. 누른 것을 폴더에 알리고, 끌면 원본은 두고 복사본이 마우스를 따라간다.</summary>
+    /// <summary>주요 단서 폴더에 놓인 단서 그림 한 장. 누른 것을 폴더에 알리고, 끌면 원본은 두고 복사본이 마우스를 따라간다.</summary>
     [RequireComponent(typeof(Button))]
     public sealed class EyePhotoFile : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
     {
@@ -20,9 +20,6 @@ namespace EyeMaze
 
         /// <summary>폴더의 사진 목록에서 이 사진의 번호</summary>
         internal int Photo { get; private set; }
-        /// <summary>지금 보이는 눈 사진. 단서 그림을 보이면 null이다</summary>
-        internal CaseDay.Shot Shot { get; private set; }
-
         void Awake()
         {
             GetComponent<Button>().onClick.AddListener(() => Clicked?.Invoke(this));
@@ -30,19 +27,10 @@ namespace EyeMaze
 
         void OnDisable() => Finish();
 
-        /// <summary>눈 사진 shot을 판독 사진과 같은 자리와 배율로 보이고 shot과 목록의 번호 photo를 저장한다.</summary>
-        internal void Show(CaseDay.Shot shot, int photo)
-        {
-            Photo = photo;
-            Shot = shot;
-            shot.Print(_picture);
-        }
-
-        /// <summary>눈 사진 shot에서 얻은 단서 그림을 보이고 목록의 번호 photo를 저장한다. 눈 사진과 구별되게 Shot은 비운다.</summary>
+        /// <summary>눈 사진 shot에서 얻은 단서 그림을 보이고 목록의 번호 photo를 저장한다.</summary>
         internal void ShowClue(CaseDay.Shot shot, int photo)
         {
             Photo = photo;
-            Shot = null;
             shot.PrintClue(_picture);
         }
 
