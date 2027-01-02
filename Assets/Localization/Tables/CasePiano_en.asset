@@ -96,7 +96,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002013
-    m_Localized: Photo 01 / No location clue
+    m_Localized: "Photo 01 / Pianos are kept here"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002014
@@ -108,10 +108,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002016
-    m_Localized: 'Pressing a single piano key on an auditorium stage.
-
-      Every
-      seat is empty.'
+    m_Localized: "Pressing a single key on a dusty piano.\nUnfinished pianos stand behind it."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002017
@@ -129,12 +126,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002019
-    m_Localized: The piano in the auditorium
+    m_Localized: "The dusty piano"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002020
-    m_Localized: A school auditorium stage. A finger presses one key of an open piano.
-      Every seat is empty.
+    m_Localized: "A wide workshop. A finger presses one key of a dusty piano. Unfinished pianos stand in rows behind it."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002021
@@ -204,9 +200,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002037
-    m_Localized: "01-0114 \xB7 Found [date]\nLocation   [facility]\nSex & age   Male,
-      est. 52\u201360 (tooth wear)\nEst. death   Night of Jan 13, 2001\nCause   Ligature
-      strangulation (homicide)\nFindings   Old burn scar on back of right hand"
+    m_Localized: "01-0114 \u00B7 Found [date]\nLocation   [facility]\nSex & age   Male, est. 52\u201360 (tooth wear)\nEst. death   Night of Jan 13, 2001\nCause   Ligature strangulation (homicide)\nFindings   Calluses on right palm"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002038
@@ -214,104 +208,55 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002039
-    m_Localized: Mark<indent=2.6em>Burn scar, back of right hand</indent>
+    m_Localized: "Hand<indent=3em>Right hand calluses</indent>"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002040
-    m_Localized: 'We finished examining his belongings.
-
-      There were four items
-      in the inner pocket.
-
-      I''m sending the photos and forensic notes.'
+    m_Localized: "We finished examining his belongings.\nThere were two items in the inner pocket.\nI'm sending the photos and forensic notes."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002041
-    m_Localized: Sheet music
+    m_Localized: "Board markers"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002042
-    m_Localized: 'A page of piano music.
-
-      "Slowly" is written in pencil.'
+    m_Localized: "Three board markers: red, green, and black."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002043
-    m_Localized: '"For Minji to practice"'
+    m_Localized: "Only two of them have handwriting.\n\"Red\", \"Green\""
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002044
-    m_Localized: Planner page
+    m_Localized: "Cleaning area checklist"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002045
-    m_Localized: '"Sat, Jan 13
-
-      2:00 Hwabong Elementary hall / 5:00 Minji''s"'
+    m_Localized: "\"Hwabong Piano, Sat, Jan 13\nStairs \u25CB / Restrooms \u00D7\"\n\"Done in green, not done in red\""
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002046
-    m_Localized: Blank.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002047
-    m_Localized: Hearing aid
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002048
-    m_Localized: 'One small hearing aid.
-
-      It is still in its box.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002049
-    m_Localized: 'A receipt is stuck to the box.
-
-      "January 12"'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002050
-    m_Localized: Letter
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002051
-    m_Localized: '"Teacher, I can play with both hands now."'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002052
-    m_Localized: 'A piano drawn in crayon.
-
-      It is signed "Minji".'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002053
-    m_Localized: Slowly
+    m_Localized: "Blank."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002054
-    m_Localized: Sat, Jan 13
+    m_Localized: "Sat, Jan 13"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002055
-    m_Localized: '2:00 Hwabong Elem. hall
-
-      5:00 Minji''s'
+    m_Localized: "Stairs\nRestrooms"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002056
-    m_Localized: Jan 12
+    m_Localized: "Green"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002057
-    m_Localized: 'Teacher,
-
-      I can play with
-
-      both hands now.'
+    m_Localized: "Hwabong Piano"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002058
-    m_Localized: Minji
+    m_Localized: "Done in green, not done in red"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002059
@@ -334,23 +279,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002063
-    m_Localized: "Shin Jaehong, a piano teacher, was killed by the Crow in the closed Hwabong Piano Factory.\nHe was strangled in the empty building. The eye the Crow took reached the Hwabong Fire Station the next day.\nHe never once wore the hearing aid he had bought the day before."
+    m_Localized: "Shin Jaehong, a cleaner, was killed by the Crow in the closed Hwabong Piano Factory.\nHe was strangled in the empty building. The eye the Crow took reached the Hwabong Fire Station the next day.\nThe restrooms he was assigned to clean were never finished."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002070
-    m_Localized: Piano teacher
+    m_Localized: "Piano teacher"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002071
-    m_Localized: Kindergarten teacher
+    m_Localized: "Cleaner"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002072
-    m_Localized: Music shop owner
+    m_Localized: "Restaurant owner"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002073
-    m_Localized: School caretaker
+    m_Localized: "Bus driver"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002074
@@ -362,27 +307,27 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002076
-    m_Localized: Kindergarten
+    m_Localized: "Cleaning company"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002077
-    m_Localized: Music shop
+    m_Localized: "Hospital"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002078
-    m_Localized: Moving company
+    m_Localized: "Subway station"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002079
-    m_Localized: Home lessons
+    m_Localized: "Department store"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002080
-    m_Localized: Has a burn scar on the back of the right hand.
+    m_Localized: "Has red-green color blindness."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002081
-    m_Localized: Has a burn scar on the back of the left hand.
+    m_Localized: "Has asthma."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002082
@@ -390,171 +335,167 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002083
-    m_Localized: Shin Jaehong
+    m_Localized: "Shin Jaehong"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002084
-    m_Localized: Went out to work on January 13 and never came back. Lately he was
-      slow to answer when called.
+    m_Localized: "Went out to work on January 13 and never came back."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002085
-    m_Localized: Kwon Osik
+    m_Localized: "Bae Incheol"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002086
-    m_Localized: Went fishing on January 12 and never came back.
+    m_Localized: "Finished work on January 13, left, and has not been heard from since."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002087
-    m_Localized: Ma Jincheol
+    m_Localized: "Shim Woojin"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002088
-    m_Localized: Lost contact after he went out to work on January 13.
+    m_Localized: "Never came home after finishing his lessons."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002089
-    m_Localized: Guk Seungmo
+    m_Localized: "Do Sangmun"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002090
-    m_Localized: Lost contact after a phone call from home on the evening of January
-      13. His hearing was so sharp that small sounds woke him.
+    m_Localized: "Left on January 13 to catch the first bus and never came back."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002091
-    m_Localized: Byeon Changu
+    m_Localized: "Woo Gyeongtae"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002092
-    m_Localized: He drove off, and only his car was found in a parking lot.
+    m_Localized: "Did not come home on payday."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002093
-    m_Localized: Bong Taesu
+    m_Localized: "Seo Gwangho"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002094
-    m_Localized: He stepped out while unpacking in his new home and never returned.
+    m_Localized: "Went to look at a new home and has not been heard from since."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002095
-    m_Localized: Eo Yunja
+    m_Localized: "Na Sunja"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002096
-    m_Localized: Said she was going to the market and has not been in touch since.
+    m_Localized: "Left for work at dawn but never arrived."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002097
-    m_Localized: Gal Myeongsun
+    m_Localized: "Ham Okbun"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002098
-    m_Localized: She called to say she was on the bus, but nobody saw her get off.
+    m_Localized: "Said she was going to the market and never came back."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002099
-    m_Localized: Maeng Dosik
+    m_Localized: "Im Chunsik"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002100
-    m_Localized: He did not show up on the day of his hospital visit.
+    m_Localized: "Went out to work on January 13 and never came back."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002101
-    m_Localized: Ye Byeonghun
+    m_Localized: "Pyo Gilsu"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002102
-    m_Localized: He has not returned for three days, leaving his things in his room.
+    m_Localized: "Left his things in his room and has been gone for three days."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002103
-    m_Localized: So Yeonggil
+    m_Localized: "Joo Byeongho"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002104
-    m_Localized: Went to lock up the school and never came home.
+    m_Localized: "Did not show up on the day of his hospital visit."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002105
-    m_Localized: Bang Inseok
+    m_Localized: "Cha Yeongran"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002106
-    m_Localized: Unloaded his cargo and never returned to the company.
+    m_Localized: "Went to meet a friend and has not been heard from since."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002107
-    m_Localized: Pi Sanggeun
+    m_Localized: "Song Mangi"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002108
-    m_Localized: Went out after lunch and never returned to the workshop.
+    m_Localized: "Went out after lunch and never came back."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002109
-    m_Localized: Seonu Gyeong
+    m_Localized: "Noh Taegeun"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002110
-    m_Localized: Lost contact after her Saturday lessons.
+    m_Localized: "Went to buy wood and has not been in touch."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002111
-    m_Localized: Pyeon Jisu
+    m_Localized: "Yoo Jeonghui"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002112
-    m_Localized: We were going to see a movie, but she never came.
+    m_Localized: "Vanished, leaving the shop open."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002113
-    m_Localized: Yong Hanbyeol
+    m_Localized: "Ha Jongsu"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002114
-    m_Localized: Said she was taking the last bus but never came home.
+    m_Localized: "Went to the dawn market and never came back."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002115
-    m_Localized: Bin Jaegu
+    m_Localized: "Moon Migyeong"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002116
-    m_Localized: He vanished, leaving the shop open.
+    m_Localized: "Never showed up for a movie with a friend."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002117
-    m_Localized: Gyeon Mira
+    m_Localized: "Baek Dohyeon"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002118
-    m_Localized: Went to pick up stock and never came back.
+    m_Localized: "Has not answered the phone for three days."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002119
-    m_Localized: Ra Jongpil
+    m_Localized: "Gil Hyeonju"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002120
-    m_Localized: Went out for early exercise and never came back.
+    m_Localized: "Went to see the sea on her day off and has not been heard from since."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002121
-    m_Localized: Mo Sanggil
+    m_Localized: "Jin Seokgu"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002122
-    m_Localized: Has not answered the phone for three days.
+    m_Localized: "Went out for dawn exercise and never came back."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002190
-    m_Localized: 'For Minji
-
-      to practice'
+    m_Localized: "Red"
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002200
@@ -594,6 +535,22 @@ MonoBehaviour:
     m_Localized: 'Then you were mistaken.
 
       That''s enough for today.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002208
+    m_Localized: "Restaurant"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002209
+    m_Localized: "Bus company"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002210
+    m_Localized: "Has diabetes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002211
+    m_Localized: "Hard of hearing in the left ear."
     m_Metadata:
       m_Items: []
   references:

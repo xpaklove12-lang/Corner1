@@ -1779,64 +1779,6 @@ MonoBehaviour:
       m_LocalVariables: []
     _front: {fileID: 2800000, guid: 7f9cf78069d8ab4419b754ed434b92c2, type: 3}
     _back: {fileID: 2800000, guid: 63cab2b729388a34a98c145d89b35e4d, type: 3}
-  - _name:
-      m_TableReference:
-        m_TableCollectionName: GUID:2741d4e53447a6640958270bdcd7c9e8
-      m_TableEntryReference:
-        m_KeyId: 613300000002047
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _frontNote:
-      m_TableReference:
-        m_TableCollectionName: GUID:2741d4e53447a6640958270bdcd7c9e8
-      m_TableEntryReference:
-        m_KeyId: 613300000002048
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _backNote:
-      m_TableReference:
-        m_TableCollectionName: GUID:2741d4e53447a6640958270bdcd7c9e8
-      m_TableEntryReference:
-        m_KeyId: 613300000002049
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _front: {fileID: 2800000, guid: 4545ddff358a53348a244039e36bc002, type: 3}
-    _back: {fileID: 2800000, guid: 47a9e3c282eaaca4692e0b1a7b6cecec, type: 3}
-  - _name:
-      m_TableReference:
-        m_TableCollectionName: GUID:2741d4e53447a6640958270bdcd7c9e8
-      m_TableEntryReference:
-        m_KeyId: 613300000002050
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _frontNote:
-      m_TableReference:
-        m_TableCollectionName: GUID:2741d4e53447a6640958270bdcd7c9e8
-      m_TableEntryReference:
-        m_KeyId: 613300000002051
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _backNote:
-      m_TableReference:
-        m_TableCollectionName: GUID:2741d4e53447a6640958270bdcd7c9e8
-      m_TableEntryReference:
-        m_KeyId: 613300000002052
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _front: {fileID: 2800000, guid: 240520f468128a241b0030d1d3675596, type: 3}
-    _back: {fileID: 2800000, guid: 7c6ae3c1f3f8e5b43923c62823650393, type: 3}
   _belongingsDelay: 20
   _apps: 2
   _wantedTalk:

@@ -203,52 +203,24 @@ MonoBehaviour:
     m_Key: day4.piano.belonging1.back
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000002047
-    m_Key: day4.piano.belonging2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002048
-    m_Key: day4.piano.belonging2.front
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002049
-    m_Key: day4.piano.belonging2.back
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002050
-    m_Key: day4.piano.belonging3
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002051
-    m_Key: day4.piano.belonging3.front
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002052
-    m_Key: day4.piano.belonging3.back
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002053
-    m_Key: day4.piano.write.score
-    m_Metadata:
-      m_Items: []
   - m_Id: 613300000002054
     m_Key: day4.piano.write.date
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002055
-    m_Key: day4.piano.write.plan
+    m_Key: day4.piano.write.areas
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002056
-    m_Key: day4.piano.write.receipt
+    m_Key: day4.piano.write.green
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002057
-    m_Key: day4.piano.write.letter
+    m_Key: day4.piano.write.title
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002058
-    m_Key: day4.piano.write.name
+    m_Key: day4.piano.write.rule
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002059
@@ -276,15 +248,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002071
-    m_Key: day4.piano.job.kindergarten
+    m_Key: day4.piano.job.cleaner
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002072
-    m_Key: day4.piano.job.shop
+    m_Key: day4.piano.job.restaurant
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002073
-    m_Key: day4.piano.job.keeper
+    m_Key: day4.piano.job.bus
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002074
@@ -296,27 +268,27 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002076
-    m_Key: day4.piano.work.kindergarten
+    m_Key: day4.piano.work.cleaning
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002077
-    m_Key: day4.piano.work.shop
+    m_Key: day4.piano.work.hospital
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002078
-    m_Key: day4.piano.work.moving
+    m_Key: day4.piano.work.station
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002079
-    m_Key: day4.piano.work.visit
+    m_Key: day4.piano.work.store
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002080
-    m_Key: day4.piano.trait.rburn
+    m_Key: day4.piano.trait.colorblind
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002081
-    m_Key: day4.piano.trait.lburn
+    m_Key: day4.piano.trait.asthma
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002082
@@ -484,7 +456,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002190
-    m_Key: day4.piano.write.scoreback
+    m_Key: day4.piano.write.red
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002200
@@ -517,6 +489,22 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613300000002207
     m_Key: day4.piano.wanted.last
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002208
+    m_Key: day4.piano.work.restaurant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002209
+    m_Key: day4.piano.work.bus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002210
+    m_Key: day4.piano.trait.diabetes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002211
+    m_Key: day4.piano.trait.ear
     m_Metadata:
       m_Items: []
   m_Metadata:
