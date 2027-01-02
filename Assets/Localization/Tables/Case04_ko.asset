@@ -688,6 +688,22 @@ MonoBehaviour:
       \uC5EC\uB294 \uB0A0\uC5D0\uB294 \uC601\uD654\uB97C \uBB34\uB8CC\uB85C \uC0C1\uC601\uD55C\uB2E4."
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000002860
+    m_Localized: "\uBD80\uB7FC\uAC12 \uC791\uB144\uBCF4\uB2E4 \uC62C\uB77C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002861
+    m_Localized: "\uD55C\uD30C\uC5D0 \uC218\uB3C4 \uACC4\uB7C9\uAE30 \uD130\uC838"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002862
+    m_Localized: "\uC218\uB2A5 \uC77C\uC8FC\uC77C \uC55E\uC73C\uB85C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002863
+    m_Localized: "2000\uB144 \uC55E\uB450\uACE0 \uAD00\uACF5\uC11C \uCEF4\uD4E8\uD130 \uC810\uAC80"
+    m_Metadata:
+      m_Items: []
   - m_Id: 613300000002777
     m_Localized: "\uC8FC\uD558\uBBFC\uC740 \uAE4C\uB9C8\uADC0\uAC00 \uC544\uB2C8\uB77C
       \uD53C\uD574\uC790\uC785\uB2C8\uB2E4.\n\uC81C\uB300\uB85C \uC218\uC0AC\uAC00

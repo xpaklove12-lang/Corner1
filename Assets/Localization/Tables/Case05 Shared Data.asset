@@ -271,6 +271,42 @@ MonoBehaviour:
     m_Key: day6.case.archive.last.main
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000002850
+    m_Key: day6.case.archive.first.internet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002851
+    m_Key: day6.case.archive.first.greenhouse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002852
+    m_Key: day6.case.archive.first.video
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002853
+    m_Key: day6.case.archive.airport
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002854
+    m_Key: day6.case.archive.dust
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002855
+    m_Key: day6.case.archive.phone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002856
+    m_Key: day6.case.archive.last.shirts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002857
+    m_Key: day6.case.archive.last.bank
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002858
+    m_Key: day6.case.archive.last.rain
+    m_Metadata:
+      m_Items: []
   - m_Id: 613300000002313
     m_Key: day6.case.archive.last.body
     m_Metadata:

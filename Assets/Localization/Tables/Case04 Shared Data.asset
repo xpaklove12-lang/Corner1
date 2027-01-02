@@ -587,6 +587,22 @@ MonoBehaviour:
     m_Key: day4.case.chairs.theater.body
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000002860
+    m_Key: day4.case.closing.nuts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002861
+    m_Key: day4.case.closing.pipes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002862
+    m_Key: day4.case.chairs.exam
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002863
+    m_Key: day4.case.chairs.computers
+    m_Metadata:
+      m_Items: []
   - m_Id: 613300000002777
     m_Key: day4.case.wanted.reply2
     m_Metadata:

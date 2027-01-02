@@ -318,6 +318,42 @@ MonoBehaviour:
     m_Localized: "Round of 16 tonight, streets turn red"
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000002850
+    m_Localized: "High-speed internet in every home"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002851
+    m_Localized: "Farmers rebuild snow-crushed greenhouses"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002852
+    m_Localized: "Local video shops dwindling"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002853
+    m_Localized: "New airport draws crowds in first two weeks"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002854
+    m_Localized: "Yellow dust all spring, masks sell out"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002855
+    m_Localized: "More schoolchildren carry mobile phones"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002856
+    m_Localized: "Red shirts sell out, queues before dawn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002857
+    m_Localized: "Banks to close Saturdays from next month"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002858
+    m_Localized: "Monsoon nears Jeju"
+    m_Metadata:
+      m_Items: []
   - m_Id: 613300000002313
     m_Localized: "The mother of Ju Hamin, outside headquarters for a sixteenth month, came with gauze taped over one eye. She did not answer when asked how she hurt it."
     m_Metadata:
