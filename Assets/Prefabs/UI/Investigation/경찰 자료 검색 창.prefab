@@ -6827,17 +6827,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1754462962879900391}
-  m_LocalRotation: {x: 0, y: 0, z: 0.1503981, w: 0.9886255}
+  m_LocalRotation: {x: 0, y: 0, z: 0.6260106, w: 0.7798146}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5285495627451928796}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 17.3}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 77.513}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 171, y: 2}
-  m_SizeDelta: {x: 165, y: 132}
+  m_AnchoredPosition: {x: 157.8, y: 3.4}
+  m_SizeDelta: {x: 153.5, y: 122.8}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1756403397010180611
 GameObject:
@@ -30039,7 +30039,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
   m_Material: {fileID: 2100000, guid: fb9c4a2b663ae0b47a33934d439989d2, type: 2}
-  m_Color: {r: 0.255, g: 0.218, b: 0.3058104, a: 1}
+  m_Color: {r: 0.155, g: 0.2241, b: 0.306, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1

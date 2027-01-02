@@ -25993,6 +25993,15 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  _textMontage:
+    m_TableReference:
+      m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
+    m_TableEntryReference:
+      m_KeyId: 613200000000003
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _terminal: {fileID: 767898210}
   _menu: {fileID: 1847210991}
   _clock: {fileID: 2147002377}
@@ -26023,6 +26032,7 @@ MonoBehaviour:
   _eyePhotos: {fileID: 729533159}
   _crowPhotos: {fileID: 1192405574}
   _analysis: {fileID: 982053816}
+  _montage: {fileID: 820693584}
   _crowIcon: {fileID: 1192405573}
   _crowDrop: {fileID: 1192405572}
   _appIcons:
@@ -26393,6 +26403,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6056576881446159451, guid: 5499602f83306f94091b84e46589d5d6, type: 3}
   m_PrefabInstance: {fileID: 818759873}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &820693584 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4682424857503004186, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+  m_PrefabInstance: {fileID: 6814652162629258360}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d80af272bfd18c4dab34adf8069d239, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MontageWindow
 --- !u!1 &822720874
 GameObject:
   m_ObjectHideFlags: 0

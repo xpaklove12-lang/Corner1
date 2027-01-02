@@ -622,12 +622,13 @@ namespace EyeMaze
             }, cue: ClockCue.Offer(id));
         }
 
-        /// <summary>신원을 모두 확정하면 보던 창을 그대로 둔 채, 수배자 조회를 쓰거나 까마귀를 찾는 날에만 강연수와의 대화를 예약한다. 수배자 조회 프로그램은 그 대화의 끝에 받고, 까마귀를 찾는 날에는 이어서 한서진이 증거를 보낸다.</summary>
+        /// <summary>신원을 모두 확정하면 보던 창을 그대로 둔 채, 수배자 조회를 쓰거나 까마귀를 찾거나 강연수와의 대화로 마치는 날에만 그 대화를 예약한다. 수배자 조회 프로그램은 그 대화의 끝에 받고, 까마귀를 찾는 날에는 이어서 한서진이 증거를 보낸다.</summary>
         internal void ContinueAfterIdentity()
         {
             CaseDay today = _reader.Today;
             if (today.UsesWanted) OfferWanted();
             else if (today.FindsCrow) _wantedTalk.Begin(Partner, _reader, today.Archive.PartnerTalk, today.Archive.PartnerLine, OfferOwnerFiles);
+            else if (today.EndsWithPartner) _wantedTalk.Begin(Partner, _reader, today.WantedTalk, today.PartnerLine, FinishWithRecord);
         }
 
         /// <summary>강연수와의 대화를 예약하고 그 끝에 수배자 조회 프로그램을 받게 한다.</summary>
@@ -652,6 +653,10 @@ namespace EyeMaze
                     ReceiveWantedLine(ReadingRoom, archive.MissingLine, () => SendArchive(archive));
                 else SendArchive(archive);
             });
+
+        /// <summary>까마귀의 단서로 맞는 사람을 찾지 못했을 때 archive에 적힌 오세림의 말을 예약한다.</summary>
+        internal void HintArchive(ArchiveCase archive) =>
+            _wantedTalk.Begin(ReadingRoom, _reader, System.Array.Empty<CaseDay.Exchange>(), archive.NoneLine, () => { });
 
         /// <summary>검색 창에 자료 archive를 넘기고, 오늘 처음이면 대화에 검색 프로그램을 남긴 뒤 _archiveSent를 켠다.</summary>
         private void SendArchive(ArchiveCase archive)

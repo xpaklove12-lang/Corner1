@@ -1402,10 +1402,6 @@ MonoBehaviour:
     m_Localized: "Nothing to analyze here."
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000002824
-    m_Localized: "Too dark to analyze."
-    m_Metadata:
-      m_Items: []
   - m_Id: 613300000002780
     m_Localized: 'Possible match found.
 
@@ -1413,6 +1409,22 @@ MonoBehaviour:
       him.
 
       Click a photo to enlarge its article.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002870
+    m_Localized: "It doesn't match the photo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002871
+    m_Localized: "Composite added to Key Clues."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002872
+    m_Localized: "Complete"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002873
+    m_Localized: "There is a cut across the nose."
     m_Metadata:
       m_Items: []
   references:

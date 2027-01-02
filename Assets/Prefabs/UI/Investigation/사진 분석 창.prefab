@@ -412,11 +412,11 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
-  _textDark:
+  _textWound:
     m_TableReference:
       m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
     m_TableEntryReference:
-      m_KeyId: 613300000002824
+      m_KeyId: 613300000002873
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0

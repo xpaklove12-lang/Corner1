@@ -1,3 +1,5 @@
+using System;
+
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Localization;
@@ -21,8 +23,8 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _textRunning;
         [Tooltip("단서가 아닌 곳을 분석한 결과")]
         [SerializeField] private LocalizedString _textNothing;
-        [Tooltip("몽타주로 얼굴을 맞춰야 하는 사진을 분석한 결과")]
-        [SerializeField] private LocalizedString _textDark;
+        [Tooltip("범인의 얼굴에서 상처를 찾은 결과")]
+        [SerializeField] private LocalizedString _textWound;
 
         [Header("사진")]
         [SerializeField] private EvidenceReader _reader;
@@ -56,12 +58,16 @@ namespace EyeMaze
 
         private EyePhotoWindow.Entry Entry => _folder.All[_inserted];
         /// <summary>넣은 사진에서 얻을 단서를 이미 찾았는지</summary>
-        private bool Found => Entry.Shot == Entry.Day.CrowShot && _reader.HasClue(Entry.Day);
-        /// <summary>넣은 사진에서 눌러 찾을 단서가 있는지. 몽타주로 얻는 단서는 여기서 찾지 못한다</summary>
-        private bool Findable => Entry.Shot == Entry.Day.CrowShot && Entry.Shot.Clue.Source != CaseDay.ClueSource.Montage;
+        private bool Found => Entry.Shot.HasWound ? CaseCalendar.WoundFound : Findable && _reader.HasClue(Entry.Day);
+        /// <summary>넣은 사진에서 눌러 찾을 단서나 상처가 있는지</summary>
+        private bool Findable => Entry.Shot.HasWound || Entry.Shot == Entry.Day.CrowShot;
+        /// <summary>넣은 사진에서 단서나 상처가 있는 범위</summary>
+        private Rect Area => Entry.Shot.HasWound ? Entry.Shot.WoundArea : Entry.Shot.Clue.Area;
         /// <summary>넣은 사진을 눌러 분석할 수 있는지</summary>
         private bool Ready => _inserted != NONE && !_scanning && !_measuring && !Found;
         internal DesktopWindow Window => GetComponent<DesktopWindow>();
+        /// <summary>얼굴을 몽타주로 맞춰야 하는 사람을 누르면 그 사진의 눈을 알린다.</summary>
+        internal event Action<CaseDay> MontageAsked;
 
         void Awake()
         {
@@ -117,7 +123,7 @@ namespace EyeMaze
         /// <summary>단서가 있는 곳을 누르면 그 범위를 분석한다.</summary>
         private void ScanClue()
         {
-            if (Ready) Scan(Entry.Shot.Clue.Area, true);
+            if (Ready) Scan(Area, true);
         }
 
         /// <summary>사진 안의 비율로 적힌 범위 area를 훑기 시작한다. 단서가 있는 곳인지 hit을 _hit에 남긴다.</summary>
@@ -132,19 +138,30 @@ namespace EyeMaze
             Refresh();
         }
 
-        /// <summary>훑기를 마치면 단서를 남기거나 키를 재게 하고, 아무것도 없는 곳이면 결과 글만 적는다.</summary>
+        /// <summary>훑기를 마치면 단서를 남기거나 키를 재게 하거나 몽타주를 맞추게 하고, 아무것도 없는 곳이면 결과 글만 적는다.</summary>
         private void FinishScan()
         {
             _scanning = false;
             if (!_hit)
             {
-                bool dark = Entry.Shot == Entry.Day.CrowShot && !Findable;
-                _result = dark ? _textDark : _textNothing;
+                _result = _textNothing;
                 GameSound.Play(SoundCue.LookupFail);
                 Refresh();
                 return;
             }
             GameSound.Play(SoundCue.LookupDone);
+            if (Entry.Shot.HasWound)
+            {
+                _reader.KeepWound(_frame.TransformPoint(_frame.rect.center));
+                Refresh();
+                return;
+            }
+            if (Entry.Shot.Clue.Source == CaseDay.ClueSource.Montage)
+            {
+                Refresh();
+                MontageAsked?.Invoke(Entry.Day);
+                return;
+            }
             if (Entry.Shot.Clue.Source == CaseDay.ClueSource.Height)
             {
                 _measuring = true;
@@ -170,7 +187,7 @@ namespace EyeMaze
         }
 
         /// <summary>넣은 사진과 분석한 정도에 맞춰 사진, 테두리, 키 재는 화면을 보이고 안내를 현재 언어로 적는다.</summary>
-        private void Refresh()
+        internal void Refresh()
         {
             bool inserted = _inserted != NONE;
             _picture.gameObject.SetActive(inserted);
@@ -183,8 +200,8 @@ namespace EyeMaze
             shot.Print(_picture);
             bool found = Found;
             _spot.gameObject.SetActive(Ready && Findable);
-            if (Findable) Surround((RectTransform)_spot.transform, shot.Clue.Area);
-            if (found) Surround(_frame, shot.Clue.Area);
+            if (Findable) Surround((RectTransform)_spot.transform, Area);
+            if (found) Surround(_frame, Area);
             bool height = shot.Figure.Exists && (found || _measuring);
             _frame.gameObject.SetActive(_scanning || (found && !height));
             _sweep.gameObject.SetActive(_scanning);
@@ -193,7 +210,7 @@ namespace EyeMaze
             _status.text = _scanning ? _textRunning.GetLocalizedString()
                 // 키를 재는 동안에는 사진 위에 안내가 나온다.
                 : _measuring ? ""
-                : found ? shot.Clue.Describe()
+                : found ? shot.HasWound ? _textWound.GetLocalizedString() : shot.Clue.Describe()
                 : (_result ?? _textPick).GetLocalizedString();
         }
 

@@ -11,6 +11,8 @@ namespace EyeMaze
     public sealed class CaseCalendar : ScriptableObject
     {
         private const int NOT_STARTED = -1;
+        // 범인의 얼굴에서 상처를 찾은 것을 단서와 함께 저장할 때 쓰는 이름. 사건 번호와 겹치지 않는다.
+        private const string WOUND = "wound";
 
         // 씬을 다시 불러도 남는 오늘의 번호. 제목 화면을 거치지 않았으면 정해지지 않은 상태다.
         private static int _today = NOT_STARTED;
@@ -55,6 +57,8 @@ namespace EyeMaze
         internal bool SharedMap => Today.SharedMap;
         /// <summary>전날 헛걸음한 횟수. 첫날이거나 알 수 없으면 0이다</summary>
         internal int MissesYesterday => _missesYesterday;
+        /// <summary>범인의 얼굴에 새로 난 상처를 찾아 몽타주에 그려 넣었는지</summary>
+        internal static bool WoundFound => _clues.Contains(WOUND);
         internal bool HasNext => OnTrial || Index + 1 < _days.Length;
 
         /// <summary>지금 보는 사건이 바뀌면 알린다.</summary>
@@ -120,6 +124,13 @@ namespace EyeMaze
         /// <summary>눈 day에서 까마귀의 단서를 찾은 것으로 남긴다.</summary>
         internal void KeepClue(CaseDay day) => _clues.Add(day.Number);
 
+        /// <summary>범인의 얼굴에서 상처를 찾은 것으로 남긴다.</summary>
+        internal void KeepWound() => _clues.Add(WOUND);
+
+        /// <summary>오늘까지의 눈 가운데 몽타주를 얻는 눈을 반환한다. 없으면 null이다.</summary>
+        internal CaseDay MontageDay() => DaysSoFar.SelectMany(day => day.Others.Prepend(day))
+            .FirstOrDefault(day => day.CrowShot?.Clue.Source == CaseDay.ClueSource.Montage);
+
         /// <summary>오늘 헛걸음한 횟수에 change를 더한다. 수사를 다시 하면 음수로 되돌린다.</summary>
         internal void CountMisses(int change) => _misses += change;
 
@@ -152,8 +163,6 @@ namespace EyeMaze
             _practiced = index >= 0;
             _debugSession = true;
             _pastCluesKept = false;
-            // 몽타주는 그날에만 저절로 얻으므로, 비우면 까마귀를 찾는 검색을 끝낼 수 없다.
-            _clues.UnionWith(_days.Take(_today).Where(day => day.CrowShot?.Clue.Source == CaseDay.ClueSource.Montage).Select(day => day.Number));
         }
 #endif
 

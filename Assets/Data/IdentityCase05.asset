@@ -141,13 +141,6 @@ MonoBehaviour:
   _ranges:
   - _areas:
     - _shape: 0
-      _center: {x: 6, y: 4.5}
-      _end: {x: 0, y: 0}
-      _radius: 7.6
-      _angle: 70
-      _direction: 0
-  - _areas:
-    - _shape: 0
       _center: {x: 5.2, y: 4.7}
       _end: {x: 0, y: 0}
       _radius: 1
@@ -211,6 +204,13 @@ MonoBehaviour:
       _center: {x: 1.5, y: 7.8}
       _end: {x: 0, y: 0}
       _radius: 0.9
+      _angle: 70
+      _direction: 0
+  - _areas:
+    - _shape: 0
+      _center: {x: 6, y: 4.5}
+      _end: {x: 0, y: 0}
+      _radius: 7.6
       _angle: 70
       _direction: 0
   - _areas:

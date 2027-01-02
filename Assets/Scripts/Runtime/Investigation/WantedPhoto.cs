@@ -45,7 +45,10 @@ namespace EyeMaze
         private bool _started;
         private float _elapsed;
 
-        private WantedList List => _calendar.Today.WantedList;
+        // 몽타주 창이 정한 사진. 정하지 않았으면 오늘의 사진을 쓴다.
+        private WantedList _list;
+
+        private WantedList List => _list ? _list : _calendar.Today.WantedList;
         /// <summary>확대와 가공을 마쳤는지</summary>
         internal bool Ready { get; private set; }
 
@@ -63,6 +66,9 @@ namespace EyeMaze
             _photo.material = _photoMaterial;
             _band.enabled = false;
         }
+
+        /// <summary>창을 처음 열기 전에 확대할 사진이 든 자료 list를 _list에 정한다.</summary>
+        internal void Load(WantedList list) => _list = list;
 
         void OnEnable()
         {

@@ -46,7 +46,7 @@ MonoBehaviour:
   _faceCenter: {x: 0.5, y: 0.5}
   _faceZoom: 1
   _subjects:
-  - _photo: 1
+  - _photo: 2
     _name:
       m_TableReference:
         m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
@@ -56,10 +56,10 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-    _center: {x: 0.255, y: 0.218}
-    _zoom: 2.4
+    _center: {x: 0.165, y: 0.224}
+    _zoom: 3
     _unrelated: 0
-  - _photo: 2
+  - _photo: 1
     _name:
       m_TableReference:
         m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
@@ -69,8 +69,8 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-    _center: {x: 0.5, y: 0.37}
-    _zoom: 2
+    _center: {x: 0.472, y: 0.235}
+    _zoom: 2.4
     _unrelated: 1
   _foundTalk: []
   _foundLine:

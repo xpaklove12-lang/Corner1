@@ -1155,12 +1155,13 @@ MonoBehaviour:
           m_WaitForCompletion: 0
           m_LocalVariables: []
         _picture: {fileID: 2800000, guid: 30c72b89b590413c9bd0237fe62df519, type: 3}
+        _woundedPicture: {fileID: 2800000, guid: 7e497b935b164a269ce2fb6155f4ee64, type: 3}
         _area:
           serializedVersion: 2
-          x: 0
+          x: 0.402
           y: 0
-          width: 0
-          height: 0
+          width: 0.216
+          height: 0.748
       _figure:
         _head: 0
         _feet: 0
@@ -1780,7 +1781,7 @@ MonoBehaviour:
     _front: {fileID: 2800000, guid: 7f9cf78069d8ab4419b754ed434b92c2, type: 3}
     _back: {fileID: 2800000, guid: 63cab2b729388a34a98c145d89b35e4d, type: 3}
   _belongingsDelay: 20
-  _apps: 2
+  _apps: 0
   _wantedTalk:
   - _message:
       m_TableReference:
@@ -1795,29 +1796,20 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: GUID:2741d4e53447a6640958270bdcd7c9e8
       m_TableEntryReference:
-        m_KeyId: 613300000002201
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-  - _message:
-      m_TableReference:
-        m_TableCollectionName: GUID:2741d4e53447a6640958270bdcd7c9e8
-      m_TableEntryReference:
-        m_KeyId: 613300000002202
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _answer:
-      m_TableReference:
-        m_TableCollectionName: GUID:2741d4e53447a6640958270bdcd7c9e8
-      m_TableEntryReference:
         m_KeyId: 613300000002203
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
+  _partnerLine:
+    m_TableReference:
+      m_TableCollectionName: GUID:2741d4e53447a6640958270bdcd7c9e8
+    m_TableEntryReference:
+      m_KeyId: 613300000002874
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _wantedList: {fileID: 11400000, guid: 0068a49386f74078bf4551e9e83388df, type: 2}
   _ownerSearch: {fileID: 0}
   _ownerTalk: []

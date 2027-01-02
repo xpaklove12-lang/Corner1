@@ -553,6 +553,10 @@ MonoBehaviour:
     m_Localized: "Hard of hearing in the left ear."
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000002874
+    m_Localized: "Then that's enough for today."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

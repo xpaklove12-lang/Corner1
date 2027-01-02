@@ -23,21 +23,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800220
-    m_Localized: The dark room
+    m_Localized: "The figure by the cloth"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800221
-    m_Localized: Light comes in under the closed door. Someone holding a camera checks
-      a watch. There is a flower tattoo on the left arm.
+    m_Localized: "A wooden chair stands in front of a hanging cloth, with a lamp on each side. A hooded figure stands next to the chair."
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800222
-    m_Localized: The empty chair by the cloth
+    m_Localized: "The hand with the scissors"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800223
-    m_Localized: A wooden chair stands in front of a hanging cloth. There is a lamp
-      on each side.
+    m_Localized: "The left arm blocks the other person's wrist while the right hand swings scissors. The tip has reached their face. There is a flower tattoo on the left arm."
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800224
@@ -45,9 +43,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800225
-    m_Localized: A hooded figure stands at the door, holding a thin knife in one
-      hand. The light from behind obscures the face. Chemical bottles and shallow
-      trays sit on the shelves.
+    m_Localized: "A hooded figure stands at the door, holding a thin knife in one hand. Scissors lie on the floor. Chemical bottles and shallow trays sit on the shelves."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000001
@@ -149,11 +145,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000014
-    m_Localized: Photo 01 / No location clue
+    m_Localized: "Photo 01    /    Photos are taken here"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000015
-    m_Localized: Photo 02    /    Photos are taken here
+    m_Localized: "Photo 02    /    No location clue"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000016
@@ -161,17 +157,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000017
-    m_Localized: 'The lights in the room are off.
-
-      I''m holding a camera and
-      checking the watch.'
+    m_Localized: "A chair stands in front of a hanging cloth.\nSomeone is standing next to it."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000018
-    m_Localized: 'A chair stands in front of a hanging cloth.
-
-      No one is sitting
-      in it.'
+    m_Localized: "My left arm blocks their wrist.\nI swing scissors with my right hand."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000019
@@ -417,20 +407,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000190
-    m_Localized: "This is Oh Serim from the Reading Room. If Ju Hamin was a victim, the real Crow is someone else. You checked the wanted list against your composite yesterday. Was there no match?"
+    m_Localized: "This is Oh Serim from the Reading Room.\nIf Ju Hamin was a victim, the real Crow is someone else.\nHave you kept the clues you found in the eyes?"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000191
-    m_Localized: No one.
+    m_Localized: "I kept the ones I found."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000192
-    m_Localized: 'The killer may not be a wanted man.
-
-      Put all the Crow clues
-      you collected into the program.
-
-      Find the person who fits every clue.'
+    m_Localized: "Put all the clues into the program.\nFind the person who fits every one."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000195
@@ -438,7 +423,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000196
-    m_Localized: "Kang Yeonsu is the Crow. Kang is on the way here now."
+    m_Localized: "Kang Yeonsu is the Crow.\nThe wound Ju Hamin made is on that face.\nKang is on the way here now."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000197
@@ -759,6 +744,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613100000000406
     m_Localized: Kang Yeonsu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000002875
+    m_Localized: "Nothing came up?\nThen one of the clues must have changed.\nCompare them with today's photos again."
     m_Metadata:
       m_Items: []
   references:

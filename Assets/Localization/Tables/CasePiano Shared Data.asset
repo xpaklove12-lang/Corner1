@@ -507,6 +507,10 @@ MonoBehaviour:
     m_Key: day4.piano.trait.ear
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000002874
+    m_Key: day4.piano.partner.last
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
