@@ -28,7 +28,7 @@ namespace EyeMaze
             using (new GUILayout.VerticalScope(sectionStyle))
             {
                 GUILayout.Label("날짜 이동  ·  선택한 날의 업무 시작");
-                GUILayout.Label("현재 진행은 초기화됩니다. 이동 후에는 자동 저장하지 않습니다.");
+                GUILayout.Label("현재 진행과 찾은 단서는 초기화됩니다. 이동 후에는 자동 저장하지 않습니다.");
                 if (!_calendar || !Application.CanStreamedLevelBeLoaded(SCENE))
                     GUILayout.Label("사건 달력 또는 수사실 씬을 찾을 수 없습니다.");
                 else
@@ -118,9 +118,9 @@ namespace EyeMaze
         }
 
         /// <summary>날짜 index로 달력과 플래그를 초기화하고 수사실을 불러온 뒤 창을 닫도록 참을 반환한다.</summary>
-        private static bool StartDay(int index)
+        private bool StartDay(int index)
         {
-            CaseCalendar.StartDebugDay(index);
+            _calendar.StartDebugDay(index);
             Flags.ResetAll();
             DebugSceneTab.LoadSceneClean(SCENE, -1);
             return true;

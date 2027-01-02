@@ -144,13 +144,16 @@ namespace EyeMaze
         internal IReadOnlyList<CaseDay> DebugDays => _days;
         internal bool HasPractice => _practice != null;
 
-        /// <summary>선택한 날짜 index의 첫 사건으로 옮긴다. 음수는 시범이며 지난 단서를 복원하고 자동 저장은 멈춘다.</summary>
-        internal static void StartDebugDay(int index)
+        /// <summary>선택한 날짜 index의 첫 사건으로 옮긴다. 음수는 시범이다. 지난 날의 단서는 비우고 자동 저장은 멈춘다.</summary>
+        internal void StartDebugDay(int index)
         {
             ResetStatics();
             _today = Mathf.Max(0, index);
             _practiced = index >= 0;
             _debugSession = true;
+            _pastCluesKept = false;
+            // 몽타주는 그날에만 저절로 얻으므로, 비우면 까마귀를 찾는 검색을 끝낼 수 없다.
+            _clues.UnionWith(_days.Take(_today).Where(day => day.CrowShot?.Clue.Source == CaseDay.ClueSource.Montage).Select(day => day.Number));
         }
 #endif
 
