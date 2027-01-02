@@ -43,7 +43,7 @@ namespace EyeMaze
             internal void Show(int number, LocalizedString key, LocalizedString record, LocalizedString searchedLabel, bool chosen, bool searched, bool usable)
             {
                 _row.gameObject.SetActive(true);
-                _name.text = $"{number:00}<pos=42><b>{key.GetLocalizedString()}</b>";
+                _name.text = $"{number}<pos=42><b>{key.GetLocalizedString()}</b>";
                 ShowRecord(record.GetLocalizedString(), searched ? searchedLabel.GetLocalizedString() : "");
                 Color ink = searched ? new Color32(104, 113, 119, 255) : new Color32(32, 46, 66, 255);
                 _name.color = _record.color = _state.color = chosen ? Color.white : ink;
@@ -155,13 +155,19 @@ namespace EyeMaze
 
         [Tooltip("범위를 그리는 구역 한 칸의 점 수")]
         [SerializeField, Range(4, 36)] private int _dotsPerBlock = 24;
-        [Tooltip("첫 범위와 대조 뒤 남은 공통 구역의 색")]
+        [Tooltip("사진 번호 순으로 범위를 펼칠 때 쓰는 색")]
+        [SerializeField] private Color32[] _photoColors =
+        {
+            new Color32(0, 126, 154, 255), new Color32(218, 99, 0, 255),
+            new Color32(111, 68, 202, 255), new Color32(195, 38, 101, 255)
+        };
+        [Tooltip("대조 뒤 남은 공통 구역의 색과 펼치는 중 겹친 부분의 불투명도")]
         [SerializeField] private Color32 _overlapColor = new Color32(0, 150, 255, 180);
-        [Tooltip("새로 펼치는 범위 중 이전 구역 밖에 있는 부분의 색")]
+        [Tooltip("단일 사진 범위의 기본색. 사진별 색이 있으면 알파만 사용한다")]
         [SerializeField] private Color32 _outsideColor = new Color32(0, 150, 255, 75);
         [Tooltip("겹치지 않아 지워지는 순간의 색")]
         [SerializeField] private Color32 _eraseColor = new Color32(90, 90, 105, 170);
-        [Tooltip("범위의 테두리 색")]
+        [Tooltip("공통 구역의 테두리 색")]
         [SerializeField] private Color32 _edgeColor = new Color32(0, 90, 220, 255);
         [Tooltip("테두리의 두께. 구역 한 칸이 1이다")]
         [SerializeField, Min(0f)] private float _edgeWidth = 0.08f;
@@ -184,6 +190,7 @@ namespace EyeMaze
         private Color32[] _dots;
         private Button _hoverTarget;
         private MapPin _hoverPin;
+        private int _hoverPinIndex;
         private Button _hoverRow;
         private string _hoverBlock;
         private string _site;
@@ -300,9 +307,11 @@ namespace EyeMaze
                 foreach (Pin pin in _pins)
                 {
                     if (pin.Block != block || (target != row && target.transform != pin.Target)) continue;
+                    _hoverPin = pin.Large;
+                    _hoverPinIndex = pin.Target.GetSiblingIndex();
+                    pin.Target.SetAsLastSibling();
                     if (target == row)
                     {
-                        _hoverPin = pin.Large;
                         _hoverPin.Hover(true);
                     }
                     else
@@ -317,13 +326,14 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>직전에 가리켰던 핀과 행의 강조를 풀고 선택한 장소의 이름표를 복원한다.</summary>
+        /// <summary>직전에 가리켰던 핀과 행의 강조를 풀고 저장한 핀 순서와 선택한 장소의 이름표를 복원한다.</summary>
         private void ClearHover()
         {
             _hoverTarget = null;
-            if (_hoverPin == null && _hoverRow == null) return;
-            if (_hoverPin != null) _hoverPin.Hover(false);
-            if (_hoverRow != null) _hoverRow.targetGraphic.CrossFadeColor(_hoverRow.colors.normalColor, 0f, true, true);
+            if (_hoverPin == null) return;
+            _hoverPin.transform.SetSiblingIndex(_hoverPinIndex);
+            if (_hoverRow == null) _hoverPin.Hover(false);
+            else _hoverRow.targetGraphic.CrossFadeColor(_hoverRow.colors.normalColor, 0f, true, true);
             _hoverPin = null;
             _hoverRow = null;
             _hoverBlock = null;
@@ -471,7 +481,7 @@ namespace EyeMaze
             else if (Now.Pick == candidate) state = MapPin.State.Picked;
             else if (Now.Searched.Contains(candidate)) state = MapPin.State.Searched;
             // 목록에 이름이 나오는 후보에만 번호를 붙인다.
-            pin.Show(state, placed && Narrowed && !Dropped(candidate) ? NumberOf(candidate).ToString("00") : "", usable);
+            pin.Show(state, placed && Narrowed && !Dropped(candidate) ? NumberOf(candidate).ToString() : "", usable);
         }
 
         /// <summary>뷰포트의 width와 height에 맞춰 전체 지도와 수색 범위, 핀을 같은 좌표로 배치한다.</summary>
@@ -563,14 +573,25 @@ namespace EyeMaze
             _texture.Apply(false);
         }
 
-        /// <summary>board에서 사진 count장을 대조한 뒤 남은 점 dot의 색을 반환한다. 공통 경계는 한 색으로 그리고 선택한 사진의 경계는 굵게 표시한다.</summary>
+        /// <summary>사진 번호 photo의 색을 고르고 경계 여부 edge와 겹침 여부 overlap에 맞춰 불투명도를 적용해 반환한다.</summary>
+        private Color32 PhotoColor(int photo, bool edge, bool overlap)
+        {
+            if (_photoColors.Length == 0) return edge ? _edgeColor : overlap ? _overlapColor : _outsideColor;
+            Color32 tint = _photoColors[photo % _photoColors.Length];
+            if (!edge) tint.a = overlap ? _overlapColor.a : _outsideColor.a;
+            return tint;
+        }
+
+        /// <summary>board에서 사진 count장을 대조한 뒤 남은 점 dot의 색을 반환한다. 첫 장은 사진 색을 쓰고 선택한 사진의 경계는 굵게 표시한다.</summary>
         private Color32 KeptColor(Board board, int dot, int count)
         {
             for (int i = count - 1; i >= 0; i--)
             {
                 int photo = board.Photos[i];
                 float width = photo == board.Selected ? _edgeWidth * 1.7f : _edgeWidth;
-                if (board.Depths[photo][dot] < width) return _edgeColor;
+                bool edge = board.Depths[photo][dot] < width;
+                if (count == 1) return PhotoColor(photo, edge, false);
+                if (edge) return _edgeColor;
             }
             return _overlapColor;
         }
@@ -592,7 +613,9 @@ namespace EyeMaze
             float depth = board.Depths[next][dot];
             bool now = depth >= 0f && board.Orders[next][dot] <= sweep;
             if (!before && !now) return Color.clear;
-            if (now && (count == 0 || before)) return KeptColor(board, dot, count + 1);
+            float width = next == board.Selected ? _edgeWidth * 1.7f : _edgeWidth;
+            if (now && erase <= 0f) return PhotoColor(next, depth < width, before);
+            if (now && before) return KeptColor(board, dot, count + 1);
             if (erase > 0f)
             {
                 // 조각마다 차례가 오면 잠깐 색이 바뀌었다가 사라진다.
@@ -601,7 +624,7 @@ namespace EyeMaze
                 if (left <= ERASE_FLASH) return _eraseColor;
             }
             if (before) return KeptColor(board, dot, count);
-            return depth < _edgeWidth ? _edgeColor : _outsideColor;
+            return PhotoColor(next, depth < width, false);
         }
     }
 }
