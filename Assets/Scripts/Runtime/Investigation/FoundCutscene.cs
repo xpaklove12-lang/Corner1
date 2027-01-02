@@ -127,6 +127,9 @@ namespace EyeMaze
             }
             if (hold) return;
             _time += dt;
+#if UNITY_EDITOR
+            if (_phase != Phase.Return && GameInputManager.TryConsumeConfirm()) _skipped = true;
+#endif
             if (_skippable && _phase != Phase.Return && _hint.ReadHold(dt, _skipHoldSeconds)) _skipped = true;
             if (_skipped && _phase != Phase.Darken && _phase != Phase.Return)
             {

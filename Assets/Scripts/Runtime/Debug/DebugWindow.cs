@@ -1,13 +1,15 @@
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
+#if UNITY_EDITOR
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 namespace EyeMaze
 {
     /// <summary>
-    /// 에디터와 개발 빌드 전용 인게임 디버그 오버레이 창.
-    /// 씬이나 프리팹을 수정하지 않고 실행 시 자동 생성된다. 여는 키는 등록되어 있지 않다.
+    /// 에디터 재생 중 F1으로 여는 인게임 디버그 창.
     /// </summary>
+    [DefaultExecutionOrder(-500)]
     public class DebugWindow : MonoBehaviour
     {
         private const int WINDOW_ID = 948201;
@@ -19,27 +21,26 @@ namespace EyeMaze
         private const float DEFAULT_HEIGHT = 680f;
         private const float MARGIN = 20f;
 
-        private static readonly string[] TAB_NAMES = { "씬 & 흐름", "플래그 & 단서", "대화 & 엔딩" };
+        private static readonly string[] TAB_NAMES = { "진행 스킵", "날짜 이동", "씬 & 흐름" };
 
         private static DebugWindow _instance;
 
+        private readonly DebugInvestigationTab _investigationTab = new DebugInvestigationTab();
         private readonly DebugSceneTab _sceneTab = new DebugSceneTab();
-        private readonly DebugFlagsTab _flagsTab = new DebugFlagsTab();
-        private readonly DebugDialogueTab _dialogueTab = new DebugDialogueTab();
 
         private bool _visible;
         private bool _blockInput = true;
+        private BaseInputModule _blockedModule;
+        private readonly InputAction _toggle = new InputAction(type: InputActionType.Button, binding: "<Keyboard>/f1");
+        private bool _toggleRequested;
         private int _tabIndex;
         private Rect _windowRect = new Rect(MARGIN, MARGIN, DEFAULT_WIDTH, DEFAULT_HEIGHT);
         private Vector2 _scroll;
 
         private GameFlow _flow;
-        private EyeMazeDirector _director;
 
         private GUIStyle _windowStyle;
         private GUIStyle _sectionStyle;
-        private GUIStyle _badgeOnStyle;
-        private GUIStyle _badgeOffStyle;
         private Texture2D _bgTex;
         private Texture2D _sectionTex;
 
@@ -71,13 +72,61 @@ namespace EyeMaze
             RefreshSceneRefs();
         }
 
+        void OnEnable()
+        {
+            _toggle.performed += RequestToggle;
+            _toggle.Enable();
+        }
+
+        void OnDisable()
+        {
+            _toggle.Disable();
+            _toggle.performed -= RequestToggle;
+            _toggleRequested = false;
+            SetVisible(false);
+        }
+
+        /// <summary>F1 입력 context를 받아 다음 게임 프레임에 창 표시를 전환하도록 예약한다.</summary>
+        private void RequestToggle(InputAction.CallbackContext context) => _toggleRequested = true;
+
         void OnDestroy()
         {
+            _toggle.Dispose();
             SceneManager.sceneLoaded -= OnSceneLoaded;
             ModalInput.Clear(Modal.Debug);
             if (_bgTex != null) Destroy(_bgTex);
             if (_sectionTex != null) Destroy(_sectionTex);
             if (_instance == this) _instance = null;
+        }
+
+        void Update()
+        {
+            if (_toggleRequested)
+            {
+                _toggleRequested = false;
+                SetVisible(!_visible);
+            }
+            if (!_visible || !_blockInput) return;
+            OptionsWindow.ConsumeEscape();
+            ApplyInputBlock();
+        }
+
+        /// <summary>창 표시와 입력 차단 설정에 따라 게임 UI 입력 모듈을 잠그거나 직접 잠근 모듈을 복원한다.</summary>
+        private void ApplyInputBlock()
+        {
+            if (_visible && _blockInput)
+            {
+                ModalInput.Open(Modal.Debug);
+                if (!_blockedModule && EventSystem.current && EventSystem.current.currentInputModule is BaseInputModule module && module.enabled)
+                {
+                    _blockedModule = module;
+                    module.enabled = false;
+                }
+                return;
+            }
+            if (_blockedModule) _blockedModule.enabled = true;
+            _blockedModule = null;
+            ModalInput.Close(Modal.Debug);
         }
 
         void OnGUI()
@@ -106,33 +155,30 @@ namespace EyeMaze
             _visible = visible;
             if (_visible)
             {
+                _tabIndex = 0;
+                _scroll = Vector2.zero;
                 RefreshSceneRefs();
-                if (_blockInput) ModalInput.Open(Modal.Debug);
             }
-            else
-            {
-                ModalInput.Close(Modal.Debug);
-            }
+            ApplyInputBlock();
         }
 
         /// <summary>
         /// 씬이 바뀔 때 현재 씬의 핵심 컴포넌트 참조를 다시 찾는다.
-        /// 씬 로드 알림을 받아 흐름과 디렉터 참조를 갱신하고 플래그 캐시를 비운다.
+        /// 씬 로드 알림을 받아 수사 명령과 흐름 참조를 갱신한다.
         /// </summary>
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
             RefreshSceneRefs();
-            _flagsTab.ResetCache();
         }
 
         /// <summary>
         /// 현재 씬에서 제어 대상 컴포넌트들을 찾아 캐시한다.
-        /// 현재 씬에서 찾은 게임 흐름과 디렉터를 저장한다.
+        /// 현재 씬에서 찾은 게임 흐름과 수사 장비를 저장한다.
         /// </summary>
         private void RefreshSceneRefs()
         {
+            _investigationTab.Refresh();
             _flow = FindFirstObjectByType<GameFlow>();
-            _director = FindFirstObjectByType<EyeMazeDirector>();
         }
 
         /// <summary>
@@ -151,8 +197,7 @@ namespace EyeMaze
             if (nextBlock != _blockInput)
             {
                 _blockInput = nextBlock;
-                if (_blockInput) ModalInput.Open(Modal.Debug);
-                else ModalInput.Clear(Modal.Debug);
+                ApplyInputBlock();
             }
 
             if (GUILayout.Button("X", GUILayout.Width(26f)))
@@ -177,13 +222,13 @@ namespace EyeMaze
             switch (_tabIndex)
             {
                 case 0:
-                    _sceneTab.Draw(_flow, _blockInput, _sectionStyle);
+                    if (_investigationTab.Draw(_sectionStyle)) SetVisible(false);
                     break;
                 case 1:
-                    _flagsTab.Draw(_director, _sectionStyle, _badgeOnStyle, _badgeOffStyle);
+                    if (_investigationTab.DrawDays(_sectionStyle)) SetVisible(false);
                     break;
                 case 2:
-                    _dialogueTab.Draw(_director, _sectionStyle);
+                    _sceneTab.Draw(_flow, _blockInput, _sectionStyle);
                     break;
             }
             GUILayout.EndScrollView();
@@ -217,7 +262,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 가독성 높은 어두운 오버레이용 IMGUI 스타일을 처음 한 번 만든다.
-        /// GUI.skin을 사용하며, _windowStyle, _sectionStyle, _badgeOnStyle, _badgeOffStyle을 초기화한다.
+        /// GUI.skin을 사용하며, 창과 구역 스타일을 초기화한다.
         /// </summary>
         private void EnsureStyles()
         {
@@ -236,13 +281,6 @@ namespace EyeMaze
             _sectionStyle.normal.background = _sectionTex;
             _sectionStyle.padding = new RectOffset(8, 8, 6, 6);
             _sectionStyle.margin = new RectOffset(0, 0, 0, 8);
-
-            _badgeOnStyle = new GUIStyle(GUI.skin.label);
-            _badgeOnStyle.normal.textColor = new Color(0.45f, 0.95f, 0.55f, 1f);
-            _badgeOnStyle.fontStyle = FontStyle.Bold;
-
-            _badgeOffStyle = new GUIStyle(GUI.skin.label);
-            _badgeOffStyle.normal.textColor = new Color(0.65f, 0.68f, 0.72f, 1f);
         }
 
         /// <summary>

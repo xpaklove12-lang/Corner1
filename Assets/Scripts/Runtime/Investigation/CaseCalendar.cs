@@ -25,6 +25,9 @@ namespace EyeMaze
         private static readonly HashSet<string> _clues = new HashSet<string>();
         // 찾은 단서를 적지 않던 저장이나 수사실 씬만 연 재생처럼, 지난 날의 단서를 모두 찾은 것으로 볼지.
         private static bool _pastCluesKept = true;
+#if UNITY_EDITOR
+        private static bool _debugSession;
+#endif
 
         [Header("날짜 순서")]
         [SerializeField] private CaseDay[] _days = new CaseDay[0];
@@ -61,6 +64,9 @@ namespace EyeMaze
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
         {
+#if UNITY_EDITOR
+            _debugSession = false;
+#endif
             _today = NOT_STARTED;
             _case = _misses = _missesYesterday = 0;
             _practiced = false;
@@ -71,6 +77,9 @@ namespace EyeMaze
         /// <summary>새 게임을 시작할 때 오늘을 시범부터 하는 1일차로 되돌리고 헛걸음한 횟수와 찾은 단서를 지운다.</summary>
         internal static void ResetForNewGame()
         {
+#if UNITY_EDITOR
+            _debugSession = false;
+#endif
             _today = _case = _misses = _missesYesterday = 0;
             _practiced = false;
             _clues.Clear();
@@ -94,6 +103,9 @@ namespace EyeMaze
         internal static void ContinueSaved()
         {
             if (!CaseSave.TryLoad(out int day, out int misses, out string[] clues)) return;
+#if UNITY_EDITOR
+            _debugSession = false;
+#endif
             _today = day;
             _case = _misses = 0;
             _missesYesterday = misses;
@@ -122,8 +134,25 @@ namespace EyeMaze
             _case = 0;
             _missesYesterday = trial ? 0 : _misses;
             _misses = 0;
+#if UNITY_EDITOR
+            if (_debugSession) return;
+#endif
             if (!trial) CaseSave.Store(_today, _missesYesterday, _clues.ToArray());
         }
+
+#if UNITY_EDITOR
+        internal IReadOnlyList<CaseDay> DebugDays => _days;
+        internal bool HasPractice => _practice != null;
+
+        /// <summary>선택한 날짜 index의 첫 사건으로 옮긴다. 음수는 시범이며 지난 단서를 복원하고 자동 저장은 멈춘다.</summary>
+        internal static void StartDebugDay(int index)
+        {
+            ResetStatics();
+            _today = Mathf.Max(0, index);
+            _practiced = index >= 0;
+            _debugSession = true;
+        }
+#endif
 
         /// <summary>오늘 맡은 순서 index의 사건을 반환한다.</summary>
         internal CaseDay CaseAt(int index) => index == 0 ? Today : Today.Others[index - 1];
