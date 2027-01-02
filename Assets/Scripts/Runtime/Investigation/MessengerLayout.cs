@@ -18,8 +18,28 @@ namespace EyeMaze
         {
             [SerializeField] private RectTransform _row;
             [SerializeField] private TMP_Text _name;
+            [SerializeField] private Image _selection;
+            [SerializeField] private TMP_Text _department;
 
             internal bool Visible => _row.gameObject.activeSelf;
+
+            /// <summary>선택된 연락처의 이름과 소속을 title과 그 옆에 표시하고, 가로 범위 left, width와 위쪽 위치 top에 맞춘 높이를 반환한다.</summary>
+            internal float ArrangeHeading(TMP_Text title, float left, float top, float width)
+            {
+                bool selected = Visible && _selection.enabled;
+                _department.gameObject.SetActive(selected);
+                if (!selected) return 0f;
+
+                title.text = _name.text;
+                float nameWidth = Mathf.Min(Mathf.Ceil(title.preferredWidth) + 2f, width * .45f);
+                float teamWidth = width - nameWidth - 12f;
+                float nameHeight = title.GetPreferredValues(title.text, nameWidth, Mathf.Infinity).y;
+                float teamHeight = _department.GetPreferredValues(_department.text, teamWidth, Mathf.Infinity).y;
+                float height = Mathf.Ceil(Mathf.Max(nameHeight, teamHeight)) + 10f;
+                SetRect(title.rectTransform, left, top, nameWidth, height);
+                SetRect(_department.rectTransform, left + nameWidth + 12f, top, teamWidth, height);
+                return height;
+            }
 
             /// <summary>탭의 너비 width에서 이름과 안 읽은 수가 차지하는 높이를 반환한다.</summary>
             internal float TabHeight(float width) =>
@@ -37,7 +57,7 @@ namespace EyeMaze
                 else
                 {
                     _row.sizeDelta = new Vector2(width, height);
-                    SetRect(_name.rectTransform, 49f, 2f, width - 50f, 24f);
+                    SetRect(_name.rectTransform, 40f, 0f, width - 44f, height);
                     _name.alignment = TextAlignmentOptions.Left;
                 }
             }
@@ -45,8 +65,8 @@ namespace EyeMaze
 
         [Header("연락처")]
         [SerializeField, Min(1f)] private float _sidebarThreshold = 740f;
-        [SerializeField, Min(1f)] private float _sidebarWidth = 245f;
-        [SerializeField, Min(1f)] private float _rowHeight = 78f;
+        [SerializeField, Min(1f)] private float _sidebarWidth = 188f;
+        [SerializeField, Min(1f)] private float _rowHeight = 60f;
         [SerializeField] private RectTransform _sidebar;
         [SerializeField] private ScrollRect _contacts;
         [SerializeField] private VerticalLayoutGroup _list;
@@ -55,6 +75,8 @@ namespace EyeMaze
         [SerializeField] private GameObject[] _sidebarOnly;
 
         [Header("본문과 답장")]
+        [SerializeField, Min(1f)] private float _sendWidth = 116f;
+        [SerializeField] private TMP_Text _heading;
         [SerializeField] private RectTransform _conversation;
         [SerializeField] private CaseChatLog _log;
         [SerializeField] private TMP_InputField _draft;
@@ -92,6 +114,11 @@ namespace EyeMaze
             }
 
             float bodyWidth = width - left - EDGE;
+            float headingHeight = 0f;
+            foreach (Contact person in _people)
+                headingHeight += person.ArrangeHeading(_heading, left + EDGE, top, bodyWidth - EDGE * 2f);
+            _heading.gameObject.SetActive(headingHeight > 0f);
+            top += headingHeight;
             float bodyHeight = height - top - EDGE;
             SetRect(_conversation, left, top, bodyWidth, bodyHeight);
             float footer = reporting ? ArrangeReport(left, bodyWidth, height) : ArrangeReply(bodyWidth, bodyHeight);
@@ -108,7 +135,7 @@ namespace EyeMaze
             if (!compact)
             {
                 SetRect(_sidebar, EDGE, TITLE_HEIGHT, _sidebarWidth, height);
-                SetRect(_contacts.viewport, 2f, 115f, _sidebarWidth - 4f, height - 227f);
+                SetRect(_contacts.viewport, 2f, 101f, _sidebarWidth - 4f, height - 104f);
                 foreach (Contact person in _people) person.Arrange(false, 0f, _sidebarWidth - EDGE, _rowHeight);
                 return 0f;
             }
@@ -139,38 +166,52 @@ namespace EyeMaze
         private float ArrangeReply(float width, float height)
         {
             if (!_draft.gameObject.activeSelf) return 3f;
-            float button = Mathf.Max(76f, Mathf.Ceil(_send.preferredWidth) + 18f);
-            float field = width - button - 30f;
+            float button = Mathf.Max(_sendWidth, Mathf.Ceil(_send.preferredWidth) + 20f);
+            float buttonLeft = width - EDGE - button;
+            float field = buttonLeft - EDGE - 10f;
             float lines = _draft.textComponent.GetPreferredValues(_draft.text, field - 25f, Mathf.Infinity).y;
             float row = Mathf.Max(48f, Mathf.Ceil(lines) + 20f);
             float y = height - row - 12f;
             SetRect((RectTransform)_draft.transform, EDGE, y, field, row);
-            SetRect((RectTransform)_send.transform.parent, field + 14f, y, button, row);
+            SetRect((RectTransform)_send.transform.parent, buttonLeft, y, button, row);
             return row + 20f;
         }
 
         /// <summary>출동 보고를 본문 시작점 left와 폭 width에 맞춰 창 높이 height의 아래에 놓고 확보한 높이를 반환한다.</summary>
         private float ArrangeReport(float left, float width, float height)
         {
+            const float CONFIRM_WIDTH = 125f;
+            const float RECONSIDER_WIDTH = 156f;
+            const float BUTTON_HEIGHT = 54f;
+            const float GAP = 8f;
             float panel = width - 20f;
             bool compact = panel < 560f;
+            bool deciding = _reconsider.gameObject.activeSelf;
+            bool stacked = deciding && compact;
             _reportIcon.gameObject.SetActive(!compact);
             _reportCaption.gameObject.SetActive(!compact);
             float start = compact ? 8f : 62f;
-            float statusWidth = panel - start - (_reconsider.gameObject.activeSelf ? 152f : 8f);
-            float field = panel - 135f;
-            float row = Mathf.Max(54f, Mathf.Ceil(_reply.GetPreferredValues(_reply.text, field - 20f, Mathf.Infinity).y) + 12f);
-            float header = Mathf.Max(86f, Mathf.Ceil(_status.GetPreferredValues(_status.text, statusWidth, Mathf.Infinity).y) + (compact ? 12f : 38f));
-            float total = header + row + 20f;
+            float statusWidth = panel - start - GAP;
+            float confirmLeft = panel - CONFIRM_WIDTH;
+            float reconsiderLeft = confirmLeft - GAP - RECONSIDER_WIDTH;
+            float field = stacked ? panel : (deciding ? reconsiderLeft : confirmLeft) - GAP;
+            float replyHeight = Mathf.Ceil(_reply.GetPreferredValues(_reply.text, field - 20f, Mathf.Infinity).y);
+            float row = Mathf.Max(stacked ? 36f : BUTTON_HEIGHT, replyHeight + 12f);
+            float statusHeight = Mathf.Ceil(_status.GetPreferredValues(_status.text, statusWidth, Mathf.Infinity).y);
+            float header = compact ? Mathf.Max(38f, statusHeight + 12f) : Mathf.Max(68f, statusHeight + 38f);
+            float replyTop = header + GAP;
+            float total = replyTop + row + (stacked ? GAP + BUTTON_HEIGHT : 0f);
+            float buttonTop = stacked ? total - BUTTON_HEIGHT : replyTop + (row - BUTTON_HEIGHT) * .5f;
             SetRect(_report, left + 9f, height - total - 12f, panel, total);
             SetRect(_reportHeader, 0f, 0f, panel, header);
+            if (!compact) _reportIcon.anchoredPosition = new Vector2(_reportIcon.anchoredPosition.x, -header * .5f);
             SetRect(_status.rectTransform, start, 4f, statusWidth, header - (compact ? 8f : 36f));
             SetRect(_reportCaption, start, header - 32f, statusWidth, 28f);
-            SetRect(_reconsider, panel - 142f, (header - 54f) * .5f, 142f, 54f);
-            SetRect(_field, 0f, header + 10f, field, row);
-            SetRect(_paper, 2f, header + 12f, field - 4f, row - 4f);
-            SetRect(_reply.rectTransform, 10f, header + 10f, field - 20f, row);
-            SetRect(_confirm, panel - 125f, header + 10f + (row - 54f) * .5f, 125f, 54f);
+            SetRect(_field, 0f, replyTop, field, row);
+            SetRect(_paper, 2f, replyTop + 2f, field - 4f, row - 4f);
+            SetRect(_reply.rectTransform, 10f, replyTop, field - 20f, row);
+            SetRect(_reconsider, reconsiderLeft, buttonTop, RECONSIDER_WIDTH, BUTTON_HEIGHT);
+            SetRect(_confirm, confirmLeft, buttonTop, CONFIRM_WIDTH, BUTTON_HEIGHT);
             return total + 10f;
         }
     }

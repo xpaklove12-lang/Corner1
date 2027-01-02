@@ -43,10 +43,12 @@ namespace EyeMaze
             float buttonWidth = narrow ? width - 16f : 234f;
             float buttonHeight = Mathf.Max(44f, Measure(_confirmText, buttonWidth - 16f) + 12f);
             float summaryWidth = narrow ? width - 16f : width - buttonWidth - 24f;
+            _summary.horizontalAlignment = narrow ? HorizontalAlignmentOptions.Center : HorizontalAlignmentOptions.Right;
             float summaryHeight = Mathf.Max(24f, Measure(_summary, summaryWidth));
             float used = narrow ? summaryHeight + buttonHeight + 18f : Mathf.Max(summaryHeight, buttonHeight) + 12f;
+            float buttonTop = narrow ? summaryHeight + 12f : (used - buttonHeight) * .5f;
             SetRect(_summary.rectTransform, 8f, 6f, summaryWidth, narrow ? summaryHeight : used - 12f);
-            SetRect(_confirm, width - buttonWidth - 8f, used - buttonHeight - 6f, buttonWidth, buttonHeight);
+            SetRect(_confirm, width - buttonWidth - 8f, buttonTop, buttonWidth, buttonHeight);
             return used;
         }
 

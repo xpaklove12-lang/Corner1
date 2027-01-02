@@ -239,12 +239,15 @@ namespace EyeMaze
             _stampLabel.color = _stampFrame.color = Record.StampColor;
         }
 
-        /// <summary>written이면 종이를 _paperExtra만큼 아래로 늘리고, 아니면 처음 길이로 되돌린다.</summary>
+        /// <summary>written이면 종이를 늘리고 다시 작성 단추 자리를 안내에서 비운다. 사진 선택으로 돌아가면 두 크기를 복원한다.</summary>
         private void StretchPapers(bool written)
         {
             if (_stretched == written) return;
             _stretched = written;
             foreach (RectTransform paper in _papers) paper.sizeDelta += new Vector2(0f, written ? _paperExtra : -_paperExtra);
+            float buttonSpacing = ((RectTransform)_write.transform).anchoredPosition.x
+                - ((RectTransform)_rewrite.transform).anchoredPosition.x;
+            _status.rectTransform.sizeDelta += new Vector2(written ? -buttonSpacing : buttonSpacing, 0f);
         }
 
         /// <summary>사진을 넣는 동안에는 이 눈의 사진 수만큼 칸을 켜고 오늘 받은 사진을 넣은 칸이나 처음 자리에 놓는다. 글을 적기 시작하면 넣은 사진만 칸 차례대로 기록에 붙이고 움직이지 못하게 한다.</summary>

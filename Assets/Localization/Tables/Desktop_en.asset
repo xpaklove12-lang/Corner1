@@ -146,7 +146,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000014
-    m_Localized: HQ / Case handover
+    m_Localized: HQ
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000015
@@ -166,7 +166,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000022
-    m_Localized: Case   {0}
+    m_Localized: Case {0}
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000024

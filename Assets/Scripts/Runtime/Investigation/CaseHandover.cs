@@ -13,7 +13,7 @@ namespace EyeMaze
         [Header("현지화 문구")]
         [SerializeField] private LocalizedString _textInvite;
         [SerializeField] private LocalizedString _textTyping;
-        [Tooltip("판독실에서 연락이 온 뒤 그 대화를 열 때까지 답장 칸에 나오는 글")]
+        [Tooltip("판독실이 먼저 연락하는 날 첫 접속 전의 안내")]
         [SerializeField] private LocalizedString _textCalled;
         [Tooltip("판독실에서 글을 쓰는 동안 답장 칸에 나오는 글")]
         [SerializeField] private LocalizedString _textReadingTyping;
@@ -87,14 +87,20 @@ namespace EyeMaze
             }
             if (Called)
             {
-                ShowCall();
+                _messenger.RefreshReplyBox();
                 return;
             }
             _previewMessage.text = _typing ? TypingText : Day.Text(Line, _messageTime);
-            if (!ProfileReceived)
-                _messenger.ShowReply(_typing ? _previewMessage.text : ReplyText(),
-                    _typing);
-            else _messenger.RefreshLens(!ReceivingLens);
+            _messenger.RefreshReplyBox();
+        }
+
+        /// <summary>인계 상대에게 돌아왔을 때 현재 수신 상태와 답장 순번에 맞춰 하단 내용을 복원한다.</summary>
+        internal void RestoreReply()
+        {
+            if (Called) return;
+            else if (ProfileReceived) _messenger.RefreshLens(!ReceivingLens);
+            else if (_typing) ShowTyping();
+            else if (Answering) _messenger.ShowReply(ReplyText(), false);
         }
 
         /// <summary>바탕 화면이 나온 때부터 첫 연락까지의 시간을 재기 시작한다.</summary>
@@ -131,13 +137,6 @@ namespace EyeMaze
         /// <summary>현재 답장 순번에 연결된 발신 시각을 미리 적용한 문구를 반환한다.</summary>
         private string ReplyText() => Day.Text(Reply, Day.ClockAt(ReplyCue, _reader.ClockOf(Day)));
 
-        /// <summary>판독실이나 강연수의 연락이 왔다는 글을 책상의 미리보기와 답장 칸에 현재 언어로 적는다.</summary>
-        private void ShowCall()
-        {
-            _previewMessage.text = (_reading ? _textCalled : _textInvite).GetLocalizedString();
-            _messenger.ShowReply(_previewMessage.text, true);
-        }
-
         /// <summary>연락한 상대의 대화를 처음 열면 연락이 왔다는 글을 지우고 남은 말을 기다리는 글을 적는다.</summary>
         internal void MeetCaller()
         {
@@ -156,7 +155,7 @@ namespace EyeMaze
         private void ReceivePage()
         {
             _typing = true;
-            if (Called) ShowCall();
+            if (Called) _messenger.RefreshReplyBox();
             else ShowTyping();
             LocalizedString message = Line;
             _messenger.ReceiveHandover(message, _reading, LineCue, () =>
@@ -166,7 +165,7 @@ namespace EyeMaze
                 _previewMessage.text = Day.Text(message, _messageTime);
                 if (Answering)
                 {
-                    _messenger.ShowReply(ReplyText(), false);
+                    _messenger.RefreshReplyBox();
                     return;
                 }
                 if (!_reading && !Day.ReadingLine.IsEmpty)
@@ -211,16 +210,12 @@ namespace EyeMaze
             else if (GameInputManager.PreviousChatPressed) _messenger.Previous();
         }
 
-        /// <summary>현재 수신을 마저 표시하거나 준비된 답장을 보낸다. 새 상대의 연락이 왔으면 그 대화를 열고, 받은 망막 파일을 열면 장비를 해제한다.</summary>
+        /// <summary>현재 수신을 마저 표시하거나 준비된 답장을 보낸다. 새 연락은 직접 열 때까지 기다리고, 받은 망막 파일을 열면 장비를 해제한다.</summary>
         internal void Advance()
         {
             if (!_started || !Pending || !isActiveAndEnabled || Time.frameCount == _handledFrame) return;
             _handledFrame = Time.frameCount;
-            if (Called)
-            {
-                _messenger.OpenCaller();
-                return;
-            }
+            if (Called) return;
             if (_typing)
             {
                 _messenger.RevealIncoming();

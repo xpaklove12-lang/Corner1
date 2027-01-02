@@ -9,6 +9,9 @@ namespace EyeMaze
     {
         private const string PREF_PREFIX = "scene.seen.";
 
+        /// <summary>에디터에서는 첫 재생부터, 빌드에서는 scene을 끝까지 본 경우에만 건너뛰기를 허용한다.</summary>
+        internal static bool CanSkip(string scene) => Application.isEditor || Has(scene);
+
         /// <summary>
         /// 장면 scene을 끝까지 본 적이 있는지 반환한다.
         /// scene을 이름으로 PlayerPrefs를 읽으며, 상태는 바꾸지 않는다.
