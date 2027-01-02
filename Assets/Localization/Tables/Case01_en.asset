@@ -720,38 +720,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001101
-    m_Localized: The victim, Yun Taeho, was walking between the lockers in a changing
-      room when he was killed.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001102
-    m_Localized: The victim, Yun Taeho, was looking at a ship hanging from a crane
-      when he was killed.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001103
-    m_Localized: The victim, Yun Taeho, walked between the lockers in a changing
-      room and was looking at a ship hanging from a crane when he was killed.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001104
-    m_Localized: The victim, Yun Taeho, was killed in a workshop with gas cylinders.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001105
-    m_Localized: The victim, Yun Taeho, was walking between the lockers in a changing
-      room when he was killed in a workshop with gas cylinders.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001106
-    m_Localized: The victim, Yun Taeho, was looking at a ship hanging from a crane
-      when he was killed in a workshop with gas cylinders.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001107
-    m_Localized: The victim, Yun Taeho, walked between the lockers in a changing
-      room and was looking at a ship hanging from a crane when he was killed in a
-      workshop with gas cylinders.
+    m_Localized: "Yun Taeho, a welder, was killed by the Crow at Hwabong Ship Repair.\nThe Crow strangled him with a cord, then removed his eye and sent it to the Hwabong District Office.\nHe was due home with groceries that day. He never arrived."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002790

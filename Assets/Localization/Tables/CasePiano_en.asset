@@ -334,37 +334,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002063
-    m_Localized: Shin Jaehong was murdered while playing a piano in a school auditorium.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002064
-    m_Localized: Shin Jaehong was murdered in a room of pianos with only strings.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002065
-    m_Localized: After playing a piano in a school auditorium, Shin Jaehong was murdered
-      in a room of pianos with only strings.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002066
-    m_Localized: Shin Jaehong was murdered while looking at boards stacked to the
-      ceiling.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002067
-    m_Localized: After playing a piano in a school auditorium, Shin Jaehong was murdered
-      while looking at boards stacked to the ceiling.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002068
-    m_Localized: After looking at boards stacked to the ceiling, Shin Jaehong was
-      murdered in a room of pianos with only strings.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002069
-    m_Localized: After playing a piano in a school auditorium and looking at boards
-      stacked to the ceiling, Shin Jaehong was murdered in a room of pianos with
-      only strings.
+    m_Localized: "Shin Jaehong, a piano teacher, was killed by the Crow in the closed Hwabong Piano Factory.\nHe was strangled in the empty building. The eye the Crow took reached the Hwabong Fire Station the next day.\nHe never once wore the hearing aid he had bought the day before."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000002070

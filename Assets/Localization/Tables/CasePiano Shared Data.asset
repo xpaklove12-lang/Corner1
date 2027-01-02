@@ -271,30 +271,6 @@ MonoBehaviour:
     m_Key: day4.piano.record.report1
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000002064
-    m_Key: day4.piano.record.report2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002065
-    m_Key: day4.piano.record.report3
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002066
-    m_Key: day4.piano.record.report4
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002067
-    m_Key: day4.piano.record.report5
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002068
-    m_Key: day4.piano.record.report6
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000002069
-    m_Key: day4.piano.record.report7
-    m_Metadata:
-      m_Items: []
   - m_Id: 613300000002070
     m_Key: day4.piano.job.piano
     m_Metadata:

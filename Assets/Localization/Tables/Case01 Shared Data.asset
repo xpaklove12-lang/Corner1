@@ -639,30 +639,6 @@ MonoBehaviour:
     m_Key: case.record.report1
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001102
-    m_Key: case.record.report2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001103
-    m_Key: case.record.report3
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001104
-    m_Key: case.record.report4
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001105
-    m_Key: case.record.report5
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001106
-    m_Key: case.record.report6
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001107
-    m_Key: case.record.report7
-    m_Metadata:
-      m_Items: []
   - m_Id: 613300000002790
     m_Key: practice.before
     m_Metadata:

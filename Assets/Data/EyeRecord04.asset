@@ -60,7 +60,7 @@ MonoBehaviour:
   - m_TableReference:
       m_TableCollectionName: GUID:b3fed1be48d14018817a858928297c8c
     m_TableEntryReference:
-      m_KeyId: 613300000001119
+      m_KeyId: 613300000001118
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -68,7 +68,7 @@ MonoBehaviour:
   - m_TableReference:
       m_TableCollectionName: GUID:b3fed1be48d14018817a858928297c8c
     m_TableEntryReference:
-      m_KeyId: 613300000001120
+      m_KeyId: 613300000001118
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0

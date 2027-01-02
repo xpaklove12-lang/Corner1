@@ -60,7 +60,7 @@ MonoBehaviour:
   - m_TableReference:
       m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
     m_TableEntryReference:
-      m_KeyId: 613300000001109
+      m_KeyId: 613300000001108
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -68,7 +68,7 @@ MonoBehaviour:
   - m_TableReference:
       m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
     m_TableEntryReference:
-      m_KeyId: 613300000001110
+      m_KeyId: 613300000001108
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -76,7 +76,7 @@ MonoBehaviour:
   - m_TableReference:
       m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
     m_TableEntryReference:
-      m_KeyId: 613300000001111
+      m_KeyId: 613300000001108
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -84,7 +84,7 @@ MonoBehaviour:
   - m_TableReference:
       m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
     m_TableEntryReference:
-      m_KeyId: 613300000001112
+      m_KeyId: 613300000001108
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -92,7 +92,7 @@ MonoBehaviour:
   - m_TableReference:
       m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
     m_TableEntryReference:
-      m_KeyId: 613300000001113
+      m_KeyId: 613300000001108
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -100,7 +100,7 @@ MonoBehaviour:
   - m_TableReference:
       m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
     m_TableEntryReference:
-      m_KeyId: 613300000001114
+      m_KeyId: 613300000001108
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0

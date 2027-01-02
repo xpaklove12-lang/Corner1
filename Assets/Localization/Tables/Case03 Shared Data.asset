@@ -615,24 +615,8 @@ MonoBehaviour:
     m_Key: day3.case.record.report1
     m_Metadata:
       m_Items: []
-  - m_Id: 613300000001116
-    m_Key: day3.case.record.report2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001117
-    m_Key: day3.case.record.report3
-    m_Metadata:
-      m_Items: []
   - m_Id: 613300000001118
     m_Key: day3.case.partner.record.report1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001119
-    m_Key: day3.case.partner.record.report2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001120
-    m_Key: day3.case.partner.record.report3
     m_Metadata:
       m_Items: []
   m_Metadata:

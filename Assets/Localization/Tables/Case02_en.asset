@@ -640,38 +640,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001108
-    m_Localized: The victim, Yang Gihun, was passing a rusty bus at dawn when he
-      was killed.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001109
-    m_Localized: The victim, Yang Gihun, was killed in a scrapyard with a running
-      press.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001110
-    m_Localized: The victim, Yang Gihun, was passing a rusty bus at dawn when he
-      was killed in a scrapyard with a running press.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001111
-    m_Localized: The victim, Yang Gihun, was crossing a railway at night when he
-      was killed.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001112
-    m_Localized: The victim, Yang Gihun, passed a rusty bus at dawn and was crossing
-      a railway at night when he was killed.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001113
-    m_Localized: The victim, Yang Gihun, was crossing a railway at night when he
-      was killed in a scrapyard with a running press.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001114
-    m_Localized: The victim, Yang Gihun, passed a rusty bus at dawn and was crossing
-      a railway at night when he was killed in a scrapyard with a running press.
+    m_Localized: "Yang Gihun, a bus driver, was killed by the Crow at Hwabong Auto Salvage.\nAgain the Crow used a cord, then sent the eye to City Hall in the same kind of box as the day before.\nHe never picked up his nine-year-old daughter's birthday cake."
     m_Metadata:
       m_Items: []
   references:

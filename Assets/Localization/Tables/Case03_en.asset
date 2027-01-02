@@ -733,32 +733,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001115
-    m_Localized: The victim, Cho Hyeonsik, was having a hot drink with someone by
-      the carousel when he was killed.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001116
-    m_Localized: The victim, Cho Hyeonsik, was killed in a greenhouse with broken
-      flowerpots.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001117
-    m_Localized: The victim, Cho Hyeonsik, was having a hot drink with someone by
-      the carousel when he was killed in a greenhouse with broken flowerpots.
+    m_Localized: "Cho Hyeonsik, a carpenter, was killed by the Crow in the Park Greenhouse.\nThe Crow strangled him, laid his eye beside Park Eunju's in a box, and sent it to the TV station.\nHe had gone out that evening to meet Park Eunju."
     m_Metadata:
       m_Items: []
   - m_Id: 613300000001118
-    m_Localized: The victim, Park Eunju, was having a hot drink with a man by the
-      river when she was killed.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001119
-    m_Localized: The victim, Park Eunju, was killed in a greenhouse with broken glass.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613300000001120
-    m_Localized: The victim, Park Eunju, was having a hot drink with a man by the
-      river when she was killed in a greenhouse with broken glass.
+    m_Localized: "Park Eunju, a hairstylist, was killed by the Crow in the Park Greenhouse.\nThe Crow killed Cho Hyeonsik first, then strangled her. Their eyes reached the TV station in one box.\nShe had left home beaming, saying she was meeting someone."
     m_Metadata:
       m_Items: []
   references:
