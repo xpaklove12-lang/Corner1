@@ -20,7 +20,7 @@ namespace EyeMaze
 
         [Header("하루 전환")]
         [Tooltip("마지막 날을 마치면 불러올 씬")]
-        [SerializeField] private string _endScene = "Title";
+        [SerializeField] private string _endScene = "Credits";
         [SerializeField, Min(.01f)] private float _cutSeconds = .19f;
         [SerializeField, Min(.01f)] private float _darkSeconds = .9f;
         [SerializeField, Min(.01f)] private float _brightSeconds = 1.2f;

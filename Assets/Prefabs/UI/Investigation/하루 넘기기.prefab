@@ -147,6 +147,7 @@ MonoBehaviour:
   _board: {fileID: 0}
   _cover: {fileID: 4820527984037566897}
   _confirmation: {fileID: 0}
+  _endScene: Credits
   _cutSeconds: 0.19
   _darkSeconds: 0.9
   _brightSeconds: 1.2
