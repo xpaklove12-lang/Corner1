@@ -72,7 +72,9 @@ namespace EyeMaze
         [SerializeField] private RectTransform _confirm;
         [SerializeField] private RectTransform _reconsider;
 
-        /// <summary>창 크기 width, height에 맞춰 본문과 조작부를 배치하고 전체 대화가 들어가는 창 높이를 반환한다.</summary>
+        protected override bool FitHeightToContent => false;
+
+        /// <summary>창 크기 width, height에 맞춰 본문과 조작부를 배치하고 현재 창 높이를 반환한다.</summary>
         protected override float Arrange(float width, float height)
         {
             bool reporting = _report.parent.gameObject.activeSelf;
@@ -93,8 +95,8 @@ namespace EyeMaze
             float bodyHeight = height - top - EDGE;
             SetRect(_conversation, left, top, bodyWidth, bodyHeight);
             float footer = reporting ? ArrangeReport(left, bodyWidth, height) : ArrangeReply(bodyWidth, bodyHeight);
-            float needed = _log.FitArea(footer) + top + EDGE;
-            return compact ? needed : Mathf.Max(needed, TITLE_HEIGHT + 227f + _rowHeight * _people.Length + EDGE);
+            _log.FitArea(footer);
+            return height;
         }
 
         /// <summary>연락처를 compact이면 폭 width의 탭으로 바꾸고 아니면 높이 height의 세로 목록으로 복원한다. 탭 높이를 반환한다.</summary>
